@@ -96,7 +96,6 @@ export interface GalleryQuery {
   animated: YesNo | null;
   rigged: YesNo | null;
   sort: SortKey;
-  page: number;
 }
 
 export const isSample = (m: Pick<ModelRecord, 'status'>) => m.status === 'sample';

@@ -63,7 +63,7 @@ function route(focus = false) {
     }
   } else {
     const restore = takeLastCard();
-    renderGallery(main, catalog.models, r.query, restore);
+    pageCleanup = renderGallery(main, catalog.models, r.query, restore);
     setTitle([t('gallery.title')]);
     if (restore) focusHeading = false;
   }

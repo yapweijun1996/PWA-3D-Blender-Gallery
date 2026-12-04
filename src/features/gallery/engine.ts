@@ -18,8 +18,6 @@ import {
   type StatusId,
 } from '../../domain/catalog/types';
 
-export const PAGE_SIZE = 24;
-
 /** Trim, NFKC-normalize, lowercase and collapse whitespace. Pure and deterministic. */
 export function normalizeText(s: string): string {
   return s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -37,7 +35,6 @@ export const DEFAULT_QUERY: GalleryQuery = {
   animated: null,
   rigged: null,
   sort: 'newest',
-  page: 1,
 };
 
 /** license filter value for a record: unknown licenses map to a reserved token. */
@@ -96,27 +93,52 @@ export function sortModels(models: ModelRecord[], sort: SortKey): ModelRecord[] 
   return out;
 }
 
-export interface PageResult {
+export interface QueryResult {
+  /** Every match, filtered and sorted. The view windows this list; there is no pagination. */
   items: ModelRecord[];
-  page: number;
-  pageCount: number;
   total: number;
-  /** 1-based inclusive range shown, 0/0 when empty */
-  from: number;
-  to: number;
 }
 
-export function paginate(models: ModelRecord[], page: number): PageResult {
-  const total = models.length;
-  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const p = Math.min(Math.max(1, Math.trunc(page) || 1), pageCount);
-  const start = (p - 1) * PAGE_SIZE;
-  const items = models.slice(start, start + PAGE_SIZE);
-  return { items, page: p, pageCount, total, from: total ? start + 1 : 0, to: start + items.length };
+export function runQuery(models: ModelRecord[], q: GalleryQuery, categoryLabel: CategoryLabel): QueryResult {
+  const items = sortModels(filterModels(models, q, categoryLabel), q.sort);
+  return { items, total: items.length };
 }
 
-export function runQuery(models: ModelRecord[], q: GalleryQuery, categoryLabel: CategoryLabel): PageResult {
-  return paginate(sortModels(filterModels(models, q, categoryLabel), q.sort), q.page);
+/* ---------- virtual grid window (pure) ---------- */
+
+/** Up to this many results render in full; above it the grid is windowed. */
+export const VIRTUAL_THRESHOLD = 60;
+
+export interface WindowInput {
+  scrollTop: number;
+  viewportH: number;
+  /** Document Y of the grid's top edge. */
+  gridTop: number;
+  /** Row pitch in px (row height + gap). */
+  rowH: number;
+  cols: number;
+  total: number;
+  /** Extra rows rendered above and below the viewport. */
+  overscan?: number;
+}
+
+export interface WindowRange {
+  /** Half-open item index range to render. */
+  start: number;
+  end: number;
+  padTop: number;
+  padBottom: number;
+}
+
+export function windowRows({ scrollTop, viewportH, gridTop, rowH, cols, total, overscan = 2 }: WindowInput): WindowRange {
+  const c = Math.max(1, Math.floor(cols));
+  const rows = Math.ceil(total / c);
+  if (total === 0 || !(rowH > 0)) return { start: 0, end: total, padTop: 0, padBottom: 0 };
+  const firstVisible = Math.floor((scrollTop - gridTop) / rowH);
+  const lastVisible = Math.ceil((scrollTop + viewportH - gridTop) / rowH);
+  const startRow = Math.min(Math.max(0, firstVisible - overscan), rows - 1);
+  const endRow = Math.min(rows, Math.max(startRow + 1, lastVisible + overscan));
+  return { start: startRow * c, end: Math.min(total, endRow * c), padTop: startRow * rowH, padBottom: (rows - endRow) * rowH };
 }
 
 /** Global counts over the published snapshot, independent of the active filters. */
@@ -162,7 +184,6 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
   const size = params.get('size');
   const animated = params.get('animated');
   const rigged = params.get('rigged');
-  const page = Number.parseInt(params.get('page') ?? '1', 10);
   return {
     q: (params.get('q') ?? '').slice(0, 200),
     category: CATEGORY_IDS.includes(cat as CategoryId) ? (cat as CategoryId) : null,
@@ -175,7 +196,6 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
     animated: YES_NO.includes(animated as YesNo) ? (animated as YesNo) : null,
     rigged: YES_NO.includes(rigged as YesNo) ? (rigged as YesNo) : null,
     sort: SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : 'newest',
-    page: Number.isFinite(page) && page > 0 ? page : 1,
   };
 }
 
@@ -194,6 +214,5 @@ export function serializeQuery(q: GalleryQuery): string {
   if (q.animated) p.set('animated', q.animated);
   if (q.rigged) p.set('rigged', q.rigged);
   if (q.sort !== 'newest') p.set('sort', q.sort);
-  if (q.page > 1) p.set('page', String(q.page));
   return p.toString();
 }

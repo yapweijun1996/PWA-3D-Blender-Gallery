@@ -8,8 +8,8 @@ describe('router', () => {
   });
   it('parses model ids and gallery queries', () => {
     expect(parseHash('#/model/MDL-000001')).toEqual({ name: 'model', id: 'MDL-000001' });
-    const r = parseHash('#/gallery?q=cube&page=2');
-    expect(r.name === 'gallery' && r.query.q === 'cube' && r.query.page === 2).toBe(true);
+    const r = parseHash('#/gallery?q=cube');
+    expect(r.name === 'gallery' && r.query.q === 'cube').toBe(true);
     expect(parseHash(modelHash('A B/C'))).toEqual({ name: 'model', id: 'A B/C' });
   });
   it('returns notfound for unknown or malformed routes without throwing', () => {

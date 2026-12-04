@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bucketOf, DEFAULT_QUERY, PAGE_SIZE, categoryCounts, filterModels, normalizeText, paginate, parseQuery, runQuery, serializeQuery, sortModels } from '../src/features/gallery/engine';
+import { bucketOf, DEFAULT_QUERY, categoryCounts, filterModels, normalizeText, parseQuery, runQuery, serializeQuery, sortModels, windowRows } from '../src/features/gallery/engine';
 import { SIZE_BUCKETS, TRIANGLE_BUCKETS } from '../src/domain/catalog/types';
 import { UNKNOWN_LICENSE, type GalleryQuery } from '../src/domain/catalog/types';
 import { label, makeModels } from './helpers';
@@ -104,41 +104,51 @@ describe('sort', () => {
   });
 });
 
-describe('pagination', () => {
-  it('49 items paginate as 24/24/1 without duplicates or omissions', () => {
-    const models = makeModels(49);
-    const pages = [1, 2, 3].map((p) => paginate(models, p));
-    expect(pages.map((p) => p.items.length)).toEqual([24, 24, 1]);
-    const ids = pages.flatMap((p) => p.items.map((m) => m.id));
-    expect(new Set(ids).size).toBe(49);
+describe('virtual window', () => {
+  const base = { viewportH: 800, gridTop: 100, rowH: 300, cols: 4, total: 2000 };
+  it('renders only a small slice of 2000 items, aligned to whole rows', () => {
+    const w = windowRows({ ...base, scrollTop: 0 });
+    expect(w.start).toBe(0);
+    expect(w.end).toBeLessThan(60);
+    expect(w.end % 4).toBe(0);
+    expect(w.padTop).toBe(0);
   });
-  it('clamps out-of-range pages and reports ranges', () => {
-    const models = makeModels(49);
-    expect(paginate(models, 99).page).toBe(3);
-    expect(paginate(models, -4).page).toBe(1);
-    expect(paginate(models, 2)).toMatchObject({ from: 25, to: 48, total: 49, pageCount: 3 });
-    expect(paginate([], 1)).toMatchObject({ from: 0, to: 0, total: 0, pageCount: 1 });
+  it('padding plus rendered rows always equals the full height', () => {
+    for (const scrollTop of [0, 1234, 50_000, 149_000, 10_000_000]) {
+      const w = windowRows({ ...base, scrollTop });
+      const renderedRows = Math.ceil((w.end - w.start) / 4);
+      expect(w.padTop + renderedRows * 300 + w.padBottom).toBe(500 * 300);
+      expect(w.end).toBeGreaterThan(w.start);
+      expect(w.end).toBeLessThanOrEqual(2000);
+    }
   });
-  it('synthetic 2000 catalog walks every record exactly once', () => {
-    const models = makeModels(2000);
-    const first = runQuery(models, q({}), label);
-    expect(first.pageCount).toBe(Math.ceil(2000 / PAGE_SIZE));
-    const seen = new Set<string>();
-    for (let p = 1; p <= first.pageCount; p++) runQuery(models, q({ page: p }), label).items.forEach((m) => seen.add(m.id));
-    expect(seen.size).toBe(2000);
+  it('scrolling moves the window and keeps the visible rows inside it', () => {
+    const w = windowRows({ ...base, scrollTop: 30_100 });
+    const firstVisibleItem = Math.floor((30_100 - 100) / 300) * 4;
+    expect(w.start).toBeLessThanOrEqual(firstVisibleItem);
+    expect(w.end).toBeGreaterThan(firstVisibleItem + 4);
+  });
+  it('degenerate input renders everything', () => {
+    expect(windowRows({ ...base, scrollTop: 0, rowH: 0 })).toMatchObject({ start: 0, end: 2000, padTop: 0, padBottom: 0 });
+    expect(windowRows({ ...base, scrollTop: 0, total: 0 })).toMatchObject({ start: 0, end: 0 });
+  });
+  it('synthetic 2000 catalog query returns every record once', () => {
+    const r = runQuery(makeModels(2000), q({}), label);
+    expect(r.total).toBe(2000);
+    expect(new Set(r.items.map((m) => m.id)).size).toBe(2000);
   });
 });
 
 describe('URL state', () => {
   it('round-trips and omits defaults', () => {
-    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', collection: 'malaysia', tris: '5k-20k', size: 'lt1m', animated: 'yes', rigged: 'no', sort: 'name', page: 3 });
+    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', collection: 'malaysia', tris: '5k-20k', size: 'lt1m', animated: 'yes', rigged: 'no', sort: 'name' });
     expect(parseQuery(new URLSearchParams(serializeQuery(state)))).toEqual(state);
     expect(serializeQuery(DEFAULT_QUERY)).toBe('');
   });
   it('normalizes invalid input safely', () => {
     const p = parseQuery(new URLSearchParams('category=bogus&sort=zzz&page=-5'));
     expect(p).toEqual(DEFAULT_QUERY);
-    expect(parseQuery(new URLSearchParams('page=abc')).page).toBe(1);
+    expect(serializeQuery(parseQuery(new URLSearchParams('page=3')))).toBe(''); // legacy ?page= is ignored
   });
   it('encodes special characters', () => {
     const s = serializeQuery(q({ q: 'a&b=c #1' }));

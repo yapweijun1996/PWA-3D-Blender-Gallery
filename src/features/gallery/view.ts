@@ -6,7 +6,7 @@ import { createFilterPanel, type FilterValues } from '../../ui/components/filter
 import { icon } from '../../ui/icons';
 import { KEYS, readPref, writePref } from '../../infra/storage/prefs';
 import { createModelCard } from '../../ui/components/model-card';
-import { DEFAULT_QUERY, runQuery, serializeQuery, type PageResult } from './engine';
+import { DEFAULT_QUERY, VIRTUAL_THRESHOLD, runQuery, serializeQuery, windowRows } from './engine';
 
 let lastCardId: string | null = null;
 /** Id of the card the user left from, consumed once so Back can restore focus to it. */
@@ -27,7 +27,8 @@ function writeUrl(q: GalleryQuery, replace: boolean) {
 
 const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, format: q.format, license: q.license, status: q.status, collection: q.collection, tris: q.tris, size: q.size, animated: q.animated, rigged: q.rigged });
 
-export function renderGallery(main: HTMLElement, models: ModelRecord[], initial: GalleryQuery, restoreCardId: string | null): void {
+/** Returns a cleanup that detaches the window scroll/resize listeners. */
+export function renderGallery(main: HTMLElement, models: ModelRecord[], initial: GalleryQuery, restoreCardId: string | null): () => void {
   clear(main);
   let query = initial;
   let viewMode: 'grid' | 'list' = readPref(KEYS.view) === 'list' ? 'list' : 'grid';
@@ -41,6 +42,8 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
   function commit(next: GalleryQuery, opts: { replace?: boolean; focus?: boolean } = {}) {
     query = next;
     writeUrl(query, !!opts.replace);
+    // A new result set starts at the top; otherwise a deep scroll position would land mid-list.
+    if (window.scrollY > resultsEl.getBoundingClientRect().top + window.scrollY) window.scrollTo(0, 0);
     renderResults();
     syncControls();
     if (opts.focus) focusResults();
@@ -48,15 +51,15 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
 
   function chips(): HTMLElement | null {
     const items: [string, () => void][] = [];
-    if (query.category) items.push([catLabel(query.category), () => commit({ ...query, category: null, page: 1 }, { focus: true })]);
-    if (query.status) items.push([t(`status.${query.status}` as MessageKey), () => commit({ ...query, status: null, page: 1 }, { focus: true })]);
-    if (query.collection) items.push([t(`collection.${query.collection}` as MessageKey), () => commit({ ...query, collection: null, page: 1 }, { focus: true })]);
-    if (query.tris) items.push([t(`tris.${query.tris}` as MessageKey), () => commit({ ...query, tris: null, page: 1 }, { focus: true })]);
-    if (query.size) items.push([t(`size.${query.size}` as MessageKey), () => commit({ ...query, size: null, page: 1 }, { focus: true })]);
-    if (query.animated) items.push([`${t('gallery.animated')}: ${t(`yesno.${query.animated}` as MessageKey)}`, () => commit({ ...query, animated: null, page: 1 }, { focus: true })]);
-    if (query.rigged) items.push([`${t('gallery.rigged')}: ${t(`yesno.${query.rigged}` as MessageKey)}`, () => commit({ ...query, rigged: null, page: 1 }, { focus: true })]);
-    if (query.format) items.push([query.format, () => commit({ ...query, format: null, page: 1 }, { focus: true })]);
-    if (query.license) items.push([licLabel(query.license), () => commit({ ...query, license: null, page: 1 }, { focus: true })]);
+    if (query.category) items.push([catLabel(query.category), () => commit({ ...query, category: null }, { focus: true })]);
+    if (query.status) items.push([t(`status.${query.status}` as MessageKey), () => commit({ ...query, status: null }, { focus: true })]);
+    if (query.collection) items.push([t(`collection.${query.collection}` as MessageKey), () => commit({ ...query, collection: null }, { focus: true })]);
+    if (query.tris) items.push([t(`tris.${query.tris}` as MessageKey), () => commit({ ...query, tris: null }, { focus: true })]);
+    if (query.size) items.push([t(`size.${query.size}` as MessageKey), () => commit({ ...query, size: null }, { focus: true })]);
+    if (query.animated) items.push([`${t('gallery.animated')}: ${t(`yesno.${query.animated}` as MessageKey)}`, () => commit({ ...query, animated: null }, { focus: true })]);
+    if (query.rigged) items.push([`${t('gallery.rigged')}: ${t(`yesno.${query.rigged}` as MessageKey)}`, () => commit({ ...query, rigged: null }, { focus: true })]);
+    if (query.format) items.push([query.format, () => commit({ ...query, format: null }, { focus: true })]);
+    if (query.license) items.push([licLabel(query.license), () => commit({ ...query, license: null }, { focus: true })]);
     if (!items.length) return null;
     return h(
       'ul',
@@ -66,39 +69,63 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
     );
   }
 
-  function pager(r: PageResult): HTMLElement | null {
-    if (r.pageCount <= 1) return null;
-    const go = (p: number) => commit({ ...query, page: p }, { focus: true });
-    const btn = (label: string, p: number, opts: { current?: boolean; disabled?: boolean; aria?: string } = {}) =>
-      h('button', { type: 'button', class: 'btn', 'aria-current': opts.current ? 'page' : null, 'aria-label': opts.aria ?? null, disabled: opts.disabled, onclick: () => go(p) }, label);
-    const nums = new Set<number>([1, r.pageCount, r.page - 1, r.page, r.page + 1]);
-    const sorted = [...nums].filter((n) => n >= 1 && n <= r.pageCount).sort((a, b) => a - b);
-    const parts: (HTMLElement | string)[] = [];
-    let prev = 0;
-    for (const n of sorted) {
-      if (n - prev > 1) parts.push(h('span', { 'aria-hidden': 'true' }, '…'));
-      parts.push(btn(String(n), n, { current: n === r.page, aria: t('page.n', { n }) }));
-      prev = n;
+  /* ---- results: full render for small lists, windowed ("virtual") above VIRTUAL_THRESHOLD ---- */
+  let items: ModelRecord[] = [];
+  let virtual = false;
+  let gridEl = null as HTMLElement | null;
+  let rowH = viewMode === 'list' ? 130 : 340; // estimate until the first rendered row is measured
+  let lastKey = '';
+  let raf = 0;
+
+  const cardAt = (m: ModelRecord, i: number) => {
+    const li = createModelCard(m, (id) => (lastCardId = id));
+    if (virtual) {
+      li.setAttribute('aria-posinset', String(i + 1));
+      li.setAttribute('aria-setsize', String(items.length));
     }
-    return h(
-      'nav',
-      { class: 'pager', 'aria-label': t('page.nav') },
-      btn(t('page.prev'), r.page - 1, { disabled: r.page <= 1 }),
-      ...parts,
-      btn(t('page.next'), r.page + 1, { disabled: r.page >= r.pageCount }),
-      h('span', { class: 'sr-only' }, t('page.of', { page: r.page, count: r.pageCount })),
-    );
+    return li;
+  };
+
+  function measure(grid: HTMLElement): { cols: number; rowH: number } {
+    const cs = getComputedStyle(grid);
+    const cols = Math.max(1, cs.gridTemplateColumns.split(' ').filter(Boolean).length);
+    const first = grid.firstElementChild as HTMLElement | null;
+    if (first) rowH = first.offsetHeight + (Number.parseFloat(cs.rowGap) || 0);
+    return { cols, rowH };
   }
+
+  function renderWindow(force = false) {
+    if (!virtual || !gridEl) return;
+    const grid = gridEl;
+    const m = measure(grid);
+    const gridTop = grid.getBoundingClientRect().top + window.scrollY;
+    const w = windowRows({ scrollTop: window.scrollY, viewportH: window.innerHeight, gridTop, rowH: m.rowH, cols: m.cols, total: items.length });
+    const key = `${w.start}:${w.end}:${w.padTop}:${w.padBottom}:${m.cols}`;
+    if (!force && key === lastKey) return;
+    lastKey = key;
+    grid.style.paddingTop = `${w.padTop}px`;
+    grid.style.paddingBottom = `${w.padBottom}px`;
+    grid.replaceChildren(...items.slice(w.start, w.end).map((it, k) => cardAt(it, w.start + k)));
+  }
+
+  function scheduleWindow() {
+    if (!virtual || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      renderWindow();
+    });
+  }
+  window.addEventListener('scroll', scheduleWindow, { passive: true });
+  window.addEventListener('resize', scheduleWindow);
 
   function renderResults() {
     const r = runQuery(models, query, catLabel);
-    // Out-of-range page numbers in the URL are normalized once.
-    if (r.page !== query.page) {
-      query = { ...query, page: r.page };
-      writeUrl(query, true);
-    }
+    items = r.items;
+    virtual = r.total > VIRTUAL_THRESHOLD;
+    lastKey = '';
     clear(resultsEl);
-    const summary = h('p', { class: 'summary', role: 'status', 'aria-live': 'polite' }, r.total ? t('gallery.summary', { from: r.from, to: r.to, total: r.total }) : t('gallery.summaryZero'), ` · ${t('gallery.catalogTotal', { n: models.length })}`);
+    gridEl = null;
+    const summary = h('p', { class: 'summary', role: 'status', 'aria-live': 'polite' }, r.total ? t('gallery.modelsCount', { n: r.total }) : t('gallery.summaryZero'), ` · ${t('gallery.catalogTotal', { n: models.length })}`);
     resultsEl.append(summary);
     const c = chips();
     if (c) resultsEl.append(c);
@@ -113,9 +140,10 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
       );
       return;
     }
-    resultsEl.append(h('ul', { class: `grid grid-${viewMode}`, 'aria-label': t('gallery.list') }, ...r.items.map((m) => createModelCard(m, (id) => (lastCardId = id)))));
-    const p = pager(r);
-    if (p) resultsEl.append(p);
+    gridEl = h('ul', { class: `grid grid-${viewMode}`, 'aria-label': t('gallery.list') });
+    resultsEl.append(gridEl);
+    if (virtual) renderWindow(true);
+    else gridEl.append(...items.map(cardAt));
   }
 
   /* ---- controls ---- */
@@ -127,7 +155,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
     window.clearTimeout(timer);
     const q = searchInput.value;
     if (q.trim() === query.q.trim()) return;
-    commit({ ...query, q, page: 1 }, { replace });
+    commit({ ...query, q }, { replace });
   };
   searchInput.addEventListener('compositionstart', () => (composing = true));
   searchInput.addEventListener('compositionend', () => {
@@ -147,16 +175,16 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
   });
   const clearBtn = h('button', { type: 'button', class: 'btn btn-quiet search-clear', 'aria-label': t('gallery.searchClear'), onclick: () => {
     searchInput.value = '';
-    commit({ ...query, q: '', page: 1 });
+    commit({ ...query, q: '' });
     searchInput.focus();
   } }, '×');
 
   const sortSel = h('select', { id: 'sort' }, h('option', { value: 'newest' }, t('sort.newest')), h('option', { value: 'name' }, t('sort.name'))) as HTMLSelectElement;
   sortSel.value = query.sort;
-  sortSel.addEventListener('change', () => commit({ ...query, sort: sortSel.value as GalleryQuery['sort'], page: 1 }));
+  sortSel.addEventListener('change', () => commit({ ...query, sort: sortSel.value as GalleryQuery['sort'] }));
 
   // Desktop: live filters in the sidebar.
-  const sidebarPanel = createFilterPanel(models, filtersOf(query), 'side', (v) => commit({ ...query, ...v, page: 1 }, { focus: false }));
+  const sidebarPanel = createFilterPanel(models, filtersOf(query), 'side', (v) => commit({ ...query, ...v }, { focus: false }));
 
   function syncControls() {
     if (document.activeElement !== searchInput && !composing) searchInput.value = query.q;
@@ -183,7 +211,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
         { class: 'dlg-foot' },
         h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { draft = { category: null, format: null, license: null, status: null, collection: null, tris: null, size: null, animated: null, rigged: null }; panel.setValues(draft); } }, t('gallery.reset')),
         h('button', { type: 'button', class: 'btn', onclick: close }, t('gallery.cancel')),
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const d = draft; close(); commit({ ...query, ...d, page: 1 }, { focus: true }); } }, t('gallery.apply')),
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const d = draft; close(); commit({ ...query, ...d }, { focus: true }); } }, t('gallery.apply')),
       ),
     );
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
@@ -224,10 +252,24 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
   renderResults();
 
   if (restoreCardId) {
+    const idx = items.findIndex((m) => m.id === restoreCardId);
+    if (idx >= 0 && virtual && gridEl) {
+      // Bring the row into the window first, then focus the card.
+      const m = measure(gridEl);
+      const gridTop = gridEl.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.max(0, gridTop + Math.floor(idx / m.cols) * m.rowH - window.innerHeight / 3));
+      renderWindow(true);
+    }
     const card = main.querySelector<HTMLElement>(`a[data-model-id="${CSS.escape(restoreCardId)}"]`);
     if (card) {
       card.focus({ preventScroll: true });
-      card.scrollIntoView({ block: 'center' });
+      if (!virtual) card.scrollIntoView({ block: 'center' });
     }
   }
+
+  return () => {
+    window.removeEventListener('scroll', scheduleWindow);
+    window.removeEventListener('resize', scheduleWindow);
+    cancelAnimationFrame(raf);
+  };
 }
