@@ -101,8 +101,8 @@
   "update.check": "Semak kemas kini",
   "update.checking": "Menyemak…",
   "update.current": "Anda menggunakan versi terkini.",
-  "update.available": "Versi baharu sedia.",
-  "update.apply": "Kemas kini sekarang",
+  "update.available": "Versi {v} sedia.",
+  "update.apply": "Muat semula untuk kemas kini",
   "update.applying": "Mengemas kini…",
   "update.failed": "Semakan kemas kini gagal. Versi semasa anda masih berfungsi.",
   "update.unsupported": "Kemas kini tidak tersedia dalam pelayar ini.",
@@ -193,5 +193,9 @@
   "detail.animated": "Beranimasi",
   "detail.rigged": "Rigged",
   "categories.collections": "Koleksi",
-  "detail.collections": "Koleksi"
+  "detail.collections": "Koleksi",
+  "update.idle": "Semak jika versi lebih baharu wujud.",
+  "update.aria": "Semak kemas kini, versi {v}",
+  "update.availableBuild": "Binaan baharu sedia.",
+  "update.recheck": "Semak lagi"
 }

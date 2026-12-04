@@ -18,10 +18,12 @@ const PATHS: Record<string, string> = {
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   check: 'M5 12l5 5 9-10',
   chevron: 'M6 9l6 6 6-6',
+  refresh: 'M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9M18.5 3v4.5H14M5.5 21v-4.5H10',
+  alert: 'M12 4l9 16H3zM12 10v4M12 17.5h.01',
   cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
 };
 
-export type IconName = CategoryId | 'all' | 'grid' | 'list' | 'filter' | 'settings' | 'cube' | 'heart' | 'eye' | 'download' | 'chevron' | 'check';
+export type IconName = CategoryId | 'all' | 'grid' | 'list' | 'filter' | 'settings' | 'cube' | 'heart' | 'eye' | 'download' | 'chevron' | 'check' | 'refresh' | 'alert';
 
 export function icon(name: IconName, size = 18): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg';

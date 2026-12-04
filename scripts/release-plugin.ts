@@ -17,7 +17,7 @@ export function renderServiceWorker(template: string, buildId: string, precache:
  * precache list from the real bundle). The service worker never calls
  * skipWaiting on its own: activation happens only after the user clicks Update.
  */
-export function releasePlugin(buildId: string): Plugin {
+export function releasePlugin(buildId: string, version: string): Plugin {
   const registryPath = resolve('public/catalog/registry.json');
   return {
     name: 'p3bg-release',
@@ -28,7 +28,7 @@ export function releasePlugin(buildId: string): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'release.json',
-        source: JSON.stringify({ buildId, schemaVersion: 1, registryDigest }, null, 2),
+        source: JSON.stringify({ version, buildId, schemaVersion: 1, registryDigest }, null, 2),
       });
       const precache = [
         './',

@@ -101,8 +101,8 @@
   "update.check": "Check for updates",
   "update.checking": "Checking…",
   "update.current": "You are on the latest version.",
-  "update.available": "A new version is ready.",
-  "update.apply": "Update now",
+  "update.available": "Version {v} is ready.",
+  "update.apply": "Reload to update",
   "update.applying": "Updating…",
   "update.failed": "Update check failed. Your current version keeps working.",
   "update.unsupported": "Updates are unavailable in this browser.",
@@ -193,5 +193,9 @@
   "detail.animated": "Animated",
   "detail.rigged": "Rigged",
   "categories.collections": "Collections",
-  "detail.collections": "Collections"
+  "detail.collections": "Collections",
+  "update.idle": "Check for a newer version.",
+  "update.aria": "Check for updates, version {v}",
+  "update.availableBuild": "A new build is ready.",
+  "update.recheck": "Check again"
 }

@@ -210,3 +210,20 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 .skel-short { width: 60%; }
 .card-skel .thumb { min-height: 0; }
 @media (prefers-reduced-motion: reduce) { .skel, .thumb.is-loading { animation: none; } }
+
+/* ---- Update button (pwa:versioned-update-button) ---- */
+.upd { position: relative; }
+.upd-btn { gap: var(--sp-3); padding: 0 var(--sp-4); }
+.upd-ico { position: relative; display: inline-flex; }
+.upd-ver { font: 600 13px/20px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--c-secondary); }
+.upd-dot { position: absolute; top: 9px; left: 24px; width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--c-primary); border: 2px solid var(--c-surface); }
+.upd[data-look="checking"] .upd-ico svg { animation: upd-spin 800ms linear infinite; }
+.upd[data-look="available"] .upd-ico { animation: upd-pulse 400ms ease-out 1; }
+.upd[data-look="failed"] .upd-ico { color: var(--c-warning-text); }
+.upd[data-look="current"] .upd-ico { color: var(--c-success-text); }
+.upd-pop { position: absolute; right: 0; top: calc(100% + var(--sp-3)); z-index: var(--z-overlay); width: min(280px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); background: var(--c-raised); color: var(--c-text); border: 1px solid var(--c-border); border-radius: var(--r-lg); box-shadow: var(--shadow-low); }
+.upd-pop[hidden], .upd[hidden] { display: none; }
+.upd-pop p { margin: 0; font-size: 14px; }
+@keyframes upd-spin { to { transform: rotate(360deg); } }
+@keyframes upd-pulse { 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .upd .upd-ico, .upd .upd-ico svg { animation: none !important; } }

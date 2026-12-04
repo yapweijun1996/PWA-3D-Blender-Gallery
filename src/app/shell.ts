@@ -3,7 +3,7 @@ import { h } from '../ui/dom';
 import { icon } from '../ui/icons';
 import { PALETTE_IDS, THEME_PREFS, isPalette, isThemePref } from '../ui/palettes';
 import { getPalette, getThemePref, setPalette, setThemePref } from '../ui/theme';
-import { applyUpdate, checkForUpdate, getUpdateState, onUpdateState, type UpdateState } from './pwa/update';
+import { updateButton } from '../ui/components/update-button';
 
 export interface Shell {
   root: HTMLElement;
@@ -18,15 +18,6 @@ const NAV: { name: string; hash: string; key: MessageKey }[] = [
   { name: 'about', hash: '#/about', key: 'nav.about' },
   { name: 'license', hash: '#/license', key: 'nav.license' },
 ];
-
-const UPDATE_TEXT: Record<UpdateState, MessageKey> = {
-  unsupported: 'update.unsupported',
-  current: 'update.current',
-  checking: 'update.checking',
-  available: 'update.available',
-  applying: 'update.applying',
-  failed: 'update.failed',
-};
 
 function settingsDialog(onLocale: () => void): HTMLDialogElement {
   const warn = h('p', { class: 'note', role: 'status', hidden: true }, t('settings.storageWarn'));
@@ -72,18 +63,7 @@ export function buildShell(onLocale: () => void): Shell {
   const dlg = settingsDialog(onLocale);
   const settingsBtn = h('button', { type: 'button', class: 'btn btn-quiet btn-icon', 'aria-label': t('settings.open'), title: t('settings.open'), onclick: () => dlg.showModal() }, icon('settings', 20));
 
-  const updateMsg = h('span', { role: 'status', 'aria-live': 'polite' });
-  const updateBtn = h('button', { type: 'button', class: 'btn' });
-  const renderUpdate = (s: UpdateState) => {
-    updateMsg.textContent = t(UPDATE_TEXT[s]);
-    updateBtn.hidden = s === 'unsupported';
-    updateBtn.disabled = s === 'checking' || s === 'applying';
-    updateBtn.textContent = s === 'available' ? t('update.apply') : t('update.check');
-    updateBtn.classList.toggle('btn-primary', s === 'available');
-  };
-  updateBtn.addEventListener('click', () => (getUpdateState() === 'available' ? applyUpdate() : void checkForUpdate()));
-  const off = onUpdateState(renderUpdate);
-  renderUpdate(getUpdateState());
+  const upd = updateButton();
 
   const root = h(
     'div',
@@ -98,11 +78,12 @@ export function buildShell(onLocale: () => void): Shell {
         { class: 'topbar-in' },
         h('a', { class: 'brand', href: '#/gallery' }, h('img', { src: `${import.meta.env.BASE_URL}icons/icon-192.png`, alt: '' }), h('span', {}, t('app.name'))),
         h('nav', { class: 'nav', 'aria-label': t('nav.main') }, ...navLinks),
+        upd.el,
         settingsBtn,
       ),
     ),
     main,
-    h('footer', { class: 'footer' }, h('div', { class: 'footer-in' }, h('span', {}, t('footer.version', { id: __BUILD_ID__ })), updateBtn, updateMsg)),
+    h('footer', { class: 'footer' }, h('div', { class: 'footer-in' }, h('span', {}, t('footer.version', { id: __BUILD_ID__ })))),
   );
   root.append(dlg);
 
@@ -113,7 +94,7 @@ export function buildShell(onLocale: () => void): Shell {
       navLinks.forEach((a) => (a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     },
     dispose() {
-      off();
+      upd.dispose();
       window.removeEventListener('online', setOnline);
       window.removeEventListener('offline', setOnline);
     },

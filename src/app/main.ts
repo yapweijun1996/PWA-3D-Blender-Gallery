@@ -5,7 +5,7 @@ import { renderDetail } from '../features/detail/view';
 import { renderGallery, takeLastCard } from '../features/gallery/view';
 import { getLocale, setLocale, t, type MessageKey } from '../i18n';
 import { renderCategories, renderError, renderLoading, renderNotFound, renderProse } from '../ui/pages';
-import { watchSystemTheme } from '../ui/theme';
+import { syncThemeColor, watchSystemTheme } from '../ui/theme';
 import { parseHash } from './router';
 import { registerServiceWorker } from './pwa/update';
 import { buildShell, type Shell } from './shell';
@@ -103,6 +103,7 @@ document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: 
 
 setLocale(getLocale());
 watchSystemTheme();
+syncThemeColor();
 mount();
 window.addEventListener('hashchange', () => route(true));
 void registerServiceWorker(BASE);

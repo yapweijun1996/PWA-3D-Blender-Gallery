@@ -19,3 +19,12 @@ describe('service worker template', () => {
     expect(() => new Function(renderServiceWorker(tpl, 'x', ['a']))).not.toThrow();
   });
 });
+
+describe('release identity', () => {
+  it('ships the package.json version as the single version source', () => {
+    const cfg = readFileSync('vite.config.ts', 'utf8');
+    expect(cfg).toContain("JSON.parse(readFileSync('package.json'");
+    expect(cfg).toContain('releasePlugin(BUILD_ID, VERSION)');
+    expect(readFileSync('scripts/release-plugin.ts', 'utf8')).toContain('{ version, buildId');
+  });
+});
