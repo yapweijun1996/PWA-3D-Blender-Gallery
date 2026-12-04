@@ -1,5 +1,5 @@
-import { CATEGORY_IDS, COLLECTION_IDS, SIZE_BUCKETS, STATUS_IDS, TRIANGLE_BUCKETS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord, type CollectionId, type SizeBucketId, type StatusId, type TriangleBucketId } from '../../domain/catalog/types';
-import { bucketCounts, categoryCounts, collectionCounts, distinct, licenseKey, sizeBucket, statusCounts, trisBucket } from '../../features/gallery/engine';
+import { CATEGORY_IDS, COLLECTION_IDS, SIZE_BUCKETS, STATUS_IDS, TRIANGLE_BUCKETS, YES_NO, UNKNOWN_LICENSE, type CategoryId, type ModelRecord, type CollectionId, type SizeBucketId, type StatusId, type TriangleBucketId, type YesNo } from '../../domain/catalog/types';
+import { bucketCounts, categoryCounts, collectionCounts, distinct, licenseKey, sizeBucket, statusCounts, trisBucket, yesNo } from '../../features/gallery/engine';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../dom';
 import { icon, type IconName } from '../icons';
@@ -12,6 +12,8 @@ export interface FilterValues {
   collection: CollectionId | null;
   tris: TriangleBucketId | null;
   size: SizeBucketId | null;
+  animated: YesNo | null;
+  rigged: YesNo | null;
 }
 
 export interface FilterPanel {
@@ -63,6 +65,8 @@ export function createFilterPanel(
   const colCounts = collectionCounts(models);
   const trisCounts = bucketCounts(models, trisBucket);
   const sizeCounts = bucketCounts(models, sizeBucket);
+  const animCounts = bucketCounts(models, (m) => yesNo(m.animated));
+  const rigCounts = bucketCounts(models, (m) => yesNo(m.rigged));
   const el = h(
     'div',
     { class: 'fpanel' },
@@ -93,6 +97,14 @@ export function createFilterPanel(
     section('size', t('gallery.size'), [
       { value: null, label: t('gallery.anyValue'), count: models.length },
       ...SIZE_BUCKETS.map((b) => ({ value: b.id as string | null, label: t(`size.${b.id}` as MessageKey), count: sizeCounts.get(b.id) ?? 0 })),
+    ]),
+    section('animated', t('gallery.animated'), [
+      { value: null, label: t('gallery.anyValue'), count: models.length },
+      ...YES_NO.map((v) => ({ value: v as string | null, label: t(`yesno.${v}` as MessageKey), count: animCounts.get(v) ?? 0 })),
+    ]),
+    section('rigged', t('gallery.rigged'), [
+      { value: null, label: t('gallery.anyValue'), count: models.length },
+      ...YES_NO.map((v) => ({ value: v as string | null, label: t(`yesno.${v}` as MessageKey), count: rigCounts.get(v) ?? 0 })),
     ]),
   );
   return {

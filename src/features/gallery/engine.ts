@@ -5,11 +5,13 @@ import {
   SORT_KEYS,
   STATUS_IDS,
   TRIANGLE_BUCKETS,
+  YES_NO,
   UNKNOWN_LICENSE,
   type CategoryId,
   type CollectionId,
   type SizeBucketId,
   type TriangleBucketId,
+  type YesNo,
   type GalleryQuery,
   type ModelRecord,
   type SortKey,
@@ -32,6 +34,8 @@ export const DEFAULT_QUERY: GalleryQuery = {
   collection: null,
   tris: null,
   size: null,
+  animated: null,
+  rigged: null,
   sort: 'newest',
   page: 1,
 };
@@ -43,6 +47,8 @@ export function bucketOf<T extends string>(buckets: readonly (Bucket & { id: T }
   if (value === null) return null;
   return buckets.find((b) => value < b.max)?.id ?? null;
 }
+/** yes/no filter value for a nullable boolean; unknown never matches either. */
+export const yesNo = (v: boolean | null): YesNo | null => (v === null ? null : v ? 'yes' : 'no');
 export const trisBucket = (m: ModelRecord) => bucketOf(TRIANGLE_BUCKETS, m.triangles);
 export const sizeBucket = (m: ModelRecord) => bucketOf(SIZE_BUCKETS, m.bytes);
 
@@ -65,6 +71,8 @@ export function filterModels(models: ModelRecord[], q: GalleryQuery, categoryLab
     if (q.collection && !m.collections.includes(q.collection)) return false;
     if (q.tris && trisBucket(m) !== q.tris) return false;
     if (q.size && sizeBucket(m) !== q.size) return false;
+    if (q.animated && yesNo(m.animated) !== q.animated) return false;
+    if (q.rigged && yesNo(m.rigged) !== q.rigged) return false;
     if (terms.length === 0) return true;
     const hay = haystack(m, categoryLabel);
     return terms.every((t) => hay.includes(t));
@@ -152,6 +160,8 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
   const collection = params.get('collection');
   const tris = params.get('tris');
   const size = params.get('size');
+  const animated = params.get('animated');
+  const rigged = params.get('rigged');
   const page = Number.parseInt(params.get('page') ?? '1', 10);
   return {
     q: (params.get('q') ?? '').slice(0, 200),
@@ -162,6 +172,8 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
     collection: COLLECTION_IDS.includes(collection as CollectionId) ? (collection as CollectionId) : null,
     tris: TRIANGLE_BUCKETS.some((b) => b.id === tris) ? (tris as TriangleBucketId) : null,
     size: SIZE_BUCKETS.some((b) => b.id === size) ? (size as SizeBucketId) : null,
+    animated: YES_NO.includes(animated as YesNo) ? (animated as YesNo) : null,
+    rigged: YES_NO.includes(rigged as YesNo) ? (rigged as YesNo) : null,
     sort: SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : 'newest',
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
@@ -179,6 +191,8 @@ export function serializeQuery(q: GalleryQuery): string {
   if (q.collection) p.set('collection', q.collection);
   if (q.tris) p.set('tris', q.tris);
   if (q.size) p.set('size', q.size);
+  if (q.animated) p.set('animated', q.animated);
+  if (q.rigged) p.set('rigged', q.rigged);
   if (q.sort !== 'newest') p.set('sort', q.sort);
   if (q.page > 1) p.set('page', String(q.page));
   return p.toString();

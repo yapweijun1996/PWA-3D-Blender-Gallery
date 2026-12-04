@@ -64,6 +64,15 @@ describe('filters', () => {
     expect(ids({ tris: 'lt5k', collection: 'festival' })).toEqual([rec[2].id]);
     expect(parseQuery(new URLSearchParams('collection=x&tris=y&size=z'))).toMatchObject({ collection: null, tris: null, size: null });
   });
+  it('animated / rigged filters: unknown matches neither yes nor no', () => {
+    const base = makeModels(3);
+    const rec = [{ ...base[0], animated: true, rigged: false }, { ...base[1], animated: false, rigged: true }, { ...base[2], animated: null, rigged: null }];
+    const ids = (over: object) => filterModels(rec, q(over), label).map((m) => m.id);
+    expect(ids({ animated: 'yes' })).toEqual([rec[0].id]);
+    expect(ids({ animated: 'no' })).toEqual([rec[1].id]);
+    expect(ids({ rigged: 'yes', animated: 'no' })).toEqual([rec[1].id]);
+    expect(parseQuery(new URLSearchParams('animated=maybe')).animated).toBeNull();
+  });
   it('category, format and license combine by AND', () => {
     const r = filterModels(models, q({ category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE }), label);
     expect(r.length).toBeGreaterThan(0);
@@ -122,7 +131,7 @@ describe('pagination', () => {
 
 describe('URL state', () => {
   it('round-trips and omits defaults', () => {
-    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', collection: 'malaysia', tris: '5k-20k', size: 'lt1m', sort: 'name', page: 3 });
+    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', collection: 'malaysia', tris: '5k-20k', size: 'lt1m', animated: 'yes', rigged: 'no', sort: 'name', page: 3 });
     expect(parseQuery(new URLSearchParams(serializeQuery(state)))).toEqual(state);
     expect(serializeQuery(DEFAULT_QUERY)).toBe('');
   });

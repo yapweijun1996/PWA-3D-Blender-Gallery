@@ -29,6 +29,9 @@ export const SIZE_BUCKETS = [
 export type TriangleBucketId = (typeof TRIANGLE_BUCKETS)[number]['id'];
 export type SizeBucketId = (typeof SIZE_BUCKETS)[number]['id'];
 
+export type YesNo = 'yes' | 'no';
+export const YES_NO: readonly YesNo[] = ['yes', 'no'];
+
 export const SORT_KEYS = ['newest', 'name'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
@@ -70,6 +73,10 @@ export interface ModelRecord {
   status: StatusId;
   /** Collections this record belongs to; empty when none. */
   collections: CollectionId[];
+  /** Derived from the GLB (has animation clips); null when there is no asset to inspect. */
+  animated: boolean | null;
+  /** Derived from the GLB (has a skin / armature); null when there is no asset to inspect. */
+  rigged: boolean | null;
 }
 
 export interface Registry {
@@ -86,6 +93,8 @@ export interface GalleryQuery {
   collection: CollectionId | null;
   tris: TriangleBucketId | null;
   size: SizeBucketId | null;
+  animated: YesNo | null;
+  rigged: YesNo | null;
   sort: SortKey;
   page: number;
 }

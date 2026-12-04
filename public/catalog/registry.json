@@ -22,7 +22,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0002",
@@ -44,7 +46,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0003",
@@ -67,7 +71,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0004",
@@ -89,7 +95,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0005",
@@ -111,7 +119,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0006",
@@ -133,7 +143,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0007",
@@ -155,7 +167,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0008",
@@ -177,7 +191,9 @@
       "thumbnail": null,
       "asset": null,
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": null,
+      "rigged": null
     },
     {
       "id": "MDL-S0009",
@@ -204,7 +220,9 @@
         "sha256": "64ddfa3697645ed8d66c84f30c9d912958b2b56badd3d2869ea57e001e987e43"
       },
       "status": "sample",
-      "collections": []
+      "collections": [],
+      "animated": false,
+      "rigged": false
     },
     {
       "id": "MDL-0001",
@@ -235,7 +253,9 @@
       "status": "verified",
       "collections": [
         "malaysia"
-      ]
+      ],
+      "animated": false,
+      "rigged": false
     }
   ]
 }

@@ -41,6 +41,9 @@ describe('validateRegistry', () => {
     const ok = (over: object) => validateRegistry({ schemaVersion: 1, models: [{ ...makeModels(1)[0], ...over }] }).ok;
     expect(ok({ collections: ['nope'] })).toBe(false);
     expect(ok({ collections: ['malaysia'] })).toBe(true);
+    expect(ok({ animated: 'yes' })).toBe(false);
+    expect(ok({ animated: true })).toBe(false); // needs an asset
+    expect(ok({ animated: true, rigged: false, asset })).toBe(true);
     expect(ok({ status: 'bogus' })).toBe(false);
     expect(ok({ status: 'draft', asset: null })).toBe(false);
     expect(ok({ status: 'draft', asset })).toBe(true);

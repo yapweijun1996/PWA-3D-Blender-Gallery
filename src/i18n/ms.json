@@ -191,5 +191,11 @@
   "tris.gt20k": "Atas 20,000 segi tiga",
   "size.lt1m": "Bawah 1 MiB",
   "size.1m-10m": "1–10 MiB",
-  "size.gt10m": "Atas 10 MiB"
+  "size.gt10m": "Atas 10 MiB",
+  "gallery.animated": "Animasi",
+  "gallery.rigged": "Rigged",
+  "yesno.yes": "Ya",
+  "yesno.no": "Tidak",
+  "detail.animated": "Beranimasi",
+  "detail.rigged": "Rigged"
 }

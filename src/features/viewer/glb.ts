@@ -38,6 +38,19 @@ const CHUNK_JSON = 0x4e4f534a; // 'JSON'
 
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
+/** Facts derived from the GLB JSON chunk. The registry mirrors these; tests keep them in sync. */
+export interface GlbFacts {
+  animated: boolean;
+  rigged: boolean;
+}
+
+/** Call only on bytes that already passed validateGlb. */
+export function inspectGlb(bytes: ArrayBuffer): GlbFacts {
+  const jsonLen = new DataView(bytes).getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 20, jsonLen))) as Record<string, unknown>;
+  return { animated: arr(json.animations).length > 0, rigged: arr(json.skins).length > 0 };
+}
+
 export function validateGlb(bytes: ArrayBuffer): GlbCheck {
   if (bytes.byteLength < 20) return { ok: false, reason: 'too-small' };
   const dv = new DataView(bytes);

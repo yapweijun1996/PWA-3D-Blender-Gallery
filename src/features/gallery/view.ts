@@ -25,7 +25,7 @@ function writeUrl(q: GalleryQuery, replace: boolean) {
   else if (location.hash !== hash) history.pushState(null, '', hash);
 }
 
-const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, format: q.format, license: q.license, status: q.status, collection: q.collection, tris: q.tris, size: q.size });
+const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, format: q.format, license: q.license, status: q.status, collection: q.collection, tris: q.tris, size: q.size, animated: q.animated, rigged: q.rigged });
 
 export function renderGallery(main: HTMLElement, models: ModelRecord[], initial: GalleryQuery, restoreCardId: string | null): void {
   clear(main);
@@ -53,6 +53,8 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
     if (query.collection) items.push([t(`collection.${query.collection}` as MessageKey), () => commit({ ...query, collection: null, page: 1 }, { focus: true })]);
     if (query.tris) items.push([t(`tris.${query.tris}` as MessageKey), () => commit({ ...query, tris: null, page: 1 }, { focus: true })]);
     if (query.size) items.push([t(`size.${query.size}` as MessageKey), () => commit({ ...query, size: null, page: 1 }, { focus: true })]);
+    if (query.animated) items.push([`${t('gallery.animated')}: ${t(`yesno.${query.animated}` as MessageKey)}`, () => commit({ ...query, animated: null, page: 1 }, { focus: true })]);
+    if (query.rigged) items.push([`${t('gallery.rigged')}: ${t(`yesno.${query.rigged}` as MessageKey)}`, () => commit({ ...query, rigged: null, page: 1 }, { focus: true })]);
     if (query.format) items.push([query.format, () => commit({ ...query, format: null, page: 1 }, { focus: true })]);
     if (query.license) items.push([licLabel(query.license), () => commit({ ...query, license: null, page: 1 }, { focus: true })]);
     if (!items.length) return null;
@@ -179,7 +181,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
       h(
         'div',
         { class: 'dlg-foot' },
-        h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { draft = { category: null, format: null, license: null, status: null, collection: null, tris: null, size: null }; panel.setValues(draft); } }, t('gallery.reset')),
+        h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { draft = { category: null, format: null, license: null, status: null, collection: null, tris: null, size: null, animated: null, rigged: null }; panel.setValues(draft); } }, t('gallery.reset')),
         h('button', { type: 'button', class: 'btn', onclick: close }, t('gallery.cancel')),
         h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const d = draft; close(); commit({ ...query, ...d, page: 1 }, { focus: true }); } }, t('gallery.apply')),
       ),

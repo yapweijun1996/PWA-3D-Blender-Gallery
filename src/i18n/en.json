@@ -191,5 +191,11 @@
   "tris.gt20k": "Over 20,000 triangles",
   "size.lt1m": "Under 1 MiB",
   "size.1m-10m": "1–10 MiB",
-  "size.gt10m": "Over 10 MiB"
+  "size.gt10m": "Over 10 MiB",
+  "gallery.animated": "Animation",
+  "gallery.rigged": "Rigged",
+  "yesno.yes": "Yes",
+  "yesno.no": "No",
+  "detail.animated": "Animated",
+  "detail.rigged": "Rigged"
 }

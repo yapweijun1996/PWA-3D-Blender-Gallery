@@ -41,6 +41,10 @@ export function validateRegistry(input: unknown): { ok: true; registry: Registry
     else if (raw.status !== 'sample' && raw.asset === null) errors.push(`${at}: status ${String(raw.status)} requires an asset`);
     else if (raw.status === 'verified' && raw.license === null) errors.push(`${at}: verified requires a reviewed license`);
     if (!Array.isArray(raw.collections) || raw.collections.some((c) => !COLLECTION_IDS.includes(c as CollectionId))) errors.push(`${at}: collections must be known collection ids`);
+    for (const k of ['animated', 'rigged'] as const) {
+      if (raw[k] !== null && typeof raw[k] !== 'boolean') errors.push(`${at}: ${k} must be boolean or null`);
+      else if (raw.asset === null && raw[k] !== null) errors.push(`${at}: ${k} must be null without an asset`);
+    }
     for (const k of ['description', 'license', 'author', 'source', 'version', 'thumbnail'] as const) {
       if (strOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be string or null`);
     }

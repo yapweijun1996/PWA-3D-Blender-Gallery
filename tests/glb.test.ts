@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 // @ts-expect-error plain .mjs script without types
 import { buildSampleGlb } from '../scripts/make-sample-glb.mjs';
-import { validateGlb } from '../src/features/viewer/glb';
+import { inspectGlb, validateGlb } from '../src/features/viewer/glb';
 import { AssetError, fetchVerifiedAsset } from '../src/features/viewer/loader';
 
 function makeGlb(json: object, opts: { version?: number; magic?: number; lengthDelta?: number } = {}): ArrayBuffer {
@@ -35,6 +35,26 @@ describe('validateGlb', () => {
   it('rejects unknown required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_draco_mesh_compression'] }))).toMatchObject({ reason: 'unsupported-extension' }));
   it('allows listed required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_materials_unlit'] })).ok).toBe(true));
   it('rejects counts over the limit', () => expect(validateGlb(makeGlb({ ...ok, images: Array.from({ length: 33 }, () => ({ bufferView: 0 })) }))).toMatchObject({ reason: 'over-limit' }));
+});
+
+describe('inspectGlb', () => {
+  it('reports animation clips and skins from the JSON chunk', () => {
+    expect(inspectGlb(makeGlb(ok))).toEqual({ animated: false, rigged: false });
+    expect(inspectGlb(makeGlb({ ...ok, animations: [{}] }))).toEqual({ animated: true, rigged: false });
+    expect(inspectGlb(makeGlb({ ...ok, skins: [{}], animations: [{}] }))).toEqual({ animated: true, rigged: true });
+  });
+  it('matches the registry for every shipped asset (run: node scripts/annotate-registry.mjs)', () => {
+    const reg = JSON.parse(readFileSync('public/catalog/registry.json', 'utf8')) as { models: { id: string; asset: { path: string } | null; animated: boolean | null; rigged: boolean | null }[] };
+    for (const m of reg.models) {
+      if (!m.asset) {
+        expect([m.animated, m.rigged], m.id).toEqual([null, null]);
+        continue;
+      }
+      const buf = readFileSync(`public/${m.asset.path}`);
+      const f = inspectGlb(toAB(new Uint8Array(buf)));
+      expect({ animated: m.animated, rigged: m.rigged }, m.id).toEqual(f);
+    }
+  });
 });
 
 describe('sample asset', () => {

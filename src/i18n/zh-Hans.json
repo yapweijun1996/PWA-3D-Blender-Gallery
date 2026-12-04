@@ -191,5 +191,11 @@
   "tris.gt20k": "20,000 面以上",
   "size.lt1m": "1 MiB 以下",
   "size.1m-10m": "1–10 MiB",
-  "size.gt10m": "10 MiB 以上"
+  "size.gt10m": "10 MiB 以上",
+  "gallery.animated": "动画",
+  "gallery.rigged": "骨骼绑定",
+  "yesno.yes": "是",
+  "yesno.no": "否",
+  "detail.animated": "含动画",
+  "detail.rigged": "已绑定骨骼"
 }

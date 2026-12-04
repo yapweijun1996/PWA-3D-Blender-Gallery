@@ -89,6 +89,8 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
             ...row('detail.category', t(`category.${m.category}` as MessageKey)),
             ...row('detail.format', m.format),
             ...row('detail.size', formatBytes(m.bytes, unknown)),
+            ...row('detail.animated', m.animated === null ? unknown : t(m.animated ? 'yesno.yes' : 'yesno.no')),
+            ...row('detail.rigged', m.rigged === null ? unknown : t(m.rigged ? 'yesno.yes' : 'yesno.no')),
             ...row('detail.triangles', formatCount(m.triangles, unknown)),
             ...row('detail.author', m.author ?? unknown),
             ...row('detail.source', m.source ?? unknown),
