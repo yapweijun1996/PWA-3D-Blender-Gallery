@@ -36,7 +36,8 @@ export function renderLoading(main: HTMLElement): void {
   main.append(
     h('h1', { tabindex: '-1' }, t('gallery.title')),
     h('p', { role: 'status', 'aria-live': 'polite' }, t('status.loading')),
-    h('div', { class: 'skeleton', 'aria-hidden': 'true' }),
+    // Placeholder cards that match the real grid, so the layout does not jump when the catalog arrives.
+    h('ul', { class: 'grid grid-grid', 'aria-hidden': 'true' }, ...Array.from({ length: 8 }, () => h('li', { class: 'card-item card-skel' }, h('div', { class: 'thumb skel' }), h('div', { class: 'card-body' }, h('span', { class: 'skel skel-line' }), h('span', { class: 'skel skel-line skel-short' }))))),
   );
 }
 

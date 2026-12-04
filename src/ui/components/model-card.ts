@@ -16,8 +16,13 @@ export function createModelCard(m: ModelRecord, onOpen: (id: string) => void): H
     ? h('div', { class: 'thumb' }, h('img', { src: `${import.meta.env.BASE_URL}${m.thumbnail}`, alt: '', loading: 'lazy', decoding: 'async', width: 400, height: 300 }))
     : h('div', { class: 'thumb' }, h('span', { class: 'thumb-empty' }, icon('cube', 28), t('card.noThumb')));
   if (m.thumbnail) {
+    // Shimmer placeholder until the (lazy) image has decoded; then fade it in. Errors fall back to the text placeholder.
     const img = thumb.querySelector('img')!;
+    const settle = () => thumb.classList.remove('is-loading');
+    if (!img.complete) thumb.classList.add('is-loading');
+    img.addEventListener('load', settle);
     img.addEventListener('error', () => {
+      settle();
       img.replaceWith(h('span', { class: 'thumb-empty' }, t('card.noThumb')));
     });
   }

@@ -196,3 +196,13 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 .fsec > summary::-webkit-details-marker { display: none; }
 .fsec[open] > summary svg { transform: rotate(180deg); }
 .fsec-body { display: flex; flex-direction: column; padding-bottom: var(--sp-2); }
+
+/* ---- Loading skeletons (lazy thumbnails + initial catalog load) ---- */
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skel, .thumb.is-loading { background: linear-gradient(90deg, var(--c-skeleton) 0%, var(--c-subtle) 50%, var(--c-skeleton) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.thumb img { transition: opacity var(--t-slow); }
+.thumb.is-loading img { opacity: 0; }
+.skel-line { display: block; height: 14px; border-radius: var(--r-sm); }
+.skel-short { width: 60%; }
+.card-skel .thumb { min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .skel, .thumb.is-loading { animation: none; } }
