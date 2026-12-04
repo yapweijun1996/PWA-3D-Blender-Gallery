@@ -3,6 +3,8 @@ import { t, type MessageKey } from '../../i18n';
 import { galleryHash } from '../../app/router';
 import { clear, h } from '../../ui/dom';
 import { formatBytes, formatCount } from '../../ui/format';
+import { createDownloadButton } from '../../ui/components/download-button';
+import { canDownload } from '../download/policy';
 import { createViewerStage } from '../viewer/stage';
 
 /** Canonical public URL for a model: app base + hash route. Gallery state is not included. */
@@ -70,9 +72,8 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
           { class: 'panel', 'aria-labelledby': 'lic-h' },
           h('h2', { id: 'lic-h' }, t('detail.licenseTitle')),
           h('p', {}, m.license ?? t('license.unknown')),
-          // Downloads are only offered for verified artifacts; none exist yet.
-          h('button', { type: 'button', class: 'btn', disabled: true }, t('detail.download')),
-          h('p', { class: 'meta', style: 'margin-top:8px' }, t('detail.downloadUnavailable')),
+          createDownloadButton(m),
+          canDownload(m) ? null : h('p', { class: 'meta', style: 'margin-top:8px' }, t('detail.downloadUnavailable')),
         ),
         shareBlock(m),
         h(

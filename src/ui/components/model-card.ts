@@ -5,10 +5,11 @@ import { isFavourite, toggleFavourite } from '../../infra/storage/favourites';
 import { h } from '../dom';
 import { formatBytes } from '../format';
 import { icon } from '../icons';
+import { createDownloadButton } from './download-button';
 
 /**
  * The card body is one main link. Quick actions are siblings of that link (never nested inside it):
- * Preview (opens the detail page), Download (offered only for a reviewed license + verified asset), Favourite (local only).
+ * Preview (opens the detail page), Download (policy: verified + reviewed license), Favourite (local only).
  * No fake previews, ratings or popularity.
  */
 export function createModelCard(m: ModelRecord, onOpen: (id: string) => void): HTMLElement {
@@ -58,12 +59,11 @@ export function createModelCard(m: ModelRecord, onOpen: (id: string) => void): H
   });
   syncFav();
 
-  const canDownload = false as boolean; // No verified downloads exist yet; enable only for reviewed license + verified asset.
   const actions = h(
     'div',
     { class: 'card-actions' },
     h('a', { class: 'btn btn-sm', href: modelHash(m.id), 'aria-label': t('card.previewLabel', { title: m.title }), onclick: () => onOpen(m.id) }, icon('eye', 14), t('card.preview')),
-    h('button', { type: 'button', class: 'btn btn-sm btn-primary', disabled: !canDownload, 'aria-label': t('card.downloadLabel', { title: m.title }), title: t('detail.downloadUnavailable') }, icon('download', 14), t('detail.download')),
+    createDownloadButton(m, { compact: true }),
   );
   return h('li', { class: 'card-item' }, link, fav, actions);
 }

@@ -173,5 +173,8 @@
   "status.verified": "已验证",
   "gallery.status": "状态",
   "gallery.statusAll": "全部状态",
-  "detail.status": "状态"
+  "detail.status": "状态",
+  "card.downloadAction": "下载 {title}",
+  "download.busy": "下载中…",
+  "download.failed": "下载失败"
 }

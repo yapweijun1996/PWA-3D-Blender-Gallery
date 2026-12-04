@@ -173,5 +173,8 @@
   "status.verified": "Disahkan",
   "gallery.status": "Status",
   "gallery.statusAll": "Semua status",
-  "detail.status": "Status"
+  "detail.status": "Status",
+  "card.downloadAction": "Muat turun {title}",
+  "download.busy": "Memuat turun…",
+  "download.failed": "Muat turun gagal"
 }
