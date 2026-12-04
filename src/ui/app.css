@@ -128,7 +128,7 @@ main:focus { outline: none; }
 .grid-list .card-item { flex-direction: row; align-items: center; }
 .grid-list .card { flex-direction: row; align-self: stretch; }
 .grid-list .card-actions { padding: 0 var(--sp-4); flex: none; flex-direction: column; width: 124px; }
-.grid-list .fav { top: auto; bottom: var(--sp-3); left: calc(120px - 40px); right: auto; }
+.grid-list .fav { top: var(--sp-3); bottom: auto; left: calc(120px - 40px); right: auto; }
 @media (min-width: 600px) { .grid-list .fav { left: calc(160px - 40px); } }
 .btn-sm { white-space: nowrap; }
 .grid-list .thumb { width: 120px; flex: none; }
