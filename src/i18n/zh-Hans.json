@@ -150,5 +150,13 @@
   "viewer.err.timeout": "加载超时，请重试。",
   "viewer.err.bounds": "模型没有可用的尺寸，无法显示。",
   "viewer.err.context": "图形无法恢复，请重试以重新加载查看器。",
-  "viewer.err.generic": "3D 查看器加载失败，请重试。"
+  "viewer.err.generic": "3D 查看器加载失败，请重试。",
+  "gallery.view": "视图",
+  "gallery.viewGrid": "网格视图",
+  "gallery.viewList": "列表视图",
+  "gallery.filtersCount": "筛选（{n}）",
+  "card.noLicense": "许可证未审核",
+  "card.has3d": "可 3D 预览",
+  "card.no3d": "暂无 3D 预览",
+  "card.unreviewed": "未审核"
 }

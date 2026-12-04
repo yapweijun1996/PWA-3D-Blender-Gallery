@@ -28,7 +28,9 @@ export async function loadCatalog(base: string, buildId: string, signal?: AbortS
     ]);
     if (!r.ok) throw new CatalogError('network', `registry ${r.status}`);
     registryBytes = await r.arrayBuffer();
-    release = rel.ok ? ((await rel.json()) as { registryDigest?: unknown }) : null;
+    // `vite dev` has no release.json and answers with the SPA fallback (HTML, 200): treat that as "absent".
+    const isJson = rel.ok && /json/i.test(rel.headers.get('content-type') ?? '');
+    release = isJson ? ((await rel.json()) as { registryDigest?: unknown }) : null;
   } catch (e) {
     if (e instanceof CatalogError) throw e;
     throw new CatalogError('network', String(e));

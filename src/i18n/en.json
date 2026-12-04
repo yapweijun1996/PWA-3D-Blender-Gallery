@@ -150,5 +150,13 @@
   "viewer.err.timeout": "Loading took too long. Please retry.",
   "viewer.err.bounds": "The model has no usable size and cannot be shown.",
   "viewer.err.context": "Graphics could not be restored. Retry to reload the viewer.",
-  "viewer.err.generic": "The 3D viewer failed to load. Please retry."
+  "viewer.err.generic": "The 3D viewer failed to load. Please retry.",
+  "gallery.view": "View",
+  "gallery.viewGrid": "Grid view",
+  "gallery.viewList": "List view",
+  "gallery.filtersCount": "Filters ({n})",
+  "card.noLicense": "License unreviewed",
+  "card.has3d": "3D preview available",
+  "card.no3d": "No 3D preview",
+  "card.unreviewed": "Unreviewed"
 }

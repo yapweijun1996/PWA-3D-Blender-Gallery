@@ -2,6 +2,7 @@ import { CATEGORY_IDS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord } from
 import { categoryCounts, distinct, licenseKey } from '../../features/gallery/engine';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../dom';
+import { icon } from '../icons';
 
 export interface FilterValues {
   category: CategoryId | null;
@@ -36,7 +37,7 @@ export function createFilterPanel(
       emit();
     });
     radios.push(input);
-    return h('label', { class: 'radio' }, input, h('span', {}, label), h('span', { class: 'count' }, String(count)));
+    return h('label', { class: 'radio cat-item' }, input, icon(id ?? 'all'), h('span', { class: 'cat-label' }, label), h('span', { class: 'count' }, String(count)));
   };
   const catSet = h(
     'fieldset',

@@ -1,5 +1,6 @@
 import { LOCALES, getLocale, isLocale, setLocale, t, type MessageKey } from '../i18n';
 import { h } from '../ui/dom';
+import { icon } from '../ui/icons';
 import { PALETTE_IDS, THEME_PREFS, isPalette, isThemePref } from '../ui/palettes';
 import { getPalette, getThemePref, setPalette, setThemePref } from '../ui/theme';
 import { applyUpdate, checkForUpdate, getUpdateState, onUpdateState, type UpdateState } from './pwa/update';
@@ -69,7 +70,7 @@ export function buildShell(onLocale: () => void): Shell {
   window.addEventListener('offline', setOnline);
 
   const dlg = settingsDialog(onLocale);
-  const settingsBtn = h('button', { type: 'button', class: 'btn', onclick: () => dlg.showModal() }, t('settings.open'));
+  const settingsBtn = h('button', { type: 'button', class: 'btn btn-quiet btn-icon', 'aria-label': t('settings.open'), title: t('settings.open'), onclick: () => dlg.showModal() }, icon('settings', 20));
 
   const updateMsg = h('span', { role: 'status', 'aria-live': 'polite' });
   const updateBtn = h('button', { type: 'button', class: 'btn' });

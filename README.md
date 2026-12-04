@@ -12,7 +12,7 @@ installable PWA with offline shell and a user-triggered update flow.
 
 3D viewer: opt-in ("View in 3D"), three.js loaded as a lazy chunk, GLB verified (size, SHA-256 from `registry.json`, container checks) before decoding, one renderer at a time, disposed on leave/cancel, suspended off-screen, one bounded WebGL context-restore attempt. A model gets a viewer only if its registry entry has an `asset` (`path`, `bytes`, `sha256`); `MDL-S0009` is a generated orientation test (`node scripts/make-sample-glb.mjs`).
 
-Not implemented yet: real downloads, favorites/collections. iOS pinch behaviour is unverified (no device).
+Gallery UI (batch 1): one-row toolbar (search, sort, grid/list toggle, filters), category sidebar with icons, compact 4:3 cards with Sample / 3D / license-unreviewed badges, settings as an icon button. Not implemented yet: real downloads, favorites/collections, generated thumbnails, virtual grid, advanced filters. iOS pinch behaviour is unverified (no device).
 The catalog holds sample entries plus one unreviewed real model, `MDL-0001` (AI-generated Proton Saga-style sedan, `sample: false`).
 All licenses are still unknown and there are no downloads. Review licenses (and reference-image rights for `MDL-0001`)
 in `public/catalog/registry.json` before publishing.

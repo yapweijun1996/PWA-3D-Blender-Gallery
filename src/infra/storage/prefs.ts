@@ -1,5 +1,5 @@
 /** Small non-secret preferences. Every access is guarded: storage may be denied or full. */
-export const KEYS = { theme: 'p3bg.theme', palette: 'p3bg.palette', lang: 'p3bg.lang' } as const;
+export const KEYS = { theme: 'p3bg.theme', palette: 'p3bg.palette', lang: 'p3bg.lang', view: 'p3bg.view' } as const;
 
 export function readPref(key: string): string | null {
   try {

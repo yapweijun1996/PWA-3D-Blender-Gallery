@@ -3,6 +3,8 @@ import { galleryHash } from '../../app/router';
 import { t, type MessageKey } from '../../i18n';
 import { clear, h } from '../../ui/dom';
 import { createFilterPanel, type FilterValues } from '../../ui/components/filter-panel';
+import { icon } from '../../ui/icons';
+import { KEYS, readPref, writePref } from '../../infra/storage/prefs';
 import { createModelCard } from '../../ui/components/model-card';
 import { DEFAULT_QUERY, runQuery, serializeQuery, type PageResult } from './engine';
 
@@ -28,6 +30,7 @@ const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, fo
 export function renderGallery(main: HTMLElement, models: ModelRecord[], initial: GalleryQuery, restoreCardId: string | null): void {
   clear(main);
   let query = initial;
+  let viewMode: 'grid' | 'list' = readPref(KEYS.view) === 'list' ? 'list' : 'grid';
 
   /* ---- results area ---- */
   const resultsHeading = h('h2', { class: 'sr-only', tabindex: '-1' }, t('gallery.list'));
@@ -53,6 +56,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
       'ul',
       { class: 'chips' },
       ...items.map(([label, remove]) => h('li', {}, h('button', { type: 'button', class: 'chip', 'aria-label': t('gallery.removeFilter', { label }), onclick: remove }, label, ' ×'))),
+      h('li', {}, h('button', { type: 'button', class: 'btn btn-quiet chip-clear', onclick: () => commit({ ...DEFAULT_QUERY, sort: query.sort }, { focus: true }) }, t('gallery.clearAll'))),
     );
   }
 
@@ -103,7 +107,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
       );
       return;
     }
-    resultsEl.append(h('ul', { class: 'grid', 'aria-label': t('gallery.list') }, ...r.items.map((m) => createModelCard(m, (id) => (lastCardId = id)))));
+    resultsEl.append(h('ul', { class: `grid grid-${viewMode}`, 'aria-label': t('gallery.list') }, ...r.items.map((m) => createModelCard(m, (id) => (lastCardId = id)))));
     const p = pager(r);
     if (p) resultsEl.append(p);
   }
@@ -181,13 +185,25 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
     dlg.showModal();
   });
 
-  const clearAll = h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => commit({ ...DEFAULT_QUERY, sort: query.sort }, { focus: true }) }, t('gallery.clearAll'));
 
+  const viewBtn = (mode: 'grid' | 'list', label: string) =>
+    h('button', { type: 'button', class: 'btn btn-icon', 'aria-label': label, title: label, 'aria-pressed': String(viewMode === mode), 'data-view': mode, onclick: () => {
+      viewMode = mode;
+      writePref(KEYS.view, mode);
+      viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+      renderResults();
+    } }, icon(mode));
+  const viewToggle = h('div', { class: 'view-toggle', role: 'group', 'aria-label': t('gallery.view') }, viewBtn('grid', t('gallery.viewGrid')), viewBtn('list', t('gallery.viewList')));
+  filterBtn.prepend(icon('filter'));
+
+  // One row: search grows, sort + view toggle + filters sit beside it. Wraps on narrow screens.
   const toolbar = h(
     'div',
     { class: 'toolbar' },
-    h('div', { class: 'field' }, h('label', { for: 'q' }, t('gallery.search')), h('div', { class: 'search-wrap' }, searchInput, clearBtn)),
-    h('div', { class: 'toolbar-row' }, filterBtn, h('div', { class: 'field' }, h('label', { for: 'sort' }, t('gallery.sort')), sortSel), clearAll),
+    h('div', { class: 'field tb-search' }, h('label', { class: 'sr-only', for: 'q' }, t('gallery.search')), h('div', { class: 'search-wrap' }, searchInput, clearBtn)),
+    h('div', { class: 'field tb-sort' }, h('label', { class: 'sr-only', for: 'sort' }, t('gallery.sort')), sortSel),
+    viewToggle,
+    filterBtn,
   );
 
   main.append(

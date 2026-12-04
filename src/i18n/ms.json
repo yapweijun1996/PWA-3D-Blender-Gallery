@@ -150,5 +150,13 @@
   "viewer.err.timeout": "Pemuatan mengambil masa terlalu lama. Sila cuba lagi.",
   "viewer.err.bounds": "Model tiada saiz yang boleh digunakan dan tidak dapat dipaparkan.",
   "viewer.err.context": "Grafik tidak dapat dipulihkan. Cuba lagi untuk memuat semula pemapar.",
-  "viewer.err.generic": "Pemapar 3D gagal dimuatkan. Sila cuba lagi."
+  "viewer.err.generic": "Pemapar 3D gagal dimuatkan. Sila cuba lagi.",
+  "gallery.view": "Paparan",
+  "gallery.viewGrid": "Paparan grid",
+  "gallery.viewList": "Paparan senarai",
+  "gallery.filtersCount": "Penapis ({n})",
+  "card.noLicense": "Lesen belum disemak",
+  "card.has3d": "Pratonton 3D tersedia",
+  "card.no3d": "Tiada pratonton 3D",
+  "card.unreviewed": "Belum disemak"
 }
