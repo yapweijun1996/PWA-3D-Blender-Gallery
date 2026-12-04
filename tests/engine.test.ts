@@ -35,6 +35,13 @@ describe('search', () => {
 
 describe('filters', () => {
   const models = makeModels(100);
+  it('status filters records and an unknown status in the URL is ignored', () => {
+    const mixed = models.map((m, i) => ({ ...m, status: i % 2 ? ('draft' as const) : ('sample' as const) }));
+    const r = filterModels(mixed, q({ status: 'draft' }), label);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((m) => m.status === 'draft')).toBe(true);
+    expect(parseQuery(new URLSearchParams('status=bogus')).status).toBeNull();
+  });
   it('category, format and license combine by AND', () => {
     const r = filterModels(models, q({ category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE }), label);
     expect(r.length).toBeGreaterThan(0);
@@ -93,7 +100,7 @@ describe('pagination', () => {
 
 describe('URL state', () => {
   it('round-trips and omits defaults', () => {
-    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, sort: 'name', page: 3 });
+    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', sort: 'name', page: 3 });
     expect(parseQuery(new URLSearchParams(serializeQuery(state)))).toEqual(state);
     expect(serializeQuery(DEFAULT_QUERY)).toBe('');
   });

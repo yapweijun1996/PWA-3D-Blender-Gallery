@@ -20,8 +20,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0002",
@@ -41,8 +41,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0003",
@@ -63,8 +63,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0004",
@@ -84,8 +84,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0005",
@@ -105,8 +105,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0006",
@@ -126,8 +126,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0007",
@@ -147,8 +147,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0008",
@@ -168,8 +168,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true,
-      "asset": null
+      "asset": null,
+      "status": "sample"
     },
     {
       "id": "MDL-S0009",
@@ -190,12 +190,12 @@
       "version": "1",
       "triangles": 60,
       "thumbnail": "thumbnails/sample-orientation-test.jpg",
-      "sample": true,
       "asset": {
         "path": "models/sample-orientation-test.glb",
         "bytes": 6716,
         "sha256": "64ddfa3697645ed8d66c84f30c9d912958b2b56badd3d2869ea57e001e987e43"
-      }
+      },
+      "status": "sample"
     },
     {
       "id": "MDL-0001",
@@ -218,12 +218,12 @@
       "version": "1",
       "triangles": 10642,
       "thumbnail": "thumbnails/proton-saga-1985.jpg",
-      "sample": false,
       "asset": {
         "path": "models/proton-saga-1985.glb",
         "bytes": 526300,
         "sha256": "7d69da90a1da530c881f39194bd63f6fbdc8b5cb1b93b6cd0a99fe8f457c07f2"
-      }
+      },
+      "status": "draft"
     }
   ]
 }

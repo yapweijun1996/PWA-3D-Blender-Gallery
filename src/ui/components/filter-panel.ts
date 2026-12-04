@@ -1,5 +1,5 @@
-import { CATEGORY_IDS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord } from '../../domain/catalog/types';
-import { categoryCounts, distinct, licenseKey } from '../../features/gallery/engine';
+import { CATEGORY_IDS, STATUS_IDS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord, type StatusId } from '../../domain/catalog/types';
+import { categoryCounts, distinct, licenseKey, statusCounts } from '../../features/gallery/engine';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../dom';
 import { icon, type IconName } from '../icons';
@@ -8,6 +8,7 @@ export interface FilterValues {
   category: CategoryId | null;
   format: string | null;
   license: string | null;
+  status: StatusId | null;
 }
 
 export interface FilterPanel {
@@ -55,12 +56,17 @@ export function createFilterPanel(
   const cats = categoryCounts(models);
   const fmtCounts = countBy((m) => m.format);
   const licCounts = countBy(licenseKey);
+  const stCounts = statusCounts(models);
   const el = h(
     'div',
     { class: 'fpanel' },
     section('category', t('gallery.category'), [
       { value: null, label: t('gallery.categoryAll'), count: models.length, ico: 'all' },
       ...CATEGORY_IDS.map((c) => ({ value: c as string | null, label: t(`category.${c}` as MessageKey), count: cats[c], ico: c as IconName })),
+    ]),
+    section('status', t('gallery.status'), [
+      { value: null, label: t('gallery.statusAll'), count: models.length },
+      ...STATUS_IDS.map((s) => ({ value: s as string | null, label: t(`status.${s}` as MessageKey), count: stCounts[s] })),
     ]),
     section('format', t('gallery.format'), [
       { value: null, label: t('gallery.formatAll'), count: models.length },

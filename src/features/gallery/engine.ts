@@ -1,11 +1,13 @@
 import {
   CATEGORY_IDS,
   SORT_KEYS,
+  STATUS_IDS,
   UNKNOWN_LICENSE,
   type CategoryId,
   type GalleryQuery,
   type ModelRecord,
   type SortKey,
+  type StatusId,
 } from '../../domain/catalog/types';
 
 export const PAGE_SIZE = 24;
@@ -20,6 +22,7 @@ export const DEFAULT_QUERY: GalleryQuery = {
   category: null,
   format: null,
   license: null,
+  status: null,
   sort: 'newest',
   page: 1,
 };
@@ -40,6 +43,7 @@ export function filterModels(models: ModelRecord[], q: GalleryQuery, categoryLab
     if (q.category && m.category !== q.category) return false;
     if (q.format && m.format !== q.format) return false;
     if (q.license && licenseKey(m) !== q.license) return false;
+    if (q.status && m.status !== q.status) return false;
     if (terms.length === 0) return true;
     const hay = haystack(m, categoryLabel);
     return terms.every((t) => hay.includes(t));
@@ -93,6 +97,12 @@ export function categoryCounts(models: ModelRecord[]): Record<CategoryId, number
   return out;
 }
 
+export function statusCounts(models: ModelRecord[]): Record<StatusId, number> {
+  const out = Object.fromEntries(STATUS_IDS.map((s) => [s, 0])) as Record<StatusId, number>;
+  for (const m of models) out[m.status] += 1;
+  return out;
+}
+
 export function distinct(models: ModelRecord[], pick: (m: ModelRecord) => string): string[] {
   return [...new Set(models.map(pick))].sort((a, b) => collator.compare(a, b));
 }
@@ -102,12 +112,14 @@ export function distinct(models: ModelRecord[], pick: (m: ModelRecord) => string
 export function parseQuery(params: URLSearchParams): GalleryQuery {
   const cat = params.get('category');
   const sort = params.get('sort');
+  const status = params.get('status');
   const page = Number.parseInt(params.get('page') ?? '1', 10);
   return {
     q: (params.get('q') ?? '').slice(0, 200),
     category: CATEGORY_IDS.includes(cat as CategoryId) ? (cat as CategoryId) : null,
     format: params.get('format') || null,
     license: params.get('license') || null,
+    status: STATUS_IDS.includes(status as StatusId) ? (status as StatusId) : null,
     sort: SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : 'newest',
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
@@ -121,6 +133,7 @@ export function serializeQuery(q: GalleryQuery): string {
   if (q.category) p.set('category', q.category);
   if (q.format) p.set('format', q.format);
   if (q.license) p.set('license', q.license);
+  if (q.status) p.set('status', q.status);
   if (q.sort !== 'newest') p.set('sort', q.sort);
   if (q.page > 1) p.set('page', String(q.page));
   return p.toString();

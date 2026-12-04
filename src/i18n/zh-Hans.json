@@ -61,7 +61,6 @@
   "page.n": "第 {n} 页",
   "page.of": "第 {page} 页，共 {count} 页",
   "license.unknown": "未知",
-  "card.sample": "示例",
   "card.noThumb": "无预览图",
   "card.open": "打开 {title}",
   "detail.back": "返回图库",
@@ -167,5 +166,12 @@
   "gallery.resetAll": "全部重置",
   "gallery.modelsCount": "{n} 个模型",
   "gallery.formatTitle": "格式",
-  "gallery.collapse": "展开/收起"
+  "gallery.collapse": "展开/收起",
+  "status.sample": "示例",
+  "status.draft": "草稿",
+  "status.qa-pending": "待质检",
+  "status.verified": "已验证",
+  "gallery.status": "状态",
+  "gallery.statusAll": "全部状态",
+  "detail.status": "状态"
 }

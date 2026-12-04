@@ -61,7 +61,6 @@
   "page.n": "Page {n}",
   "page.of": "Page {page} of {count}",
   "license.unknown": "Unknown",
-  "card.sample": "Sample",
   "card.noThumb": "No preview image",
   "card.open": "Open {title}",
   "detail.back": "Back to gallery",
@@ -167,5 +166,12 @@
   "gallery.resetAll": "Reset all",
   "gallery.modelsCount": "{n} models",
   "gallery.formatTitle": "Format",
-  "gallery.collapse": "Toggle section"
+  "gallery.collapse": "Toggle section",
+  "status.sample": "Sample",
+  "status.draft": "Draft",
+  "status.qa-pending": "QA pending",
+  "status.verified": "Verified",
+  "gallery.status": "Status",
+  "gallery.statusAll": "All statuses",
+  "detail.status": "Status"
 }

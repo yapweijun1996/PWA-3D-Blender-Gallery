@@ -1,6 +1,16 @@
 export const CATEGORY_IDS = ['props', 'furniture', 'vehicles', 'architecture', 'characters', 'scenes'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
+/**
+ * Quality status, the single source of truth for how far a record has been reviewed.
+ *  sample     demo data only, never a real asset
+ *  draft      real asset, not yet reviewed
+ *  qa-pending submitted for review (asset present)
+ *  verified   asset verified AND license reviewed (the only status that may offer a download)
+ */
+export const STATUS_IDS = ['sample', 'draft', 'qa-pending', 'verified'] as const;
+export type StatusId = (typeof STATUS_IDS)[number];
+
 export const SORT_KEYS = ['newest', 'name'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
@@ -38,8 +48,8 @@ export interface ModelRecord {
   thumbnail: string | null;
   /** The previewable GLB, or null when the model has no verified artifact. */
   asset: ModelAsset | null;
-  /** Entries that are demo data only. They must never look like real assets. */
-  sample: boolean;
+  /** Review status. `sample` entries are demo data only and must never look like real assets. */
+  status: StatusId;
 }
 
 export interface Registry {
@@ -52,8 +62,11 @@ export interface GalleryQuery {
   category: CategoryId | null;
   format: string | null;
   license: string | null;
+  status: StatusId | null;
   sort: SortKey;
   page: number;
 }
+
+export const isSample = (m: Pick<ModelRecord, 'status'>) => m.status === 'sample';
 
 export const UNKNOWN_LICENSE = '__unknown__';

@@ -52,7 +52,7 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
   main.append(
     h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: galleryHash('') }, t('detail.back'))),
     h('h1', { tabindex: '-1' }, m.title),
-    ...(m.sample ? [h('p', { class: 'note' }, t('detail.sampleNotice'))] : []),
+    ...(m.status === 'sample' ? [h('p', { class: 'note' }, t('detail.sampleNotice'))] : []),
     h(
       'div',
       { class: 'detail' },
@@ -84,6 +84,7 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
             { class: 'kv' },
             ...row('detail.id', m.id),
             ...row('detail.version', m.version ?? unknown),
+            ...row('detail.status', t(`status.${m.status}` as MessageKey)),
             ...row('detail.category', t(`category.${m.category}` as MessageKey)),
             ...row('detail.format', m.format),
             ...row('detail.size', formatBytes(m.bytes, unknown)),

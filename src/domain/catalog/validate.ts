@@ -1,4 +1,4 @@
-import { CATEGORY_IDS, MAX_GLB_BYTES, type CategoryId, type ModelRecord, type Registry } from './types';
+import { CATEGORY_IDS, MAX_GLB_BYTES, STATUS_IDS, type CategoryId, type StatusId, type ModelRecord, type Registry } from './types';
 
 const ID_RE = /^[A-Z0-9][A-Z0-9-]{2,31}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -37,7 +37,9 @@ export function validateRegistry(input: unknown): { ok: true; registry: Registry
     if (typeof raw.format !== 'string' || raw.format === '') errors.push(`${at}: format required`);
     if (!Array.isArray(raw.tags) || raw.tags.some((t) => typeof t !== 'string')) errors.push(`${at}: tags must be strings`);
     if (typeof raw.publishedAt !== 'string' || !DATE_RE.test(raw.publishedAt)) errors.push(`${at}: publishedAt must be YYYY-MM-DD`);
-    if (typeof raw.sample !== 'boolean') errors.push(`${at}: sample flag required`);
+    if (!STATUS_IDS.includes(raw.status as StatusId)) errors.push(`${at}: unknown status`);
+    else if (raw.status !== 'sample' && raw.asset === null) errors.push(`${at}: status ${String(raw.status)} requires an asset`);
+    else if (raw.status === 'verified' && raw.license === null) errors.push(`${at}: verified requires a reviewed license`);
     for (const k of ['description', 'license', 'author', 'source', 'version', 'thumbnail'] as const) {
       if (strOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be string or null`);
     }

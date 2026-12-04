@@ -25,7 +25,7 @@ function writeUrl(q: GalleryQuery, replace: boolean) {
   else if (location.hash !== hash) history.pushState(null, '', hash);
 }
 
-const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, format: q.format, license: q.license });
+const filtersOf = (q: GalleryQuery): FilterValues => ({ category: q.category, format: q.format, license: q.license, status: q.status });
 
 export function renderGallery(main: HTMLElement, models: ModelRecord[], initial: GalleryQuery, restoreCardId: string | null): void {
   clear(main);
@@ -49,6 +49,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
   function chips(): HTMLElement | null {
     const items: [string, () => void][] = [];
     if (query.category) items.push([catLabel(query.category), () => commit({ ...query, category: null, page: 1 }, { focus: true })]);
+    if (query.status) items.push([t(`status.${query.status}` as MessageKey), () => commit({ ...query, status: null, page: 1 }, { focus: true })]);
     if (query.format) items.push([query.format, () => commit({ ...query, format: null, page: 1 }, { focus: true })]);
     if (query.license) items.push([licLabel(query.license), () => commit({ ...query, license: null, page: 1 }, { focus: true })]);
     if (!items.length) return null;
@@ -175,7 +176,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
       h(
         'div',
         { class: 'dlg-foot' },
-        h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { draft = { category: null, format: null, license: null }; panel.setValues(draft); } }, t('gallery.reset')),
+        h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { draft = { category: null, format: null, license: null, status: null }; panel.setValues(draft); } }, t('gallery.reset')),
         h('button', { type: 'button', class: 'btn', onclick: close }, t('gallery.cancel')),
         h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const d = draft; close(); commit({ ...query, ...d, page: 1 }, { focus: true }); } }, t('gallery.apply')),
       ),

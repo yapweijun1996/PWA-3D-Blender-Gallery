@@ -61,7 +61,6 @@
   "page.n": "Halaman {n}",
   "page.of": "Halaman {page} daripada {count}",
   "license.unknown": "Tidak diketahui",
-  "card.sample": "Contoh",
   "card.noThumb": "Tiada imej pratonton",
   "card.open": "Buka {title}",
   "detail.back": "Kembali ke galeri",
@@ -167,5 +166,12 @@
   "gallery.resetAll": "Set semula semua",
   "gallery.modelsCount": "{n} model",
   "gallery.formatTitle": "Format",
-  "gallery.collapse": "Togol bahagian"
+  "gallery.collapse": "Togol bahagian",
+  "status.sample": "Contoh",
+  "status.draft": "Draf",
+  "status.qa-pending": "Menunggu QA",
+  "status.verified": "Disahkan",
+  "gallery.status": "Status",
+  "gallery.statusAll": "Semua status",
+  "detail.status": "Status"
 }

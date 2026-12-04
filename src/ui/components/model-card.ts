@@ -27,7 +27,7 @@ export function createModelCard(m: ModelRecord, onOpen: (id: string) => void): H
     });
   }
   const unknown = t('license.unknown');
-  if (m.sample) thumb.append(h('span', { class: 'badge badge-sample' }, t('card.sample')));
+  thumb.append(h('span', { class: `badge badge-${m.status}` }, m.status === 'verified' ? icon('check', 11) : null, t(`status.${m.status}` as MessageKey)));
   if (m.asset) thumb.append(h('span', { class: 'badge badge-3d', title: t('card.has3d') }, icon('cube', 12), '3D'));
   const link = h(
     'a',

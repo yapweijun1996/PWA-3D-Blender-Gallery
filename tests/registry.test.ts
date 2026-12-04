@@ -15,7 +15,8 @@ describe('shipped registry', () => {
       expect(r.registry.models.length).toBeGreaterThan(0);
       for (const m of r.registry.models) {
         expect(m.license).toBeNull();
-        if (!m.sample) expect(m.asset).not.toBeNull();
+        if (m.status !== 'sample') expect(m.asset).not.toBeNull();
+        expect(m.status).not.toBe('verified'); // verification needs a reviewed license, none exist yet
       }
     }
   });
@@ -35,6 +36,15 @@ describe('shipped registry', () => {
 describe('validateRegistry', () => {
   it('accepts a generated catalog of 2000', () => {
     expect(validateRegistry(wrap(makeModels(2000))).ok).toBe(true);
+  });
+  it('enforces status rules: known value, non-sample needs an asset, verified needs a license', () => {
+    const asset = { path: 'models/a.glb', bytes: 10, sha256: 'a'.repeat(64) };
+    const ok = (over: object) => validateRegistry({ schemaVersion: 1, models: [{ ...makeModels(1)[0], ...over }] }).ok;
+    expect(ok({ status: 'bogus' })).toBe(false);
+    expect(ok({ status: 'draft', asset: null })).toBe(false);
+    expect(ok({ status: 'draft', asset })).toBe(true);
+    expect(ok({ status: 'verified', asset, license: null })).toBe(false);
+    expect(ok({ status: 'verified', asset, license: 'CC-BY-4.0' })).toBe(true);
   });
   it('rejects bad schema, duplicate ids and unsafe thumbnails', () => {
     expect(validateRegistry({ schemaVersion: 2, models: [] }).ok).toBe(false);

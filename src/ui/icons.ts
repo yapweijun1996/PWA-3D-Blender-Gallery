@@ -16,11 +16,12 @@ const PATHS: Record<string, string> = {
   heart: 'M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z',
   download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  check: 'M5 12l5 5 9-10',
   chevron: 'M6 9l6 6 6-6',
   cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
 };
 
-export type IconName = CategoryId | 'all' | 'grid' | 'list' | 'filter' | 'settings' | 'cube' | 'heart' | 'eye' | 'download' | 'chevron';
+export type IconName = CategoryId | 'all' | 'grid' | 'list' | 'filter' | 'settings' | 'cube' | 'heart' | 'eye' | 'download' | 'chevron' | 'check';
 
 export function icon(name: IconName, size = 18): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg';
