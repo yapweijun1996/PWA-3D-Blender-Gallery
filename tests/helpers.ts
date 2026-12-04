@@ -19,6 +19,7 @@ export function makeModels(n: number): ModelRecord[] {
     thumbnail: null,
     asset: null,
     status: "sample",
+    collections: [],
   }));
 }
 

@@ -1,9 +1,15 @@
 import {
   CATEGORY_IDS,
+  COLLECTION_IDS,
+  SIZE_BUCKETS,
   SORT_KEYS,
   STATUS_IDS,
+  TRIANGLE_BUCKETS,
   UNKNOWN_LICENSE,
   type CategoryId,
+  type CollectionId,
+  type SizeBucketId,
+  type TriangleBucketId,
   type GalleryQuery,
   type ModelRecord,
   type SortKey,
@@ -23,11 +29,23 @@ export const DEFAULT_QUERY: GalleryQuery = {
   format: null,
   license: null,
   status: null,
+  collection: null,
+  tris: null,
+  size: null,
   sort: 'newest',
   page: 1,
 };
 
 /** license filter value for a record: unknown licenses map to a reserved token. */
+type Bucket = { id: string; max: number };
+/** First bucket whose upper bound (exclusive) is above the value; null for unknown values. */
+export function bucketOf<T extends string>(buckets: readonly (Bucket & { id: T })[], value: number | null): T | null {
+  if (value === null) return null;
+  return buckets.find((b) => value < b.max)?.id ?? null;
+}
+export const trisBucket = (m: ModelRecord) => bucketOf(TRIANGLE_BUCKETS, m.triangles);
+export const sizeBucket = (m: ModelRecord) => bucketOf(SIZE_BUCKETS, m.bytes);
+
 export const licenseKey = (m: ModelRecord) => m.license ?? UNKNOWN_LICENSE;
 
 /** Localized category label lookup is injected so search stays independent from UI. */
@@ -44,6 +62,9 @@ export function filterModels(models: ModelRecord[], q: GalleryQuery, categoryLab
     if (q.format && m.format !== q.format) return false;
     if (q.license && licenseKey(m) !== q.license) return false;
     if (q.status && m.status !== q.status) return false;
+    if (q.collection && !m.collections.includes(q.collection)) return false;
+    if (q.tris && trisBucket(m) !== q.tris) return false;
+    if (q.size && sizeBucket(m) !== q.size) return false;
     if (terms.length === 0) return true;
     const hay = haystack(m, categoryLabel);
     return terms.every((t) => hay.includes(t));
@@ -103,6 +124,21 @@ export function statusCounts(models: ModelRecord[]): Record<StatusId, number> {
   return out;
 }
 
+export function collectionCounts(models: ModelRecord[]): Record<CollectionId, number> {
+  const out = Object.fromEntries(COLLECTION_IDS.map((c) => [c, 0])) as Record<CollectionId, number>;
+  for (const m of models) for (const c of m.collections) out[c] += 1;
+  return out;
+}
+
+export function bucketCounts(models: ModelRecord[], pick: (m: ModelRecord) => string | null): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const m of models) {
+    const k = pick(m);
+    if (k) out.set(k, (out.get(k) ?? 0) + 1);
+  }
+  return out;
+}
+
 export function distinct(models: ModelRecord[], pick: (m: ModelRecord) => string): string[] {
   return [...new Set(models.map(pick))].sort((a, b) => collator.compare(a, b));
 }
@@ -113,6 +149,9 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
   const cat = params.get('category');
   const sort = params.get('sort');
   const status = params.get('status');
+  const collection = params.get('collection');
+  const tris = params.get('tris');
+  const size = params.get('size');
   const page = Number.parseInt(params.get('page') ?? '1', 10);
   return {
     q: (params.get('q') ?? '').slice(0, 200),
@@ -120,6 +159,9 @@ export function parseQuery(params: URLSearchParams): GalleryQuery {
     format: params.get('format') || null,
     license: params.get('license') || null,
     status: STATUS_IDS.includes(status as StatusId) ? (status as StatusId) : null,
+    collection: COLLECTION_IDS.includes(collection as CollectionId) ? (collection as CollectionId) : null,
+    tris: TRIANGLE_BUCKETS.some((b) => b.id === tris) ? (tris as TriangleBucketId) : null,
+    size: SIZE_BUCKETS.some((b) => b.id === size) ? (size as SizeBucketId) : null,
     sort: SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : 'newest',
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
@@ -134,6 +176,9 @@ export function serializeQuery(q: GalleryQuery): string {
   if (q.format) p.set('format', q.format);
   if (q.license) p.set('license', q.license);
   if (q.status) p.set('status', q.status);
+  if (q.collection) p.set('collection', q.collection);
+  if (q.tris) p.set('tris', q.tris);
+  if (q.size) p.set('size', q.size);
   if (q.sort !== 'newest') p.set('sort', q.sort);
   if (q.page > 1) p.set('page', String(q.page));
   return p.toString();

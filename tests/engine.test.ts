@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_QUERY, PAGE_SIZE, categoryCounts, filterModels, normalizeText, paginate, parseQuery, runQuery, serializeQuery, sortModels } from '../src/features/gallery/engine';
+import { bucketOf, DEFAULT_QUERY, PAGE_SIZE, categoryCounts, filterModels, normalizeText, paginate, parseQuery, runQuery, serializeQuery, sortModels } from '../src/features/gallery/engine';
+import { SIZE_BUCKETS, TRIANGLE_BUCKETS } from '../src/domain/catalog/types';
 import { UNKNOWN_LICENSE, type GalleryQuery } from '../src/domain/catalog/types';
 import { label, makeModels } from './helpers';
 
@@ -41,6 +42,27 @@ describe('filters', () => {
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((m) => m.status === 'draft')).toBe(true);
     expect(parseQuery(new URLSearchParams('status=bogus')).status).toBeNull();
+  });
+  it('buckets: boundaries are exclusive upper bounds and unknown matches nothing', () => {
+    expect(bucketOf(TRIANGLE_BUCKETS, 4999)).toBe('lt5k');
+    expect(bucketOf(TRIANGLE_BUCKETS, 5000)).toBe('5k-20k');
+    expect(bucketOf(TRIANGLE_BUCKETS, 1e6)).toBe('gt20k');
+    expect(bucketOf(SIZE_BUCKETS, 1024 * 1024)).toBe('1m-10m');
+    expect(bucketOf(SIZE_BUCKETS, null)).toBeNull();
+  });
+  it('collection, polygon and size filters; records with unknown values are excluded when active', () => {
+    const base = makeModels(3);
+    const rec = [
+      { ...base[0], collections: ['malaysia' as const], triangles: 13312, bytes: 600_000 },
+      { ...base[1], collections: [], triangles: null, bytes: null },
+      { ...base[2], collections: ['malaysia' as const, 'festival' as const], triangles: 100, bytes: 5 * 1024 * 1024 },
+    ];
+    const ids = (over: object) => filterModels(rec, q(over), label).map((m) => m.id);
+    expect(ids({ collection: 'malaysia' })).toEqual([rec[0].id, rec[2].id]);
+    expect(ids({ tris: '5k-20k' })).toEqual([rec[0].id]);
+    expect(ids({ size: '1m-10m' })).toEqual([rec[2].id]);
+    expect(ids({ tris: 'lt5k', collection: 'festival' })).toEqual([rec[2].id]);
+    expect(parseQuery(new URLSearchParams('collection=x&tris=y&size=z'))).toMatchObject({ collection: null, tris: null, size: null });
   });
   it('category, format and license combine by AND', () => {
     const r = filterModels(models, q({ category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE }), label);
@@ -100,7 +122,7 @@ describe('pagination', () => {
 
 describe('URL state', () => {
   it('round-trips and omits defaults', () => {
-    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', sort: 'name', page: 3 });
+    const state = q({ q: 'chair', category: 'furniture', format: 'GLB', license: UNKNOWN_LICENSE, status: 'draft', collection: 'malaysia', tris: '5k-20k', size: 'lt1m', sort: 'name', page: 3 });
     expect(parseQuery(new URLSearchParams(serializeQuery(state)))).toEqual(state);
     expect(serializeQuery(DEFAULT_QUERY)).toBe('');
   });

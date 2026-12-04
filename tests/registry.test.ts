@@ -39,6 +39,8 @@ describe('validateRegistry', () => {
   it('enforces status rules: known value, non-sample needs an asset, verified needs a license', () => {
     const asset = { path: 'models/a.glb', bytes: 10, sha256: 'a'.repeat(64) };
     const ok = (over: object) => validateRegistry({ schemaVersion: 1, models: [{ ...makeModels(1)[0], ...over }] }).ok;
+    expect(ok({ collections: ['nope'] })).toBe(false);
+    expect(ok({ collections: ['malaysia'] })).toBe(true);
     expect(ok({ status: 'bogus' })).toBe(false);
     expect(ok({ status: 'draft', asset: null })).toBe(false);
     expect(ok({ status: 'draft', asset })).toBe(true);

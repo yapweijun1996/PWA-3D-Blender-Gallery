@@ -176,5 +176,20 @@
   "detail.status": "Status",
   "card.downloadAction": "Download {title}",
   "download.busy": "Downloading…",
-  "download.failed": "Download failed"
+  "download.failed": "Download failed",
+  "gallery.collection": "Collection",
+  "gallery.collectionAll": "All collections",
+  "gallery.tris": "Polygons",
+  "gallery.size": "File size",
+  "gallery.anyValue": "Any",
+  "collection.singapore": "Singapore",
+  "collection.malaysia": "Malaysia",
+  "collection.kopitiam": "Kopitiam",
+  "collection.festival": "Festival",
+  "tris.lt5k": "Under 5,000 triangles",
+  "tris.5k-20k": "5,000–20,000 triangles",
+  "tris.gt20k": "Over 20,000 triangles",
+  "size.lt1m": "Under 1 MiB",
+  "size.1m-10m": "1–10 MiB",
+  "size.gt10m": "Over 10 MiB"
 }

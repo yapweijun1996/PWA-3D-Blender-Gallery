@@ -21,7 +21,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0002",
@@ -42,7 +43,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0003",
@@ -64,7 +66,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0004",
@@ -85,7 +88,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0005",
@@ -106,7 +110,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0006",
@@ -127,7 +132,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0007",
@@ -148,7 +154,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0008",
@@ -169,7 +176,8 @@
       "triangles": null,
       "thumbnail": null,
       "asset": null,
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-S0009",
@@ -195,7 +203,8 @@
         "bytes": 6716,
         "sha256": "64ddfa3697645ed8d66c84f30c9d912958b2b56badd3d2869ea57e001e987e43"
       },
-      "status": "sample"
+      "status": "sample",
+      "collections": []
     },
     {
       "id": "MDL-0001",
@@ -223,7 +232,10 @@
         "bytes": 638580,
         "sha256": "f3c4126a6ea0783713e718dc9dad711671bb63ef6798e26e021183c2f456ab3a"
       },
-      "status": "verified"
+      "status": "verified",
+      "collections": [
+        "malaysia"
+      ]
     }
   ]
 }

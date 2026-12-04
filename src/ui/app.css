@@ -79,7 +79,7 @@ main:focus { outline: none; }
 .filter-btn { display: inline-flex; }
 @media (min-width: 1024px) {
   .gallery { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
-  .sidebar { display: block; position: sticky; top: calc(72px + var(--safe-t)); }
+  .sidebar { display: block; position: sticky; top: calc(72px + var(--safe-t)); max-height: calc(100vh - 88px - var(--safe-t)); overflow-y: auto; }
   .filter-btn { display: none; }
 }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }

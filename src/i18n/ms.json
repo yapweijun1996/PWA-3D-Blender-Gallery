@@ -176,5 +176,20 @@
   "detail.status": "Status",
   "card.downloadAction": "Muat turun {title}",
   "download.busy": "Memuat turun…",
-  "download.failed": "Muat turun gagal"
+  "download.failed": "Muat turun gagal",
+  "gallery.collection": "Koleksi",
+  "gallery.collectionAll": "Semua koleksi",
+  "gallery.tris": "Poligon",
+  "gallery.size": "Saiz fail",
+  "gallery.anyValue": "Sebarang",
+  "collection.singapore": "Singapura",
+  "collection.malaysia": "Malaysia",
+  "collection.kopitiam": "Kopitiam",
+  "collection.festival": "Perayaan",
+  "tris.lt5k": "Bawah 5,000 segi tiga",
+  "tris.5k-20k": "5,000–20,000 segi tiga",
+  "tris.gt20k": "Atas 20,000 segi tiga",
+  "size.lt1m": "Bawah 1 MiB",
+  "size.1m-10m": "1–10 MiB",
+  "size.gt10m": "Atas 10 MiB"
 }

@@ -1,5 +1,5 @@
-import { CATEGORY_IDS, STATUS_IDS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord, type StatusId } from '../../domain/catalog/types';
-import { categoryCounts, distinct, licenseKey, statusCounts } from '../../features/gallery/engine';
+import { CATEGORY_IDS, COLLECTION_IDS, SIZE_BUCKETS, STATUS_IDS, TRIANGLE_BUCKETS, UNKNOWN_LICENSE, type CategoryId, type ModelRecord, type CollectionId, type SizeBucketId, type StatusId, type TriangleBucketId } from '../../domain/catalog/types';
+import { bucketCounts, categoryCounts, collectionCounts, distinct, licenseKey, sizeBucket, statusCounts, trisBucket } from '../../features/gallery/engine';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../dom';
 import { icon, type IconName } from '../icons';
@@ -9,6 +9,9 @@ export interface FilterValues {
   format: string | null;
   license: string | null;
   status: StatusId | null;
+  collection: CollectionId | null;
+  tris: TriangleBucketId | null;
+  size: SizeBucketId | null;
 }
 
 export interface FilterPanel {
@@ -57,6 +60,9 @@ export function createFilterPanel(
   const fmtCounts = countBy((m) => m.format);
   const licCounts = countBy(licenseKey);
   const stCounts = statusCounts(models);
+  const colCounts = collectionCounts(models);
+  const trisCounts = bucketCounts(models, trisBucket);
+  const sizeCounts = bucketCounts(models, sizeBucket);
   const el = h(
     'div',
     { class: 'fpanel' },
@@ -68,6 +74,10 @@ export function createFilterPanel(
       { value: null, label: t('gallery.statusAll'), count: models.length },
       ...STATUS_IDS.map((s) => ({ value: s as string | null, label: t(`status.${s}` as MessageKey), count: stCounts[s] })),
     ]),
+    section('collection', t('gallery.collection'), [
+      { value: null, label: t('gallery.collectionAll'), count: models.length },
+      ...COLLECTION_IDS.map((c) => ({ value: c as string | null, label: t(`collection.${c}` as MessageKey), count: colCounts[c] })),
+    ]),
     section('format', t('gallery.format'), [
       { value: null, label: t('gallery.formatAll'), count: models.length },
       ...distinct(models, (m) => m.format).map((f) => ({ value: f as string | null, label: f, count: fmtCounts.get(f) ?? 0 })),
@@ -75,6 +85,14 @@ export function createFilterPanel(
     section('license', t('gallery.license'), [
       { value: null, label: t('gallery.licenseAll'), count: models.length },
       ...distinct(models, licenseKey).map((k) => ({ value: k as string | null, label: licenseLabel(k), count: licCounts.get(k) ?? 0 })),
+    ]),
+    section('tris', t('gallery.tris'), [
+      { value: null, label: t('gallery.anyValue'), count: models.length },
+      ...TRIANGLE_BUCKETS.map((b) => ({ value: b.id as string | null, label: t(`tris.${b.id}` as MessageKey), count: trisCounts.get(b.id) ?? 0 })),
+    ]),
+    section('size', t('gallery.size'), [
+      { value: null, label: t('gallery.anyValue'), count: models.length },
+      ...SIZE_BUCKETS.map((b) => ({ value: b.id as string | null, label: t(`size.${b.id}` as MessageKey), count: sizeCounts.get(b.id) ?? 0 })),
     ]),
   );
   return {

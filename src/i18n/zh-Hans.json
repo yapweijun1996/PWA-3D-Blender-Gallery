@@ -176,5 +176,20 @@
   "detail.status": "状态",
   "card.downloadAction": "下载 {title}",
   "download.busy": "下载中…",
-  "download.failed": "下载失败"
+  "download.failed": "下载失败",
+  "gallery.collection": "合集",
+  "gallery.collectionAll": "全部合集",
+  "gallery.tris": "面数",
+  "gallery.size": "文件大小",
+  "gallery.anyValue": "不限",
+  "collection.singapore": "新加坡",
+  "collection.malaysia": "马来西亚",
+  "collection.kopitiam": "咖啡店",
+  "collection.festival": "节庆",
+  "tris.lt5k": "5,000 面以下",
+  "tris.5k-20k": "5,000–20,000 面",
+  "tris.gt20k": "20,000 面以上",
+  "size.lt1m": "1 MiB 以下",
+  "size.1m-10m": "1–10 MiB",
+  "size.gt10m": "10 MiB 以上"
 }

@@ -11,6 +11,24 @@ export type CategoryId = (typeof CATEGORY_IDS)[number];
 export const STATUS_IDS = ['sample', 'draft', 'qa-pending', 'verified'] as const;
 export type StatusId = (typeof STATUS_IDS)[number];
 
+/** Curated collections a record may belong to (many-to-many). Labels live in i18n (`collection.<id>`). */
+export const COLLECTION_IDS = ['singapore', 'malaysia', 'kopitiam', 'festival'] as const;
+export type CollectionId = (typeof COLLECTION_IDS)[number];
+
+/** Range buckets for the size / polygon filters. Unknown (null) values never match a bucket. */
+export const TRIANGLE_BUCKETS = [
+  { id: 'lt5k', max: 5_000 },
+  { id: '5k-20k', max: 20_000 },
+  { id: 'gt20k', max: Infinity },
+] as const;
+export const SIZE_BUCKETS = [
+  { id: 'lt1m', max: 1024 * 1024 },
+  { id: '1m-10m', max: 10 * 1024 * 1024 },
+  { id: 'gt10m', max: Infinity },
+] as const;
+export type TriangleBucketId = (typeof TRIANGLE_BUCKETS)[number]['id'];
+export type SizeBucketId = (typeof SIZE_BUCKETS)[number]['id'];
+
 export const SORT_KEYS = ['newest', 'name'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
@@ -50,6 +68,8 @@ export interface ModelRecord {
   asset: ModelAsset | null;
   /** Review status. `sample` entries are demo data only and must never look like real assets. */
   status: StatusId;
+  /** Collections this record belongs to; empty when none. */
+  collections: CollectionId[];
 }
 
 export interface Registry {
@@ -63,6 +83,9 @@ export interface GalleryQuery {
   format: string | null;
   license: string | null;
   status: StatusId | null;
+  collection: CollectionId | null;
+  tris: TriangleBucketId | null;
+  size: SizeBucketId | null;
   sort: SortKey;
   page: number;
 }
