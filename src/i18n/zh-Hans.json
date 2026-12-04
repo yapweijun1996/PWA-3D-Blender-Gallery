@@ -158,5 +158,14 @@
   "card.noLicense": "许可证未审核",
   "card.has3d": "可 3D 预览",
   "card.no3d": "暂无 3D 预览",
-  "card.unreviewed": "未审核"
+  "card.unreviewed": "未审核",
+  "card.preview": "预览",
+  "card.previewLabel": "预览 {title}",
+  "card.downloadLabel": "下载 {title}（暂不可用）",
+  "card.favAdd": "收藏 {title}",
+  "card.favRemove": "取消收藏 {title}",
+  "gallery.resetAll": "全部重置",
+  "gallery.modelsCount": "{n} 个模型",
+  "gallery.formatTitle": "格式",
+  "gallery.collapse": "展开/收起"
 }

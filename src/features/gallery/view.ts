@@ -211,7 +211,7 @@ export function renderGallery(main: HTMLElement, models: ModelRecord[], initial:
     h(
       'div',
       { class: 'gallery' },
-      h('aside', { class: 'sidebar', 'aria-label': t('gallery.filters') }, sidebarPanel.el),
+      h('aside', { class: 'sidebar', 'aria-label': t('gallery.filters') }, h('div', { class: 'sidebar-head' }, h('span', { class: 'sidebar-title' }, icon('filter', 16), t('gallery.filters')), h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onclick: () => commit({ ...DEFAULT_QUERY, sort: query.sort }, { focus: true }) }, t('gallery.resetAll'))), sidebarPanel.el),
       h('div', {}, toolbar, resultsHeading, resultsEl),
     ),
   );

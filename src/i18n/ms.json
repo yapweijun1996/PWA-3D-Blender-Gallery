@@ -158,5 +158,14 @@
   "card.noLicense": "Lesen belum disemak",
   "card.has3d": "Pratonton 3D tersedia",
   "card.no3d": "Tiada pratonton 3D",
-  "card.unreviewed": "Belum disemak"
+  "card.unreviewed": "Belum disemak",
+  "card.preview": "Pratonton",
+  "card.previewLabel": "Pratonton {title}",
+  "card.downloadLabel": "Muat turun {title} (tidak tersedia)",
+  "card.favAdd": "Tambah {title} ke kegemaran",
+  "card.favRemove": "Buang {title} daripada kegemaran",
+  "gallery.resetAll": "Set semula semua",
+  "gallery.modelsCount": "{n} model",
+  "gallery.formatTitle": "Format",
+  "gallery.collapse": "Togol bahagian"
 }

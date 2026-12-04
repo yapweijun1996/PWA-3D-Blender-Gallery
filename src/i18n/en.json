@@ -158,5 +158,14 @@
   "card.noLicense": "License unreviewed",
   "card.has3d": "3D preview available",
   "card.no3d": "No 3D preview",
-  "card.unreviewed": "Unreviewed"
+  "card.unreviewed": "Unreviewed",
+  "card.preview": "Preview",
+  "card.previewLabel": "Preview {title}",
+  "card.downloadLabel": "Download {title} (not available)",
+  "card.favAdd": "Add {title} to favourites",
+  "card.favRemove": "Remove {title} from favourites",
+  "gallery.resetAll": "Reset all",
+  "gallery.modelsCount": "{n} models",
+  "gallery.formatTitle": "Format",
+  "gallery.collapse": "Toggle section"
 }
