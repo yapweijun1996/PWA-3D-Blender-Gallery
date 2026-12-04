@@ -268,7 +268,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 417656,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/table.glb",
       "version": null,
@@ -279,7 +279,7 @@
         "bytes": 417656,
         "sha256": "566ad912bf180c421b83c2e980d56c244288f91776189b471569bc2b08040c53"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -295,7 +295,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 14632,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/cue_01.glb",
       "version": null,
@@ -306,7 +306,7 @@
         "bytes": 14632,
         "sha256": "932029a3c25f49d21c2f31547cecb471196f39470555ad2035795174c58a5046"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -322,7 +322,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 14636,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/cue_02.glb",
       "version": null,
@@ -333,7 +333,7 @@
         "bytes": 14636,
         "sha256": "e33be9d887a2a99ce637107acfb7b242d0213ab0d12e693446ee59a6220081d1"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -349,7 +349,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 8136,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/triangle_rack.glb",
       "version": null,
@@ -360,7 +360,7 @@
         "bytes": 8136,
         "sha256": "bb5ffe129f0008420247a24c76e8abfb555a8b9131e8b69cd980d50f2972e0a4"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -376,7 +376,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 16768,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/chalk.glb",
       "version": null,
@@ -387,7 +387,7 @@
         "bytes": 16768,
         "sha256": "218bb66d9eb918e0d6131800e5f3446e5820e5c74a2ba4c56840faccdbe25915"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -403,7 +403,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 93692,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_00.glb",
       "version": null,
@@ -414,7 +414,7 @@
         "bytes": 93692,
         "sha256": "6fde7586234f2c7d4082a42e72e825aec4dd2205f30b2066c73108651558a732"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -430,7 +430,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 120536,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_01.glb",
       "version": null,
@@ -441,7 +441,7 @@
         "bytes": 120536,
         "sha256": "3283df10e89d9d37ef384045d45885331b46917253a110175725f16f5bbd897a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -457,7 +457,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 215296,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_02.glb",
       "version": null,
@@ -468,7 +468,7 @@
         "bytes": 215296,
         "sha256": "4c541de60d4d2641a316ca4e635d2329994a45de751e78d06d6cd01a27a7202a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -484,7 +484,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 268828,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_03.glb",
       "version": null,
@@ -495,7 +495,7 @@
         "bytes": 268828,
         "sha256": "a78935075c2b991166b60fd9b4fba5248e5baf8c1fefa4ef2eec54a754701352"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -511,7 +511,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 157064,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_04.glb",
       "version": null,
@@ -522,7 +522,7 @@
         "bytes": 157064,
         "sha256": "f3551b4d3ebd39f8eeb0ac78dc3a83e8742b4e3e5515eaa6db4d456c0bbc8e85"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -538,7 +538,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 203708,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_05.glb",
       "version": null,
@@ -549,7 +549,7 @@
         "bytes": 203708,
         "sha256": "1689feb9bfd1ca1098d4703193a060b308fcb2f21971d89dc9f177ea432bb018"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -565,7 +565,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 244380,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_06.glb",
       "version": null,
@@ -576,7 +576,7 @@
         "bytes": 244380,
         "sha256": "111f5a5148ac12aa0beaf86c3f9fc7a3eae8bfccdfb9853197dce113780cbf50"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -592,7 +592,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 127912,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_07.glb",
       "version": null,
@@ -603,7 +603,7 @@
         "bytes": 127912,
         "sha256": "115c74fca09a85ac3b68aff982d10094e1fb11774b9ba5e1eb9b2d7b22a7b6dd"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -619,7 +619,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 324100,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_08.glb",
       "version": null,
@@ -630,7 +630,7 @@
         "bytes": 324100,
         "sha256": "5c742cbdc76d69ded785b32d6a2fe69865a6e8b4fd767fbf29f10c0ab52929e9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -646,7 +646,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 262604,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_09.glb",
       "version": null,
@@ -657,7 +657,7 @@
         "bytes": 262604,
         "sha256": "8e4ff2001567bdb8a92210ff21098ecc22fd4875ebe3b9e31667912f77f309af"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -673,7 +673,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 227632,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_10.glb",
       "version": null,
@@ -684,7 +684,7 @@
         "bytes": 227632,
         "sha256": "b927b71c68bdec084ea44f6c71aafd51046868a151dee5216ae87791433b8aab"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -700,7 +700,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 132568,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_11.glb",
       "version": null,
@@ -711,7 +711,7 @@
         "bytes": 132568,
         "sha256": "432ab608a1500b4174d84ad9129b9f0e6c68d0c95dec7a2d717f6c49b09520ec"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -727,7 +727,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 223308,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_12.glb",
       "version": null,
@@ -738,7 +738,7 @@
         "bytes": 223308,
         "sha256": "f210dbd0aa7a3db063d500edb0bc51479f457b327683346d47f08d293721b149"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -754,7 +754,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 279952,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_13.glb",
       "version": null,
@@ -765,7 +765,7 @@
         "bytes": 279952,
         "sha256": "1ec784f74d0c8d7f561eb42a37f6282c747d00e3f1ec1a4852be48f137bf45a4"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -781,7 +781,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 170364,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_14.glb",
       "version": null,
@@ -792,7 +792,7 @@
         "bytes": 170364,
         "sha256": "2bccdd1def1e1107724d1a57876b3a1c565b49e869030a1be575ff60f7772aaf"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -808,7 +808,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 213552,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/ball_15.glb",
       "version": null,
@@ -819,7 +819,7 @@
         "bytes": 213552,
         "sha256": "5c728a899db08e558ab75e624840762c512d41065b40be31e090abba0304d296"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -835,7 +835,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3518732,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eight-ball-billiards/exports/billiards-scene.glb",
       "version": null,
@@ -846,7 +846,7 @@
         "bytes": 3518732,
         "sha256": "6e11310f233ca08c86cffa9b075500fd47d07396deb78b3e5ef06af611c3e7ff"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -869,7 +869,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 1257892,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/soccer-ball/exports/optimized.glb",
       "version": null,
@@ -880,7 +880,7 @@
         "bytes": 1257892,
         "sha256": "d1e66ae673cfa11046913e0571067204982ae1def3fce1b252f251e43e96aa4f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -903,7 +903,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 483192,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/volleyball/exports/optimized.glb",
       "version": null,
@@ -914,7 +914,7 @@
         "bytes": 483192,
         "sha256": "ce253bc61c320b2431a004dd752dce3b6e460a2012fcab8c6076d895057a1987"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -937,7 +937,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 681320,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/tennis-ball/exports/optimized.glb",
       "version": null,
@@ -948,7 +948,7 @@
         "bytes": 681320,
         "sha256": "f42e212b5f7a6e41d804632d49ebb6ff41f1a5d7fef2f91b37588f028e9baca1"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -971,7 +971,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 515008,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/table-tennis-ball/exports/optimized.glb",
       "version": null,
@@ -982,7 +982,7 @@
         "bytes": 515008,
         "sha256": "337d4680ca9560864a0462781541cdd1260abd8dedb74b063fb3bca312088ee0"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1004,7 +1004,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 545640,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/golf-ball/exports/optimized.glb",
       "version": null,
@@ -1015,7 +1015,7 @@
         "bytes": 545640,
         "sha256": "89be7d9185a73f8e53c00c8787b8c519742334fad2d2407fbb652419f738088e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1037,7 +1037,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 277660,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/bowling-ball/exports/optimized.glb",
       "version": null,
@@ -1048,7 +1048,7 @@
         "bytes": 277660,
         "sha256": "71c2b892d87287a6368fe04410bcc23402ee89f4422cac2a8d25fb0c46f93290"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1071,7 +1071,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 955728,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/baseball/exports/optimized.glb",
       "version": null,
@@ -1082,7 +1082,7 @@
         "bytes": 955728,
         "sha256": "4d3ff4cc2627a106eb9b4d344333a98ba9b5eb5f1c4cd566705dd7c8f6f87c14"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1105,7 +1105,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 977064,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/softball/exports/optimized.glb",
       "version": null,
@@ -1116,7 +1116,7 @@
         "bytes": 977064,
         "sha256": "2fb25b6d1f40ae893d563e425f5c8e7ed2b60de1c99f7a1740218a92cfa57a68"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1139,7 +1139,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 780796,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/american-football/exports/optimized.glb",
       "version": null,
@@ -1150,7 +1150,7 @@
         "bytes": 780796,
         "sha256": "53a9ad6893e88b251d2214d2699793487b6a896ad9357b9f7bb9472e88f4606b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1173,7 +1173,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 738084,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/rugby-ball/exports/optimized.glb",
       "version": null,
@@ -1184,7 +1184,7 @@
         "bytes": 738084,
         "sha256": "088c25120c91d8a3ee46de181d87ad33fdc8ae79f2d5332903697b3347006e66"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1207,7 +1207,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 985828,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/cricket-ball/exports/optimized.glb",
       "version": null,
@@ -1218,7 +1218,7 @@
         "bytes": 985828,
         "sha256": "194ae6406b06471d8aa643b7e75db0cb37197b291ad008c3ab637e3db728d071"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1241,7 +1241,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 854380,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/badminton-shuttlecock/exports/optimized.glb",
       "version": null,
@@ -1252,7 +1252,7 @@
         "bytes": 854380,
         "sha256": "04e09fc506553c5c0ed587ebce0c0e53aadc1c79156ef40ce5fc1e990b35735c"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1275,7 +1275,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 416216,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/sepak-takraw-ball/exports/optimized.glb",
       "version": null,
@@ -1286,7 +1286,7 @@
         "bytes": 416216,
         "sha256": "5710fb068bae73e57fbaba63e4c55b0db7560dde3e85690b5b35654682953f1d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1308,7 +1308,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 250256,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/beach-ball/exports/optimized.glb",
       "version": null,
@@ -1319,7 +1319,7 @@
         "bytes": 250256,
         "sha256": "ff8a4450a5c71f66262161d64fbca4649a71dbcbf6cf5c99833e05f960760fe8"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1342,7 +1342,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 1021736,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/handball/exports/optimized.glb",
       "version": null,
@@ -1353,7 +1353,7 @@
         "bytes": 1021736,
         "sha256": "53a60121c8d6c56d71f6841a0d5a8aad42ccfd0f892766b4c37682000d6a3578"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1376,7 +1376,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 549308,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/water-polo-ball/exports/optimized.glb",
       "version": null,
@@ -1387,7 +1387,7 @@
         "bytes": 549308,
         "sha256": "671ca86acafb1f5d4e62af314cd9c334f940c1b97f8ce50741414e8f5fc47989"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1410,7 +1410,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 536312,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/netball/exports/optimized.glb",
       "version": null,
@@ -1421,7 +1421,7 @@
         "bytes": 536312,
         "sha256": "142f9e6988f544469bb64109bd729aff8dc24d645128227853a75cc7128b7416"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1444,7 +1444,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 264000,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/ice-hockey-puck/exports/optimized.glb",
       "version": null,
@@ -1455,7 +1455,7 @@
         "bytes": 264000,
         "sha256": "042d128febc8b35ea8a079e2a010c9231691b352a5804e80fc652d01392469b3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1477,7 +1477,7 @@
       ],
       "publishedAt": "2026-11-16",
       "bytes": 417848,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/medicine-ball/exports/optimized.glb",
       "version": null,
@@ -1488,7 +1488,7 @@
         "bytes": 417848,
         "sha256": "73a19004e3770c46987598bc0f36f4804316206d1b1b610ea58ac750abf7ef83"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1511,7 +1511,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 133608,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/collector-triptych/exports/optimized.glb",
       "version": null,
@@ -1522,7 +1522,7 @@
         "bytes": 133608,
         "sha256": "86bf6dc3065ddc72aff18a4d4f4684bcfaf713b32876080719b9dd08df3a33c3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1545,7 +1545,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 56428,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-hawker-stall-exhaust-hood/exports/optimized.glb",
       "version": null,
@@ -1556,7 +1556,7 @@
         "bytes": 56428,
         "sha256": "90c0986c00c88d8165f6603152b932e784af38c4bd6235057fedc74563f8b28a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1579,7 +1579,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 150476,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-ice-cream-cart-potong/exports/optimized.glb",
       "version": null,
@@ -1590,7 +1590,7 @@
         "bytes": 150476,
         "sha256": "b06076d106cd6adf4468d786f965cd10aa8624578fe8f04160cb48682896a5bb"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1613,7 +1613,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 103268,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/patch-folio/exports/optimized.glb",
       "version": null,
@@ -1624,7 +1624,7 @@
         "bytes": 103268,
         "sha256": "7e0143edad3b28c75083092727c8938f72a204c3c4390cc4808b58e1f0c1dc82"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1647,7 +1647,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 145484,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/specimen-drawers/exports/optimized.glb",
       "version": null,
@@ -1658,7 +1658,7 @@
         "bytes": 145484,
         "sha256": "70b3525c04bcfd7e550362463fc6250855d8bb72eea8921607e926b6ab5a93de"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1681,7 +1681,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 182128,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/noodle-loom/exports/optimized.glb",
       "version": null,
@@ -1692,7 +1692,7 @@
         "bytes": 182128,
         "sha256": "60e179d9fbc11ab8062247a30b2ea0bace84c90ef7ba0b20bb312ccba602e1d9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1715,7 +1715,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 162152,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-stacked-can-pyramid/exports/optimized.glb",
       "version": null,
@@ -1726,7 +1726,7 @@
         "bytes": 162152,
         "sha256": "1ea97d0e7a47ec64d282999d15d5d2f230a4b8e1537cf2baace56767461b97f5"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1749,7 +1749,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 111012,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-peanut-butter-jar-stand/exports/optimized.glb",
       "version": null,
@@ -1760,7 +1760,7 @@
         "bytes": 111012,
         "sha256": "970f0fb2ea10070855f5e67b258fcf8ed8ffb3a27d15274f5e44924113660adc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1783,7 +1783,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 50592,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-conveyor-belt/exports/optimized.glb",
       "version": null,
@@ -1794,7 +1794,7 @@
         "bytes": 50592,
         "sha256": "5d215f8e94c48083d34358a7b0c3b45ce8d8b8d98befd14d11b05a34aa9d1956"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1817,7 +1817,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 160204,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/nacre-cradle/exports/optimized.glb",
       "version": null,
@@ -1828,7 +1828,7 @@
         "bytes": 160204,
         "sha256": "61efecea82ab315fe7f20aa922f823445b5bd515dd34d2873b9e3efad7ed974e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1851,7 +1851,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 63544,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-packing-station/exports/optimized.glb",
       "version": null,
@@ -1862,7 +1862,7 @@
         "bytes": 63544,
         "sha256": "983dc2851a757b9f41a049fd2a9bfb85de21b9ba470710e4688fb7ca9466ff47"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1885,7 +1885,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 91240,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/opal-index/exports/optimized.glb",
       "version": null,
@@ -1896,7 +1896,7 @@
         "bytes": 91240,
         "sha256": "b51e263697e7dce06251605ecb730540db3a2ab7ba3165817c8ed401da9c7300"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1919,7 +1919,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 163820,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-headphone-display-stand/exports/optimized.glb",
       "version": null,
@@ -1930,7 +1930,7 @@
         "bytes": 163820,
         "sha256": "72400572785a178a67ffc3e2b9f3f12a32c4236ab1e254a334edbe5b3e80e121"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1953,7 +1953,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 53492,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-tv-wall-mounted/exports/optimized.glb",
       "version": null,
@@ -1964,7 +1964,7 @@
         "bytes": 53492,
         "sha256": "ac196f8d342dbac690347fbab5c5a2dfa1b1a4c259600687abaeba1cb3b32f39"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -1987,7 +1987,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 186224,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/gjh-grand-piano/exports/optimized.glb",
       "version": null,
@@ -1998,7 +1998,7 @@
         "bytes": 186224,
         "sha256": "c8bd34442fb9f936654f3cedcc326b1c09d7649449459a45d7817e24563a9e45"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -2021,7 +2021,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 123736,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/eyelet-rail/exports/optimized.glb",
       "version": null,
@@ -2032,7 +2032,7 @@
         "bytes": 123736,
         "sha256": "4dc752a316e85db074c1e4b85413f1e536609c9ba74b9fcf703c9ab1d4749b84"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -2055,7 +2055,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 80676,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/telephone-alcove/exports/optimized.glb",
       "version": null,
@@ -2066,7 +2066,7 @@
         "bytes": 80676,
         "sha256": "3d1fa337cd696557a0da8b0fbc6ad1f58e04453894b704f46e390135a580fcfc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
