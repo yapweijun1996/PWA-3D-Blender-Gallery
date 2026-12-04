@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "MDL-S0001",
+      "title": "Sample Wooden Crate",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "crate",
+        "box",
+        "wood"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0002",
+      "title": "Sample Office Chair",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "furniture",
+      "format": "GLB",
+      "tags": [
+        "chair",
+        "office"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0003",
+      "title": "Sample City Bus",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "bus",
+        "city",
+        "transport"
+      ],
+      "publishedAt": "2026-12-03",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0004",
+      "title": "Sample Cottage",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "house",
+        "cottage"
+      ],
+      "publishedAt": "2026-12-02",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0005",
+      "title": "Sample Robot Character",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "characters",
+      "format": "GLB",
+      "tags": [
+        "robot",
+        "rig"
+      ],
+      "publishedAt": "2026-12-02",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0006",
+      "title": "Sample Desert Scene",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "scenes",
+      "format": "GLB",
+      "tags": [
+        "desert",
+        "landscape"
+      ],
+      "publishedAt": "2026-12-01",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0007",
+      "title": "Sample Coffee Table",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "furniture",
+      "format": "GLB",
+      "tags": [
+        "table",
+        "coffee"
+      ],
+      "publishedAt": "2026-11-30",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    },
+    {
+      "id": "MDL-S0008",
+      "title": "示例 石灯笼",
+      "description": "Sample entry for demonstrating the gallery. Not a real asset.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "lantern",
+        "stone"
+      ],
+      "publishedAt": "2026-11-29",
+      "bytes": null,
+      "license": null,
+      "author": null,
+      "source": null,
+      "version": null,
+      "triangles": null,
+      "thumbnail": null,
+      "sample": true
+    }
+  ]
+}

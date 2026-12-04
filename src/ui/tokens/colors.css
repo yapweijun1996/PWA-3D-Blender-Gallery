@@ -1,0 +1,110 @@
+/*
+ * SINGLE SOURCE OF TRUTH for colour.
+ * 32 semantic roles (MDS-V1.0) per theme. Components must only use var(--c-*).
+ * Palette presets override ONLY the accent group:
+ *   primary, on-primary, primary-hover, primary-pressed, selected, on-selected, focus, link
+ * To change the brand colour: edit the teal values below or add a [data-palette] block,
+ * then register the palette id in src/ui/palettes.ts. tests/contrast.test.ts checks every preset.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-canvas: #f5f7fa;
+  --c-surface: #ffffff;
+  --c-raised: #ffffff;
+  --c-subtle: #e9eff3;
+  --c-text: #172331;
+  --c-secondary: #475569;
+  --c-muted: #596779;
+  --c-border: #cbd5e1;
+  --c-control-border: #64748b;
+  --c-primary: #0f766e;
+  --c-on-primary: #ffffff;
+  --c-primary-hover: #115e59;
+  --c-primary-pressed: #134e4a;
+  --c-selected: #ccfbf1;
+  --c-on-selected: #134e4a;
+  --c-focus: #0f766e;
+  --c-link: #0f766e;
+  --c-disabled-bg: #e2e8f0;
+  --c-disabled-text: #64748b;
+  --c-success-bg: #dcfce7;
+  --c-success-text: #166534;
+  --c-warning-bg: #fef3c7;
+  --c-warning-text: #854d0e;
+  --c-error-bg: #fee2e2;
+  --c-error-text: #991b1b;
+  --c-info-bg: #dbeafe;
+  --c-info-text: #1e40af;
+  --c-viewer-bg: #e4eaf0;
+  --c-viewer-grid: #b6c3d0;
+  --c-viewer-toolbar: #172331;
+  --c-viewer-toolbar-text: #ffffff;
+  --c-skeleton: #e2e8f0;
+  --shadow-low: 0 2px 8px #17233114;
+  --shadow-high: 0 8px 24px #17233124;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-canvas: #10151c;
+  --c-surface: #19212c;
+  --c-raised: #222d3a;
+  --c-subtle: #24313e;
+  --c-text: #f1f5f9;
+  --c-secondary: #bbc8d6;
+  --c-muted: #a6b5c5;
+  --c-border: #475569;
+  --c-control-border: #8293a6;
+  --c-primary: #5eead4;
+  --c-on-primary: #12332f;
+  --c-primary-hover: #99f6e4;
+  --c-primary-pressed: #2dd4bf;
+  --c-selected: #153d3a;
+  --c-on-selected: #99f6e4;
+  --c-focus: #5eead4;
+  --c-link: #5eead4;
+  --c-disabled-bg: #303c49;
+  --c-disabled-text: #a6b5c5;
+  --c-success-bg: #143822;
+  --c-success-text: #bbf7d0;
+  --c-warning-bg: #422d12;
+  --c-warning-text: #fde68a;
+  --c-error-bg: #451f27;
+  --c-error-text: #fecaca;
+  --c-info-bg: #183554;
+  --c-info-text: #bfdbfe;
+  --c-viewer-bg: #293544;
+  --c-viewer-grid: #566577;
+  --c-viewer-toolbar: #172331;
+  --c-viewer-toolbar-text: #ffffff;
+  --c-skeleton: #303c49;
+  --shadow-low: 0 0 0 transparent;
+  --shadow-high: 0 8px 24px #00000040;
+}
+
+/* ---- Palette presets (accent group only). teal = default, defined above. ---- */
+[data-palette="indigo"][data-theme="light"] {
+  --c-primary: #4338ca; --c-on-primary: #ffffff; --c-primary-hover: #3730a3; --c-primary-pressed: #312e81;
+  --c-selected: #e0e7ff; --c-on-selected: #312e81; --c-focus: #4338ca; --c-link: #4338ca;
+}
+[data-palette="indigo"][data-theme="dark"] {
+  --c-primary: #a5b4fc; --c-on-primary: #1e1b4b; --c-primary-hover: #c7d2fe; --c-primary-pressed: #818cf8;
+  --c-selected: #2a2d63; --c-on-selected: #c7d2fe; --c-focus: #a5b4fc; --c-link: #a5b4fc;
+}
+[data-palette="orange"][data-theme="light"] {
+  --c-primary: #c2410c; --c-on-primary: #ffffff; --c-primary-hover: #9a3412; --c-primary-pressed: #7c2d12;
+  --c-selected: #ffedd5; --c-on-selected: #7c2d12; --c-focus: #c2410c; --c-link: #c2410c;
+}
+[data-palette="orange"][data-theme="dark"] {
+  --c-primary: #fdba74; --c-on-primary: #431407; --c-primary-hover: #fed7aa; --c-primary-pressed: #fb923c;
+  --c-selected: #4a2410; --c-on-selected: #fed7aa; --c-focus: #fdba74; --c-link: #fdba74;
+}
+[data-palette="rose"][data-theme="light"] {
+  --c-primary: #be123c; --c-on-primary: #ffffff; --c-primary-hover: #9f1239; --c-primary-pressed: #881337;
+  --c-selected: #ffe4e6; --c-on-selected: #881337; --c-focus: #be123c; --c-link: #be123c;
+}
+[data-palette="rose"][data-theme="dark"] {
+  --c-primary: #fda4af; --c-on-primary: #4c0519; --c-primary-hover: #fecdd3; --c-primary-pressed: #fb7185;
+  --c-selected: #4c1d2a; --c-on-selected: #fecdd3; --c-focus: #fda4af; --c-link: #fda4af;
+}

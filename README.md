@@ -1,0 +1,61 @@
+# PWA 3D Blender Gallery
+
+Browser-first PWA for browsing Blender 3D models. Static site, no backend, no account, no tracking.
+
+Live: https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/
+
+## Status
+
+Skeleton + gallery home. Implemented: gallery (search, filters, sort, 24/page pagination, URL state),
+model detail stub, categories, About/License, en / zh-Hans / ms, Light/Dark/System theme, accent palettes,
+installable PWA with offline shell and a user-triggered update flow.
+
+Not implemented yet: the 3D viewer (Three.js), real downloads, favorites/collections.
+The catalog currently holds **sample entries only** (`sample: true`, license unknown, no downloads).
+Replace `public/catalog/registry.json` with reviewed records before publishing real models.
+
+## Develop
+
+```bash
+npm ci
+npm run dev       # http://localhost:5173/PWA-3D-Blender-Gallery/
+npm test          # unit tests (search/filter/sort/pagination, URL state, router, contrast, registry, SW template)
+npm run build     # type-check + production build into dist/
+npm run preview   # serve dist/ at the project base path
+```
+
+## Change the colour palette
+
+All colour lives in `src/ui/tokens/colors.css` (32 semantic roles, light and dark).
+- Edit the teal defaults at the top, or add a `[data-palette="name"]` block (accent group only).
+- Register the id in `src/ui/palettes.ts` and add its label in `src/i18n/*.json` (`palette.<id>`).
+- `npm test` checks WCAG contrast for every palette in both themes.
+Users can also switch palette at runtime from Settings (stored in localStorage, applied before first paint).
+
+## Deployment
+
+Push to `main`. `.github/workflows/deploy.yml` runs `npm ci`, `npm test`, `npm run build` and deploys `dist/`
+to GitHub Pages. Pages must use the "GitHub Actions" source (already configured for this repo).
+
+## Layout
+
+```
+src/app/        shell, router, entry, PWA update coordinator + service worker template
+src/features/   gallery (engine = pure functions, view), detail
+src/domain/     catalog types, validation, repository (digest-verified load)
+src/infra/      guarded localStorage preferences
+src/ui/         tokens, theme, DOM helper, shared components, static pages
+src/i18n/       en, zh-Hans, ms
+public/         manifest, icons, catalog/registry.json (models go under public/models/)
+scripts/        release plugin (release.json + sw.js), icon generator
+tests/          vitest
+```
+
+## Decisions to know about
+
+- **Zoom lock**: the viewport meta disables pinch zoom (owner standard for installed PWAs). This conflicts with
+  WCAG 1.4.4 and with the MDS 200% text-zoom goal; layouts are built to survive large browser text sizes,
+  but pinch zoom is off. Real iOS pinch behaviour is unverified (needs a device).
+- **Runtime palette picker** is an owner-requested exception to the MDS "no runtime palette switch" rule.
+- **Service worker** never activates by itself: a new release waits until the user clicks "Update now".
+  Models under `/models/` are never cached automatically.

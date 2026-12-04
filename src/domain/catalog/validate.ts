@@ -1,0 +1,49 @@
+import { CATEGORY_IDS, type CategoryId, type ModelRecord, type Registry } from './types';
+
+const ID_RE = /^[A-Z0-9][A-Z0-9-]{2,31}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+const strOrNull = (v: unknown) => (v === null || typeof v === 'string' ? (v as string | null) : undefined);
+const numOrNull = (v: unknown) =>
+  v === null || (typeof v === 'number' && Number.isFinite(v) && v >= 0) ? (v as number | null) : undefined;
+
+/** Thumbnail must be a safe, same-origin relative path. */
+export function isSafeRelativePath(p: string): boolean {
+  return !/^[a-z][a-z0-9+.-]*:/i.test(p) && !p.startsWith('/') && !p.startsWith('//') && !p.split('/').includes('..');
+}
+
+/** Validate untrusted registry JSON. Returns the typed registry or a list of problems. */
+export function validateRegistry(input: unknown): { ok: true; registry: Registry } | { ok: false; errors: string[] } {
+  const errors: string[] = [];
+  if (!isRecord(input) || input.schemaVersion !== 1 || !Array.isArray(input.models)) {
+    return { ok: false, errors: ['registry: schemaVersion must be 1 and models must be an array'] };
+  }
+  const seen = new Set<string>();
+  const models: ModelRecord[] = [];
+  input.models.forEach((raw, i) => {
+    const at = `models[${i}]`;
+    if (!isRecord(raw)) return void errors.push(`${at}: not an object`);
+    const id = raw.id;
+    if (typeof id !== 'string' || !ID_RE.test(id)) errors.push(`${at}: invalid id`);
+    else if (seen.has(id)) errors.push(`${at}: duplicate id ${id}`);
+    else seen.add(id);
+    if (typeof raw.title !== 'string' || raw.title.trim() === '') errors.push(`${at}: title required`);
+    if (!CATEGORY_IDS.includes(raw.category as CategoryId)) errors.push(`${at}: unknown category`);
+    if (typeof raw.format !== 'string' || raw.format === '') errors.push(`${at}: format required`);
+    if (!Array.isArray(raw.tags) || raw.tags.some((t) => typeof t !== 'string')) errors.push(`${at}: tags must be strings`);
+    if (typeof raw.publishedAt !== 'string' || !DATE_RE.test(raw.publishedAt)) errors.push(`${at}: publishedAt must be YYYY-MM-DD`);
+    if (typeof raw.sample !== 'boolean') errors.push(`${at}: sample flag required`);
+    for (const k of ['description', 'license', 'author', 'source', 'version', 'thumbnail'] as const) {
+      if (strOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be string or null`);
+    }
+    for (const k of ['bytes', 'triangles'] as const) {
+      if (numOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be a non-negative number or null`);
+    }
+    if (typeof raw.thumbnail === 'string' && !isSafeRelativePath(raw.thumbnail)) errors.push(`${at}: unsafe thumbnail path`);
+    models.push(raw as unknown as ModelRecord);
+  });
+  return errors.length ? { ok: false, errors } : { ok: true, registry: { schemaVersion: 1, models } };
+}
