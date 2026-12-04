@@ -2070,6 +2070,39 @@
       "collections": [],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0060",
+      "title": "Proton Saga",
+      "description": "Compact Malaysian family sedan, silver, game-ready low poly for mobile web.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "saga",
+        "game-ready",
+        "mobile",
+        "tripo"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 614804,
+      "license": "CC-BY-4.0",
+      "author": "Generated with Tripo (HD v3.5), decimated locally",
+      "source": "Tripo task 01a24174-1550-77d9-a2e5-d66a8e33f62a",
+      "version": null,
+      "triangles": 15000,
+      "thumbnail": "thumbnails/proton-saga.jpg",
+      "asset": {
+        "path": "models/proton-saga.glb",
+        "bytes": 614804,
+        "sha256": "93c76e47c37324bd75fd67303ef90869b5778887d3d78602dcab3ba486785ffe"
+      },
+      "status": "verified",
+      "collections": [],
+      "animated": false,
+      "rigged": false
     }
   ]
 }
