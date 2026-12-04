@@ -1,6 +1,7 @@
 import type { ModelRecord } from '../../domain/catalog/types';
 import { t, type MessageKey } from '../../i18n';
 import { galleryHash } from '../../app/router';
+import { DEFAULT_QUERY, serializeQuery } from '../gallery/engine';
 import { clear, h } from '../../ui/dom';
 import { formatBytes, formatCount } from '../../ui/format';
 import { createDownloadButton } from '../../ui/components/download-button';
@@ -86,6 +87,9 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
             ...row('detail.id', m.id),
             ...row('detail.version', m.version ?? unknown),
             ...row('detail.status', t(`status.${m.status}` as MessageKey)),
+            ...(m.collections.length
+              ? [h('dt', {}, t('detail.collections')), h('dd', {}, ...m.collections.flatMap((c, i) => [i ? ', ' : null, h('a', { href: galleryHash(serializeQuery({ ...DEFAULT_QUERY, collection: c })) }, t(`collection.${c}` as MessageKey))]))]
+              : []),
             ...row('detail.category', t(`category.${m.category}` as MessageKey)),
             ...row('detail.format', m.format),
             ...row('detail.size', formatBytes(m.bytes, unknown)),

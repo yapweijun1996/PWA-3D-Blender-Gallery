@@ -191,5 +191,7 @@
   "yesno.yes": "Yes",
   "yesno.no": "No",
   "detail.animated": "Animated",
-  "detail.rigged": "Rigged"
+  "detail.rigged": "Rigged",
+  "categories.collections": "Collections",
+  "detail.collections": "Collections"
 }

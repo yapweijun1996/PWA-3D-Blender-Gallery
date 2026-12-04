@@ -1,5 +1,5 @@
-import { CATEGORY_IDS, type ModelRecord } from '../domain/catalog/types';
-import { categoryCounts, serializeQuery, DEFAULT_QUERY } from '../features/gallery/engine';
+import { CATEGORY_IDS, COLLECTION_IDS, type ModelRecord } from '../domain/catalog/types';
+import { categoryCounts, collectionCounts, serializeQuery, DEFAULT_QUERY } from '../features/gallery/engine';
 import { galleryHash } from '../app/router';
 import { t, type MessageKey } from '../i18n';
 import { clear, h } from './dom';
@@ -16,7 +16,25 @@ export function renderCategories(main: HTMLElement, models: ModelRecord[]): void
         h('li', {}, h('a', { class: 'cat-card', href: galleryHash(serializeQuery({ ...DEFAULT_QUERY, category: c })) }, h('span', {}, t(`category.${c}` as MessageKey)), h('span', { class: 'meta' }, t('categories.count', { n: counts[c] })))),
       ),
     ),
+    ...collectionsSection(models),
   );
+}
+
+/** Only non-empty collections are listed, so every link leads to results. */
+function collectionsSection(models: ModelRecord[]): HTMLElement[] {
+  const counts = collectionCounts(models);
+  const shown = COLLECTION_IDS.filter((c) => counts[c] > 0);
+  if (!shown.length) return [];
+  return [
+    h('h2', { style: 'margin-top:32px' }, t('categories.collections')),
+    h(
+      'ul',
+      { class: 'cat-grid' },
+      ...shown.map((c) =>
+        h('li', {}, h('a', { class: 'cat-card', href: galleryHash(serializeQuery({ ...DEFAULT_QUERY, collection: c })) }, h('span', {}, t(`collection.${c}` as MessageKey)), h('span', { class: 'meta' }, t('categories.count', { n: counts[c] })))),
+      ),
+    ),
+  ];
 }
 
 export function renderProse(main: HTMLElement, titleKey: MessageKey, bodyKey: MessageKey): void {

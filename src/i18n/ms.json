@@ -191,5 +191,7 @@
   "yesno.yes": "Ya",
   "yesno.no": "Tidak",
   "detail.animated": "Beranimasi",
-  "detail.rigged": "Rigged"
+  "detail.rigged": "Rigged",
+  "categories.collections": "Koleksi",
+  "detail.collections": "Koleksi"
 }

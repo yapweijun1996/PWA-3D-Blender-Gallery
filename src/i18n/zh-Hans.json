@@ -191,5 +191,7 @@
   "yesno.yes": "是",
   "yesno.no": "否",
   "detail.animated": "含动画",
-  "detail.rigged": "已绑定骨骼"
+  "detail.rigged": "已绑定骨骼",
+  "categories.collections": "合集",
+  "detail.collections": "所属合集"
 }
