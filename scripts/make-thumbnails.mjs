@@ -22,6 +22,8 @@ const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
 if (!chrome) throw new Error('Chrome not found. Set CHROME_PATH.');
 
 const run = promisify(execFile); // must stay async: the Vite server shares this event loop and has to answer Chrome
+// Heavy models (many triangles / big textures) can need more than the default under software GL: THUMB_BUDGET_MS=120000.
+const BUDGET_MS = Number(process.env.THUMB_BUDGET_MS) || 30000;
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const only = args.filter((a) => !a.startsWith('--'));
@@ -44,11 +46,19 @@ let failed = 0;
 try {
   for (const m of targets) {
     const url = `${origin}tools/thumb.html?id=${encodeURIComponent(m.id)}`;
-    const { stdout: dom } = await run(
+    let dom = '';
+    try {
+      ({ stdout: dom } = await run(
       chrome,
-      ['--headless=new', '--no-sandbox', '--disable-extensions', `--user-data-dir=${profile}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--window-size=700,540', '--virtual-time-budget=30000', '--dump-dom', url],
-      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 120000 },
-    );
+      ['--headless=new', '--no-sandbox', '--disable-extensions', `--user-data-dir=${profile}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--window-size=700,540', `--virtual-time-budget=${BUDGET_MS}`, '--dump-dom', url],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: BUDGET_MS * 4 },
+      ));
+    } catch (e) {
+      // A crashed/hung Chrome for one model must not lose the whole run.
+      failed++;
+      console.error(`FAIL ${m.id}: ${String(e.message).split('\n')[0].slice(0, 120)}`);
+      continue;
+    }
     const text = /<pre id="thumb-out"[^>]*>([^<]*)<\/pre>/.exec(dom)?.[1] ?? '';
     const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(text);
     if (!match) {
@@ -59,6 +69,8 @@ try {
     const rel = `thumbnails/${basename(m.asset.path, '.glb')}.jpg`;
     writeFileSync(join('public', rel), Buffer.from(match[1], 'base64'));
     m.thumbnail = rel;
+    // Persist after every success so an interrupted run keeps its progress.
+    writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + '\n');
     console.log(`ok   ${m.id} -> ${rel}`);
   }
 } finally {
