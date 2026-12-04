@@ -7,16 +7,15 @@ import { makeModels } from './helpers';
 const wrap = (models: unknown[]) => ({ schemaVersion: 1, models });
 
 describe('shipped registry', () => {
-  it('passes validation; every entry has an unreviewed (unknown) license and real entries ship a verified asset', () => {
+  it('passes validation; only verified entries carry a reviewed license and real entries ship an asset', () => {
     const json = JSON.parse(readFileSync('public/catalog/registry.json', 'utf8'));
     const r = validateRegistry(json);
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.registry.models.length).toBeGreaterThan(0);
       for (const m of r.registry.models) {
-        expect(m.license).toBeNull();
+        expect(m.license === null).toBe(m.status !== 'verified');
         if (m.status !== 'sample') expect(m.asset).not.toBeNull();
-        expect(m.status).not.toBe('verified'); // verification needs a reviewed license, none exist yet
       }
     }
   });

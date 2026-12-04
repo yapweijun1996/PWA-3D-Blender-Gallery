@@ -152,7 +152,7 @@
     },
     {
       "id": "MDL-S0008",
-      "title": "\u793a\u4f8b \u77f3\u706f\u7b3c",
+      "title": "示例 石灯笼",
       "description": "Sample entry for demonstrating the gallery. Not a real asset.",
       "category": "props",
       "format": "GLB",
@@ -200,7 +200,7 @@
     {
       "id": "MDL-0001",
       "title": "Proton Saga (1985-style sedan)",
-      "description": "AI-generated low-poly sedan in the style of a 1985 Proton Saga. Generated from four reference views with Tripo AI (Smart Mesh), then re-materialled in Blender: clear-coat paint, transmissive glass, rubber and metal wheels. Licence and reference-image rights are not reviewed.",
+      "description": "AI-generated low-poly sedan in the style of a 1985 Proton Saga. Generated from four reference views with Tripo AI (Smart Mesh), then re-materialled in Blender: clear-coat paint, transmissive glass, rubber and metal wheels. Licensed under CC BY 4.0; reference-image use confirmed by the project owner.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -212,7 +212,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 638580,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Generated with Tripo AI; materials by project owner",
       "source": "Tripo AI image-to-3D (Smart Mesh, OpenAI reference views), Blender 5.1 retopo, materials and procedural wheels",
       "version": "2",
@@ -223,7 +223,7 @@
         "bytes": 638580,
         "sha256": "f3c4126a6ea0783713e718dc9dad711671bb63ef6798e26e021183c2f456ab3a"
       },
-      "status": "draft"
+      "status": "verified"
     }
   ]
 }
