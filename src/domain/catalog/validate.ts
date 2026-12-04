@@ -1,7 +1,9 @@
-import { CATEGORY_IDS, type CategoryId, type ModelRecord, type Registry } from './types';
+import { CATEGORY_IDS, MAX_GLB_BYTES, type CategoryId, type ModelRecord, type Registry } from './types';
 
 const ID_RE = /^[A-Z0-9][A-Z0-9-]{2,31}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ASSET_PATH_RE = /^models\/[a-z0-9][a-z0-9._-]*\.glb$/;
+const SHA256_RE = /^[0-9a-f]{64}$/;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -43,6 +45,15 @@ export function validateRegistry(input: unknown): { ok: true; registry: Registry
       if (numOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be a non-negative number or null`);
     }
     if (typeof raw.thumbnail === 'string' && !isSafeRelativePath(raw.thumbnail)) errors.push(`${at}: unsafe thumbnail path`);
+    if (raw.asset !== null) {
+      const a = raw.asset;
+      if (!isRecord(a)) errors.push(`${at}: asset must be an object or null`);
+      else {
+        if (typeof a.path !== 'string' || !ASSET_PATH_RE.test(a.path)) errors.push(`${at}: asset.path must be models/<name>.glb`);
+        if (!Number.isInteger(a.bytes) || (a.bytes as number) <= 0 || (a.bytes as number) > MAX_GLB_BYTES) errors.push(`${at}: asset.bytes out of range`);
+        if (typeof a.sha256 !== 'string' || !SHA256_RE.test(a.sha256)) errors.push(`${at}: asset.sha256 must be 64 lowercase hex chars`);
+      }
+    }
     models.push(raw as unknown as ModelRecord);
   });
   return errors.length ? { ok: false, errors } : { ok: true, registry: { schemaVersion: 1, models } };

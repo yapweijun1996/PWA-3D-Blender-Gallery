@@ -1,0 +1,232 @@
+import {
+  Box3, Color, DirectionalLight, Group, HemisphereLight, Material, Mesh, PerspectiveCamera, Scene, Spherical, Texture, Vector3, WebGLRenderer,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { Engine } from './lifecycle';
+
+/** Loaded lazily as its own chunk; nothing from three.js is imported by the gallery shell. */
+
+export class BoundsError extends Error {
+  override name = 'BoundsError';
+}
+
+const FOV = 40;
+const FIT_MARGIN = 1.1; // 10% margin around the finite bounds
+const PHI_EPS = 0.05;
+const RESTORE_WAIT_MS = 2500;
+
+function disposeObject(root: Group): void {
+  root.traverse((obj) => {
+    const mesh = obj as Mesh;
+    mesh.geometry?.dispose();
+    const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+    for (const m of mats as Material[]) {
+      for (const v of Object.values(m)) if (v instanceof Texture) v.dispose();
+      m.dispose();
+    }
+  });
+}
+
+export interface ThreeEngineOptions {
+  host: HTMLElement;
+  onContextLost: () => void;
+}
+
+export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): Engine<Group> {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(new Color(0x000000), 0);
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.style.cssText = 'display:block;width:100%;height:100%;';
+  host.append(canvas);
+
+  const scene = new Scene();
+  scene.add(new HemisphereLight(0xffffff, 0x666677, 1.6));
+  const sun = new DirectionalLight(0xffffff, 2.2);
+  sun.position.set(3, 5, 4);
+  scene.add(sun);
+
+  const camera = new PerspectiveCamera(FOV, 1, 0.01, 1000);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false; // render-on-demand: no continuous animation, also honours reduced motion
+  controls.enabled = false;
+  controls.enableZoom = false; // wheel zoom only while the canvas is focused, so page scroll is never hijacked
+  canvas.style.touchAction = 'pan-y';
+
+  let content: Group | null = null;
+  let center = new Vector3();
+  let radius = 1;
+  let fitDistance = 3;
+  let suspended = false;
+  let destroyed = false;
+  let raf = 0;
+
+  const size = () => ({ w: Math.max(1, host.clientWidth), h: Math.max(1, host.clientHeight) });
+
+  function renderNow() {
+    if (destroyed || suspended || renderer.getContext().isContextLost()) return;
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  function requestRender() {
+    if (destroyed || suspended || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      renderNow();
+    });
+  }
+  function resize() {
+    const { w, h } = size();
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  function fit() {
+    const vHalf = (FOV * Math.PI) / 360;
+    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+    fitDistance = Math.max(radius / Math.sin(vHalf), radius / Math.sin(hHalf)) * FIT_MARGIN;
+    const dir = new Vector3(0.35, 0.25, 1).normalize(); // 3/4 view from the front (+Z)
+    camera.position.copy(center).addScaledVector(dir, fitDistance);
+    camera.near = Math.max(fitDistance / 1000, 1e-4);
+    camera.far = fitDistance + radius * 20;
+    camera.updateProjectionMatrix();
+    controls.target.copy(center);
+    controls.minDistance = radius * 0.2;
+    controls.maxDistance = fitDistance * 4;
+    camera.lookAt(center);
+    controls.update();
+  }
+
+  const ro = new ResizeObserver(() => {
+    resize();
+    requestRender();
+  });
+  ro.observe(host);
+  resize();
+
+  controls.addEventListener('change', requestRender);
+  const onFocus = () => (controls.enableZoom = true);
+  const onBlur = () => (controls.enableZoom = false);
+  canvas.addEventListener('focus', onFocus);
+  canvas.addEventListener('blur', onBlur);
+
+  let restoreWaiter: (() => void) | null = null;
+  const onLost = (e: Event) => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+    raf = 0;
+    onContextLost();
+  };
+  const onRestored = () => {
+    requestRender();
+    restoreWaiter?.();
+  };
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
+
+  const engine: Engine<Group> = {
+    async decode(buffer) {
+      const gltf = await new GLTFLoader().parseAsync(buffer, '');
+      const root = gltf.scene;
+      const box = new Box3().setFromObject(root);
+      const s = box.getSize(new Vector3());
+      const finite = [box.min, box.max].every((v) => Number.isFinite(v.x + v.y + v.z));
+      if (box.isEmpty() || !finite || Math.max(s.x, s.y, s.z) <= 1e-9) {
+        disposeObject(root);
+        throw new BoundsError('degenerate bounds');
+      }
+      center = box.getCenter(new Vector3());
+      radius = s.length() / 2;
+      return root;
+    },
+    async present(handle) {
+      if (destroyed) return;
+      content = handle;
+      scene.add(handle);
+      resize();
+      fit();
+      renderNow();
+    },
+    disposeHandle(handle) {
+      handle.removeFromParent();
+      disposeObject(handle);
+    },
+    suspend() {
+      suspended = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    },
+    resume() {
+      suspended = false;
+      resize();
+      requestRender();
+    },
+    async restoreContext() {
+      const wait = () =>
+        new Promise<boolean>((resolve) => {
+          const t = setTimeout(() => { restoreWaiter = null; resolve(false); }, RESTORE_WAIT_MS);
+          restoreWaiter = () => { clearTimeout(t); restoreWaiter = null; resolve(true); };
+        });
+      if (!renderer.getContext().isContextLost()) return true;
+      if (await wait()) return true;
+      try { renderer.forceContextRestore(); } catch { /* not restorable */ }
+      return wait();
+    },
+    rotate(dTheta, dPhi) {
+      const off = camera.position.clone().sub(controls.target);
+      const sph = new Spherical().setFromVector3(off);
+      sph.theta += dTheta;
+      sph.phi = Math.min(Math.PI - PHI_EPS, Math.max(PHI_EPS, sph.phi + dPhi));
+      camera.position.copy(controls.target).add(off.setFromSpherical(sph));
+      camera.lookAt(controls.target);
+      requestRender();
+    },
+    pan(fx, fy) {
+      const dist = camera.position.distanceTo(controls.target);
+      const viewH = 2 * dist * Math.tan((FOV * Math.PI) / 360);
+      const right = new Vector3().setFromMatrixColumn(camera.matrix, 0);
+      const up = new Vector3().setFromMatrixColumn(camera.matrix, 1);
+      const move = right.multiplyScalar(fx * viewH * camera.aspect).add(up.multiplyScalar(fy * viewH));
+      camera.position.add(move);
+      controls.target.add(move);
+      requestRender();
+    },
+    zoom(factor) {
+      const off = camera.position.clone().sub(controls.target);
+      const d = Math.min(controls.maxDistance, Math.max(controls.minDistance, off.length() / factor));
+      camera.position.copy(controls.target).add(off.setLength(d));
+      requestRender();
+    },
+    reset() {
+      fit();
+      requestRender();
+    },
+    setEngaged(on) {
+      controls.enabled = on;
+      canvas.style.touchAction = on ? 'none' : 'pan-y';
+    },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      canvas.removeEventListener('focus', onFocus);
+      canvas.removeEventListener('blur', onBlur);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      restoreWaiter?.();
+      controls.dispose();
+      if (content) {
+        scene.remove(content);
+        disposeObject(content);
+        content = null;
+      }
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+    },
+  };
+  return engine;
+}

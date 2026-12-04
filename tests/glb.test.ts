@@ -1,0 +1,95 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+// @ts-expect-error plain .mjs script without types
+import { buildSampleGlb } from '../scripts/make-sample-glb.mjs';
+import { validateGlb } from '../src/features/viewer/glb';
+import { AssetError, fetchVerifiedAsset } from '../src/features/viewer/loader';
+
+function makeGlb(json: object, opts: { version?: number; magic?: number; lengthDelta?: number } = {}): ArrayBuffer {
+  let text = JSON.stringify(json);
+  while (text.length % 4) text += ' ';
+  const j = new TextEncoder().encode(text);
+  const total = 12 + 8 + j.length;
+  const buf = new ArrayBuffer(total);
+  const dv = new DataView(buf);
+  dv.setUint32(0, opts.magic ?? 0x46546c67, true);
+  dv.setUint32(4, opts.version ?? 2, true);
+  dv.setUint32(8, total + (opts.lengthDelta ?? 0), true);
+  dv.setUint32(12, j.length, true);
+  dv.setUint32(16, 0x4e4f534a, true);
+  new Uint8Array(buf, 20).set(j);
+  return buf;
+}
+const ok = { asset: { version: '2.0' } };
+const toAB = (u: Uint8Array): ArrayBuffer => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer;
+
+describe('validateGlb', () => {
+  it('accepts a minimal valid container', () => expect(validateGlb(makeGlb(ok)).ok).toBe(true));
+  it('rejects tiny input', () => expect(validateGlb(new ArrayBuffer(4))).toMatchObject({ ok: false, reason: 'too-small' }));
+  it('rejects bad magic', () => expect(validateGlb(makeGlb(ok, { magic: 1 }))).toMatchObject({ reason: 'bad-magic' }));
+  it('rejects glTF version 1 containers', () => expect(validateGlb(makeGlb(ok, { version: 1 }))).toMatchObject({ reason: 'bad-version' }));
+  it('rejects header length mismatch', () => expect(validateGlb(makeGlb(ok, { lengthDelta: 4 }))).toMatchObject({ reason: 'length-mismatch' }));
+  it('rejects external buffer URIs', () => expect(validateGlb(makeGlb({ ...ok, buffers: [{ uri: 'https://evil.example/x.bin', byteLength: 1 }] }))).toMatchObject({ reason: 'external-uri' }));
+  it('rejects data: image URIs', () => expect(validateGlb(makeGlb({ ...ok, images: [{ uri: 'data:image/png;base64,AAAA' }] }))).toMatchObject({ reason: 'external-uri' }));
+  it('rejects unknown required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_draco_mesh_compression'] }))).toMatchObject({ reason: 'unsupported-extension' }));
+  it('allows listed required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_materials_unlit'] })).ok).toBe(true));
+  it('rejects counts over the limit', () => expect(validateGlb(makeGlb({ ...ok, images: Array.from({ length: 33 }, () => ({ bufferView: 0 })) }))).toMatchObject({ reason: 'over-limit' }));
+});
+
+describe('sample asset', () => {
+  const { glb, triangles } = buildSampleGlb();
+  const reg = JSON.parse(readFileSync('public/catalog/registry.json', 'utf8'));
+  const entry = (reg.models ?? reg).find((m: { id: string }) => m.id === 'MDL-S0009');
+  const onDisk = readFileSync('public/models/sample-orientation-test.glb');
+
+  it('generator is deterministic and the committed file matches it', () => {
+    expect(Buffer.from(buildSampleGlb().glb).equals(onDisk)).toBe(true);
+    expect(Buffer.from(glb).equals(onDisk)).toBe(true);
+  });
+  it('registry bytes, sha256 and triangle count match the file', () => {
+    expect(entry.asset.bytes).toBe(onDisk.length);
+    expect(entry.asset.sha256).toBe(createHash('sha256').update(onDisk).digest('hex'));
+    expect(entry.triangles).toBe(triangles);
+  });
+  it('passes validation', () => expect(validateGlb(toAB(new Uint8Array(onDisk))).ok).toBe(true));
+});
+
+describe('fetchVerifiedAsset', () => {
+  const glb = makeGlb(ok);
+  const bytes = new Uint8Array(glb);
+  const asset = { path: 'models/x.glb', bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+  const stub = (body: Uint8Array, status = 200) =>
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(toAB(body), { status })));
+
+  it('returns the verified buffer and reports phases', async () => {
+    stub(bytes);
+    const phases: string[] = [];
+    const out = await fetchVerifiedAsset('/x', asset, { onPhase: (p) => phases.push(p) });
+    expect(out.byteLength).toBe(bytes.length);
+    expect(phases).toEqual(['verifying']);
+  });
+  it('rejects a digest mismatch', async () => {
+    stub(bytes);
+    await expect(fetchVerifiedAsset('/x', { ...asset, sha256: '0'.repeat(64) })).rejects.toMatchObject({ code: 'integrity' });
+  });
+  it('rejects a body larger than declared (stops at the limit)', async () => {
+    stub(new Uint8Array([...bytes, 1, 2, 3]));
+    await expect(fetchVerifiedAsset('/x', asset)).rejects.toMatchObject({ code: 'size' });
+  });
+  it('rejects a short body', async () => {
+    stub(bytes.slice(0, bytes.length - 4));
+    await expect(fetchVerifiedAsset('/x', asset)).rejects.toMatchObject({ code: 'size' });
+  });
+  it('maps HTTP errors and fetch failures to network', async () => {
+    stub(bytes, 404);
+    await expect(fetchVerifiedAsset('/x', asset)).rejects.toMatchObject({ code: 'network' });
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
+    await expect(fetchVerifiedAsset('/x', asset)).rejects.toBeInstanceOf(AssetError);
+  });
+  it('maps an external-URI container with a valid digest to invalid', async () => {
+    const bad = new Uint8Array(makeGlb({ ...ok, buffers: [{ uri: 'http://x/y.bin', byteLength: 1 }] }));
+    stub(bad);
+    await expect(fetchVerifiedAsset('/x', { path: 'models/x.glb', bytes: bad.length, sha256: createHash('sha256').update(bad).digest('hex') })).rejects.toMatchObject({ code: 'invalid' });
+  });
+});

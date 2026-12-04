@@ -68,5 +68,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   // Vary is ignored: static hosts and dev servers differ in Vary headers, URLs are content-hashed anyway.
-  event.respondWith(caches.match(req, { ignoreVary: true }).then((hit) => hit || fetch(req)));
+  event.respondWith(
+    caches.match(req, { ignoreVary: true }).then(
+      (hit) =>
+        hit ||
+        fetch(req).then((res) => {
+          // Content-hashed build assets that were not precached (lazy chunks) are stored on first use.
+          if (res.ok && url.pathname.startsWith(new URL('assets/', base).pathname)) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        }),
+    ),
+  );
 });

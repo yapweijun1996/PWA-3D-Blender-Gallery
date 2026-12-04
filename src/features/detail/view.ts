@@ -3,6 +3,7 @@ import { t, type MessageKey } from '../../i18n';
 import { galleryHash } from '../../app/router';
 import { clear, h } from '../../ui/dom';
 import { formatBytes, formatCount } from '../../ui/format';
+import { createViewerStage } from '../viewer/stage';
 
 /** Canonical public URL for a model: app base + hash route. Gallery state is not included. */
 export function canonicalUrl(id: string): string {
@@ -42,8 +43,10 @@ function shareBlock(m: ModelRecord): HTMLElement {
   return h('section', { class: 'panel', 'aria-labelledby': 'share-h' }, h('h2', { id: 'share-h' }, t('detail.share')), actions, status, out);
 }
 
-export function renderDetail(main: HTMLElement, m: ModelRecord): void {
+/** Renders the detail page and returns a cleanup that must run before the page is replaced (disposes the viewer). */
+export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): () => void {
   clear(main);
+  const viewer = createViewerStage(m, base);
   const unknown = t('detail.unknown');
   const row = (k: MessageKey, v: string) => [h('dt', {}, t(k)), h('dd', {}, v)];
   main.append(
@@ -56,10 +59,7 @@ export function renderDetail(main: HTMLElement, m: ModelRecord): void {
       h(
         'div',
         {},
-        // Poster / viewer stage. The 3D viewer is intentionally not implemented yet.
-        h('div', { class: 'stage', role: 'img', 'aria-label': `${t('detail.poster')}: ${m.title}` }, h('span', {}, t('card.noThumb'))),
-        h('div', { class: 'actions', style: 'margin-top:12px' }, h('button', { type: 'button', class: 'btn', disabled: true }, t('detail.view3d'))),
-        h('p', { class: 'meta' }, t('detail.view3dUnavailable')),
+        viewer.el,
         m.description ? h('p', {}, m.description) : null,
       ),
       h(
@@ -96,4 +96,5 @@ export function renderDetail(main: HTMLElement, m: ModelRecord): void {
       ),
     ),
   );
+  return () => viewer.destroy();
 }

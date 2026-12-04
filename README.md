@@ -10,7 +10,9 @@ Skeleton + gallery home. Implemented: gallery (search, filters, sort, 24/page pa
 model detail stub, categories, About/License, en / zh-Hans / ms, Light/Dark/System theme, accent palettes,
 installable PWA with offline shell and a user-triggered update flow.
 
-Not implemented yet: the 3D viewer (Three.js), real downloads, favorites/collections.
+3D viewer: opt-in ("View in 3D"), three.js loaded as a lazy chunk, GLB verified (size, SHA-256 from `registry.json`, container checks) before decoding, one renderer at a time, disposed on leave/cancel, suspended off-screen, one bounded WebGL context-restore attempt. A model gets a viewer only if its registry entry has an `asset` (`path`, `bytes`, `sha256`); `MDL-S0009` is a generated orientation test (`node scripts/make-sample-glb.mjs`).
+
+Not implemented yet: real downloads, favorites/collections. iOS pinch behaviour is unverified (no device).
 The catalog currently holds **sample entries only** (`sample: true`, license unknown, no downloads).
 Replace `public/catalog/registry.json` with reviewed records before publishing real models.
 

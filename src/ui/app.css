@@ -125,3 +125,15 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 .prose { max-width: 760px; }
 .cat-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .cat-card { display: flex; justify-content: space-between; align-items: center; min-height: 72px; padding: var(--sp-5); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); text-decoration: none; color: var(--c-text); font-weight: 600; }
+
+/* 3D viewer */
+.viewer-surface { position: relative; overflow: hidden; padding: 0; }
+.viewer-host { position: absolute; inset: 0; }
+.viewer-poster { position: relative; padding: var(--sp-5); }
+.viewer-progress { width: 100%; margin-top: var(--sp-2); }
+.viewer-actions { margin-top: var(--sp-3); }
+.viewer-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-3); }
+.viewer-group { display: flex; flex-direction: column; gap: var(--sp-1); }
+.viewer-row { display: flex; gap: var(--sp-1); }
+.viewer-tool { min-width: 44px; min-height: 44px; padding: 0 var(--sp-2); }
+.viewer [hidden] { display: none !important; }

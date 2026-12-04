@@ -20,7 +20,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0002",
@@ -40,7 +41,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0003",
@@ -61,7 +63,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0004",
@@ -81,7 +84,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0005",
@@ -101,7 +105,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0006",
@@ -121,7 +126,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0007",
@@ -141,7 +147,8 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
     },
     {
       "id": "MDL-S0008",
@@ -161,7 +168,34 @@
       "version": null,
       "triangles": null,
       "thumbnail": null,
-      "sample": true
+      "sample": true,
+      "asset": null
+    },
+    {
+      "id": "MDL-S0009",
+      "title": "Sample Orientation Test",
+      "description": "Procedurally generated test model with a clear front (orange block), a long red arm on the +X side and a head on top. Demonstrates the 3D viewer. Sample only, not a real asset.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "test",
+        "orientation",
+        "robot"
+      ],
+      "publishedAt": "2026-12-05",
+      "bytes": 6716,
+      "license": null,
+      "author": "Project sample generator",
+      "source": "scripts/make-sample-glb.mjs",
+      "version": "1",
+      "triangles": 60,
+      "thumbnail": null,
+      "sample": true,
+      "asset": {
+        "path": "models/sample-orientation-test.glb",
+        "bytes": 6716,
+        "sha256": "64ddfa3697645ed8d66c84f30c9d912958b2b56badd3d2869ea57e001e987e43"
+      }
     }
   ]
 }

@@ -15,6 +15,13 @@ const BASE = import.meta.env.BASE_URL;
 type Catalog = { status: 'loading' } | { status: 'ready'; models: ModelRecord[] } | { status: 'error'; key: MessageKey };
 let catalog: Catalog = { status: 'loading' };
 let shell: Shell;
+/** Cleanup for the currently rendered page (e.g. disposes the 3D viewer). Always runs before the next render. */
+let pageCleanup: (() => void) | null = null;
+function runPageCleanup() {
+  const c = pageCleanup;
+  pageCleanup = null;
+  c?.();
+}
 
 function setTitle(parts: string[]) {
   document.title = [...parts, t('app.name')].join(' · ');
@@ -22,6 +29,7 @@ function setTitle(parts: string[]) {
 
 /** focus: move focus to the new page heading. Only true for user-initiated navigation, never on first load. */
 function route(focus = false) {
+  runPageCleanup();
   document.querySelectorAll('dialog.transient').forEach((d) => d.remove());
   const r = parseHash(location.hash);
   const main = shell.main;
@@ -47,7 +55,7 @@ function route(focus = false) {
   } else if (r.name === 'model') {
     const m = catalog.models.find((x) => x.id === r.id);
     if (m) {
-      renderDetail(main, m);
+      pageCleanup = renderDetail(main, m, BASE);
       setTitle([m.title]);
     } else {
       renderNotFound(main, true);
@@ -79,6 +87,7 @@ async function load(userInitiated = false) {
 }
 
 function mount() {
+  runPageCleanup();
   shell?.dispose();
   shell = buildShell(() => {
     mount();

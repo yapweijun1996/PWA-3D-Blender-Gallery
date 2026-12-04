@@ -39,7 +39,11 @@ export function releasePlugin(buildId: string): Plugin {
         // Same URLs (with the build token) the app requests, so the first offline visit has a catalog.
         `catalog/registry.json?v=${encodeURIComponent(buildId)}`,
         `release.json?v=${encodeURIComponent(buildId)}`,
-        ...Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'release.json'),
+        // Lazily loaded chunks (the three.js viewer) are NOT precached: they are stored on first use instead,
+        // so installing the app never downloads the 3D engine.
+        ...Object.entries(bundle)
+          .filter(([f, o]) => !f.endsWith('.map') && f !== 'release.json' && !(o.type === 'chunk' && o.isDynamicEntry))
+          .map(([f]) => f),
       ];
       const template = readFileSync(resolve('src/app/pwa/sw-template.js'), 'utf8');
       const source = renderServiceWorker(template, buildId, [...new Set(precache)]);
