@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { validateRegistry } from '../src/domain/catalog/validate';
@@ -6,16 +7,27 @@ import { makeModels } from './helpers';
 const wrap = (models: unknown[]) => ({ schemaVersion: 1, models });
 
 describe('shipped registry', () => {
-  it('passes validation and contains only flagged sample entries with unknown license', () => {
+  it('passes validation; every entry has an unreviewed (unknown) license and real entries ship a verified asset', () => {
     const json = JSON.parse(readFileSync('public/catalog/registry.json', 'utf8'));
     const r = validateRegistry(json);
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.registry.models.length).toBeGreaterThan(0);
       for (const m of r.registry.models) {
-        expect(m.sample).toBe(true);
         expect(m.license).toBeNull();
+        if (!m.sample) expect(m.asset).not.toBeNull();
       }
+    }
+  });
+  it('every asset file on disk matches its registry bytes and sha256', () => {
+    const json = JSON.parse(readFileSync('public/catalog/registry.json', 'utf8'));
+    const r = validateRegistry(json);
+    if (!r.ok) throw new Error(r.errors.join('; '));
+    for (const m of r.registry.models) {
+      if (!m.asset) continue;
+      const file = readFileSync(`public/${m.asset.path}`);
+      expect(file.byteLength).toBe(m.asset.bytes);
+      expect(createHash('sha256').update(file).digest('hex')).toBe(m.asset.sha256);
     }
   });
 });

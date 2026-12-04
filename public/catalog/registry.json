@@ -196,6 +196,34 @@
         "bytes": 6716,
         "sha256": "64ddfa3697645ed8d66c84f30c9d912958b2b56badd3d2869ea57e001e987e43"
       }
+    },
+    {
+      "id": "MDL-0001",
+      "title": "Proton Saga (1985-style sedan)",
+      "description": "AI-generated low-poly sedan in the style of a 1985 Proton Saga. Generated from four reference views with Tripo AI (Smart Mesh), then re-materialled in Blender: clear-coat paint, transmissive glass, rubber and metal wheels. Licence and reference-image rights are not reviewed.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "saga",
+        "ai-generated"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 526300,
+      "license": null,
+      "author": "Generated with Tripo AI; materials by project owner",
+      "source": "Tripo AI image-to-3D (Smart Mesh), Blender 5.1 materials",
+      "version": "1",
+      "triangles": 10642,
+      "thumbnail": "thumbnails/proton-saga-1985.jpg",
+      "sample": false,
+      "asset": {
+        "path": "models/proton-saga-1985.glb",
+        "bytes": 526300,
+        "sha256": "7d69da90a1da530c881f39194bd63f6fbdc8b5cb1b93b6cd0a99fe8f457c07f2"
+      }
     }
   ]
 }
