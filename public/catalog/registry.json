@@ -189,7 +189,7 @@
       "source": "scripts/make-sample-glb.mjs",
       "version": "1",
       "triangles": 60,
-      "thumbnail": null,
+      "thumbnail": "thumbnails/sample-orientation-test.jpg",
       "sample": true,
       "asset": {
         "path": "models/sample-orientation-test.glb",
