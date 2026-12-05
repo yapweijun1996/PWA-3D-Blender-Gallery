@@ -1,0 +1,25 @@
+{
+  "blueprint": "blueprint.json",
+  "fit_body_to_blueprint": true,
+  "paint": [
+    0.46,
+    0.008,
+    0.014
+  ],
+  "parts": {
+    "body": "chassis-a/body_shell",
+    "with_body": [
+      {
+        "part": "chassis-a/underbody",
+        "material": "trim"
+      },
+      {
+        "part": "chassis-a/engine_bay",
+        "material": "trim"
+      }
+    ],
+    "wheels": "wheel-steel/wheel",
+    "mirror_l": "mirror-pair/mirror_l",
+    "mirror_r": "mirror-pair/mirror_r"
+  }
+}
