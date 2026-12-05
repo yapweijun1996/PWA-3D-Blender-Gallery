@@ -1,0 +1,273 @@
+{
+  "id": "proton-saga-1985",
+  "title": "Proton Saga (first generation, 1985-1992), unofficial",
+  "units": "m",
+  "axes": {
+    "length": "y",
+    "front": "-y",
+    "left": "+x",
+    "right": "-x",
+    "up": "z",
+    "origin": "centre of wheelbase, on the ground, on the centre line"
+  },
+  "dimensions": {
+    "wheelbase": {
+      "value": 2.38,
+      "verified": true,
+      "note": "all listed sources agree"
+    },
+    "length": {
+      "value": 4.28,
+      "verified": false,
+      "alt": 4.311,
+      "note": "auto-data/cararac 4280; Wikipedia 4311 (saloon)"
+    },
+    "width": {
+      "value": 1.655,
+      "verified": false,
+      "alt": 1.635,
+      "note": "databases 1655; Wikipedia 1635"
+    },
+    "height": {
+      "value": 1.36,
+      "verified": true,
+      "note": "all listed sources agree"
+    },
+    "track_front": {
+      "value": 1.39,
+      "verified": true
+    },
+    "track_rear": {
+      "value": 1.34,
+      "verified": true
+    }
+  },
+  "tyre": {
+    "size": "175/70 R13",
+    "alt_size": "155/80 R13",
+    "diameter": {
+      "value": 0.575,
+      "verified": false,
+      "note": "computed from 175/70R13 (155/80R13 gives 0.578)"
+    },
+    "width": 0.175
+  },
+  "anchors": {
+    "wheel_fl": {
+      "pos": [
+        0.695,
+        -1.19,
+        0.2875
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale_ref": "tyre.diameter",
+      "derived": "track_front/2, -wheelbase/2, diameter/2"
+    },
+    "wheel_fr": {
+      "pos": [
+        -0.695,
+        -1.19,
+        0.2875
+      ],
+      "rot": [
+        0,
+        0,
+        180
+      ],
+      "scale_ref": "tyre.diameter",
+      "derived": "mirrored"
+    },
+    "wheel_rl": {
+      "pos": [
+        0.67,
+        1.19,
+        0.2875
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale_ref": "tyre.diameter",
+      "derived": "track_rear/2, +wheelbase/2"
+    },
+    "wheel_rr": {
+      "pos": [
+        -0.67,
+        1.19,
+        0.2875
+      ],
+      "rot": [
+        0,
+        0,
+        180
+      ],
+      "scale_ref": "tyre.diameter",
+      "derived": "mirrored"
+    },
+    "mirror_l": {
+      "pos": [
+        0.77,
+        -0.53,
+        0.94
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "mirror_r": {
+      "pos": [
+        -0.77,
+        -0.53,
+        0.94
+      ],
+      "rot": [
+        0,
+        0,
+        180
+      ],
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "door_fl": {
+      "hinge": {
+        "pos": [
+          0.8,
+          -0.74,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "open_deg": 65
+      },
+      "z_range": [
+        0.31,
+        1.3599999999999999
+      ],
+      "y_range": [
+        -0.74,
+        0.27
+      ],
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "door_fr": {
+      "hinge": {
+        "pos": [
+          -0.8,
+          -0.74,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "open_deg": 65
+      },
+      "mirror_of": "door_fl",
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "door_rl": {
+      "hinge": {
+        "pos": [
+          0.8,
+          0.27,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "open_deg": 65
+      },
+      "y_range": [
+        0.27,
+        1.2
+      ],
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "door_rr": {
+      "hinge": {
+        "pos": [
+          -0.8,
+          0.27,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "open_deg": 65
+      },
+      "mirror_of": "door_rl",
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "bonnet": {
+      "hinge": {
+        "pos": [
+          0,
+          -0.76,
+          0.89
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "open_deg": 45
+      },
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    },
+    "boot": {
+      "hinge": {
+        "pos": [
+          0,
+          1.495,
+          0.96
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "open_deg": 60
+      },
+      "verified": false,
+      "source": "measured on AI side/front reference; x scale from wheelbase, z scale from height; tolerance about 3 cm"
+    }
+  },
+  "sources": [
+    "https://auto-data.net/en/proton-saga-i-1.3-i-75hp-8237",
+    "https://cararac.com/spec/proton/saga/sedan-1985/",
+    "https://en.wikipedia.org/wiki/Proton_Saga",
+    "https://www.encycarpedia.com/proton/85-saga-1-3-saloon"
+  ],
+  "reference_images": {
+    "note": "AI-generated from an AI anchor image, not real photographs. Good for proportions of styling cues only; real photographs still needed for panel lines.",
+    "files": [
+      "reference/saga-side.jpg",
+      "reference/saga-front.jpg",
+      "reference/saga-rear.jpg",
+      "reference/saga-top.jpg"
+    ]
+  },
+  "measured_findings": "The AI side reference is about 6% short in length and 7% tall relative to specs, so it is usable for panel positions after anisotropic scaling, not for absolute dimensions."
+}
