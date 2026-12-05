@@ -12397,7 +12397,7 @@
     {
       "id": "MDL-0391",
       "title": "Clinic Pharmacy Window",
-      "description": "Original modular clinic pharmacy window with editable components.",
+      "description": "Original modular clinic pharmacy window with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12410,7 +12410,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 84812,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/clinic-pharmacy-window/exports/optimized.glb",
       "version": null,
@@ -12421,7 +12421,7 @@
         "bytes": 84812,
         "sha256": "76bbfc52c772038affe788d7dfddfe6fc40bfc8648a3f009fa33597894886188"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12429,7 +12429,7 @@
     {
       "id": "MDL-0392",
       "title": "Public Toilet Cubicle",
-      "description": "Original modular public toilet cubicle with editable components.",
+      "description": "Original modular public toilet cubicle with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12442,7 +12442,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 136744,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-toilet-cubicle/exports/optimized.glb",
       "version": null,
@@ -12453,7 +12453,7 @@
         "bytes": 136744,
         "sha256": "fe0f68f5631f2ecad0f7badbf0f509af25ffc24906bbdf517335704e4ec38251"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12461,7 +12461,7 @@
     {
       "id": "MDL-0393",
       "title": "Accessible Toilet Grab Rail",
-      "description": "Original modular accessible toilet grab rail with editable components.",
+      "description": "Original modular accessible toilet grab rail with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12474,7 +12474,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 103980,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/accessible-toilet-grab-rail/exports/optimized.glb",
       "version": null,
@@ -12485,7 +12485,7 @@
         "bytes": 103980,
         "sha256": "a52dcec1c08a714098c64e781e9bf6975be49ff8274d0bfa91179b63d322353d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12493,7 +12493,7 @@
     {
       "id": "MDL-0394",
       "title": "Prayer Room Shoe Rack",
-      "description": "Original modular prayer room shoe rack with editable components.",
+      "description": "Original modular prayer room shoe rack with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12506,7 +12506,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 167032,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/prayer-room-shoe-rack/exports/optimized.glb",
       "version": null,
@@ -12517,7 +12517,7 @@
         "bytes": 167032,
         "sha256": "81c07927ee3a13b626c727f1210dc129d8bc24e2dc0181d11bee3d8edffe8f8e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12525,7 +12525,7 @@
     {
       "id": "MDL-0395",
       "title": "Prayer Room Partition",
-      "description": "Original modular prayer room partition with editable components.",
+      "description": "Original modular prayer room partition with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12538,7 +12538,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 93756,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/prayer-room-partition/exports/optimized.glb",
       "version": null,
@@ -12549,7 +12549,7 @@
         "bytes": 93756,
         "sha256": "5a68252f2331e09d23768e108eedafd2ec70ed825d8ebca2181dd4939730f049"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12557,7 +12557,7 @@
     {
       "id": "MDL-0396",
       "title": "Public Building Security Scanner",
-      "description": "Original modular public building security scanner with editable components.",
+      "description": "Original modular public building security scanner with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12570,7 +12570,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 98688,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-building-security-scanner/exports/optimized.glb",
       "version": null,
@@ -12581,7 +12581,7 @@
         "bytes": 98688,
         "sha256": "cee62676d40443093c0140da698ca29f1fb46a5b04a3cb4c5eefc290aad09bfe"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12589,7 +12589,7 @@
     {
       "id": "MDL-0397",
       "title": "Visitor Registration Terminal",
-      "description": "Original modular visitor registration terminal with editable components.",
+      "description": "Original modular visitor registration terminal with editable components. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12602,7 +12602,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 59908,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/visitor-registration-terminal/exports/optimized.glb",
       "version": null,
@@ -12613,7 +12613,7 @@
         "bytes": 59908,
         "sha256": "3e1e6d15cc2a80475b07a1a6286527e33cf748248f14f909b04516aba44ba011"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12621,7 +12621,7 @@
     {
       "id": "MDL-0398",
       "title": "Bank Branch Entrance",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12634,7 +12634,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 134676,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/bank-branch-entrance/exports/bank-branch-entrance.glb",
       "version": null,
@@ -12645,7 +12645,7 @@
         "bytes": 134676,
         "sha256": "b54a0190036bf291dda5bd26f306186ab85974c4b3aef20963b9f0e89949e125"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12653,7 +12653,7 @@
     {
       "id": "MDL-0399",
       "title": "Bank Teller Counter",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12666,7 +12666,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 91356,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/bank-teller-counter/exports/bank-teller-counter.glb",
       "version": null,
@@ -12677,7 +12677,7 @@
         "bytes": 91356,
         "sha256": "13d84fef59e55bb936c172a527951320461a765b99727179a178c30801b9f71e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12685,7 +12685,7 @@
     {
       "id": "MDL-0400",
       "title": "Bank Queue Ticket Machine",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12698,7 +12698,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 100408,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/bank-queue-ticket-machine/exports/bank-queue-ticket-machine.glb",
       "version": null,
@@ -12709,7 +12709,7 @@
         "bytes": 100408,
         "sha256": "4c10a09fc752afb53276f53cfb1d52bf7a993b8fd433e075070188af9a782d4e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12717,7 +12717,7 @@
     {
       "id": "MDL-0401",
       "title": "Post Office Counter",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12730,7 +12730,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 91368,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/post-office-counter/exports/post-office-counter.glb",
       "version": null,
@@ -12741,7 +12741,7 @@
         "bytes": 91368,
         "sha256": "9ebc53a27ca1a95ed1c12568878da3a2c54802c03bf4589b8d48cf3295e6d505"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12749,7 +12749,7 @@
     {
       "id": "MDL-0402",
       "title": "Parcel Collection Counter",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12762,7 +12762,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 119092,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/parcel-collection-counter/exports/parcel-collection-counter.glb",
       "version": null,
@@ -12773,7 +12773,7 @@
         "bytes": 119092,
         "sha256": "62c39aec43eed10a6b1042ae1c0d8cd1f9dcf69ca3d035553ab75b234d778a48"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12781,7 +12781,7 @@
     {
       "id": "MDL-0403",
       "title": "Community Club Reception",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12794,7 +12794,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 127524,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/community-club-reception/exports/community-club-reception.glb",
       "version": null,
@@ -12805,7 +12805,7 @@
         "bytes": 127524,
         "sha256": "a3398bfc46fc93b8f23da8ac2d0b9bf1151c91668fb79b675c1cb34e325d34be"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12813,7 +12813,7 @@
     {
       "id": "MDL-0404",
       "title": "Public Service Queue Kiosk",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12826,7 +12826,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 105420,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-service-queue-kiosk/exports/public-service-queue-kiosk.glb",
       "version": null,
@@ -12837,7 +12837,7 @@
         "bytes": 105420,
         "sha256": "5423ec2f9d890ace2107c0cdaca67bab450e6d8e7b63e2e48ff92db105aa7c6e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12845,7 +12845,7 @@
     {
       "id": "MDL-0405",
       "title": "Public Service Waiting Bench",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12858,7 +12858,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 113020,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-service-waiting-bench/exports/public-service-waiting-bench.glb",
       "version": null,
@@ -12869,7 +12869,7 @@
         "bytes": 113020,
         "sha256": "a87834f3c70c232c5773f1c7e6d6668f049a3bf53c2773f9011ab936a685e377"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12877,7 +12877,7 @@
     {
       "id": "MDL-0406",
       "title": "Police Station Reception",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12890,7 +12890,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 123108,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/police-station-reception/exports/police-station-reception.glb",
       "version": null,
@@ -12901,7 +12901,7 @@
         "bytes": 123108,
         "sha256": "41fef31dcd91b459b15772aff2c6fceba7c5749916afd6d41ce7b856a06815e5"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12909,7 +12909,7 @@
     {
       "id": "MDL-0407",
       "title": "Fire Station Vehicle Bay",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12922,7 +12922,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 167964,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/fire-station-vehicle-bay/exports/fire-station-vehicle-bay.glb",
       "version": null,
@@ -12933,7 +12933,7 @@
         "bytes": 167964,
         "sha256": "e2b865cebcd6acc5b637b591d24125faa65abf94bb11cb24a74c3e594c38ea1e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -12941,7 +12941,7 @@
     {
       "id": "MDL-0408",
       "title": "Public Library Self Checkout",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12954,7 +12954,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 133740,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-library-self-checkout/exports/public-library-self-checkout.glb",
       "version": null,
@@ -12965,7 +12965,7 @@
         "bytes": 133740,
         "sha256": "55a6bf4c320623e569ad9b623aa54e7e03e87a77ee832e0ddca031d1a5ce099a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -12973,7 +12973,7 @@
     {
       "id": "MDL-0409",
       "title": "Public Library Book Return",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -12986,7 +12986,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 131072,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/public-library-book-return/exports/public-library-book-return.glb",
       "version": null,
@@ -12997,7 +12997,7 @@
         "bytes": 131072,
         "sha256": "15104c6794f04301f0583f3b8fbbae2b10e221f4feebeefb9aa4867cc2184e9d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13005,7 +13005,7 @@
     {
       "id": "MDL-0410",
       "title": "Clinic Registration Kiosk",
-      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13018,7 +13018,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 99784,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/clinic-registration-kiosk/exports/clinic-registration-kiosk.glb",
       "version": null,
@@ -13029,7 +13029,7 @@
         "bytes": 99784,
         "sha256": "dd56a2555d7e0cbf8ab221ed84b7b9c7ff71e9522b4e9b1fc3f5d520dc6bd57f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13037,7 +13037,7 @@
     {
       "id": "MDL-0411",
       "title": "Warehouse Rack",
-      "description": "Original independently editable warehouse rack.",
+      "description": "Original independently editable warehouse rack. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13049,7 +13049,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 175144,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/warehouse-rack/exports/optimized.glb",
       "version": null,
@@ -13060,7 +13060,7 @@
         "bytes": 175144,
         "sha256": "a4711055a3fe72f0fd780650008a40c4877b1a8df0223c6e13cb401909ac50c7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13068,7 +13068,7 @@
     {
       "id": "MDL-0412",
       "title": "Factory Workbench",
-      "description": "Original independently editable factory workbench.",
+      "description": "Original independently editable factory workbench. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13080,7 +13080,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 216640,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/factory-workbench/exports/optimized.glb",
       "version": null,
@@ -13091,7 +13091,7 @@
         "bytes": 216640,
         "sha256": "c490deab482fabad2d44ec9855b2900a850ed3adefc779f496e9813f1be8d137"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13099,7 +13099,7 @@
     {
       "id": "MDL-0413",
       "title": "Library Book Trolley",
-      "description": "Original independently editable library book trolley.",
+      "description": "Original independently editable library book trolley. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13111,7 +13111,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 145508,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/library-book-trolley/exports/optimized.glb",
       "version": null,
@@ -13122,7 +13122,7 @@
         "bytes": 145508,
         "sha256": "2255c21f221b3178b961b5722f0f50e10c08f0c1b462ca3df9701aae7883b166"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13130,7 +13130,7 @@
     {
       "id": "MDL-0414",
       "title": "Playground Slide",
-      "description": "Original independently editable playground slide.",
+      "description": "Original independently editable playground slide. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13142,7 +13142,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 135688,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/playground-slide/exports/optimized.glb",
       "version": null,
@@ -13153,7 +13153,7 @@
         "bytes": 135688,
         "sha256": "ed0cdfc35c5c8fb4aa23171a351e9eba1a95707714f682de2e031e9c82fcb915"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13161,7 +13161,7 @@
     {
       "id": "MDL-0415",
       "title": "Playground Swing",
-      "description": "Original independently editable playground swing.",
+      "description": "Original independently editable playground swing. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13173,7 +13173,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 97396,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/playground-swing/exports/optimized.glb",
       "version": null,
@@ -13184,7 +13184,7 @@
         "bytes": 97396,
         "sha256": "3e057c427b3e22658240329360cbff8aa9ab69b87a6aec9bbb301cac93165f60"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13192,7 +13192,7 @@
     {
       "id": "MDL-0416",
       "title": "Basketball Hoop",
-      "description": "Original independently editable basketball hoop.",
+      "description": "Original independently editable basketball hoop. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13204,7 +13204,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 202484,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/basketball-hoop/exports/optimized.glb",
       "version": null,
@@ -13215,7 +13215,7 @@
         "bytes": 202484,
         "sha256": "4ecece2a3273163853cec6621b291b7d15f7cddafcff7bd200abb19e540507bd"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13223,7 +13223,7 @@
     {
       "id": "MDL-0417",
       "title": "Hospital Bed",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13237,7 +13237,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 125604,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hospital-bed/exports/hospital-bed.glb",
       "version": null,
@@ -13248,7 +13248,7 @@
         "bytes": 125604,
         "sha256": "87fa76750b1c5d88c4cd5ff0a3c7380f879a1ef47fec3c32806a7545ac43ddc6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13256,7 +13256,7 @@
     {
       "id": "MDL-0418",
       "title": "Wheelchair",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13270,7 +13270,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 254644,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/wheelchair/exports/wheelchair.glb",
       "version": null,
@@ -13281,7 +13281,7 @@
         "bytes": 254644,
         "sha256": "169840561a2d088ea685cda572e14b5b7284c409121ffbfc779de52bfa6cde3d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13289,7 +13289,7 @@
     {
       "id": "MDL-0419",
       "title": "Stretcher",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13303,7 +13303,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 78936,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/stretcher/exports/stretcher.glb",
       "version": null,
@@ -13314,7 +13314,7 @@
         "bytes": 78936,
         "sha256": "4c1c7214d737d2dca9b8e0654f15d75343416347078d454be476effc353d2cf6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13322,7 +13322,7 @@
     {
       "id": "MDL-0420",
       "title": "Blood Pressure Monitor",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13336,7 +13336,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 45088,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/blood-pressure-monitor/exports/blood-pressure-monitor.glb",
       "version": null,
@@ -13347,7 +13347,7 @@
         "bytes": 45088,
         "sha256": "c1eb3c7d2319ed69891af110ee971e759993a228ffee19c7ba10628588e87381"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13355,7 +13355,7 @@
     {
       "id": "MDL-0421",
       "title": "IV Stand",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13369,7 +13369,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 51660,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/iv-stand/exports/iv-stand.glb",
       "version": null,
@@ -13380,7 +13380,7 @@
         "bytes": 51660,
         "sha256": "4c502cc0c34d7cedf587b7054aacceabf20e0feb54fd22329d2b26b56fd84de9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13388,7 +13388,7 @@
     {
       "id": "MDL-0422",
       "title": "Hospital Curtain",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13402,7 +13402,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 113064,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hospital-curtain/exports/hospital-curtain.glb",
       "version": null,
@@ -13413,7 +13413,7 @@
         "bytes": 113064,
         "sha256": "9a37e9da8d48c0f28310258f55ed38a151b52416294a24a13cb9e729bdcb1832"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13421,7 +13421,7 @@
     {
       "id": "MDL-0423",
       "title": "Hand Sanitizer Stand",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13435,7 +13435,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 84932,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hand-sanitizer-stand/exports/hand-sanitizer-stand.glb",
       "version": null,
@@ -13446,7 +13446,7 @@
         "bytes": 84932,
         "sha256": "3fae365926c8e8c6dc32d056361ff31ee92564c7c6aec192bbf733b7dcbe0089"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13454,7 +13454,7 @@
     {
       "id": "MDL-0424",
       "title": "Emergency Exit Sign",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13468,7 +13468,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 28292,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/emergency-exit-sign/exports/emergency-exit-sign.glb",
       "version": null,
@@ -13479,7 +13479,7 @@
         "bytes": 28292,
         "sha256": "884365f29b593877aeac32f477ccc4b63bbc629777c3a05c3276f43844980ded"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13487,7 +13487,7 @@
     {
       "id": "MDL-0425",
       "title": "First Aid Box",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13501,7 +13501,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 87724,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/first-aid-box/exports/first-aid-box.glb",
       "version": null,
@@ -13512,7 +13512,7 @@
         "bytes": 87724,
         "sha256": "9aa6a9354d3fca69433fb07029e36282bd4ff9427620b435b260cd65b6eb1e1e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13520,7 +13520,7 @@
     {
       "id": "MDL-0426",
       "title": "Hotel Luggage Cart",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13534,7 +13534,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 52556,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hotel-luggage-cart/exports/hotel-luggage-cart.glb",
       "version": null,
@@ -13545,7 +13545,7 @@
         "bytes": 52556,
         "sha256": "ea9ae0cdcbd4d97d23308dd405344bcdd037272251b7099010e42ed0d2c5646e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13553,7 +13553,7 @@
     {
       "id": "MDL-0427",
       "title": "Bedside Table",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13567,7 +13567,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 91164,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/bedside-table/exports/bedside-table.glb",
       "version": null,
@@ -13578,7 +13578,7 @@
         "bytes": 91164,
         "sha256": "2e3dbaee9bbc17ff8da9da589d8276d2d935a28a7f967407d2987f31f7921da1"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13586,7 +13586,7 @@
     {
       "id": "MDL-0428",
       "title": "Swimming Pool Ladder",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13600,7 +13600,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 54956,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/swimming-pool-ladder/exports/swimming-pool-ladder.glb",
       "version": null,
@@ -13611,7 +13611,7 @@
         "bytes": 54956,
         "sha256": "085d0cc422aabecad19f11d5f8d2e8f90a6ed7bd42e6252b5b4b429c5de6aab5"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13619,7 +13619,7 @@
     {
       "id": "MDL-0429",
       "title": "Pool Lounger",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13633,7 +13633,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 132384,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/pool-lounger/exports/pool-lounger.glb",
       "version": null,
@@ -13644,7 +13644,7 @@
         "bytes": 132384,
         "sha256": "53c9881198126e5180a8fdbe00e1d8dbbed24a3b359b1fcf759b49fecd45c4b6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13652,7 +13652,7 @@
     {
       "id": "MDL-0430",
       "title": "Gym Treadmill",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13666,7 +13666,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 79624,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/gym-treadmill/exports/gym-treadmill.glb",
       "version": null,
@@ -13677,7 +13677,7 @@
         "bytes": 79624,
         "sha256": "5060a47ba9adecc03cbd035e6f671248c658771612410f0e57ffa973a32d4b94"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13685,7 +13685,7 @@
     {
       "id": "MDL-0431",
       "title": "Luggage Suitcase",
-      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia healthcare, hospitality and recreation illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13699,7 +13699,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 68440,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/luggage-suitcase/exports/luggage-suitcase.glb",
       "version": null,
@@ -13710,7 +13710,7 @@
         "bytes": 68440,
         "sha256": "106cf7c5de04ed994f479ef0d1483a3c2cfd4cecf300863bb55dcfcec7433cc9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13718,7 +13718,7 @@
     {
       "id": "MDL-0432",
       "title": "Office Partition",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13730,7 +13730,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 125028,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/office-partition/exports/optimized.glb",
       "version": null,
@@ -13741,7 +13741,7 @@
         "bytes": 125028,
         "sha256": "4581064cddc402b71caaca8b7112f965db72a42ea1a407b84f99652bb2dde273"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13749,7 +13749,7 @@
     {
       "id": "MDL-0433",
       "title": "Forklift",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13761,7 +13761,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 265260,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/forklift/exports/optimized.glb",
       "version": null,
@@ -13772,7 +13772,7 @@
         "bytes": 265260,
         "sha256": "0f3847cd49f2cf20fb55745e90d43236e56df408d7ba4670a94fce7ce4362b30"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13780,7 +13780,7 @@
     {
       "id": "MDL-0434",
       "title": "Student Desk",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13792,7 +13792,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 226344,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/student-desk/exports/optimized.glb",
       "version": null,
@@ -13803,7 +13803,7 @@
         "bytes": 226344,
         "sha256": "25693998a1eb2cf513619a452001d07146e7c4b53c03535d66bfe3d9658b32ce"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13811,7 +13811,7 @@
     {
       "id": "MDL-0435",
       "title": "Buffet Counter",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13823,7 +13823,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 180564,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/buffet-counter/exports/optimized.glb",
       "version": null,
@@ -13834,7 +13834,7 @@
         "bytes": 180564,
         "sha256": "3961936d3f09c08f5f79554ef3176e66d083fee2181fe655bd1ed4f18249adcb"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13842,7 +13842,7 @@
     {
       "id": "MDL-0436",
       "title": "Office Building",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13854,7 +13854,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 781020,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/office-building/exports/optimized.glb",
       "version": null,
@@ -13865,7 +13865,7 @@
         "bytes": 781020,
         "sha256": "9f90806eccedf987849a8cdf35c30f607b70408849bafe92d304c33e72b74a1b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -13873,7 +13873,7 @@
     {
       "id": "MDL-0437",
       "title": "Glass Meeting Room",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13885,7 +13885,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 162508,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/glass-meeting-room/exports/optimized.glb",
       "version": null,
@@ -13896,7 +13896,7 @@
         "bytes": 162508,
         "sha256": "a97f1e6691058f950ca13c6981f006dc984e88fe2c0df2f8d019f8e609009096"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13904,7 +13904,7 @@
     {
       "id": "MDL-0438",
       "title": "School Classroom",
-      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13916,7 +13916,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 202812,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/school-classroom/exports/optimized.glb",
       "version": null,
@@ -13927,7 +13927,7 @@
         "bytes": 202812,
         "sha256": "e2dbdb11e35c3653deb7affd8742b9bda64494414c86cb13e98856415eff94bc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13935,7 +13935,7 @@
     {
       "id": "MDL-0439",
       "title": "Industrial Fan",
-      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13949,7 +13949,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 233812,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/industrial-fan/exports/industrial-fan.glb",
       "version": null,
@@ -13960,7 +13960,7 @@
         "bytes": 233812,
         "sha256": "6548e9f9933854074efb19a6ddb298c5b195cdbee3cc4ffbde6476161da750f9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13968,7 +13968,7 @@
     {
       "id": "MDL-0440",
       "title": "Turnstile",
-      "description": "Original independently editable turnstile.",
+      "description": "Original independently editable turnstile. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -13980,7 +13980,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 62256,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/turnstile/exports/optimized.glb",
       "version": null,
@@ -13991,7 +13991,7 @@
         "bytes": 62256,
         "sha256": "07de23c714f21df6bf9c9274872a3674f81bd86cbe52964dad73ae6212809577"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -13999,7 +13999,7 @@
     {
       "id": "MDL-0441",
       "title": "Smartboard",
-      "description": "Original independently editable smartboard.",
+      "description": "Original independently editable smartboard. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14011,7 +14011,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 82576,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/smartboard/exports/optimized.glb",
       "version": null,
@@ -14022,7 +14022,7 @@
         "bytes": 82576,
         "sha256": "96ba83d75334206a38d45cfcffa49de43fc11b3eb310f282bc2410f37630d8e7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14030,7 +14030,7 @@
     {
       "id": "MDL-0442",
       "title": "Computer Lab Desk",
-      "description": "Original independently editable computer lab desk.",
+      "description": "Original independently editable computer lab desk. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14042,7 +14042,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 132024,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/computer-lab-desk/exports/optimized.glb",
       "version": null,
@@ -14053,7 +14053,7 @@
         "bytes": 132024,
         "sha256": "b8b878ed94f808337eb11604c0148e1c6fb1e2ede07ba589cd273fca2aced59d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14061,7 +14061,7 @@
     {
       "id": "MDL-0443",
       "title": "Loading Dock",
-      "description": "Original independently editable loading dock.",
+      "description": "Original independently editable loading dock. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14073,7 +14073,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 45792,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/loading-dock/exports/optimized.glb",
       "version": null,
@@ -14084,7 +14084,7 @@
         "bytes": 45792,
         "sha256": "c052f08e969bc3b630989605aa0aad71a8e3981b853ca75ba86e8ede00d06dc6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14092,7 +14092,7 @@
     {
       "id": "MDL-0444",
       "title": "Loading Ramp",
-      "description": "Original independently editable loading ramp.",
+      "description": "Original independently editable loading ramp. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14104,7 +14104,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 47920,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/loading-ramp/exports/optimized.glb",
       "version": null,
@@ -14115,7 +14115,7 @@
         "bytes": 47920,
         "sha256": "e683968513434bf57836d9216735f9ed3617cd7516003edf28736a76c13a4aba"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14123,7 +14123,7 @@
     {
       "id": "MDL-0445",
       "title": "Access Card Reader",
-      "description": "Standalone wall access-reader enclosure, reader pad, status indicator and cable entry; no card/PIN/security backend. Not the transit fare box.",
+      "description": "Standalone wall access-reader enclosure, reader pad, status indicator and cable entry; no card/PIN/security backend. Not the transit fare box. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14135,7 +14135,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 54208,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/access-card-reader/exports/optimized.glb",
       "version": null,
@@ -14146,7 +14146,7 @@
         "bytes": 54208,
         "sha256": "44fb162ac3f291dfc13168f9f0380c7a5d2848d87a14b3241b8a98b2b11f0918"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14154,7 +14154,7 @@
     {
       "id": "MDL-0446",
       "title": "Medical Trolley",
-      "description": "Original independently editable medical trolley.",
+      "description": "Original independently editable medical trolley. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14166,7 +14166,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 160396,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/medical-trolley/exports/optimized.glb",
       "version": null,
@@ -14177,7 +14177,7 @@
         "bytes": 160396,
         "sha256": "30e9bec989fd6e62eb93188748854fbdefaaf36ae2f43561020a53a8701921b3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14185,7 +14185,7 @@
     {
       "id": "MDL-0447",
       "title": "Examination Bed",
-      "description": "Original independently editable examination bed.",
+      "description": "Original independently editable examination bed. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14197,7 +14197,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 72724,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/examination-bed/exports/optimized.glb",
       "version": null,
@@ -14208,7 +14208,7 @@
         "bytes": 72724,
         "sha256": "a6e55c3f5273b65576302732133dcf3af973f56ff9b58f3f6c025a00477009c3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14216,7 +14216,7 @@
     {
       "id": "MDL-0448",
       "title": "Hospital Corridor",
-      "description": "Original independently editable hospital corridor.",
+      "description": "Original independently editable hospital corridor. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14228,7 +14228,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 206948,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hospital-corridor/exports/optimized.glb",
       "version": null,
@@ -14239,7 +14239,7 @@
         "bytes": 206948,
         "sha256": "07a7442a6d5fb41c25c6fe04f5efbf9abc5db90999fcc6e8bd64a2e80922ab65"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14247,7 +14247,7 @@
     {
       "id": "MDL-0449",
       "title": "Hotel Bathroom",
-      "description": "Original independently editable hotel bathroom.",
+      "description": "Original independently editable hotel bathroom. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14259,7 +14259,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 116420,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/hotel-bathroom/exports/optimized.glb",
       "version": null,
@@ -14270,7 +14270,7 @@
         "bytes": 116420,
         "sha256": "3c90754008dd2888bb7a93845c71256c376afa568287b58ce4767ce799175613"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14278,7 +14278,7 @@
     {
       "id": "MDL-0450",
       "title": "Delivery Van",
-      "description": "Original independently editable delivery van.",
+      "description": "Original independently editable delivery van. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14290,7 +14290,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 636504,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/delivery-van/exports/optimized.glb",
       "version": null,
@@ -14301,7 +14301,7 @@
         "bytes": 636504,
         "sha256": "516e226d1c2d7a0add904c9c51ff8c9a3a30267ba36eea6a04bf741ea7dd1a92"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14309,7 +14309,7 @@
     {
       "id": "MDL-0451",
       "title": "Ambulance",
-      "description": "Original independently editable ambulance.",
+      "description": "Original independently editable ambulance. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14321,7 +14321,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 659688,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/ambulance/exports/optimized.glb",
       "version": null,
@@ -14332,7 +14332,7 @@
         "bytes": 659688,
         "sha256": "354b7ecfc251cf4cc59bbefad32abb30937e74bc3dd43beac62f7c9b08c56e16"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14340,7 +14340,7 @@
     {
       "id": "MDL-0452",
       "title": "School Bus",
-      "description": "Original independently editable school bus.",
+      "description": "Original independently editable school bus. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14352,7 +14352,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 770856,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/school-bus/exports/optimized.glb",
       "version": null,
@@ -14363,7 +14363,7 @@
         "bytes": 770856,
         "sha256": "eb54f1ad890420f8bef646eea545480586a6e379fd6094fd25aa545712e02163"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14371,7 +14371,7 @@
     {
       "id": "MDL-0453",
       "title": "Plastic Pallet",
-      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14385,7 +14385,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 607216,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/plastic-pallet/exports/plastic-pallet.glb",
       "version": null,
@@ -14396,7 +14396,7 @@
         "bytes": 607216,
         "sha256": "dae4a56031170364308437d788e6b89465fdc31151cf9dcb158d1aa61b860c2d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14404,7 +14404,7 @@
     {
       "id": "MDL-0454",
       "title": "Blackboard",
-      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14418,7 +14418,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 97752,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/blackboard/exports/blackboard.glb",
       "version": null,
@@ -14429,7 +14429,7 @@
         "bytes": 97752,
         "sha256": "f0082a9e218233499cd333d5c05c57e0e7b69ecaa7b76e06dba291fb973a6928"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14437,7 +14437,7 @@
     {
       "id": "MDL-0455",
       "title": "Industrial Machine",
-      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14451,7 +14451,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 94164,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/industrial-machine/exports/industrial-machine.glb",
       "version": null,
@@ -14462,7 +14462,7 @@
         "bytes": 94164,
         "sha256": "e775b49289573f0bb76c79eed3794d40082f15131f351d2479f7102d63f66ee7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14470,7 +14470,7 @@
     {
       "id": "MDL-0456",
       "title": "Office Chair",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14483,7 +14483,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 145044,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/office-chair/exports/optimized.glb",
       "version": null,
@@ -14494,7 +14494,7 @@
         "bytes": 145044,
         "sha256": "cb203df50050faff55fad69e71b98c183f358d672bfe78de5f741c4ee09296cd"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14502,7 +14502,7 @@
     {
       "id": "MDL-0457",
       "title": "Work Desk",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14515,7 +14515,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 68756,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/work-desk/exports/optimized.glb",
       "version": null,
@@ -14526,7 +14526,7 @@
         "bytes": 68756,
         "sha256": "85a9e921cd806900a30d893c0779d63651112fb96b2f4cc81b0565d8f4e9528a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14534,7 +14534,7 @@
     {
       "id": "MDL-0458",
       "title": "Desktop Monitor",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14547,7 +14547,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 51836,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/desktop-monitor/exports/optimized.glb",
       "version": null,
@@ -14558,7 +14558,7 @@
         "bytes": 51836,
         "sha256": "03eaa86270c77f3fa36f83d5508a54370ca59c4d6cf4bb76ad878ca4506c5388"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14566,7 +14566,7 @@
     {
       "id": "MDL-0459",
       "title": "Laptop",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14579,7 +14579,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 309588,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/laptop/exports/optimized.glb",
       "version": null,
@@ -14590,7 +14590,7 @@
         "bytes": 309588,
         "sha256": "9ae4251907b6f59893a5f2a409d25f2e4fea87026cae9ddebb939d8549ae7077"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14598,7 +14598,7 @@
     {
       "id": "MDL-0460",
       "title": "Meeting Table",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14611,7 +14611,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 50516,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/meeting-table/exports/optimized.glb",
       "version": null,
@@ -14622,7 +14622,7 @@
         "bytes": 50516,
         "sha256": "bb43f7504eea5922b03a059840ea845cd1e9d437eddd90b7fe81d59cc03cdbb7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14630,7 +14630,7 @@
     {
       "id": "MDL-0461",
       "title": "Meeting Chair",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14643,7 +14643,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 92788,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/meeting-chair/exports/optimized.glb",
       "version": null,
@@ -14654,7 +14654,7 @@
         "bytes": 92788,
         "sha256": "8d9020f2a7d1735428a0e0d2a36ecf1b75426d9335dcd13cf0994730e5e65ca3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14662,7 +14662,7 @@
     {
       "id": "MDL-0462",
       "title": "Printer",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14675,7 +14675,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 108552,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/printer/exports/optimized.glb",
       "version": null,
@@ -14686,7 +14686,7 @@
         "bytes": 108552,
         "sha256": "8c9712134d812b6d98eb901f97d0098170a41bb101f0786014ab58c47e70bd0b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14694,7 +14694,7 @@
     {
       "id": "MDL-0463",
       "title": "Filing Cabinet",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14707,7 +14707,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 147180,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/filing-cabinet/exports/optimized.glb",
       "version": null,
@@ -14718,7 +14718,7 @@
         "bytes": 147180,
         "sha256": "4fbb216e53acd9f20cc287df9df766fd0ed8c96cdcf7da21fbf032c93f70f442"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14726,7 +14726,7 @@
     {
       "id": "MDL-0464",
       "title": "Whiteboard",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14739,7 +14739,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 114164,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/whiteboard/exports/optimized.glb",
       "version": null,
@@ -14750,7 +14750,7 @@
         "bytes": 114164,
         "sha256": "b4a05a9de0a6ee45a9f4a90a638b8325d9edfe907584caa7756a312fb41ffc13"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14758,7 +14758,7 @@
     {
       "id": "MDL-0465",
       "title": "Coffee Machine",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14771,7 +14771,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 150288,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/coffee-machine/exports/optimized.glb",
       "version": null,
@@ -14782,7 +14782,7 @@
         "bytes": 150288,
         "sha256": "155666679065cdec42f9b1f831bcc7b67959487a6f518e36f5d06925d90d2022"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14790,7 +14790,7 @@
     {
       "id": "MDL-0466",
       "title": "Server Rack",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14803,7 +14803,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 492752,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/server-rack/exports/optimized.glb",
       "version": null,
@@ -14814,7 +14814,7 @@
         "bytes": 492752,
         "sha256": "6dda4b271e654141dd9c6c4d7a67b6924e62a6c44e8be82a78bba9b32f79930a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14822,7 +14822,7 @@
     {
       "id": "MDL-0467",
       "title": "Office Locker",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14835,7 +14835,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 131556,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/office-locker/exports/optimized.glb",
       "version": null,
@@ -14846,7 +14846,7 @@
         "bytes": 131556,
         "sha256": "bb888c2d053c8dbd38c241fe44dc7fec1092616c2ec52a764fa7712ae5058e55"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14854,7 +14854,7 @@
     {
       "id": "MDL-0468",
       "title": "Wooden Pallet",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14867,7 +14867,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 215384,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/wooden-pallet/exports/optimized.glb",
       "version": null,
@@ -14878,7 +14878,7 @@
         "bytes": 215384,
         "sha256": "ae9050bfd90cc92518d65263f032485df8c1cd10b41e438aeeaf2344a146f6f7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14886,7 +14886,7 @@
     {
       "id": "MDL-0469",
       "title": "Pallet Jack",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14899,7 +14899,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 146724,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/pallet-jack/exports/optimized.glb",
       "version": null,
@@ -14910,7 +14910,7 @@
         "bytes": 146724,
         "sha256": "6768147acfaac1f374cb3140b777987e4f33d95fa321e374d25761629aa15ab6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14918,7 +14918,7 @@
     {
       "id": "MDL-0470",
       "title": "Shipping Container",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14931,7 +14931,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 505028,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/shipping-container/exports/optimized.glb",
       "version": null,
@@ -14942,7 +14942,7 @@
         "bytes": 505028,
         "sha256": "66b708e54a477fd88f4f0539de834c0317ba7b314c05c893a51eb10036f0d5ed"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -14950,7 +14950,7 @@
     {
       "id": "MDL-0471",
       "title": "Fire Extinguisher",
-      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions.",
+      "description": "Original generic reusable office/industrial prop with realistic metre-scale dimensions. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14963,7 +14963,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 146400,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/fire-extinguisher/exports/optimized.glb",
       "version": null,
@@ -14974,7 +14974,7 @@
         "bytes": 146400,
         "sha256": "96d65f567f5a825bd9a64dca37e737ea25d5714009b5a735d9a1f14e37f8397a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -14982,7 +14982,7 @@
     {
       "id": "MDL-0472",
       "title": "Tool Cabinet",
-      "description": "Tool Cabinet. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "description": "Tool Cabinet. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -14996,7 +14996,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 85812,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/tool-cabinet/exports/optimized.glb",
       "version": null,
@@ -15007,7 +15007,7 @@
         "bytes": 85812,
         "sha256": "3cf75dc2e73009b1ccb7b7729c6dbc52b7023d1d33e50716d11d9d3b5205d871"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -15015,7 +15015,7 @@
     {
       "id": "MDL-0473",
       "title": "Storage Crate",
-      "description": "Storage Crate. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "description": "Storage Crate. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -15029,7 +15029,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 138044,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/storage-crate/exports/optimized.glb",
       "version": null,
@@ -15040,7 +15040,7 @@
         "bytes": 138044,
         "sha256": "173a93185040d8de508ecc47477bfaaf91fb5c2d95d3e7912c143c6d0742cb5d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -15048,7 +15048,7 @@
     {
       "id": "MDL-0474",
       "title": "Science Lab Bench",
-      "description": "Science Lab Bench. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "description": "Science Lab Bench. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -15062,7 +15062,7 @@
       ],
       "publishedAt": "2026-11-13",
       "bytes": 104036,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project / agent-assisted procedural modeling",
       "source": "Blender-3D-Gallery/models/science-lab-bench/exports/optimized.glb",
       "version": null,
@@ -15073,7 +15073,7 @@
         "bytes": 104036,
         "sha256": "6ed077a78e1dee6b4a068d44f7de6f1b51a6d10afa77e9328f3563965550a384"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -15081,7 +15081,7 @@
     {
       "id": "MDL-0475",
       "title": "Community Beverage Container Return Kiosk",
-      "description": "Original fictional Singapore community return kiosk. Try a local-only 3D demonstration: a SAMPLE can travels inward, then an amber status tile turns to show a green check. No real scanner, account, payment, deposit, refund or waste service.",
+      "description": "Original fictional Singapore community return kiosk. Try a local-only 3D demonstration: a SAMPLE can travels inward, then an amber status tile turns to show a green check. No real scanner, account, payment, deposit, refund or waste service. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -15095,7 +15095,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 254132,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/community-beverage-container-return-kiosk/exports/community-beverage-container-return-kiosk.glb",
       "version": null,
@@ -15106,7 +15106,7 @@
         "bytes": 254132,
         "sha256": "e7a73e2cf2e6f19307047b2c8e6b0f9f93b5204b387c2d3b37877fde855b9ebc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -15114,7 +15114,7 @@
     {
       "id": "MDL-0476",
       "title": "Void Deck Xiangqi Table",
-      "description": "Original Singapore-inspired void-deck terrazzo table with four cast stools, a built-in Chinese chess (Xiangqi) grid, open river and crossed palaces. Ten pieces make an illustrative static arrangement, not a playable game or a specific public site.",
+      "description": "Original Singapore-inspired void-deck terrazzo table with four cast stools, a built-in Chinese chess (Xiangqi) grid, open river and crossed palaces. Ten pieces make an illustrative static arrangement, not a playable game or a specific public site. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -15129,7 +15129,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 245744,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/void-deck-xiangqi-table/exports/void-deck-xiangqi-table.glb",
       "version": null,
@@ -15140,7 +15140,7 @@
         "bytes": 245744,
         "sha256": "887f161dd5334e72ae3b3cfb94a829bdb6ce85431d428596962c1e0a02e7cd60"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -15148,7 +15148,7 @@
     {
       "id": "MDL-0477",
       "title": "Nestable Stockroom Roll-Cage Trolley",
-      "description": "Original Singapore retail-stockroom-inspired display of two instances of the same empty roll cage. The tapered chassis are physically nested, with real grid openings, upright stowed decks, and separately grounded casters.",
+      "description": "Original Singapore retail-stockroom-inspired display of two instances of the same empty roll cage. The tapered chassis are physically nested, with real grid openings, upright stowed decks, and separately grounded casters. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -15162,7 +15162,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 358244,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/nestable-stockroom-roll-cage-trolley/exports/nestable-stockroom-roll-cage-trolley.glb",
       "version": null,
@@ -15173,7 +15173,7 @@
         "bytes": 358244,
         "sha256": "5f27b16720973eb34a83bac6dc6647ba7a612ae993aee167cce0d36f033bebb4"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
