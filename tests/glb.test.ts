@@ -55,7 +55,7 @@ describe('inspectGlb', () => {
       const f = inspectGlb(toAB(new Uint8Array(buf)));
       expect({ animated: m.animated, rigged: m.rigged }, m.id).toEqual(f);
     }
-  });
+  }, 60_000); // reads every shipped GLB: grows with the catalog
 });
 
 describe('sample asset', () => {

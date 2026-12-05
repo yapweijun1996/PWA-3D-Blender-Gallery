@@ -29,7 +29,7 @@ describe('shipped registry', () => {
       expect(file.byteLength).toBe(m.asset.bytes);
       expect(createHash('sha256').update(file).digest('hex')).toBe(m.asset.sha256);
     }
-  });
+  }, 60_000); // hashes every shipped GLB: grows with the catalog
 });
 
 describe('validateRegistry', () => {
