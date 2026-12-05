@@ -24656,7 +24656,7 @@
         "solar-system"
       ],
       "publishedAt": "2026-12-04",
-      "bytes": 4758460,
+      "bytes": 5637612,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/mars.glb",
@@ -24666,8 +24666,8 @@
       "flatMap": "maps/solar-mars.jpg",
       "asset": {
         "path": "models/solar-mars.glb",
-        "bytes": 4758460,
-        "sha256": "50ca1fb67fa74003763ae2c7676ebe8f39b1db7d08283306370763d637e39f5e"
+        "bytes": 5637612,
+        "sha256": "483b03679ed8a90820714181215a57f4c37a00daf4a4a4b11655304fb458a80c"
       },
       "status": "verified",
       "collections": [],
@@ -24820,7 +24820,7 @@
         "solar-system"
       ],
       "publishedAt": "2026-12-04",
-      "bytes": 5273832,
+      "bytes": 5934296,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/pluto.glb",
@@ -24830,8 +24830,8 @@
       "flatMap": "maps/solar-pluto.jpg",
       "asset": {
         "path": "models/solar-pluto.glb",
-        "bytes": 5273832,
-        "sha256": "d3876e6913c9307ad820d3a42b50f9b19d8a6fad7965d6dd2678deecb33270a2"
+        "bytes": 5934296,
+        "sha256": "d512d77330f1ed950ec21bb24b6072bb3805bc1bb8fdbd47527e3596f51043a6"
       },
       "status": "verified",
       "collections": [],
