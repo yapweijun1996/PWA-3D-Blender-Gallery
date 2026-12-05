@@ -24663,6 +24663,7 @@
       "version": null,
       "triangles": 9024,
       "thumbnail": "thumbnails/solar-mars.jpg",
+      "flatMap": "maps/solar-mars.jpg",
       "asset": {
         "path": "models/solar-mars.glb",
         "bytes": 4758460,
@@ -24798,6 +24799,7 @@
       "version": null,
       "triangles": 9024,
       "thumbnail": "thumbnails/solar-moon.jpg",
+      "flatMap": "maps/solar-moon.jpg",
       "asset": {
         "path": "models/solar-moon.glb",
         "bytes": 5433908,
@@ -24825,6 +24827,7 @@
       "version": null,
       "triangles": 9024,
       "thumbnail": "thumbnails/solar-pluto.jpg",
+      "flatMap": "maps/solar-pluto.jpg",
       "asset": {
         "path": "models/solar-pluto.glb",
         "bytes": 5273832,
