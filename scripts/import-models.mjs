@@ -22,8 +22,18 @@ const COLLECTIONS = {
     collections: ['singapore'],
   },
 };
+// Local-life and transport batch: many one-asset source collections matched by id prefix.
+const LOCAL_BY_CATEGORY = { 'Homes & Housing': 'architecture', Vehicles: 'vehicles', Characters: 'characters' }; // anything else -> props
+const LOCAL_RULES = [
+  [/^(hawker|kopitiam|satay|cendol|mall-bakery)/, ['kopitiam', 'singapore']],
+  [/^mamak/, ['kopitiam', 'malaysia']],
+  [/^malaysia-ktm/, ['malaysia']],
+  [/^(hdb|mrt|lrt|bus)/, ['singapore']],
+];
+const localRule = (id) => LOCAL_RULES.find(([re]) => re.test(id));
+const ruleOf = (col) => COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : undefined);
 const categoryOf = (col, a) => {
-  const rule = COLLECTIONS[col.id];
+  const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
 };
 // Some source names carry a stray leading "u" ("ubins" for sg-bins). Drop it when the id confirms it, then capitalise.
@@ -55,7 +65,7 @@ let next = Math.max(...registry.models.map((m) => Number(/^MDL-(\d+)$/.exec(m.id
 const catalog = JSON.parse(readFileSync(join(SRC, 'models/catalog.json'), 'utf8')).collections;
 let added = 0;
 
-for (const col of catalog.filter((c) => COLLECTIONS[c.id])) {
+for (const col of catalog.filter((c) => ruleOf(c))) {
   for (const a of col.assets) {
     if (SKIP_IDS.has(a.id) || /scene/i.test(a.id)) continue;
     const slug = a.id.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -88,7 +98,7 @@ for (const col of catalog.filter((c) => COLLECTIONS[c.id])) {
       thumbnail: null,
       asset: { path, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') },
       status: 'draft',
-      collections: typeof COLLECTIONS[col.id] === 'string' ? [] : COLLECTIONS[col.id].collections,
+      collections: typeof ruleOf(col) === 'string' ? [] : ruleOf(col).collections,
       animated: null,
       rigged: null,
     });
