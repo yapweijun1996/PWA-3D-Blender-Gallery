@@ -65,8 +65,8 @@ const leftoverRule = (col) => (LEFTOVER.test(col.id) ? { byCategory: { Furniture
 // Planet models. Not all are the owner's originals: the NASA collection is NASA-sourced, so its author is recorded as such
 // and it must not be released under the owner's licence without review.
 const SPACE = {
+  // 'nasa-candidates' is NOT imported: NASA-sourced, not the owner's work (owner decision: only own models).
   'solar-system': { author: 'Yap Wei Jun project (source-based maps and procedural interpretations)', description: 'Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.' },
-  'nasa-candidates': { author: 'NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)' },
 };
 const spaceRule = (col) => (SPACE[col.id] ? { byCategory: {}, collections: [], author: SPACE[col.id].author, description: SPACE[col.id].description } : undefined);
 // Fish: 58 original studies, plus two third-party models whose credit must be kept (Microsoft CC0, BlueMesh CC BY 4.0).
@@ -110,6 +110,7 @@ let added = 0;
 for (const col of catalog.filter((c) => ruleOf(c))) {
   for (const a of col.assets) {
     if (SKIP_IDS.has(a.id) || /scene/i.test(a.id)) continue;
+    if (fishAuthor(a)) continue; // third-party fish (Microsoft, BlueMesh): only the owner's own models are imported
     const slug = a.id.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const path = `models/${slug}.glb`;
     const file = join(SRC, a.file);
