@@ -46,6 +46,16 @@ function shareBlock(m: ModelRecord): HTMLElement {
   return h('section', { class: 'panel', 'aria-labelledby': 'share-h' }, h('h2', { id: 'share-h' }, t('detail.share')), actions, status, out);
 }
 
+function flatMapBlock(m: ModelRecord, base: string): HTMLElement | null {
+  if (!m.flatMap) return null;
+  const src = `${base}${m.flatMap}`;
+  return h('section', { class: 'panel', 'aria-labelledby': 'map-h' },
+    h('h2', { id: 'map-h' }, t('detail.flatMap')),
+    h('a', { href: src, target: '_blank', rel: 'noopener', title: t('detail.flatMapOpen') },
+      h('img', { src, alt: t('detail.flatMapAlt', { title: m.title }), loading: 'lazy', decoding: 'async', width: 2048, height: 1024, style: 'width:100%;height:auto;display:block;border-radius:var(--r-md,8px)' })),
+    h('p', { class: 'meta' }, t('detail.flatMapHint')));
+}
+
 /** Renders the detail page and returns a cleanup that must run before the page is replaced (disposes the viewer). */
 export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): () => void {
   clear(main);
@@ -76,6 +86,7 @@ export function renderDetail(main: HTMLElement, m: ModelRecord, base: string): (
           createDownloadButton(m),
           canDownload(m) ? null : h('p', { class: 'meta', style: 'margin-top:8px' }, t('detail.downloadUnavailable')),
         ),
+        flatMapBlock(m, base),
         shareBlock(m),
         h(
           'section',

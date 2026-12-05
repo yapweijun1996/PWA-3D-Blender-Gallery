@@ -67,6 +67,8 @@ export interface ModelRecord {
   triangles: number | null;
   /** Relative to the app base; null shows a text placeholder, never a fake preview. */
   thumbnail: string | null;
+  /** Optional flat (equirectangular) map of the surface, relative to the app base. Absent or null = none. */
+  flatMap?: string | null;
   /** The previewable GLB, or null when the model has no verified artifact. */
   asset: ModelAsset | null;
   /** Review status. `sample` entries are demo data only and must never look like real assets. */

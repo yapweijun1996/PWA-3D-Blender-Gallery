@@ -24635,6 +24635,7 @@
       "version": null,
       "triangles": 27072,
       "thumbnail": "thumbnails/solar-earth.jpg",
+      "flatMap": "maps/solar-earth.jpg",
       "asset": {
         "path": "models/solar-earth.glb",
         "bytes": 5463104,

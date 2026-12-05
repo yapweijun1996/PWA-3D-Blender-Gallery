@@ -52,6 +52,7 @@ export function validateRegistry(input: unknown): { ok: true; registry: Registry
       if (numOrNull(raw[k]) === undefined) errors.push(`${at}: ${k} must be a non-negative number or null`);
     }
     if (typeof raw.thumbnail === 'string' && !isSafeRelativePath(raw.thumbnail)) errors.push(`${at}: unsafe thumbnail path`);
+    if (raw.flatMap !== undefined && raw.flatMap !== null && (typeof raw.flatMap !== 'string' || !isSafeRelativePath(raw.flatMap))) errors.push(`${at}: flatMap must be a safe relative path or null`);
     if (raw.asset !== null) {
       const a = raw.asset;
       if (!isRecord(a)) errors.push(`${at}: asset must be an object or null`);
