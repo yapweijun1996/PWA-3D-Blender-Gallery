@@ -65,9 +65,9 @@ const leftoverRule = (col) => (LEFTOVER.test(col.id) ? { byCategory: { Furniture
 // Planet models. Not all are the owner's originals: the NASA collection is NASA-sourced, so its author is recorded as such
 // and it must not be released under the owner's licence without review.
 const SPACE = {
-  // 'solar-system' is paused: Earth/Mars/Moon/Pluto textures are NASA/JPL/USGS maps (not the owner's). Re-add once the owner's own textures exist.
+  // Earth/Mars/Moon/Pluto were rebuilt with the owner's own procedural textures (the NASA/JPL/USGS maps were removed): import from the rebuilt copy.
   // 'nasa-candidates' is NOT imported: NASA-sourced, not the owner's work (owner decision: only own models).
-  // 'solar-system': { author: 'Yap Wei Jun project (source-based maps and procedural interpretations)', description: 'Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.' },
+  'solar-system': { author: 'Yap Wei Jun project (original procedural textures)', description: 'Solar-system body with original procedural textures, not derived from any observation or third-party imagery.' },
 };
 const spaceRule = (col) => (SPACE[col.id] ? { byCategory: {}, collections: [], author: SPACE[col.id].author, description: SPACE[col.id].description } : undefined);
 // Fish: 58 original studies, plus two third-party models whose credit must be kept (Microsoft CC0, BlueMesh CC BY 4.0).
