@@ -54,7 +54,12 @@ const streetRule = (col) => {
   const collections = /^(malaysia|kampung|village|traditional-malay|malay-)/.test(col.id) ? ['malaysia'] : /^(singapore|straits|shophouse|peranakan|colonial)/.test(col.id) ? ['singapore'] : [];
   return { byCategory: LOCAL_BY_CATEGORY, collections };
 };
-const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col)))));
+// Remaining everyday items (retail, food, buildings, characters, parks, vehicles...). Space, fish, chibi/Tripo, studies and product-packaging collections stay out.
+const REST_CATS = new Set(['Retail', 'Food & Beverage', 'Characters', 'Buildings & Architecture', 'Shopping Mall', 'Parks & Recreation', 'Mall Fixtures', 'Vehicles', 'Equipment', 'Sports', 'Balls']);
+const REST_SKIP = /solar|nasa|fish|koi|chibi|tripo|crucible|commerce|original-product|proton/;
+const restRule = (col) => (REST_CATS.has(col.assets[0]?.category) && !REST_SKIP.test(col.id)
+  ? { byCategory: { 'Buildings & Architecture': 'architecture', Vehicles: 'vehicles', Characters: 'characters' }, collections: [] } : undefined);
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
