@@ -89,28 +89,8 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
 
   // ---- toolbar -------------------------------------------------------------------------------
   const ctl = () => session.controls;
-  const btn = (label: MessageKey, glyph: string, run: () => void) =>
-    h('button', { type: 'button', class: 'btn viewer-tool', 'aria-label': t(label), title: t(label), onclick: run }, glyph);
-  const group = (id: string, title: MessageKey, ...items: HTMLElement[]) =>
-    h('div', { class: 'viewer-group', role: 'group', 'aria-labelledby': id }, h('span', { id, class: 'meta' }, t(title)), h('div', { class: 'viewer-row' }, ...items));
-  const toolbar = h(
-    'div',
-    { class: 'viewer-toolbar', role: 'toolbar', 'aria-label': t('viewer.toolbar'), hidden: true },
-    group('vt-rot', 'viewer.rotate',
-      btn('viewer.rotateLeft', '←', () => ctl()?.rotate(ROTATE_STEP, 0)),
-      btn('viewer.rotateRight', '→', () => ctl()?.rotate(-ROTATE_STEP, 0)),
-      btn('viewer.rotateUp', '↑', () => ctl()?.rotate(0, -ROTATE_STEP)),
-      btn('viewer.rotateDown', '↓', () => ctl()?.rotate(0, ROTATE_STEP))),
-    group('vt-pan', 'viewer.pan',
-      btn('viewer.panLeft', '⇠', () => ctl()?.pan(-PAN_STEP, 0)),
-      btn('viewer.panRight', '⇢', () => ctl()?.pan(PAN_STEP, 0)),
-      btn('viewer.panUp', '⇡', () => ctl()?.pan(0, PAN_STEP)),
-      btn('viewer.panDown', '⇣', () => ctl()?.pan(0, -PAN_STEP))),
-    group('vt-zoom', 'viewer.zoom',
-      btn('viewer.zoomIn', '+', () => ctl()?.zoom(ZOOM_STEP)),
-      btn('viewer.zoomOut', '−', () => ctl()?.zoom(1 / ZOOM_STEP))),
-    group('vt-view', 'viewer.view', btn('viewer.reset', '⟲', () => ctl()?.reset()), interactBtn),
-  );
+  // Only the touch "interact" switch stays visible; mouse drag/wheel and keyboard shortcuts drive the view.
+  const toolbar = h('div', { class: 'viewer-toolbar', role: 'toolbar', 'aria-label': t('viewer.toolbar'), hidden: true }, interactBtn);
   root.append(h('div', { class: 'actions viewer-actions' }, primary), toolbar);
 
   // ---- keyboard (only while the canvas itself has focus; nothing is captured globally) ---------
