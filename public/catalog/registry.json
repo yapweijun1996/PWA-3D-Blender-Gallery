@@ -24628,17 +24628,17 @@
         "solar-system"
       ],
       "publishedAt": "2026-12-04",
-      "bytes": 3395256,
+      "bytes": 5463104,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/earth.glb",
       "version": null,
-      "triangles": 22016,
+      "triangles": 27072,
       "thumbnail": "thumbnails/solar-earth.jpg",
       "asset": {
         "path": "models/solar-earth.glb",
-        "bytes": 3395256,
-        "sha256": "6f8e637b7678797d16af3679782d1af6c6f6935759c2760c22f232dda0e14999"
+        "bytes": 5463104,
+        "sha256": "ea0580056c10d2976b77811971d6ae35158397e9bfa67bc90d97a7c0772db0dc"
       },
       "status": "verified",
       "collections": [],
