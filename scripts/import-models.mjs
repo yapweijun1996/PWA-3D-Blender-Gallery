@@ -69,7 +69,11 @@ const SPACE = {
   'nasa-candidates': { author: 'NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)' },
 };
 const spaceRule = (col) => (SPACE[col.id] ? { byCategory: {}, collections: [], author: SPACE[col.id].author, description: SPACE[col.id].description } : undefined);
-const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col) ?? leftoverRule(col) ?? spaceRule(col)))));
+// Fish: 58 original studies, plus two third-party models whose credit must be kept (Microsoft CC0, BlueMesh CC BY 4.0).
+const fishAuthor = (a) => (/Microsoft/.test(a.license ?? '') ? 'Microsoft (CC0 1.0); swim rig and presentation changes added'
+  : /BlueMesh/.test(a.license ?? '') ? 'BlueMesh (CC BY 4.0); scale, orientation and web texture encoding changed' : undefined);
+const fishRule = (col) => (/^(singapore-fish|koi-fish)$/.test(col.id) ? { byCategory: {}, collections: [], authorOf: fishAuthor } : undefined);
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col) ?? leftoverRule(col) ?? spaceRule(col) ?? fishRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
@@ -129,7 +133,7 @@ for (const col of catalog.filter((c) => ruleOf(c))) {
       publishedAt: a.created ?? '2026-12-04',
       bytes: buf.length,
       license: null,
-      author: a.author ?? ruleOf(col).author ?? 'Yap Wei Jun project',
+      author: a.author ?? ruleOf(col).authorOf?.(a) ?? ruleOf(col).author ?? 'Yap Wei Jun project',
       source: `Blender-3D-Gallery/${a.file}`,
       version: null,
       triangles: triangles(buf),

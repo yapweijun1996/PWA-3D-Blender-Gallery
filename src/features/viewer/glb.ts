@@ -22,6 +22,8 @@ export const ALLOWED_REQUIRED_EXTENSIONS: ReadonlySet<string> = new Set([
   'KHR_texture_transform',
   'KHR_materials_emissive_strength',
   'KHR_mesh_quantization',
+  // WebP textures are decoded by the browser itself (no extra decoder code), supported natively by GLTFLoader.
+  'EXT_texture_webp',
 ]);
 
 export const GLB_LIMITS = {

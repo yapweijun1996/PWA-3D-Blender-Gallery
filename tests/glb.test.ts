@@ -32,6 +32,7 @@ describe('validateGlb', () => {
   it('rejects header length mismatch', () => expect(validateGlb(makeGlb(ok, { lengthDelta: 4 }))).toMatchObject({ reason: 'length-mismatch' }));
   it('rejects external buffer URIs', () => expect(validateGlb(makeGlb({ ...ok, buffers: [{ uri: 'https://evil.example/x.bin', byteLength: 1 }] }))).toMatchObject({ reason: 'external-uri' }));
   it('rejects data: image URIs', () => expect(validateGlb(makeGlb({ ...ok, images: [{ uri: 'data:image/png;base64,AAAA' }] }))).toMatchObject({ reason: 'external-uri' }));
+  it('accepts EXT_texture_webp as a required extension (browser-decoded)', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['EXT_texture_webp'] }))).toEqual({ ok: true }));
   it('rejects unknown required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_draco_mesh_compression'] }))).toMatchObject({ reason: 'unsupported-extension' }));
   it('allows listed required extensions', () => expect(validateGlb(makeGlb({ ...ok, extensionsRequired: ['KHR_materials_unlit'] })).ok).toBe(true));
   it('rejects counts over the limit', () => expect(validateGlb(makeGlb({ ...ok, images: Array.from({ length: 33 }, () => ({ bufferView: 0 })) }))).toMatchObject({ reason: 'over-limit' }));
