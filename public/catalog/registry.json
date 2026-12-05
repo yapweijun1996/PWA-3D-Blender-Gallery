@@ -22196,7 +22196,7 @@
     {
       "id": "MDL-0695",
       "title": "Low-Poly Desk Lamp",
-      "description": "An orange enamel desk lamp with brass hinges, a two-link arm and an opal bulb, modeled in Crucible and imported into Blender.",
+      "description": "An orange enamel desk lamp with brass hinges, a two-link arm and an opal bulb, modeled in Crucible and imported into Blender. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "furniture",
       "format": "GLB",
       "tags": [
@@ -22207,7 +22207,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 60772,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/crucible-desk-lamp/desk-lamp.glb",
       "version": null,
@@ -22218,7 +22218,7 @@
         "bytes": 60772,
         "sha256": "a6ac194f611fdcce2c51db21ee8078de6c0af6d9035a9df6fb4eb170142c72ef"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22226,7 +22226,7 @@
     {
       "id": "MDL-0696",
       "title": "Chibi Explorer",
-      "description": "A static chibi explorer with a green field jacket, ochre shorts and three tapered locks at the nape.",
+      "description": "A static chibi explorer with a green field jacket, ochre shorts and three tapered locks at the nape. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "characters",
       "format": "GLB",
       "tags": [
@@ -22237,7 +22237,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 561040,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/crucible-chibi/explorer.glb",
       "version": null,
@@ -22248,7 +22248,7 @@
         "bytes": 561040,
         "sha256": "31cd243b19e4944deede9c4acea603db969a6f8c47e0917a1de8b84ca6bc5035"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22256,7 +22256,7 @@
     {
       "id": "MDL-0697",
       "title": "Demo Food Tin",
-      "description": "Original unbranded DEMO / CONCEPT food tin with a hollow body, removable lid, pull ring and illustrative open/close and exploded assembly clips.",
+      "description": "Original unbranded DEMO / CONCEPT food tin with a hollow body, removable lid, pull ring and illustrative open/close and exploded assembly clips. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22271,7 +22271,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 186016,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/demo-food-tin/exports/demo-food-tin.glb",
       "version": null,
@@ -22282,7 +22282,7 @@
         "bytes": 186016,
         "sha256": "4b265f78a711d95a80b730ebeaae3906f42c93fbd28f0b8c6e64c8c003eee0ee"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -22290,7 +22290,7 @@
     {
       "id": "MDL-0698",
       "title": "Demo Beverage Can",
-      "description": "Original fictional 330 mL-ish beverage can with a profiled rim, editable tab and score flap. Opening and exploded clips are illustrative, not manufacturing simulation.",
+      "description": "Original fictional 330 mL-ish beverage can with a profiled rim, editable tab and score flap. Opening and exploded clips are illustrative, not manufacturing simulation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22305,7 +22305,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 231400,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/demo-beverage-can/exports/demo-beverage-can.glb",
       "version": null,
@@ -22316,7 +22316,7 @@
         "bytes": 231400,
         "sha256": "09cbe9d07bf7dc5eca32db8010f5c615d97ac666a72dd8a401662c8cc6f7684c"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -22324,7 +22324,7 @@
     {
       "id": "MDL-0699",
       "title": "Commerce Shopping Bags",
-      "description": "Three paper shopping bags on a glowing plinth. Original low-poly miniature for the Commerce Network demo.",
+      "description": "Three paper shopping bags on a glowing plinth. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22335,7 +22335,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 250932,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/bags.glb",
       "version": null,
@@ -22346,7 +22346,7 @@
         "bytes": 250932,
         "sha256": "9639086640973071c7472faf574d451b826d90743c0f251f792dd47d6bd7f114"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22354,7 +22354,7 @@
     {
       "id": "MDL-0700",
       "title": "Commerce Storefront",
-      "description": "A glazed miniature store with stocked shelves. Original low-poly miniature for the Commerce Network demo.",
+      "description": "A glazed miniature store with stocked shelves. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22365,7 +22365,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 689956,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/shop.glb",
       "version": null,
@@ -22376,7 +22376,7 @@
         "bytes": 689956,
         "sha256": "234437fdac1354f0f4bff2a60846097ccb778d7647c54a49e051f6aef325948c"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22384,7 +22384,7 @@
     {
       "id": "MDL-0701",
       "title": "Commerce Warehouse",
-      "description": "A gabled warehouse with racking, pallets and conveyors. Original low-poly miniature for the Commerce Network demo.",
+      "description": "A gabled warehouse with racking, pallets and conveyors. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22395,7 +22395,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 701680,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/warehouse.glb",
       "version": null,
@@ -22406,7 +22406,7 @@
         "bytes": 701680,
         "sha256": "cdf47e314b42fa9f3d0ba0fb87432e1ccbbccb983cf6dc853380ad7a9dc8091d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22414,7 +22414,7 @@
     {
       "id": "MDL-0702",
       "title": "Commerce Delivery",
-      "description": "A box truck beside a pickup locker. Original low-poly miniature for the Commerce Network demo.",
+      "description": "A box truck beside a pickup locker. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22425,7 +22425,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 470496,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/delivery.glb",
       "version": null,
@@ -22436,7 +22436,7 @@
         "bytes": 470496,
         "sha256": "1ca5ab053609bfa048090ff7cf308e7186678b16e76125957834f9d1d740ecda"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22444,7 +22444,7 @@
     {
       "id": "MDL-0703",
       "title": "Commerce Payment Cards",
-      "description": "Three floating payment cards with an original citrus mark. Original low-poly miniature for the Commerce Network demo.",
+      "description": "Three floating payment cards with an original citrus mark. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22455,7 +22455,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 163100,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/payment.glb",
       "version": null,
@@ -22466,7 +22466,7 @@
         "bytes": 163100,
         "sha256": "3d764e7c9c9ae99b6456213f82064be8865e13403987da10ead22e5b893ff1cf"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22474,7 +22474,7 @@
     {
       "id": "MDL-0704",
       "title": "Commerce Analytics",
-      "description": "Rising bars and a frosted chart panel. Original low-poly miniature for the Commerce Network demo.",
+      "description": "Rising bars and a frosted chart panel. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22485,7 +22485,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 161236,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/analytics.glb",
       "version": null,
@@ -22496,7 +22496,7 @@
         "bytes": 161236,
         "sha256": "90d091f4aff6ac7a8e3bc9650dbcc05c34882db7b2b4d28d55abdd1ec97321f7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -22504,7 +22504,7 @@
     {
       "id": "MDL-0705",
       "title": "Commerce Automation",
-      "description": "A label machine feeding out a card. Original low-poly miniature for the Commerce Network demo.",
+      "description": "A label machine feeding out a card. Original low-poly miniature for the Commerce Network demo. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -22515,7 +22515,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 160624,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/commerce-hub/exports/automation.glb",
       "version": null,
@@ -22526,7 +22526,7 @@
         "bytes": 160624,
         "sha256": "c4a828d55e54664109cb357a4991af6d8c1e97be650a33c157d2b469a3328a05"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
