@@ -1,3 +1,6 @@
 prev_*.png
 ortho_*.png
 mask_*.png
+dbg_*.png
+*.npy
+regions.json

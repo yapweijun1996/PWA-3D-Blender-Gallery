@@ -49,7 +49,7 @@ def ring(y):
         u=1-2*i/nt;pts.append((u*hwt,zt_-crown*(u**2)))  # top, right->left
     for z in reversed(zl):pts.append((-f_width(z)*w,z))   # left side going down
     return pts
-N=150
+N=320
 ys=[-L/2+L*i/(N-1) for i in range(N)]
 # end rounding: shrink first/last stations
 verts=[];faces=[]
@@ -59,7 +59,7 @@ for i,y in enumerate(ys):
     e=min(i,N-1-i)
     if e<4:
         s=[0.55,0.78,0.9,0.97][e];c=sum(p[1] for p in r)/len(r)
-        r=[(p[0]*s,c+(p[1]-c)*(0.6+0.1*e)) for p in r]
+        r=[(p[0]*s,c+(p[1]-c)*(0.88+0.04*e)) for p in r]
     rings.append(r)
 M=len(rings[0])
 for i,r in enumerate(rings):
@@ -68,7 +68,13 @@ for i in range(N-1):
     for j in range(M):
         a=i*M+j;b=i*M+(j+1)%M;c=(i+1)*M+(j+1)%M;d=(i+1)*M+j
         faces.append((a,b,c,d))
-faces.append(tuple(range(M)));faces.append(tuple(reversed(range((N-1)*M,N*M))))
+for _end,_rng in ((0,range(M)),(1,range((N-1)*M,N*M))):
+    _c=len(verts);_vs=[verts[i] for i in _rng]
+    verts.append((sum(v[0] for v in _vs)/M,_vs[0][1],sum(v[2] for v in _vs)/M))
+    _l=list(_rng)
+    for j in range(M):
+        a,b=_l[j],_l[(j+1)%M]
+        faces.append((_c,b,a) if _end==0 else (_c,a,b))
 me=bpy.data.meshes.new('body');me.from_pydata(verts,[],faces);me.update()
 ob=bpy.data.objects.new('body',me);bpy.context.scene.collection.objects.link(ob)
 bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
