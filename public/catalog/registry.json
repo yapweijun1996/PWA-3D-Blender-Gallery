@@ -7028,6 +7028,1956 @@
       ],
       "animated": true,
       "rigged": false
+    },
+    {
+      "id": "MDL-0212",
+      "title": "Rain Tree",
+      "description": "Original modular rain tree with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "rain-tree",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 157104,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/rain-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 2048,
+      "thumbnail": "thumbnails/rain-tree.jpg",
+      "asset": {
+        "path": "models/rain-tree.glb",
+        "bytes": 157104,
+        "sha256": "f92bf200f394bdab5f1527779cd54b4fe43a0c156857a039c40180500262037e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0213",
+      "title": "Angsana Tree",
+      "description": "Original modular angsana tree with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "angsana-tree",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 78600,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/angsana-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 1044,
+      "thumbnail": "thumbnails/angsana-tree.jpg",
+      "asset": {
+        "path": "models/angsana-tree.glb",
+        "bytes": 78600,
+        "sha256": "5583dea94e846b3b4deac15da7bf7035692ce2a42a418453158fea973c72d852"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0214",
+      "title": "Tembusu Tree",
+      "description": "Original modular tembusu tree with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "tembusu-tree",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 179308,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/tembusu-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 2436,
+      "thumbnail": "thumbnails/tembusu-tree.jpg",
+      "asset": {
+        "path": "models/tembusu-tree.glb",
+        "bytes": 179308,
+        "sha256": "7d3ead209e846866289cffa2e6cf2ce99a4daa19ce05739b7bf6b76150bf2077"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0215",
+      "title": "Frangipani Tree",
+      "description": "Original modular frangipani tree with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "frangipani-tree",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 473532,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/frangipani-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 7452,
+      "thumbnail": "thumbnails/frangipani-tree.jpg",
+      "asset": {
+        "path": "models/frangipani-tree.glb",
+        "bytes": 473532,
+        "sha256": "420fcbf54d7b5c2ffe85491d95353b18cf769ccd12afa2f7b8180f550b1c2f04"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0216",
+      "title": "Banana Plant",
+      "description": "Original modular banana plant with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "banana-plant",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 71628,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/banana-plant/exports/optimized.glb",
+      "version": null,
+      "triangles": 1104,
+      "thumbnail": "thumbnails/banana-plant.jpg",
+      "asset": {
+        "path": "models/banana-plant.glb",
+        "bytes": 71628,
+        "sha256": "d183b05e852ecae176fc78a05e4046f399a8cbcf3fd812150534955d8eda2ebd"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0217",
+      "title": "Coconut Palm",
+      "description": "Original modular coconut palm with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "coconut-palm",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 932056,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/coconut-palm/exports/optimized.glb",
+      "version": null,
+      "triangles": 16364,
+      "thumbnail": "thumbnails/coconut-palm.jpg",
+      "asset": {
+        "path": "models/coconut-palm.glb",
+        "bytes": 932056,
+        "sha256": "274e1401c24d8cd9880a8dad5c1e25c049979e217009165dd941b7e426ae2153"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0218",
+      "title": "Oil Palm",
+      "description": "Original modular oil palm with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "oil-palm",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 1469616,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/oil-palm/exports/optimized.glb",
+      "version": null,
+      "triangles": 25288,
+      "thumbnail": "thumbnails/oil-palm.jpg",
+      "asset": {
+        "path": "models/oil-palm.glb",
+        "bytes": 1469616,
+        "sha256": "ef9b2dbd5eeb1b285c5f5106167765ad431ab26e9ed68f11e1fa26ae85926882"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0219",
+      "title": "Bamboo Cluster",
+      "description": "Original modular bamboo cluster with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bamboo-cluster",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 844392,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bamboo-cluster/exports/optimized.glb",
+      "version": null,
+      "triangles": 14136,
+      "thumbnail": "thumbnails/bamboo-cluster.jpg",
+      "asset": {
+        "path": "models/bamboo-cluster.glb",
+        "bytes": 844392,
+        "sha256": "d0b8648bf9ddbe48fe5c9d01dfb21b21f757bf3715c84c3553bbaf6f57b59716"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0220",
+      "title": "Bougainvillea Bush",
+      "description": "Original modular bougainvillea bush with editable components.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bougainvillea-bush",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres",
+        "plant"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 1039240,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bougainvillea-bush/exports/optimized.glb",
+      "version": null,
+      "triangles": 16164,
+      "thumbnail": "thumbnails/bougainvillea-bush.jpg",
+      "asset": {
+        "path": "models/bougainvillea-bush.glb",
+        "bytes": 1039240,
+        "sha256": "ac784330fe842efd8dcbe9cca77ce53c61b75a51176f086b0ccdfeacca8a57f2"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0221",
+      "title": "Chinese Lantern",
+      "description": "Chinese Lantern; DERIVED EXTRACTION. Independent editable source and export. Illustrative only.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-lantern",
+        "sgmy",
+        "modular",
+        "editable",
+        "derived-extraction"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 170832,
+      "license": null,
+      "author": "Blender-3D-Gallery / agent-assisted original source",
+      "source": "Blender-3D-Gallery/models/chinese-lantern/exports/chinese-lantern.glb",
+      "version": null,
+      "triangles": 3344,
+      "thumbnail": "thumbnails/chinese-lantern.jpg",
+      "asset": {
+        "path": "models/chinese-lantern.glb",
+        "bytes": 170832,
+        "sha256": "8157a23e63a1d96c3d043f5e54ff52258dd6128e26ca28fe6bb12115b687a8c9"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0222",
+      "title": "Hari Raya Ketupat Decoration",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hari-raya-ketupat-decoration",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 314208,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hari-raya-ketupat-decoration/exports/hari-raya-ketupat-decoration.glb",
+      "version": null,
+      "triangles": 5736,
+      "thumbnail": "thumbnails/hari-raya-ketupat-decoration.jpg",
+      "asset": {
+        "path": "models/hari-raya-ketupat-decoration.glb",
+        "bytes": 314208,
+        "sha256": "72523159f90a994f5f0324cb2d0d08bb7bb0d3201819696820a02cd8e6c71b52"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0223",
+      "title": "Hari Raya Pelita Lamp",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hari-raya-pelita-lamp",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 18096,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hari-raya-pelita-lamp/exports/hari-raya-pelita-lamp.glb",
+      "version": null,
+      "triangles": 316,
+      "thumbnail": "thumbnails/hari-raya-pelita-lamp.jpg",
+      "asset": {
+        "path": "models/hari-raya-pelita-lamp.glb",
+        "bytes": 18096,
+        "sha256": "b1dbf736d7cad9398645fc83f8525aaf45dd3d11438a0c9d0db7cb404d97e334"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0224",
+      "title": "Hari Raya Bazaar Stall",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hari-raya-bazaar-stall",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 116060,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hari-raya-bazaar-stall/exports/hari-raya-bazaar-stall.glb",
+      "version": null,
+      "triangles": 2494,
+      "thumbnail": "thumbnails/hari-raya-bazaar-stall.jpg",
+      "asset": {
+        "path": "models/hari-raya-bazaar-stall.glb",
+        "bytes": 116060,
+        "sha256": "08e95a54e4dfeddae22cbfb0be75f0a31b60f3830e871ab1fc90705e6c506f6e"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0225",
+      "title": "Deepavali Oil Lamp",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "deepavali-oil-lamp",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 24764,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/deepavali-oil-lamp/exports/deepavali-oil-lamp.glb",
+      "version": null,
+      "triangles": 460,
+      "thumbnail": "thumbnails/deepavali-oil-lamp.jpg",
+      "asset": {
+        "path": "models/deepavali-oil-lamp.glb",
+        "bytes": 24764,
+        "sha256": "46e385eeaf3e62bbf8071f81e4cb0653b319a7df249dc12346ed3d819300cfcb"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0226",
+      "title": "Deepavali Kolam Floor Pattern",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "deepavali-kolam-floor-pattern",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 515540,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/deepavali-kolam-floor-pattern/exports/deepavali-kolam-floor-pattern.glb",
+      "version": null,
+      "triangles": 10248,
+      "thumbnail": "thumbnails/deepavali-kolam-floor-pattern.jpg",
+      "asset": {
+        "path": "models/deepavali-kolam-floor-pattern.glb",
+        "bytes": 515540,
+        "sha256": "58948ea22304baa5598549ea4c7f14313e79bd057d60aa7f69a528befbc2a79b"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0227",
+      "title": "Deepavali Festive Arch",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "deepavali-festive-arch",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 392552,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/deepavali-festive-arch/exports/deepavali-festive-arch.glb",
+      "version": null,
+      "triangles": 7400,
+      "thumbnail": "thumbnails/deepavali-festive-arch.jpg",
+      "asset": {
+        "path": "models/deepavali-festive-arch.glb",
+        "bytes": 392552,
+        "sha256": "8097fae298a78c940f6c52fceb21601d23b4212c61085edf75c4f6ddb17578b0"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0228",
+      "title": "Mid Autumn Lantern Display",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mid-autumn-lantern-display",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 539584,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mid-autumn-lantern-display/exports/mid-autumn-lantern-display.glb",
+      "version": null,
+      "triangles": 10572,
+      "thumbnail": "thumbnails/mid-autumn-lantern-display.jpg",
+      "asset": {
+        "path": "models/mid-autumn-lantern-display.glb",
+        "bytes": 539584,
+        "sha256": "8e77c2be0d35236ac808f713a08e0b2ae7d347b5268993cba1e59b089b583876"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0229",
+      "title": "Mooncake Gift Box",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mooncake-gift-box",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 234600,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mooncake-gift-box/exports/mooncake-gift-box.glb",
+      "version": null,
+      "triangles": 4608,
+      "thumbnail": "thumbnails/mooncake-gift-box.jpg",
+      "asset": {
+        "path": "models/mooncake-gift-box.glb",
+        "bytes": 234600,
+        "sha256": "1268b7e88904e32dbff19c7f9ad0af53722c180739f8190308c18dc5e5921e9a"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0230",
+      "title": "National Day Flag Pole",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "national-day-flag-pole",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 41916,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/national-day-flag-pole/exports/national-day-flag-pole.glb",
+      "version": null,
+      "triangles": 740,
+      "thumbnail": "thumbnails/national-day-flag-pole.jpg",
+      "asset": {
+        "path": "models/national-day-flag-pole.glb",
+        "bytes": 41916,
+        "sha256": "38e7d40944e1b039730a5b9f337643e2c0a172ff4d49d195b5746863ccbb750a"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0231",
+      "title": "Singapore Flag Banner",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-flag-banner",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 72040,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/singapore-flag-banner/exports/singapore-flag-banner.glb",
+      "version": null,
+      "triangles": 1420,
+      "thumbnail": "thumbnails/singapore-flag-banner.jpg",
+      "asset": {
+        "path": "models/singapore-flag-banner.glb",
+        "bytes": 72040,
+        "sha256": "2d70e076956008c2a599439ee56ece953e4b79441f6caf109345c4c07c07c51d"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0232",
+      "title": "Malaysia Flag Banner",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-flag-banner",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 75192,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-flag-banner/exports/malaysia-flag-banner.glb",
+      "version": null,
+      "triangles": 1432,
+      "thumbnail": "thumbnails/malaysia-flag-banner.jpg",
+      "asset": {
+        "path": "models/malaysia-flag-banner.glb",
+        "bytes": 75192,
+        "sha256": "ecfe0a45c7a4f4c671b1c5f9a5651033e60877a48a4e2c6b002cdbed511aba4f"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0233",
+      "title": "Community Event Tent",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "community-event-tent",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 74144,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/community-event-tent/exports/community-event-tent.glb",
+      "version": null,
+      "triangles": 1302,
+      "thumbnail": "thumbnails/community-event-tent.jpg",
+      "asset": {
+        "path": "models/community-event-tent.glb",
+        "bytes": 74144,
+        "sha256": "ab601002af4fd4ae6ad931098687f9d4600bbf5fdd007b350064daa862b96b43"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0234",
+      "title": "Neighbourhood Pasar Malam Light String",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "neighbourhood-pasar-malam-light-string",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 287580,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/neighbourhood-pasar-malam-light-string/exports/neighbourhood-pasar-malam-light-string.glb",
+      "version": null,
+      "triangles": 5496,
+      "thumbnail": "thumbnails/neighbourhood-pasar-malam-light-string.jpg",
+      "asset": {
+        "path": "models/neighbourhood-pasar-malam-light-string.glb",
+        "bytes": 287580,
+        "sha256": "697464492e87c56f2a690dd0f08c35170e104705c6c689dd015749fb99a793b5"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0235",
+      "title": "Local Wet Market Weighing Scale",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "local-wet-market-weighing-scale",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 100556,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/local-wet-market-weighing-scale/exports/local-wet-market-weighing-scale.glb",
+      "version": null,
+      "triangles": 1824,
+      "thumbnail": "thumbnails/local-wet-market-weighing-scale.jpg",
+      "asset": {
+        "path": "models/local-wet-market-weighing-scale.glb",
+        "bytes": 100556,
+        "sha256": "282fbd3f7c7b5108903095dd87f42099f70160cd9a25660c002326be531b13a9"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0236",
+      "title": "Durian Display Basket",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "durian-display-basket",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 346436,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/durian-display-basket/exports/durian-display-basket.glb",
+      "version": null,
+      "triangles": 5276,
+      "thumbnail": "thumbnails/durian-display-basket.jpg",
+      "asset": {
+        "path": "models/durian-display-basket.glb",
+        "bytes": 346436,
+        "sha256": "b4007377e99a50786ea780f9ea9ac570a5633a13b79adcd2f6de1d23d4f3d20a"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0237",
+      "title": "Local Newspaper Stand",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "local-newspaper-stand",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 260696,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/local-newspaper-stand/exports/local-newspaper-stand.glb",
+      "version": null,
+      "triangles": 5040,
+      "thumbnail": "thumbnails/local-newspaper-stand.jpg",
+      "asset": {
+        "path": "models/local-newspaper-stand.glb",
+        "bytes": 260696,
+        "sha256": "c6cd5e05e46ebc4f37c1b16030868e125ccc5274f88289963c005f77f8262058"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0238",
+      "title": "Traditional Five Stones Game Set",
+      "description": "Original Singapore/Malaysia cultural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-five-stones-game-set",
+        "singapore",
+        "malaysia",
+        "culture",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 39892,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/traditional-five-stones-game-set/exports/traditional-five-stones-game-set.glb",
+      "version": null,
+      "triangles": 668,
+      "thumbnail": "thumbnails/traditional-five-stones-game-set.jpg",
+      "asset": {
+        "path": "models/traditional-five-stones-game-set.glb",
+        "bytes": 39892,
+        "sha256": "28badad003ef91064cddaf399a3e2126be767be0a045265e37698d3fc85443cc"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0239",
+      "title": "Hibiscus Plant",
+      "description": "Hibiscus Plant. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hibiscus-plant",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 312008,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hibiscus-plant/exports/optimized.glb",
+      "version": null,
+      "triangles": 5264,
+      "thumbnail": "thumbnails/hibiscus-plant.jpg",
+      "asset": {
+        "path": "models/hibiscus-plant.glb",
+        "bytes": 312008,
+        "sha256": "b8f068d6953dcfe5effcab87ac50648de5b53b4a5ec0afff317ee0b4b00c9cd3"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0240",
+      "title": "Orchid Planter",
+      "description": "Orchid Planter. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "orchid-planter",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 517964,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/orchid-planter/exports/optimized.glb",
+      "version": null,
+      "triangles": 7912,
+      "thumbnail": "thumbnails/orchid-planter.jpg",
+      "asset": {
+        "path": "models/orchid-planter.glb",
+        "bytes": 517964,
+        "sha256": "1596fd44eb9d1cc3e3b70ea45f2d52734eda829dc2312e3107e6ac6e37b3a042"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0241",
+      "title": "Pandan Plant",
+      "description": "Pandan Plant. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pandan-plant",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 76548,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/pandan-plant/exports/optimized.glb",
+      "version": null,
+      "triangles": 1100,
+      "thumbnail": "thumbnails/pandan-plant.jpg",
+      "asset": {
+        "path": "models/pandan-plant.glb",
+        "bytes": 76548,
+        "sha256": "6bbcf17a7d322d8283829320829c4652ed152d4bbd662f64c3932ec9833b2015"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0242",
+      "title": "Durian Tree",
+      "description": "Durian Tree. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "durian-tree",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 586852,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/durian-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 8240,
+      "thumbnail": "thumbnails/durian-tree.jpg",
+      "asset": {
+        "path": "models/durian-tree.glb",
+        "bytes": 586852,
+        "sha256": "1155ebf521f9a601a49a0f6806a67ba863d516fddac3e4e1787b588b86c75bb4"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0243",
+      "title": "Mangrove Tree",
+      "description": "Mangrove Tree. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mangrove-tree",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 448772,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mangrove-tree/exports/optimized.glb",
+      "version": null,
+      "triangles": 7412,
+      "thumbnail": "thumbnails/mangrove-tree.jpg",
+      "asset": {
+        "path": "models/mangrove-tree.glb",
+        "bytes": 448772,
+        "sha256": "b6d366cec0da6eaa861c6aa6719658e241f0c207147989214bd3be480ff2e027"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0244",
+      "title": "Tropical Fern Cluster",
+      "description": "Tropical Fern Cluster. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "tropical-fern-cluster",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 805968,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/tropical-fern-cluster/exports/optimized.glb",
+      "version": null,
+      "triangles": 14796,
+      "thumbnail": "thumbnails/tropical-fern-cluster.jpg",
+      "asset": {
+        "path": "models/tropical-fern-cluster.glb",
+        "bytes": 805968,
+        "sha256": "cc89e0642530a9f4d956af5fd26c855ae8e4cb84714f5ad46c8b0f6ab3fb7b51"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0245",
+      "title": "Tropical Grass Patch",
+      "description": "Tropical Grass Patch. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "tropical-grass-patch",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 171780,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/tropical-grass-patch/exports/optimized.glb",
+      "version": null,
+      "triangles": 2412,
+      "thumbnail": "thumbnails/tropical-grass-patch.jpg",
+      "asset": {
+        "path": "models/tropical-grass-patch.glb",
+        "bytes": 171780,
+        "sha256": "16d12f9b24973391b58c490a5dcdde5384b0648e1a57f2c7e28fda5d654e8e7b"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0246",
+      "title": "Roadside Tree Pit",
+      "description": "Roadside Tree Pit. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roadside-tree-pit",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 147452,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/roadside-tree-pit/exports/optimized.glb",
+      "version": null,
+      "triangles": 2700,
+      "thumbnail": "thumbnails/roadside-tree-pit.jpg",
+      "asset": {
+        "path": "models/roadside-tree-pit.glb",
+        "bytes": 147452,
+        "sha256": "ff4e9fdca54364411e1168802314dba66d63ff2ca151e1f4532ca5dec7a78d4e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0247",
+      "title": "Rainwater Puddle",
+      "description": "Rainwater Puddle. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "rainwater-puddle",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 42876,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/rainwater-puddle/exports/optimized.glb",
+      "version": null,
+      "triangles": 940,
+      "thumbnail": "thumbnails/rainwater-puddle.jpg",
+      "asset": {
+        "path": "models/rainwater-puddle.glb",
+        "bytes": 42876,
+        "sha256": "7abf8a322b3f3d7b1ec01721d7656e2566ac0b9f71283ef193e33f18f44bff41"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0248",
+      "title": "Tropical Rock Cluster",
+      "description": "Tropical Rock Cluster. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "tropical-rock-cluster",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 26852,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/tropical-rock-cluster/exports/optimized.glb",
+      "version": null,
+      "triangles": 320,
+      "thumbnail": "thumbnails/tropical-rock-cluster.jpg",
+      "asset": {
+        "path": "models/tropical-rock-cluster.glb",
+        "bytes": 26852,
+        "sha256": "64b9acc6637995d057485f4c4cad53aa88ae37d3a9c385c0fb897cadcf24ea97"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0249",
+      "title": "Drainage Canal Bank",
+      "description": "Drainage Canal Bank. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "drainage-canal-bank",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 22408,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/drainage-canal-bank/exports/optimized.glb",
+      "version": null,
+      "triangles": 348,
+      "thumbnail": "thumbnails/drainage-canal-bank.jpg",
+      "asset": {
+        "path": "models/drainage-canal-bank.glb",
+        "bytes": 22408,
+        "sha256": "0d36343b6469ad30dafe4db23c01097555f334327bba57eb64ea453927ed6953"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0250",
+      "title": "Chinese New Year Lantern Arch",
+      "description": "Chinese New Year Lantern Arch. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-new-year-lantern-arch",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 510192,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/chinese-new-year-lantern-arch/exports/optimized.glb",
+      "version": null,
+      "triangles": 9980,
+      "thumbnail": "thumbnails/chinese-new-year-lantern-arch.jpg",
+      "asset": {
+        "path": "models/chinese-new-year-lantern-arch.glb",
+        "bytes": 510192,
+        "sha256": "988e93a4331708f8a0cc1ec25bb9ff8db1328d599c3b2a17cb84f7479010801b"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0251",
+      "title": "Chinese New Year Mandarin Orange Basket",
+      "description": "Chinese New Year Mandarin Orange Basket. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-new-year-mandarin-orange-basket",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 346888,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/chinese-new-year-mandarin-orange-basket/exports/optimized.glb",
+      "version": null,
+      "triangles": 6712,
+      "thumbnail": "thumbnails/chinese-new-year-mandarin-orange-basket.jpg",
+      "asset": {
+        "path": "models/chinese-new-year-mandarin-orange-basket.glb",
+        "bytes": 346888,
+        "sha256": "2c154db3f019835b0bd5886e78ed8e97742033f45f200e79ab342ca5ba8703a6"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0252",
+      "title": "Chinese New Year Red Packet Display",
+      "description": "Chinese New Year Red Packet Display. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-new-year-red-packet-display",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 170656,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/chinese-new-year-red-packet-display/exports/optimized.glb",
+      "version": null,
+      "triangles": 3132,
+      "thumbnail": "thumbnails/chinese-new-year-red-packet-display.jpg",
+      "asset": {
+        "path": "models/chinese-new-year-red-packet-display.glb",
+        "bytes": 170656,
+        "sha256": "28f1a2acb9908794c700e9cb3d81ffcaab34ce11156e9f04822c1b6a4b9c0f95"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0253",
+      "title": "Christmas Tree",
+      "description": "A festive evergreen with a gold star, spiral garland, warm lights and colorful baubles.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "christmas-tree",
+        "christmas",
+        "festive",
+        "tree",
+        "holiday",
+        "singapore",
+        "malaysia",
+        "decoration"
+      ],
+      "publishedAt": "2026-11-15",
+      "bytes": 1015308,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/christmas-tree/exports/christmas-tree.glb",
+      "version": null,
+      "triangles": 34944,
+      "thumbnail": "thumbnails/christmas-tree.jpg",
+      "asset": {
+        "path": "models/christmas-tree.glb",
+        "bytes": 1015308,
+        "sha256": "b57c95f2d017f6dd0bed76782f0d66b6519d6b9b9f1ebc8d6c68346a276bf91c"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0254",
+      "title": "Christmas Gift Boxes",
+      "description": "Four festive gift boxes with red, green, ivory and gold wrapping and satin bows.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "christmas-gift-boxes",
+        "christmas",
+        "festive",
+        "gift",
+        "presents",
+        "holiday",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-11-15",
+      "bytes": 1039580,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/christmas-gift-boxes/exports/christmas-gift-boxes.glb",
+      "version": null,
+      "triangles": 18096,
+      "thumbnail": "thumbnails/christmas-gift-boxes.jpg",
+      "asset": {
+        "path": "models/christmas-gift-boxes.glb",
+        "bytes": 1039580,
+        "sha256": "f33433ec55ea672083607ce439073e25fd09c6712b048117e396e362f11e3ec4"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0255",
+      "title": "Woodland Christmas Wreath",
+      "description": "Fir sprays and willow stems encircle a crimson bow, three pine cones and holly berries. A bound brass loop hangs the wreath from the back.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "christmas-wreath",
+        "christmas",
+        "wreath",
+        "evergreen",
+        "wall hanging",
+        "festive decoration"
+      ],
+      "publishedAt": "2026-11-24",
+      "bytes": 4756392,
+      "license": null,
+      "author": "Blender-3D-Gallery original procedural modeling",
+      "source": "Blender-3D-Gallery/models/christmas-wreath/exports/christmas-wreath.glb",
+      "version": null,
+      "triangles": 91494,
+      "thumbnail": "thumbnails/christmas-wreath.jpg",
+      "asset": {
+        "path": "models/christmas-wreath.glb",
+        "bytes": 4756392,
+        "sha256": "5aef93401c6b45de2afb6ca2b9734f8cff8863cdd3f97e57d32523ab2aed3496"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0256",
+      "title": "New Year Countdown Clock",
+      "description": "A gold-framed clock at 11:55 with stars and a midnight-blue celebration stand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "new-year-countdown-clock",
+        "new year",
+        "countdown",
+        "clock",
+        "festive",
+        "holiday",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-11-15",
+      "bytes": 845684,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/new-year-countdown-clock/exports/new-year-countdown-clock.glb",
+      "version": null,
+      "triangles": 16004,
+      "thumbnail": "thumbnails/new-year-countdown-clock.jpg",
+      "asset": {
+        "path": "models/new-year-countdown-clock.glb",
+        "bytes": 845684,
+        "sha256": "d39aa181dfc452c04916ce7e9ab299e961b01a7479afe7d46080d2e3669c8f00"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0257",
+      "title": "Chinese New Year Lion Dance Head",
+      "description": "A colorful stylized lion dance head with prominent eyes, decorative brows, an open mouth and a flowing beard.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-new-year-lion-dance-head",
+        "chinese new year",
+        "lunar new year",
+        "lion dance",
+        "lion head",
+        "festival",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-11-15",
+      "bytes": 1146920,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/chinese-new-year-lion-dance-head/exports/chinese-new-year-lion-dance-head.glb",
+      "version": null,
+      "triangles": 37428,
+      "thumbnail": "thumbnails/chinese-new-year-lion-dance-head.jpg",
+      "asset": {
+        "path": "models/chinese-new-year-lion-dance-head.glb",
+        "bytes": 1146920,
+        "sha256": "e8b3115ecb05a982e1d7b029c8f722c2c8a6d14c1ff7b563394bca584d851cb3"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0258",
+      "title": "Mid-Autumn Rabbit Lantern",
+      "description": "A standalone seated Mid-Autumn rabbit lantern with rose ear panels, a warm paper glow, fine bamboo seams and coral blossoms.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mid-autumn-rabbit-lantern",
+        "mid-autumn festival",
+        "rabbit lantern",
+        "lantern",
+        "paper craft",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-11-23",
+      "bytes": 1215752,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mid-autumn-rabbit-lantern/exports/mid-autumn-rabbit-lantern.glb",
+      "version": null,
+      "triangles": 55712,
+      "thumbnail": "thumbnails/mid-autumn-rabbit-lantern.jpg",
+      "asset": {
+        "path": "models/mid-autumn-rabbit-lantern.glb",
+        "bytes": 1215752,
+        "sha256": "e7edb8beb6fb60347d448cb52501ef757f39ebff9bba62a27af2fad452c5ae5b"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0259",
+      "title": "Chinese New Year Kumquat Tree",
+      "description": "A potted kumquat tree with green foliage, golden orange fruit, a glazed pot and hanging red packets.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "chinese-new-year-kumquat-tree",
+        "chinese new year",
+        "lunar new year",
+        "kumquat",
+        "tree",
+        "festive",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-11-15",
+      "bytes": 1921260,
+      "license": null,
+      "author": "Blender 3D Gallery / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/chinese-new-year-kumquat-tree/exports/chinese-new-year-kumquat-tree.glb",
+      "version": null,
+      "triangles": 57482,
+      "thumbnail": "thumbnails/chinese-new-year-kumquat-tree.jpg",
+      "asset": {
+        "path": "models/chinese-new-year-kumquat-tree.glb",
+        "bytes": 1921260,
+        "sha256": "3091672ce2f56ceb9b86100ed29d8d2dcd415db6bd4a353bbea6ed66588b85ec"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0263",
+      "title": "Loh Hei / Yee Sang Platter",
+      "description": "Original SG/MY festive tabletop with a porcelain platter, separated colorful ingredients, chopsticks and sauce dishes. A short authored toss mixes the ingredients while the tableware stays still.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "loh-hei-yee-sang-platter",
+        "lo hei",
+        "yee sang",
+        "yusheng",
+        "lunar new year",
+        "food",
+        "tabletop"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 662992,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/loh-hei-yee-sang-platter/exports/loh-hei-yee-sang-platter.glb",
+      "version": null,
+      "triangles": 15128,
+      "thumbnail": "thumbnails/loh-hei-yee-sang-platter.jpg",
+      "asset": {
+        "path": "models/loh-hei-yee-sang-platter.glb",
+        "bytes": 662992,
+        "sha256": "a46367a0c3a11216ae7f7973bf34d6f72c5cf5d97d150b28b73cf885bd7a9fff"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0264",
+      "title": "Festival Flower-Garland Stall",
+      "description": "Original SG/MY-inspired flower stall with alternating jasmine-like and marigold-like garlands, scalloped awning, stock trays, thread spools and an open woven basket. Static, fictional and unbranded.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "festival-flower-garland-stall",
+        "festival",
+        "flower garlands",
+        "retail stall",
+        "jasmine",
+        "marigold"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 446720,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/festival-flower-garland-stall/exports/festival-flower-garland-stall.glb",
+      "version": null,
+      "triangles": 12408,
+      "thumbnail": "thumbnails/festival-flower-garland-stall.jpg",
+      "asset": {
+        "path": "models/festival-flower-garland-stall.glb",
+        "bytes": 446720,
+        "sha256": "15e2d61774c853bab687e3b77210e68350826d8cd3c82d310a1b5c0ba0ecf4bb"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0265",
+      "title": "Ramadan Bazaar Air Balang Stall",
+      "description": "Original Malaysian-inspired Ramadan bazaar stall with striped awning, three large air balang dispensers, visible ice and cups, and one fictional on-device lime-drink pour. No payment, ordering or real brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "ramadan-bazaar-air-balang-stall",
+        "ramadan bazaar",
+        "air balang",
+        "outdoor market",
+        "iced drinks",
+        "illustrative pour",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 424820,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/ramadan-bazaar-air-balang-stall/exports/ramadan-bazaar-air-balang-stall.glb",
+      "version": null,
+      "triangles": 10536,
+      "thumbnail": "thumbnails/ramadan-bazaar-air-balang-stall.jpg",
+      "asset": {
+        "path": "models/ramadan-bazaar-air-balang-stall.glb",
+        "bytes": 424820,
+        "sha256": "988986e540c5c4aba5f1eb1d9dfcdf84454d283f2db5a097eb12035a2ba4a5b1"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0266",
+      "title": "Wet-Market Coconut Scraper",
+      "description": "Original SG/MY-inspired hand-cranked coconut scraper with staged coconut halves, visible shielded gears, an empty bowl and a local demonstration of the crank and captive rotor. No actual food processing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "wet-market-coconut-scraper",
+        "wet market",
+        "coconut scraper",
+        "kukur kelapa",
+        "hand crank",
+        "merchant equipment",
+        "malaysia",
+        "singapore"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 232892,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/wet-market-coconut-scraper/exports/wet-market-coconut-scraper.glb",
+      "version": null,
+      "triangles": 6766,
+      "thumbnail": "thumbnails/wet-market-coconut-scraper.jpg",
+      "asset": {
+        "path": "models/wet-market-coconut-scraper.glb",
+        "bytes": 232892,
+        "sha256": "ab94d4595fa12a594b0f5c2d8ed5e101b8fd6d77c6df69cbd3ae3b1b9136b99d"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0267",
+      "title": "Wooden Mooncake Mould Workboard",
+      "description": "Original Mid-Autumn craft prop inspired by Singapore/Malaysia mooncake moulds. Explore a carved wooden recess, matching raised mirror motif on a separate mooncake, wood workboard, striped cloth and bamboo brush. Static scene, not a vendor replica or production recipe.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "wooden-mooncake-mould-workboard",
+        "mid-autumn",
+        "mooncake",
+        "wooden mould",
+        "craft",
+        "food preparation prop",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 554212,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/wooden-mooncake-mould-workboard/exports/wooden-mooncake-mould-workboard.glb",
+      "version": null,
+      "triangles": 26273,
+      "thumbnail": "thumbnails/wooden-mooncake-mould-workboard.jpg",
+      "asset": {
+        "path": "models/wooden-mooncake-mould-workboard.glb",
+        "bytes": 554212,
+        "sha256": "9218041c2755e281b5219fc89c39b5d19793648141529a679bc8d072b9f6ae49"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0268",
+      "title": "Wau Bulan Workshop Display",
+      "description": "Original Kelantan-inspired moon kite on a bamboo workshop cradle, with a separate crescent tail, invented paper applique, bowed rear spars and a paired cotton bridle. A static art prop, not a historic replica or a flight-tested design.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "wau-bulan-workshop-display",
+        "wau bulan",
+        "moon kite",
+        "kelantan",
+        "malaysia",
+        "paper craft",
+        "bamboo",
+        "festivals"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 299164,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/wau-bulan-workshop-display/exports/wau-bulan-workshop-display.glb",
+      "version": null,
+      "triangles": 13578,
+      "thumbnail": "thumbnails/wau-bulan-workshop-display.jpg",
+      "asset": {
+        "path": "models/wau-bulan-workshop-display.glb",
+        "bytes": 299164,
+        "sha256": "3626fc43643c7540695cc76a6471a2e841a18477f156a7ff0c14060aa9c7b12e"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0269",
+      "title": "Deepavali Rangoli Pattern Sieve",
+      "description": "Original modern perforated brass-colored pattern sieve with 29 through-holes and a separate matching powder swatch. Singapore Little India Deepavali floor-art context, not an authentic ritual artifact or prescribed motif.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "deepavali-rangoli-pattern-sieve",
+        "singapore",
+        "little india",
+        "deepavali",
+        "rangoli",
+        "kolam",
+        "perforated tool",
+        "static"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 599412,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/deepavali-rangoli-pattern-sieve/exports/deepavali-rangoli-pattern-sieve.glb",
+      "version": null,
+      "triangles": 13248,
+      "thumbnail": "thumbnails/deepavali-rangoli-pattern-sieve.jpg",
+      "asset": {
+        "path": "models/deepavali-rangoli-pattern-sieve.glb",
+        "bytes": 599412,
+        "sha256": "965d5b211899251a0d31a6106df2e2d35736e961823e0998668463c9b8f6856b"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0270",
+      "title": "Pasar Malam Apam Balik Pan Station",
+      "description": "Original Malaysian night-market display with two recessed circular pans, a domed lid on a removable-looking stand, and a folded apam balik sample on a real open wire rack. Static, no cooking or process claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pasar-malam-apam-balik-pan-station",
+        "malaysia",
+        "pasar malam",
+        "apam balik",
+        "street food",
+        "round pan",
+        "cooling rack"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 451336,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/pasar-malam-apam-balik-pan-station/exports/pasar-malam-apam-balik-pan-station.glb",
+      "version": null,
+      "triangles": 14385,
+      "thumbnail": "thumbnails/pasar-malam-apam-balik-pan-station.jpg",
+      "asset": {
+        "path": "models/pasar-malam-apam-balik-pan-station.glb",
+        "bytes": 451336,
+        "sha256": "80132040284eaef9d18e398dc9aa51fad6eacdf4df2e26aa178d4301c301f6f0"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0271",
+      "title": "Traditional Congkak Board Display",
+      "description": "Original static Malaysian congkak exhibit: one timber board with two rows of seven deep wells, two larger end wells and a few staged seed counters.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-congkak-board-display",
+        "malaysia",
+        "malay heritage",
+        "congkak",
+        "timber",
+        "exhibit"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 486304,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/traditional-congkak-board-display/exports/traditional-congkak-board-display.glb",
+      "version": null,
+      "triangles": 14174,
+      "thumbnail": "thumbnails/traditional-congkak-board-display.jpg",
+      "asset": {
+        "path": "models/traditional-congkak-board-display.glb",
+        "bytes": 486304,
+        "sha256": "5a5ffb3fe186cc6092d85bbb1a1c9f17d37049f1b9acf80125f7812f10dcc63c"
+      },
+      "status": "draft",
+      "collections": [
+        "festival"
+      ],
+      "animated": false,
+      "rigged": false
     }
   ]
 }

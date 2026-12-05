@@ -31,7 +31,15 @@ const LOCAL_RULES = [
   [/^(hdb|mrt|lrt|bus)/, ['singapore']],
 ];
 const localRule = (id) => LOCAL_RULES.find(([re]) => re.test(id));
-const ruleOf = (col) => COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : undefined);
+// Festivals and nature batch: matched by source asset category (plus a few festival items filed elsewhere).
+const FESTIVAL_EXTRA = new Set(['seasonal-christmas-decor', 'seasonal-cny-decor', 'deepavali-rangoli-pattern-sieve', 'traditional-congkak-board-display', 'chinese-lantern', 'pasar-malam-apam-balik-pan-station']);
+const festivalRule = (col) => {
+  const cat = col.assets[0]?.category;
+  if (cat === 'Nature') return { byCategory: {}, collections: [] };
+  if (cat === 'Festivals & Local Life' || FESTIVAL_EXTRA.has(col.id)) return { byCategory: {}, collections: ['festival'] };
+  return undefined;
+};
+const ruleOf = (col) => COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : festivalRule(col));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
