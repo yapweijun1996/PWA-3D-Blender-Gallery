@@ -2103,6 +2103,2367 @@
       "collections": [],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0063",
+      "title": "Marina Bay Sands towers and SkyPark",
+      "description": "Three leaning hotel towers with the SkyPark ship deck, infinity pool and rooftop gardens.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay",
+        "hotel"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 635036,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-marina-bay-sands-towers/sg-marina-bay-sands-towers.glb",
+      "version": null,
+      "triangles": 4818,
+      "thumbnail": "thumbnails/sg-marina-bay-sands-towers.jpg",
+      "asset": {
+        "path": "models/sg-marina-bay-sands-towers.glb",
+        "bytes": 635036,
+        "sha256": "b76232ef3180a7b2a1e6464bd1bc67f8dc297909560a1d329d4bcd84d8a83225"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0064",
+      "title": "Marina Bay Sands podium",
+      "description": "Hotel entrance podium and base of Marina Bay Sands for the start of the drive.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay",
+        "hotel"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1862472,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-marina-bay-sands-podium/sg-marina-bay-sands-podium.glb",
+      "version": null,
+      "triangles": 33844,
+      "thumbnail": "thumbnails/sg-marina-bay-sands-podium.jpg",
+      "asset": {
+        "path": "models/sg-marina-bay-sands-podium.glb",
+        "bytes": 1862472,
+        "sha256": "0287051e90071e7d4f2d8236603d51bd1fb69c0bf582c2d4c3c891ce66cce6b9"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0065",
+      "title": "Merlion",
+      "description": "The Merlion statue with water jet and its small companion cub on the pedestal.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "merlion",
+        "statue"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 300872,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-merlion/sg-merlion.glb",
+      "version": null,
+      "triangles": 8708,
+      "thumbnail": "thumbnails/sg-merlion.jpg",
+      "asset": {
+        "path": "models/sg-merlion.glb",
+        "bytes": 300872,
+        "sha256": "1d7c404a00c012db139d23996971e3e84238e0e709ad4057598491590022f515"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0066",
+      "title": "Merlion Park",
+      "description": "Merlion Park waterfront setting.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "merlion",
+        "park"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 201660,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-merlion-park/sg-merlion-park.glb",
+      "version": null,
+      "triangles": 4758,
+      "thumbnail": "thumbnails/sg-merlion-park.jpg",
+      "asset": {
+        "path": "models/sg-merlion-park.glb",
+        "bytes": 201660,
+        "sha256": "48a18530445055014a3ff494d9ed295958621c0ef9c195d616a48d805d747d1a"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0067",
+      "title": "Esplanade domes",
+      "description": "The two spiked shells of Esplanade Theatres on the Bay.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "esplanade",
+        "durian"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1225384,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-esplanade-domes/sg-esplanade-domes.glb",
+      "version": null,
+      "triangles": 17994,
+      "thumbnail": "thumbnails/sg-esplanade-domes.jpg",
+      "asset": {
+        "path": "models/sg-esplanade-domes.glb",
+        "bytes": 1225384,
+        "sha256": "c6c927fb26390f0d3a7fd3684000f6a0d2cd4cd136dd7d79a13585c6bd71786b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0068",
+      "title": "Esplanade base",
+      "description": "Podium and base of Esplanade Theatres on the Bay.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "esplanade"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 555020,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-esplanade-base/sg-esplanade-base.glb",
+      "version": null,
+      "triangles": 8994,
+      "thumbnail": "thumbnails/sg-esplanade-base.jpg",
+      "asset": {
+        "path": "models/sg-esplanade-base.glb",
+        "bytes": 555020,
+        "sha256": "cb04df29b0f2d5317253ee8c055ed6217ed11ffaecb270dfff83945eee372e4c"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0069",
+      "title": "ArtScience Museum",
+      "description": "Marina Bay landmark: artscience museum.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 255336,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-artscience-museum/sg-artscience-museum.glb",
+      "version": null,
+      "triangles": 7872,
+      "thumbnail": "thumbnails/sg-artscience-museum.jpg",
+      "asset": {
+        "path": "models/sg-artscience-museum.glb",
+        "bytes": 255336,
+        "sha256": "8df28b608759536a72b975a5df3f4edf63e599a2fd6853dccc5a9b8202ee752f"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0070",
+      "title": "Helix bridge",
+      "description": "Marina Bay landmark: helix bridge.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 275184,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-helix-bridge/sg-helix-bridge.glb",
+      "version": null,
+      "triangles": 11986,
+      "thumbnail": "thumbnails/sg-helix-bridge.jpg",
+      "asset": {
+        "path": "models/sg-helix-bridge.glb",
+        "bytes": 275184,
+        "sha256": "7296c547ceab5b15ffe978efaabfbf9b9d445fcee7d4e45b4b8085ae3baaa35d"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0071",
+      "title": "Supertree tall",
+      "description": "Marina Bay landmark: supertree tall.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 745836,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-supertree-tall/sg-supertree-tall.glb",
+      "version": null,
+      "triangles": 7964,
+      "thumbnail": "thumbnails/sg-supertree-tall.jpg",
+      "asset": {
+        "path": "models/sg-supertree-tall.glb",
+        "bytes": 745836,
+        "sha256": "68e04027aeda45be4079bd83ffdbfaf844f0cfb184265755dac5176a4876a889"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0072",
+      "title": "Supertree mid",
+      "description": "Marina Bay landmark: supertree mid.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 745932,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-supertree-mid/sg-supertree-mid.glb",
+      "version": null,
+      "triangles": 7964,
+      "thumbnail": "thumbnails/sg-supertree-mid.jpg",
+      "asset": {
+        "path": "models/sg-supertree-mid.glb",
+        "bytes": 745932,
+        "sha256": "660deaf3e5a452ba95f15c73f47695fae6792e98bd4003ec40505ede344ba3df"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0073",
+      "title": "Supertree short",
+      "description": "Marina Bay landmark: supertree short.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 745836,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-supertree-short/sg-supertree-short.glb",
+      "version": null,
+      "triangles": 7964,
+      "thumbnail": "thumbnails/sg-supertree-short.jpg",
+      "asset": {
+        "path": "models/sg-supertree-short.glb",
+        "bytes": 745836,
+        "sha256": "889fce3dd90ed54ce01c1621dc985e29d74aa86433831da173cd6264b4f9b45f"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0074",
+      "title": "OCBC Skyway",
+      "description": "The elevated OCBC Skyway bridge and its two Supertree platform loops.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 692460,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-skyway-segment/sg-skyway-segment.glb",
+      "version": null,
+      "triangles": 12752,
+      "thumbnail": "thumbnails/sg-skyway-segment.jpg",
+      "asset": {
+        "path": "models/sg-skyway-segment.glb",
+        "bytes": 692460,
+        "sha256": "f81ff0962e7fb5239ce717864188d82358a6485ff10faf552ea96ecf10cfa963"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0075",
+      "title": "Bus double HD",
+      "description": "Game-ready Singapore bus double for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 360020,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bus-double-hd/sg-bus-double-hd.glb",
+      "version": null,
+      "triangles": 6040,
+      "thumbnail": "thumbnails/sg-bus-double-hd.jpg",
+      "asset": {
+        "path": "models/sg-bus-double-hd.glb",
+        "bytes": 360020,
+        "sha256": "017be42a127a6dc8cc323adc47e8dfb50e9932aab417bf3defac8c2d9f6a8bfa"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0076",
+      "title": "Ambulance HD",
+      "description": "Game-ready Singapore ambulance for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 162528,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-ambulance-hd/sg-ambulance-hd.glb",
+      "version": null,
+      "triangles": 3660,
+      "thumbnail": "thumbnails/sg-ambulance-hd.jpg",
+      "asset": {
+        "path": "models/sg-ambulance-hd.glb",
+        "bytes": 162528,
+        "sha256": "07c15d79402cee20fd543f82b5f831fce6aa2874a4ee361b6914eeddbd4f2de4"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0077",
+      "title": "School bus HD",
+      "description": "Game-ready Singapore school bus for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 198800,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-school-bus-hd/sg-school-bus-hd.glb",
+      "version": null,
+      "triangles": 4344,
+      "thumbnail": "thumbnails/sg-school-bus-hd.jpg",
+      "asset": {
+        "path": "models/sg-school-bus-hd.glb",
+        "bytes": 198800,
+        "sha256": "cd2687137ad2d3bf031d46f54725310d11f234930d60f4e731470d0c46a47fc4"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0078",
+      "title": "Police HD",
+      "description": "Game-ready Singapore police for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 264436,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-police-hd/sg-police-hd.glb",
+      "version": null,
+      "triangles": 4744,
+      "thumbnail": "thumbnails/sg-police-hd.jpg",
+      "asset": {
+        "path": "models/sg-police-hd.glb",
+        "bytes": 264436,
+        "sha256": "e89091f538ff340d3092c6202a560c61981ac24a8a74cf4d37e2973b0e2275ff"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0079",
+      "title": "Taxi HD",
+      "description": "Game-ready Singapore taxi for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 260460,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-taxi-hd/sg-taxi-hd.glb",
+      "version": null,
+      "triangles": 4744,
+      "thumbnail": "thumbnails/sg-taxi-hd.jpg",
+      "asset": {
+        "path": "models/sg-taxi-hd.glb",
+        "bytes": 260460,
+        "sha256": "551c88487923e22a1755ac85fafc9494ac5283954fd95f3d2a4533d45cfc04b0"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0080",
+      "title": "Lorry HD",
+      "description": "Game-ready Singapore lorry for the open-world drive.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vehicle",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 264004,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-lorry-hd/sg-lorry-hd.glb",
+      "version": null,
+      "triangles": 4536,
+      "thumbnail": "thumbnails/sg-lorry-hd.jpg",
+      "asset": {
+        "path": "models/sg-lorry-hd.glb",
+        "bytes": 264004,
+        "sha256": "2b6a60976aa6018e60f9034a99a85e304fe345679b245c52fb39a4f93e0ee9d1"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0081",
+      "title": "Bins",
+      "description": "Game-ready Singapore open-world asset: bins.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 29844,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bins/sg-bins.glb",
+      "version": null,
+      "triangles": 463,
+      "thumbnail": "thumbnails/sg-bins.jpg",
+      "asset": {
+        "path": "models/sg-bins.glb",
+        "bytes": 29844,
+        "sha256": "c003d23bce33912e25f0dfad0fc836758ec857e898c0db7c276ae1705bcaaa20"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0082",
+      "title": "Bollard",
+      "description": "Game-ready Singapore open-world asset: bollard.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 5888,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bollard/sg-bollard.glb",
+      "version": null,
+      "triangles": 92,
+      "thumbnail": "thumbnails/sg-bollard.jpg",
+      "asset": {
+        "path": "models/sg-bollard.glb",
+        "bytes": 5888,
+        "sha256": "faf8286effd3d6812fad4f9b47486b17bcb43bf1a6fec88c069d613517d6f2bb"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0083",
+      "title": "Bus shelter SBS",
+      "description": "Game-ready Singapore open-world asset: bus shelter sbs.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 109968,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bus-shelter-sbs/sg-bus-shelter-sbs.glb",
+      "version": null,
+      "triangles": 1384,
+      "thumbnail": "thumbnails/sg-bus-shelter-sbs.jpg",
+      "asset": {
+        "path": "models/sg-bus-shelter-sbs.glb",
+        "bytes": 109968,
+        "sha256": "4a44258e523d27535edbf555973d46f38020c576ba3775ef624ea770bc46746b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0084",
+      "title": "Bus stop flag",
+      "description": "Game-ready Singapore open-world asset: bus stop flag.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 25264,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bus-stop-flag/sg-bus-stop-flag.glb",
+      "version": null,
+      "triangles": 294,
+      "thumbnail": "thumbnails/sg-bus-stop-flag.jpg",
+      "asset": {
+        "path": "models/sg-bus-stop-flag.glb",
+        "bytes": 25264,
+        "sha256": "32f7763eca56edd3555e74c7fa4447ff750f9c5e7d81fa85d080c7b096f87cb4"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0085",
+      "title": "Covered walkway",
+      "description": "Game-ready Singapore open-world asset: covered walkway.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 48756,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-covered-walkway/sg-covered-walkway.glb",
+      "version": null,
+      "triangles": 608,
+      "thumbnail": "thumbnails/sg-covered-walkway.jpg",
+      "asset": {
+        "path": "models/sg-covered-walkway.glb",
+        "bytes": 48756,
+        "sha256": "624eda690e38c9bca9cbdc919a106a2d6574ce81ff0e9c9b30959b032e37768b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0086",
+      "title": "Direction sign",
+      "description": "Game-ready Singapore open-world asset: direction sign.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 20572,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-direction-sign/sg-direction-sign.glb",
+      "version": null,
+      "triangles": 288,
+      "thumbnail": "thumbnails/sg-direction-sign.jpg",
+      "asset": {
+        "path": "models/sg-direction-sign.glb",
+        "bytes": 20572,
+        "sha256": "dda32dc9fae219624d166e2c70d0b09987b90f2c259bce2abff13a64cba14b19"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0087",
+      "title": "Drain grate",
+      "description": "Game-ready Singapore open-world asset: drain grate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 7952,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-drain-grate/sg-drain-grate.glb",
+      "version": null,
+      "triangles": 84,
+      "thumbnail": "thumbnails/sg-drain-grate.jpg",
+      "asset": {
+        "path": "models/sg-drain-grate.glb",
+        "bytes": 7952,
+        "sha256": "913853a84fae27c2b48f7a53ae92c70d4ebd66580be5ec3cb045b13aa6bab695"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0088",
+      "title": "Gantry sign",
+      "description": "Game-ready Singapore open-world asset: gantry sign.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 71796,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-gantry-sign/sg-gantry-sign.glb",
+      "version": null,
+      "triangles": 828,
+      "thumbnail": "thumbnails/sg-gantry-sign.jpg",
+      "asset": {
+        "path": "models/sg-gantry-sign.glb",
+        "bytes": 71796,
+        "sha256": "8857ce60078b75a934b72ae66918ddf89f86e24c8b8b3ebbee3cefe3477c7029"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0089",
+      "title": "Guard rail 3m",
+      "description": "Game-ready Singapore open-world asset: guard rail 3m.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 27576,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-guard-rail-3m/sg-guard-rail-3m.glb",
+      "version": null,
+      "triangles": 298,
+      "thumbnail": "thumbnails/sg-guard-rail-3m.jpg",
+      "asset": {
+        "path": "models/sg-guard-rail-3m.glb",
+        "bytes": 27576,
+        "sha256": "4ca3eb3db4009a0068db3fb7799a8e27fa8a4af79bf72fd6b77aa4d07ba27899"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0090",
+      "title": "Hydrant",
+      "description": "Game-ready Singapore open-world asset: hydrant.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 13428,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-hydrant/sg-hydrant.glb",
+      "version": null,
+      "triangles": 190,
+      "thumbnail": "thumbnails/sg-hydrant.jpg",
+      "asset": {
+        "path": "models/sg-hydrant.glb",
+        "bytes": 13428,
+        "sha256": "3d1e4958ad097da79b8ea446907d59a9a355305156eaa4eefa849fa50e144182"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0091",
+      "title": "Keep left",
+      "description": "Game-ready Singapore open-world asset: keep left.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 10028,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-keep-left/sg-keep-left.glb",
+      "version": null,
+      "triangles": 147,
+      "thumbnail": "thumbnails/sg-keep-left.jpg",
+      "asset": {
+        "path": "models/sg-keep-left.glb",
+        "bytes": 10028,
+        "sha256": "f2dc90b368e67c0ab0aa60dc249eefad53516be488a53d5d1671eaa8c218edb5"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0092",
+      "title": "Kerb drain",
+      "description": "Game-ready Singapore open-world asset: kerb drain.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 21900,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-kerb-drain/sg-kerb-drain.glb",
+      "version": null,
+      "triangles": 208,
+      "thumbnail": "thumbnails/sg-kerb-drain.jpg",
+      "asset": {
+        "path": "models/sg-kerb-drain.glb",
+        "bytes": 21900,
+        "sha256": "d3036b944cd23bc9522d62e30b139a3027478fe8ca2cfa90c2b816332775dba7"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0093",
+      "title": "Kiosk substation",
+      "description": "Game-ready Singapore open-world asset: kiosk substation.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 31652,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-kiosk-substation/sg-kiosk-substation.glb",
+      "version": null,
+      "triangles": 305,
+      "thumbnail": "thumbnails/sg-kiosk-substation.jpg",
+      "asset": {
+        "path": "models/sg-kiosk-substation.glb",
+        "bytes": 31652,
+        "sha256": "a26eeee77a7f61775357020b5ec79806ae23233c72179868932936c14c1cf1be"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0094",
+      "title": "Manhole",
+      "description": "Game-ready Singapore open-world asset: manhole.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 6236,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-manhole/sg-manhole.glb",
+      "version": null,
+      "triangles": 60,
+      "thumbnail": "thumbnails/sg-manhole.jpg",
+      "asset": {
+        "path": "models/sg-manhole.glb",
+        "bytes": 6236,
+        "sha256": "bb4f6c07c41e4bc5ee5dad600e08abe72e1e01f4abc76a1a226c531eca6e3457"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0095",
+      "title": "Mast signal",
+      "description": "Game-ready Singapore open-world asset: mast signal.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 40308,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-mast-signal/sg-mast-signal.glb",
+      "version": null,
+      "triangles": 554,
+      "thumbnail": "thumbnails/sg-mast-signal.jpg",
+      "asset": {
+        "path": "models/sg-mast-signal.glb",
+        "bytes": 40308,
+        "sha256": "45fbf522dfd6f14b7f18c8266a5cf3c85869b108ac01ed8a9a332584c7cab72b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0096",
+      "title": "Ped signal",
+      "description": "Game-ready Singapore open-world asset: ped signal.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 37344,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-ped-signal/sg-ped-signal.glb",
+      "version": null,
+      "triangles": 447,
+      "thumbnail": "thumbnails/sg-ped-signal.jpg",
+      "asset": {
+        "path": "models/sg-ped-signal.glb",
+        "bytes": 37344,
+        "sha256": "793724e364809b0de5a2ef6892ec2a3d2a0bd839d7f50c92896cd9b56918eca7"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0097",
+      "title": "Road light",
+      "description": "Game-ready Singapore open-world asset: road light.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 18232,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-road-light/sg-road-light.glb",
+      "version": null,
+      "triangles": 346,
+      "thumbnail": "thumbnails/sg-road-light.jpg",
+      "asset": {
+        "path": "models/sg-road-light.glb",
+        "bytes": 18232,
+        "sha256": "e09c7e5997ae4dd3a84faf438602092ed602d821c0b1a86c4de0fdb9cbcb86a4"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0098",
+      "title": "Road markings",
+      "description": "Game-ready Singapore open-world asset: road markings.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 13468,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-road-markings/sg-road-markings.glb",
+      "version": null,
+      "triangles": 109,
+      "thumbnail": "thumbnails/sg-road-markings.jpg",
+      "asset": {
+        "path": "models/sg-road-markings.glb",
+        "bytes": 13468,
+        "sha256": "2e52b4d5abc6840089265c39cf9ce2d2f7ed7fa73090d83e30518e6bcfea0e44"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0099",
+      "title": "Speed sign",
+      "description": "Game-ready Singapore open-world asset: speed sign.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 13140,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-speed-sign/sg-speed-sign.glb",
+      "version": null,
+      "triangles": 199,
+      "thumbnail": "thumbnails/sg-speed-sign.jpg",
+      "asset": {
+        "path": "models/sg-speed-sign.glb",
+        "bytes": 13140,
+        "sha256": "daa1b97cba2bf504243e6afc7d9675e70c794d7c385083f315073217018be5e8"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0100",
+      "title": "Tactile strip",
+      "description": "Game-ready Singapore open-world asset: tactile strip.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "street furniture",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 12424,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-tactile-strip/sg-tactile-strip.glb",
+      "version": null,
+      "triangles": 110,
+      "thumbnail": "thumbnails/sg-tactile-strip.jpg",
+      "asset": {
+        "path": "models/sg-tactile-strip.glb",
+        "bytes": 12424,
+        "sha256": "7ff676385cfbaeb0073fbf0e1f39722e88e8b926e1967ed402789034b165c40b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0101",
+      "title": "Angsana",
+      "description": "Game-ready Singapore open-world asset: angsana.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 128100,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-angsana/sg-angsana.glb",
+      "version": null,
+      "triangles": 1579,
+      "thumbnail": "thumbnails/sg-angsana.jpg",
+      "asset": {
+        "path": "models/sg-angsana.glb",
+        "bytes": 128100,
+        "sha256": "8cc59925a6321317e120e11dc6d0f2d51a0cfdb136775012d109387841d9419d"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0102",
+      "title": "Bottle palm",
+      "description": "Game-ready Singapore open-world asset: bottle palm.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 78544,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bottle-palm/sg-bottle-palm.glb",
+      "version": null,
+      "triangles": 825,
+      "thumbnail": "thumbnails/sg-bottle-palm.jpg",
+      "asset": {
+        "path": "models/sg-bottle-palm.glb",
+        "bytes": 78544,
+        "sha256": "08df9aaf869642a3f25b70df337b69d0043e79c589af41e0bfef929860b889dc"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0103",
+      "title": "Bougainvillea",
+      "description": "Game-ready Singapore open-world asset: bougainvillea.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 55176,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bougainvillea/sg-bougainvillea.glb",
+      "version": null,
+      "triangles": 719,
+      "thumbnail": "thumbnails/sg-bougainvillea.jpg",
+      "asset": {
+        "path": "models/sg-bougainvillea.glb",
+        "bytes": 55176,
+        "sha256": "b9ded50f1f64d815eeb6379c560e1ec4d3b75717bf7460dd0ac9b72b824df679"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0104",
+      "title": "Coconut palm",
+      "description": "Game-ready Singapore open-world asset: coconut palm.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 96736,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-coconut-palm/sg-coconut-palm.glb",
+      "version": null,
+      "triangles": 1043,
+      "thumbnail": "thumbnails/sg-coconut-palm.jpg",
+      "asset": {
+        "path": "models/sg-coconut-palm.glb",
+        "bytes": 96736,
+        "sha256": "5b64ccff0d39df69e493ef53997dc1f91ba912c4cf71aa54b91df263622ee55d"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0105",
+      "title": "Flower bed",
+      "description": "Game-ready Singapore open-world asset: flower bed.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 51960,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-flower-bed/sg-flower-bed.glb",
+      "version": null,
+      "triangles": 463,
+      "thumbnail": "thumbnails/sg-flower-bed.jpg",
+      "asset": {
+        "path": "models/sg-flower-bed.glb",
+        "bytes": 51960,
+        "sha256": "d43508990a3e6f020bb0db5bf2add465c35134e508ce6d4c3f591afd5675c001"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0106",
+      "title": "Frangipani",
+      "description": "Game-ready Singapore open-world asset: frangipani.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 78344,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-frangipani/sg-frangipani.glb",
+      "version": null,
+      "triangles": 812,
+      "thumbnail": "thumbnails/sg-frangipani.jpg",
+      "asset": {
+        "path": "models/sg-frangipani.glb",
+        "bytes": 78344,
+        "sha256": "c69f863ffa2504cdc9a91d7a50f361393c7c4a27bb56a532ffdc4020c237fb8b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0107",
+      "title": "Ginger",
+      "description": "Game-ready Singapore open-world asset: ginger.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 36564,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-ginger/sg-ginger.glb",
+      "version": null,
+      "triangles": 410,
+      "thumbnail": "thumbnails/sg-ginger.jpg",
+      "asset": {
+        "path": "models/sg-ginger.glb",
+        "bytes": 36564,
+        "sha256": "60dad2169e4e83877d07e67c84a8b64bc298dbf057c3387f47685da07094edd5"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0108",
+      "title": "Grass tuft",
+      "description": "Game-ready Singapore open-world asset: grass tuft.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 11376,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-grass-tuft/sg-grass-tuft.glb",
+      "version": null,
+      "triangles": 82,
+      "thumbnail": "thumbnails/sg-grass-tuft.jpg",
+      "asset": {
+        "path": "models/sg-grass-tuft.glb",
+        "bytes": 11376,
+        "sha256": "b732d8d8888a59b5eaffcb56ef74642ed97b841382b8fc3bdd7516a617253cdc"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0109",
+      "title": "Hedge 2m",
+      "description": "Game-ready Singapore open-world asset: hedge 2m.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 15536,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-hedge-2m/sg-hedge-2m.glb",
+      "version": null,
+      "triangles": 179,
+      "thumbnail": "thumbnails/sg-hedge-2m.jpg",
+      "asset": {
+        "path": "models/sg-hedge-2m.glb",
+        "bytes": 15536,
+        "sha256": "ddd91e81ab5813acce9ad5b2ce57f7e87eb8ba090d3af057df78056c14f1befa"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0110",
+      "title": "Heliconia",
+      "description": "Game-ready Singapore open-world asset: heliconia.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 59324,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-heliconia/sg-heliconia.glb",
+      "version": null,
+      "triangles": 584,
+      "thumbnail": "thumbnails/sg-heliconia.jpg",
+      "asset": {
+        "path": "models/sg-heliconia.glb",
+        "bytes": 59324,
+        "sha256": "c7a896e3d36de97949c88196ee7d7afa8cdb442f4f2faac99dc484a6c2e5e121"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0111",
+      "title": "Planter box",
+      "description": "Game-ready Singapore open-world asset: planter box.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 17548,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-planter-box/sg-planter-box.glb",
+      "version": null,
+      "triangles": 192,
+      "thumbnail": "thumbnails/sg-planter-box.jpg",
+      "asset": {
+        "path": "models/sg-planter-box.glb",
+        "bytes": 17548,
+        "sha256": "a88da6e7a582327aba704feb965d40e1bbfe918843cdbad2e7eebeeb90dfb6bc"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0112",
+      "title": "Rain tree",
+      "description": "Game-ready Singapore open-world asset: rain tree.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 173068,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-rain-tree/sg-rain-tree.glb",
+      "version": null,
+      "triangles": 2107,
+      "thumbnail": "thumbnails/sg-rain-tree.jpg",
+      "asset": {
+        "path": "models/sg-rain-tree.glb",
+        "bytes": 173068,
+        "sha256": "f350a0de47d28367f6b83d088cfcc2231c7f1f46329f5b89d21d04f31153ea77"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0113",
+      "title": "Royal palm",
+      "description": "Game-ready Singapore open-world asset: royal palm.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 118172,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-royal-palm/sg-royal-palm.glb",
+      "version": null,
+      "triangles": 1216,
+      "thumbnail": "thumbnails/sg-royal-palm.jpg",
+      "asset": {
+        "path": "models/sg-royal-palm.glb",
+        "bytes": 118172,
+        "sha256": "e2fee7aa6db1581b63eaa83431c11049773a3a43fa9f5bb044d6ce209ad95447"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0114",
+      "title": "Tembusu",
+      "description": "Game-ready Singapore open-world asset: tembusu.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 135512,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-tembusu/sg-tembusu.glb",
+      "version": null,
+      "triangles": 1739,
+      "thumbnail": "thumbnails/sg-tembusu.jpg",
+      "asset": {
+        "path": "models/sg-tembusu.glb",
+        "bytes": 135512,
+        "sha256": "31e4de427cbadfe1cdd92f8f2b4d088b5e8a61a9c74b50ca01e2cb92afad8f9e"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0115",
+      "title": "Tree pit",
+      "description": "Game-ready Singapore open-world asset: tree pit.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "vegetation",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 20728,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-tree-pit/sg-tree-pit.glb",
+      "version": null,
+      "triangles": 228,
+      "thumbnail": "thumbnails/sg-tree-pit.jpg",
+      "asset": {
+        "path": "models/sg-tree-pit.glb",
+        "bytes": 20728,
+        "sha256": "3e35330aaaf37512a258ea0c5280abf2089a029771dd338d37306b1fe5263c1b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0116",
+      "title": "Arrival display",
+      "description": "Game-ready Singapore open-world asset: arrival display.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 16504,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-arrival-display/sg-arrival-display.glb",
+      "version": null,
+      "triangles": 200,
+      "thumbnail": "thumbnails/sg-arrival-display.jpg",
+      "asset": {
+        "path": "models/sg-arrival-display.glb",
+        "bytes": 16504,
+        "sha256": "f437be9f9860fccb3cd46f955ce1197c8a4650f9262bde09be2c7e60de70881e"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0117",
+      "title": "Card reader",
+      "description": "Game-ready Singapore open-world asset: card reader.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 13856,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-card-reader/sg-card-reader.glb",
+      "version": null,
+      "triangles": 148,
+      "thumbnail": "thumbnails/sg-card-reader.jpg",
+      "asset": {
+        "path": "models/sg-card-reader.glb",
+        "bytes": 13856,
+        "sha256": "c8fdbe2a8d12d8591780d1d50e1bb03a62c0218b881ffbb439e743c1fe7eaf77"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0118",
+      "title": "Fare gate",
+      "description": "Game-ready Singapore open-world asset: fare gate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 31796,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-fare-gate/sg-fare-gate.glb",
+      "version": null,
+      "triangles": 384,
+      "thumbnail": "thumbnails/sg-fare-gate.jpg",
+      "asset": {
+        "path": "models/sg-fare-gate.glb",
+        "bytes": 31796,
+        "sha256": "52d45f5953a62b40a54c72a94da6c388b9d2ac227a9a23d16a36e9feb578a1d9"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0119",
+      "title": "Grab handle",
+      "description": "Game-ready Singapore open-world asset: grab handle.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 8408,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-grab-handle/sg-grab-handle.glb",
+      "version": null,
+      "triangles": 116,
+      "thumbnail": "thumbnails/sg-grab-handle.jpg",
+      "asset": {
+        "path": "models/sg-grab-handle.glb",
+        "bytes": 8408,
+        "sha256": "65958cb5b5011c04aa8b251aa3bf54e0245919ef309838473c379b318cf683bb"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0120",
+      "title": "MRT carriage",
+      "description": "Game-ready Singapore open-world asset: mrt carriage.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 329004,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-mrt-carriage/sg-mrt-carriage.glb",
+      "version": null,
+      "triangles": 5812,
+      "thumbnail": "thumbnails/sg-mrt-carriage.jpg",
+      "asset": {
+        "path": "models/sg-mrt-carriage.glb",
+        "bytes": 329004,
+        "sha256": "76735d466f43f105597676a589e5d0d973c250100ff7de0ece609ddfbec6d8bd"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0121",
+      "title": "MRT platform",
+      "description": "Game-ready Singapore open-world asset: mrt platform.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 250180,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-mrt-platform/sg-mrt-platform.glb",
+      "version": null,
+      "triangles": 3498,
+      "thumbnail": "thumbnails/sg-mrt-platform.jpg",
+      "asset": {
+        "path": "models/sg-mrt-platform.glb",
+        "bytes": 250180,
+        "sha256": "84eb6b46e7f7a709d0b3fcdbfa66b12c71bfaa71d8440926f2fc31d29ca73052"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0122",
+      "title": "Platform screen door",
+      "description": "Game-ready Singapore open-world asset: platform screen door.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 37132,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-platform-screen-door/sg-platform-screen-door.glb",
+      "version": null,
+      "triangles": 466,
+      "thumbnail": "thumbnails/sg-platform-screen-door.jpg",
+      "asset": {
+        "path": "models/sg-platform-screen-door.glb",
+        "bytes": 37132,
+        "sha256": "a443fd1b9d9db20bd5213f4f0b21c2191fe63770d67e7d7457342f23579c35b7"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0123",
+      "title": "Route map",
+      "description": "Game-ready Singapore open-world asset: route map.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 17380,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-route-map/sg-route-map.glb",
+      "version": null,
+      "triangles": 298,
+      "thumbnail": "thumbnails/sg-route-map.jpg",
+      "asset": {
+        "path": "models/sg-route-map.glb",
+        "bytes": 17380,
+        "sha256": "79476367efca4552bc86c0467360dd4ea337e414bf20a5542974f2866a61a29b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0124",
+      "title": "Station sign",
+      "description": "Game-ready Singapore open-world asset: station sign.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 23932,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-station-sign/sg-station-sign.glb",
+      "version": null,
+      "triangles": 343,
+      "thumbnail": "thumbnails/sg-station-sign.jpg",
+      "asset": {
+        "path": "models/sg-station-sign.glb",
+        "bytes": 23932,
+        "sha256": "2064bf2257b9ef86d445a545a25cf7028b71c94f2eaae4664ff13b010fecff67"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0125",
+      "title": "Train door",
+      "description": "Game-ready Singapore open-world asset: train door.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 20872,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-train-door/sg-train-door.glb",
+      "version": null,
+      "triangles": 276,
+      "thumbnail": "thumbnails/sg-train-door.jpg",
+      "asset": {
+        "path": "models/sg-train-door.glb",
+        "bytes": 20872,
+        "sha256": "4a929bde2d165425823bafd03562b0504e34c5d8f635a9c61b4c257555d52c7c"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0126",
+      "title": "Train seat",
+      "description": "Game-ready Singapore open-world asset: train seat.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "game-ready"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 17176,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-train-seat/sg-train-seat.glb",
+      "version": null,
+      "triangles": 248,
+      "thumbnail": "thumbnails/sg-train-seat.jpg",
+      "asset": {
+        "path": "models/sg-train-seat.glb",
+        "bytes": 17176,
+        "sha256": "c22a30871761f15094b64c00e73a63b4076773e3ae3e647960150852f04162b3"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0127",
+      "title": "The Float @ Marina Bay",
+      "description": "Floating performance platform with the stage, screens and truss rig.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "marina bay",
+        "stage"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 440360,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-the-float/sg-the-float.glb",
+      "version": null,
+      "triangles": 7948,
+      "thumbnail": "thumbnails/sg-the-float.jpg",
+      "asset": {
+        "path": "models/sg-the-float.glb",
+        "bytes": 440360,
+        "sha256": "574891610b0972997f9ebbe40b898a6e1c8d35a5c70f961831680c5a520a9bb2"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0128",
+      "title": "Flower Dome",
+      "description": "Glass gridshell conservatory at Gardens by the Bay.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "gardens by the bay",
+        "conservatory"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 503564,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-flower-dome/sg-flower-dome.glb",
+      "version": null,
+      "triangles": 8908,
+      "thumbnail": "thumbnails/sg-flower-dome.jpg",
+      "asset": {
+        "path": "models/sg-flower-dome.glb",
+        "bytes": 503564,
+        "sha256": "e3fe304aa6d76f4cf75ff7274312e4f0f92ec8f78baf240b875ee7f2ec06c047"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0129",
+      "title": "Cloud Forest",
+      "description": "Glass conservatory with the cloud mountain inside.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "gardens by the bay",
+        "conservatory"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 689376,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-cloud-forest/sg-cloud-forest.glb",
+      "version": null,
+      "triangles": 10989,
+      "thumbnail": "thumbnails/sg-cloud-forest.jpg",
+      "asset": {
+        "path": "models/sg-cloud-forest.glb",
+        "bytes": 689376,
+        "sha256": "eca90077143e14bd6bae5ab0dc54fb7dbaf117c4582a0c3a8136c8d35e54fe80"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0130",
+      "title": "Woodlands checkpoint lane",
+      "description": "One border lane with a booth island, glazed booth, boom barrier and bollards.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "woodlands",
+        "checkpoint"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 155712,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-checkpoint-lane/sg-checkpoint-lane.glb",
+      "version": null,
+      "triangles": 2669,
+      "thumbnail": "thumbnails/sg-checkpoint-lane.jpg",
+      "asset": {
+        "path": "models/sg-checkpoint-lane.glb",
+        "bytes": 155712,
+        "sha256": "350c58c1cf99cdb2dbc83c31896eff765b22f6bcddb7ee6063ba955af7bab9fd"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0131",
+      "title": "Woodlands checkpoint canopy",
+      "description": "Overhead canopy over six lanes with lane signs and lights.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "woodlands",
+        "checkpoint"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 257184,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-checkpoint-canopy/sg-checkpoint-canopy.glb",
+      "version": null,
+      "triangles": 3920,
+      "thumbnail": "thumbnails/sg-checkpoint-canopy.jpg",
+      "asset": {
+        "path": "models/sg-checkpoint-canopy.glb",
+        "bytes": 257184,
+        "sha256": "1f360a3cbc1ac0c00d147b090fa8a9780a1c62b7fa9b014a9421ef5f37694a66"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0132",
+      "title": "Woodlands checkpoint building",
+      "description": "The border complex building with a blue-green glass facade and projecting roof.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "woodlands",
+        "checkpoint"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 283092,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-checkpoint-building/sg-checkpoint-building.glb",
+      "version": null,
+      "triangles": 5186,
+      "thumbnail": "thumbnails/sg-checkpoint-building.jpg",
+      "asset": {
+        "path": "models/sg-checkpoint-building.glb",
+        "bytes": 283092,
+        "sha256": "ea325edd75bb1f9f74dadb0a9a248992ec1345f81c0e384a348067b639de4a04"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0133",
+      "title": "Bayfront MRT concourse",
+      "description": "Underground concourse with fare gates, escalators and station control.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "bayfront"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 908732,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bayfront-concourse/sg-bayfront-concourse.glb",
+      "version": null,
+      "triangles": 8628,
+      "thumbnail": "thumbnails/sg-bayfront-concourse.jpg",
+      "asset": {
+        "path": "models/sg-bayfront-concourse.glb",
+        "bytes": 908732,
+        "sha256": "514559aab4808cdbb4f34c2ef35b1faad07dbca9b56554306dab680c7c3ad296"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0134",
+      "title": "Bayfront MRT Circle line platform",
+      "description": "Island platform with screen doors, seats and route maps in the Circle line colour.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "bayfront"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 888292,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bayfront-platform-circle/sg-bayfront-platform-circle.glb",
+      "version": null,
+      "triangles": 7948,
+      "thumbnail": "thumbnails/sg-bayfront-platform-circle.jpg",
+      "asset": {
+        "path": "models/sg-bayfront-platform-circle.glb",
+        "bytes": 888292,
+        "sha256": "ff3b8baf517d86502ac5cc2b4d5db2875a92098ae97a4e6908ae9ca633f697a8"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0135",
+      "title": "Bayfront MRT Downtown line platform",
+      "description": "Island platform with screen doors, seats and route maps in the Downtown line colour.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "bayfront"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 890788,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bayfront-platform-downtown/sg-bayfront-platform-downtown.glb",
+      "version": null,
+      "triangles": 7948,
+      "thumbnail": "thumbnails/sg-bayfront-platform-downtown.jpg",
+      "asset": {
+        "path": "models/sg-bayfront-platform-downtown.glb",
+        "bytes": 890788,
+        "sha256": "aa17d5dfc3e0acaa3e96a483f0633232a1231af36daf85d1728dfd6fc4f80d7e"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0136",
+      "title": "Bayfront MRT entrance",
+      "description": "Street-level glazed canopy entrance with an escalator mouth.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-open-world",
+        "singapore",
+        "mrt",
+        "bayfront"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 419956,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sg-bayfront-entrance/sg-bayfront-entrance.glb",
+      "version": null,
+      "triangles": 2476,
+      "thumbnail": "thumbnails/sg-bayfront-entrance.jpg",
+      "asset": {
+        "path": "models/sg-bayfront-entrance.glb",
+        "bytes": 419956,
+        "sha256": "21b29c111a4533785e4c68e59eb24546afecc0b255c4129d0e2bc8343e216548"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
     }
   ]
 }

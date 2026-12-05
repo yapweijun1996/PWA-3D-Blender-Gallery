@@ -11,8 +11,27 @@ const SRC = process.argv[2] ?? '../Blender-3D-Gallery';
 const REGISTRY = 'public/catalog/registry.json';
 const MAX_GLB_BYTES = 25 * 1024 * 1024;
 
-// collection id in the source catalog -> PWA category. Anything not listed is not imported.
-const COLLECTIONS = { billiards: 'props', 'sports-balls': 'props', 'gjh-v11-interiors': 'furniture' };
+// collection id in the source catalog -> PWA category (string) or { byCategory, collections } to map the
+// source asset category and join PWA collections. Anything not listed is not imported.
+const COLLECTIONS = {
+  billiards: 'props',
+  'sports-balls': 'props',
+  'gjh-v11-interiors': 'furniture',
+  'singapore-open-world': {
+    byCategory: { 'Buildings & Architecture': 'architecture', Vehicles: 'vehicles', Transport: 'props', 'Streets & Infrastructure': 'props', Nature: 'props' },
+    collections: ['singapore'],
+  },
+};
+const categoryOf = (col, a) => {
+  const rule = COLLECTIONS[col.id];
+  return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
+};
+// Some source names carry a stray leading "u" ("ubins" for sg-bins). Drop it when the id confirms it, then capitalise.
+const cleanTitle = (a) => {
+  const words = a.id.replace(/^sg-/, '').replace(/-/g, ' ');
+  const name = a.name === `u${words}` ? words : a.name;
+  return (name.charAt(0).toUpperCase() + name.slice(1)).replace(/\b(mrt|sbs)\b/gi, (w) => w.toUpperCase());
+};
 // The complete billiards scene is a scene, not an individual model.
 const SKIP_IDS = new Set(['billiards-scene', 'complete-scene']);
 
@@ -54,9 +73,9 @@ for (const col of catalog.filter((c) => COLLECTIONS[c.id])) {
     copyFileSync(file, join('public', path));
     registry.models.push({
       id: `MDL-${String(next++).padStart(4, '0')}`,
-      title: a.name,
+      title: cleanTitle(a),
       description: a.description ?? null,
-      category: COLLECTIONS[col.id],
+      category: categoryOf(col, a),
       format: 'GLB',
       tags: [...new Set([col.id, ...(a.tags ?? [])].map((t) => String(t).toLowerCase()))].slice(0, 8),
       publishedAt: a.created ?? '2026-12-04',
@@ -69,7 +88,7 @@ for (const col of catalog.filter((c) => COLLECTIONS[c.id])) {
       thumbnail: null,
       asset: { path, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') },
       status: 'draft',
-      collections: [],
+      collections: typeof COLLECTIONS[col.id] === 'string' ? [] : COLLECTIONS[col.id].collections,
       animated: null,
       rigged: null,
     });
