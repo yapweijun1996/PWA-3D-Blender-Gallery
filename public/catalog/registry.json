@@ -12382,12 +12382,12 @@
       "author": "Generated with Tripo, painted in Blender",
       "source": "Downloads/red sedan 3d model_Clone1.glb (Tripo export)",
       "version": null,
-      "triangles": 80705,
+      "triangles": 98516,
       "thumbnail": "thumbnails/red-car.jpg",
       "asset": {
         "path": "models/red-car.glb",
-        "bytes": 4213384,
-        "sha256": "660a5575f3c811e20bf735ed3128356206a882ac63c2744fe5ad9f80f1be66c0"
+        "bytes": 2530672,
+        "sha256": "8643ef6c6f0923c0fa7f688e552072b369e04f03a3a552b98606363a4c33a3b1"
       },
       "status": "verified",
       "collections": [],
