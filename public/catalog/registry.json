@@ -24540,7 +24540,7 @@
     {
       "id": "MDL-0798",
       "title": "Sun",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24548,7 +24548,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3013072,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/sun.glb",
       "version": null,
@@ -24559,7 +24559,7 @@
         "bytes": 3013072,
         "sha256": "87e5326ed9a0239a08709fafb1291fa2a8ea51b5484dcafef82235834aab7119"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24567,7 +24567,7 @@
     {
       "id": "MDL-0799",
       "title": "Mercury",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24575,7 +24575,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 2708644,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/mercury.glb",
       "version": null,
@@ -24586,7 +24586,7 @@
         "bytes": 2708644,
         "sha256": "11c4dbfe8dd2cff085f93f9e93610f8454ac0dabd78f607f3034341e3cf1a1da"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24594,7 +24594,7 @@
     {
       "id": "MDL-0800",
       "title": "Venus",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24602,7 +24602,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1746704,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/venus.glb",
       "version": null,
@@ -24613,7 +24613,7 @@
         "bytes": 1746704,
         "sha256": "4c989378f69d3b944263061c94194802375b87eff8656cec1dd61a15105fe0fd"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24621,7 +24621,7 @@
     {
       "id": "MDL-0801",
       "title": "Earth",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24629,7 +24629,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3395256,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/earth.glb",
       "version": null,
@@ -24640,7 +24640,7 @@
         "bytes": 3395256,
         "sha256": "6f8e637b7678797d16af3679782d1af6c6f6935759c2760c22f232dda0e14999"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24648,7 +24648,7 @@
     {
       "id": "MDL-0802",
       "title": "Mars",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24656,7 +24656,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4758460,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/mars.glb",
       "version": null,
@@ -24667,7 +24667,7 @@
         "bytes": 4758460,
         "sha256": "50ca1fb67fa74003763ae2c7676ebe8f39b1db7d08283306370763d637e39f5e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24675,7 +24675,7 @@
     {
       "id": "MDL-0803",
       "title": "Jupiter",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24683,7 +24683,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1672088,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/jupiter.glb",
       "version": null,
@@ -24694,7 +24694,7 @@
         "bytes": 1672088,
         "sha256": "184d526f725944f44e152eeee3768c81b21d05542242254c5a636fb01c139c23"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24702,7 +24702,7 @@
     {
       "id": "MDL-0804",
       "title": "Saturn",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24710,7 +24710,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1280740,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/saturn.glb",
       "version": null,
@@ -24721,7 +24721,7 @@
         "bytes": 1280740,
         "sha256": "e6921d3af51264f6488b0bfbeb93563b512a99743ec9f154626d3f5a77318836"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24729,7 +24729,7 @@
     {
       "id": "MDL-0805",
       "title": "Uranus",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24737,7 +24737,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 924720,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/uranus.glb",
       "version": null,
@@ -24748,7 +24748,7 @@
         "bytes": 924720,
         "sha256": "99f5a909892eb63b68cc8342533fdb9d4e8e97f61bd2ef8261e9615bc6ac0416"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24756,7 +24756,7 @@
     {
       "id": "MDL-0806",
       "title": "Neptune",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24764,7 +24764,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 619624,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/neptune.glb",
       "version": null,
@@ -24775,7 +24775,7 @@
         "bytes": 619624,
         "sha256": "26314e28d136b2188275677fe01a27c53259cbed96abb80bf36023dcade50b02"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24783,7 +24783,7 @@
     {
       "id": "MDL-0807",
       "title": "Moon",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24791,7 +24791,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 5433908,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/moon.glb",
       "version": null,
@@ -24802,7 +24802,7 @@
         "bytes": 5433908,
         "sha256": "e736f530b1a944ca6fcc5946c9333b4b089486ca24918136472228283c655280"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24810,7 +24810,7 @@
     {
       "id": "MDL-0808",
       "title": "Pluto",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24818,7 +24818,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 5273832,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/pluto.glb",
       "version": null,
@@ -24829,7 +24829,7 @@
         "bytes": 5273832,
         "sha256": "d3876e6913c9307ad820d3a42b50f9b19d8a6fad7965d6dd2678deecb33270a2"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24837,7 +24837,7 @@
     {
       "id": "MDL-0809",
       "title": "Cratered rocky asteroid",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24845,7 +24845,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1730300,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-01.glb",
       "version": null,
@@ -24856,7 +24856,7 @@
         "bytes": 1730300,
         "sha256": "e40c3ef2c37e737f145a0aeb42f2a79545b51d9dac7236b9830414868c460cba"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24864,7 +24864,7 @@
     {
       "id": "MDL-0810",
       "title": "Elongated asteroid",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24872,7 +24872,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1647500,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-02.glb",
       "version": null,
@@ -24883,7 +24883,7 @@
         "bytes": 1647500,
         "sha256": "fcbe558d70037b0b9889e7f972fb70e52cda7ac6aa04c332e0df7fb7fafba2b1"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24891,7 +24891,7 @@
     {
       "id": "MDL-0811",
       "title": "Angular fractured asteroid",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24899,7 +24899,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1706436,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-03.glb",
       "version": null,
@@ -24910,7 +24910,7 @@
         "bytes": 1706436,
         "sha256": "19f49975d3eb61c1186014dbca70198e8e66375f157eca469abdf4cb360f40d5"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24918,7 +24918,7 @@
     {
       "id": "MDL-0812",
       "title": "Rubble-pile-inspired asteroid",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24926,7 +24926,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1951400,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-04.glb",
       "version": null,
@@ -24937,7 +24937,7 @@
         "bytes": 1951400,
         "sha256": "326590abd442f27f099844c5cd36619912a618828b8e3fea06858df1a3b225bc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24945,7 +24945,7 @@
     {
       "id": "MDL-0813",
       "title": "Porous rocky asteroid",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24953,7 +24953,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1813976,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-05.glb",
       "version": null,
@@ -24964,7 +24964,7 @@
         "bytes": 1813976,
         "sha256": "2eaea737f7762c1b165d98340ca77e41b04e9821ed4fa674d48113a0c2a9abd3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
@@ -24972,7 +24972,7 @@
     {
       "id": "MDL-0814",
       "title": "Comet nucleus",
-      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery.",
+      "description": "Solar-system body with original procedural textures, not derived from any observation or third-party imagery. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24980,7 +24980,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 1784632,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project (original procedural textures)",
       "source": "Blender-3D-Gallery/models/solar-system/exports/comet.glb",
       "version": null,
@@ -24991,7 +24991,7 @@
         "bytes": 1784632,
         "sha256": "873f858897aa2fd5cfce057c01c4e194168f859283ee486abeef03b5194f8541"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": false,
       "rigged": false
