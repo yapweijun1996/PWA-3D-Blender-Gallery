@@ -12366,7 +12366,7 @@
     {
       "id": "MDL-0211",
       "title": "Red Car (painted, 244 parts)",
-      "description": "Red 1980s-style sedan from a segmented Tripo clone, painted per part in Blender: red clear-coat body, rebuilt tyres, steel wheels with openings and centre caps, tinted glass with black frames, black grille, bumpers and mirrors, clear headlights, amber indicators and split tail lamps. Unofficial, not affiliated with any manufacturer or brand.",
+      "description": "Red 1980s-style sedan from a segmented Tripo clone, painted per part in Blender: red clear-coat body, textured steel wheels with real tyre tread (Tripo, decimated), tinted glass with black frames, black grille, bumpers and mirrors, clear headlights, amber indicators and split tail lamps. Unofficial, not affiliated with any manufacturer or brand.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -12377,17 +12377,17 @@
         "tripo"
       ],
       "publishedAt": "2026-12-05",
-      "bytes": 1422952,
+      "bytes": 4213384,
       "license": "CC-BY-4.0",
       "author": "Generated with Tripo, painted in Blender",
       "source": "Downloads/red sedan 3d model_Clone1.glb (Tripo export)",
       "version": null,
-      "triangles": 67439,
+      "triangles": 80705,
       "thumbnail": "thumbnails/red-car.jpg",
       "asset": {
         "path": "models/red-car.glb",
-        "bytes": 1422952,
-        "sha256": "0d1c454915f9c478214f943deaf6310fede2a8ed2adca7bd07d592aadb31e5a2"
+        "bytes": 4213384,
+        "sha256": "660a5575f3c811e20bf735ed3128356206a882ac63c2744fe5ad9f80f1be66c0"
       },
       "status": "verified",
       "collections": [],
