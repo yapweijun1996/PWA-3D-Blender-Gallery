@@ -4464,6 +4464,2570 @@
       ],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0138",
+      "title": "HDB Corridor Gate",
+      "description": "A charcoal open-grille residential corridor gate with independent hinge-pivot leaf, bronze accents, lever and hinge barrels. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-corridor-gate",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 142756,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-corridor-gate/exports/optimized.glb",
+      "version": null,
+      "triangles": 2616,
+      "thumbnail": "thumbnails/hdb-corridor-gate.jpg",
+      "asset": {
+        "path": "models/hdb-corridor-gate.glb",
+        "bytes": 142756,
+        "sha256": "1a89ee3fc5f727f942448feb25fdd1770f398f09e26be0f2fec3fc4b92ece11b"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0139",
+      "title": "HDB Utility Riser",
+      "description": "A cream double-door utility-riser enclosure with modeled louver fins, recessed vent backing, locks and a blank replaceable identifier plate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-utility-riser",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 155616,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-utility-riser/exports/optimized.glb",
+      "version": null,
+      "triangles": 2808,
+      "thumbnail": "thumbnails/hdb-utility-riser.jpg",
+      "asset": {
+        "path": "models/hdb-utility-riser.glb",
+        "bytes": 155616,
+        "sha256": "bd42d92b3a763ba7643d194308a21da89ce5421c6d726e41d742ccda915d8b85"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0140",
+      "title": "HDB Clothes Drying Rack",
+      "description": "An exterior wall-mounted drying rack with two cantilever brackets, diagonal braces, cross supports and six independently editable bamboo-coloured poles. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-clothes-drying-rack",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 270720,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-clothes-drying-rack/exports/optimized.glb",
+      "version": null,
+      "triangles": 5480,
+      "thumbnail": "thumbnails/hdb-clothes-drying-rack.jpg",
+      "asset": {
+        "path": "models/hdb-clothes-drying-rack.glb",
+        "bytes": 270720,
+        "sha256": "5876910d76d16ab753ef1bf8190a73f1468898013fc28b5a3f14cff1a01adc85"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0141",
+      "title": "HDB Aircon Compressor Ledge",
+      "description": "A modular concrete aircon support ledge with wall upstand, diagonal steel supports, isolator rails and a simplified drain grating. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-aircon-compressor-ledge",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 109060,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-aircon-compressor-ledge/exports/optimized.glb",
+      "version": null,
+      "triangles": 1996,
+      "thumbnail": "thumbnails/hdb-aircon-compressor-ledge.jpg",
+      "asset": {
+        "path": "models/hdb-aircon-compressor-ledge.glb",
+        "bytes": 109060,
+        "sha256": "3e056b955c46a213f3dbae548545744ba3b0cdff73686950fdbbf98b06ad7d65"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0142",
+      "title": "HDB Bicycle Parking Shelter",
+      "description": "A four-post covered bicycle-parking bay with a shallow pitched opaque metal roof, footing pads and four independent inverted-U cycle stands. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-bicycle-parking-shelter",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 359652,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-bicycle-parking-shelter/exports/optimized.glb",
+      "version": null,
+      "triangles": 6792,
+      "thumbnail": "thumbnails/hdb-bicycle-parking-shelter.jpg",
+      "asset": {
+        "path": "models/hdb-bicycle-parking-shelter.glb",
+        "bytes": 359652,
+        "sha256": "dbffa538718db3d212e6f5f4a8ec049741a049e3e9e86ef08bce9c9d32253de5"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0143",
+      "title": "HDB Staircase",
+      "description": "Two-flight switchback concrete staircase with a half-storey landing, independently editable closed treads, anti-slip nosings and teal rail members. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-staircase",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 210560,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-staircase/exports/hdb-staircase.glb",
+      "version": null,
+      "triangles": 3780,
+      "thumbnail": "thumbnails/hdb-staircase.jpg",
+      "asset": {
+        "path": "models/hdb-staircase.glb",
+        "bytes": 210560,
+        "sha256": "1dfb00dcbd4c7d2c1cdaee6ec7fb4409774c173d280076915433c42e40afa660"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0144",
+      "title": "HDB Lift Door",
+      "description": "Generic centre-opening stainless lift doors with independent sliding leaves, recessed frame and threshold. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-lift-door",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 43644,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-lift-door/exports/hdb-lift-door.glb",
+      "version": null,
+      "triangles": 708,
+      "thumbnail": "thumbnails/hdb-lift-door.jpg",
+      "asset": {
+        "path": "models/hdb-lift-door.glb",
+        "bytes": 43644,
+        "sha256": "98148200ba9e0821e6d0d5ed1a896077096e93a544c97c2655873e1088d16f3d"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0145",
+      "title": "HDB Lift Interior",
+      "description": "Open-front compact lift cabin with editable wall panels, floor, removable ceiling, handrail, light diffusers and generic button strip. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-lift-interior",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 83812,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-lift-interior/exports/hdb-lift-interior.glb",
+      "version": null,
+      "triangles": 1500,
+      "thumbnail": "thumbnails/hdb-lift-interior.jpg",
+      "asset": {
+        "path": "models/hdb-lift-interior.glb",
+        "bytes": 83812,
+        "sha256": "8ac61cf9445d38d8f7ae03c885a55b931cd29f139e97d5fba4b5f09d82747bcf"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0146",
+      "title": "HDB Corridor Window",
+      "description": "Three-leaf aluminium casement corridor window with separate glazing, handles and editable leaf hinge origins. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-corridor-window",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 130352,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-corridor-window/exports/hdb-corridor-window.glb",
+      "version": null,
+      "triangles": 2304,
+      "thumbnail": "thumbnails/hdb-corridor-window.jpg",
+      "asset": {
+        "path": "models/hdb-corridor-window.glb",
+        "bytes": 130352,
+        "sha256": "9d9f8613b2a0817e11e92fb901488622edb843dbc35f28bab987d0dea0d0ce1e"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0147",
+      "title": "HDB Playground Floor",
+      "description": "A modular four-metre rubber playground floor with sixteen editable tiles and eight high-contrast dot-count play cells. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-playground-floor",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 238852,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-playground-floor/exports/optimized.glb",
+      "version": null,
+      "triangles": 4272,
+      "thumbnail": "thumbnails/hdb-playground-floor.jpg",
+      "asset": {
+        "path": "models/hdb-playground-floor.glb",
+        "bytes": 238852,
+        "sha256": "81dfd0d1edded49f07d398a421ace0b5e3760ec531aed1c86beb16097e7af51b"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0148",
+      "title": "HDB Fitness Corner",
+      "description": "An outdoor fitness corner with independent parallel bars, a static waist-twist disc, handholds and a rubber exercise pad. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-fitness-corner",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 235900,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-fitness-corner/exports/optimized.glb",
+      "version": null,
+      "triangles": 4828,
+      "thumbnail": "thumbnails/hdb-fitness-corner.jpg",
+      "asset": {
+        "path": "models/hdb-fitness-corner.glb",
+        "bytes": 235900,
+        "sha256": "7c56feb5e34df7a4c4fa70118ca885390d1bace43bbe2d2d9f2f2b288ee39152"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0149",
+      "title": "HDB Community Notice Board",
+      "description": "A green community notice board with six independently replaceable abstract paper notices, original pictograms and two support posts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-community-notice-board",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 164096,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-community-notice-board/exports/optimized.glb",
+      "version": null,
+      "triangles": 2776,
+      "thumbnail": "thumbnails/hdb-community-notice-board.jpg",
+      "asset": {
+        "path": "models/hdb-community-notice-board.glb",
+        "bytes": 164096,
+        "sha256": "d0443e1525714f817ab1c33aad273cf663999fc102dbd7619672814ac36f4026"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0150",
+      "title": "HDB Block Number Sign",
+      "description": "A deep-blue residential block sign with independently editable geometric placeholder numerals 123 and rear stand-off brackets. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-block-number-sign",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 161548,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-block-number-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 3140,
+      "thumbnail": "thumbnails/hdb-block-number-sign.jpg",
+      "asset": {
+        "path": "models/hdb-block-number-sign.glb",
+        "bytes": 161548,
+        "sha256": "e9c5b922ca6e4b594796d59ebce4269491674f6ce738c47d6cb78f7f6fdd3877"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0151",
+      "title": "HDB Rubbish Chute Hopper",
+      "description": "A wall-mounted stainless rubbish-chute hopper with a separately editable lower hinge-pivot flap, pull handle and recessed housing. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-rubbish-chute-hopper",
+        "hdb",
+        "singapore",
+        "residential",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 98416,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-rubbish-chute-hopper/exports/optimized.glb",
+      "version": null,
+      "triangles": 1832,
+      "thumbnail": "thumbnails/hdb-rubbish-chute-hopper.jpg",
+      "asset": {
+        "path": "models/hdb-rubbish-chute-hopper.glb",
+        "bytes": 98416,
+        "sha256": "60a5478a606135410fc1209f8c8de864f3a5e445fe1c335ec0d40e2d180780b0"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0152",
+      "title": "HDB Bin Centre",
+      "description": "Compact ventilated bin-centre enclosure with editable louvered doors, two contextual wheeled bins and a simple geometric waste pictogram. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-bin-centre",
+        "hdb",
+        "singapore",
+        "neighbourhood",
+        "architecture",
+        "modular",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 283812,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-bin-centre/exports/hdb-bin-centre.glb",
+      "version": null,
+      "triangles": 5208,
+      "thumbnail": "thumbnails/hdb-bin-centre.jpg",
+      "asset": {
+        "path": "models/hdb-bin-centre.glb",
+        "bytes": 283812,
+        "sha256": "b7b87a922c6e4b8afeba9a483e7ece86db0ceded9a0bcdf2c886c2d45bea7f65"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0153",
+      "title": "HDB Multi-Purpose Hall",
+      "description": "Open-sided neighbourhood hall pavilion with modular columns, pitched roof halves, simple rear platform and editable beams. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-multi-purpose-hall",
+        "hdb",
+        "singapore",
+        "neighbourhood",
+        "architecture",
+        "modular",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 109848,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-multi-purpose-hall/exports/hdb-multi-purpose-hall.glb",
+      "version": null,
+      "triangles": 1944,
+      "thumbnail": "thumbnails/hdb-multi-purpose-hall.jpg",
+      "asset": {
+        "path": "models/hdb-multi-purpose-hall.glb",
+        "bytes": 109848,
+        "sha256": "417523cfcc1225c40a502f78cdb4658e743711ae6910df61dc678aa275d2f797"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0154",
+      "title": "HDB Neighbourhood Shopfront",
+      "description": "Neighbourhood retail frontage module with replaceable blank sign panel, sheltered canopy, display glazing and an independently hinged entrance. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-neighbourhood-shopfront",
+        "hdb",
+        "singapore",
+        "neighbourhood",
+        "architecture",
+        "modular",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 107760,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-neighbourhood-shopfront/exports/hdb-neighbourhood-shopfront.glb",
+      "version": null,
+      "triangles": 1872,
+      "thumbnail": "thumbnails/hdb-neighbourhood-shopfront.jpg",
+      "asset": {
+        "path": "models/hdb-neighbourhood-shopfront.glb",
+        "bytes": 107760,
+        "sha256": "3d9134761dfee19994b3e8e528f5aaf7298d70495cc627d55927b922423b1b6b"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0155",
+      "title": "HDB Coffee Shop Frontage",
+      "description": "Open coffee-shop frontage with a sheltered counter bay, clear pedestrian entrance, editable blank fascia and original geometric cup pictogram. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-coffee-shop-frontage",
+        "hdb",
+        "singapore",
+        "neighbourhood",
+        "architecture",
+        "modular",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 104440,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-coffee-shop-frontage/exports/hdb-coffee-shop-frontage.glb",
+      "version": null,
+      "triangles": 1872,
+      "thumbnail": "thumbnails/hdb-coffee-shop-frontage.jpg",
+      "asset": {
+        "path": "models/hdb-coffee-shop-frontage.glb",
+        "bytes": 104440,
+        "sha256": "3ffeae6ef9e4d2805978f973ac2117c6c43557468b3b8f11d1e819d3ecd87d33"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0156",
+      "title": "HDB Covered Linkway Column",
+      "description": "Independent T-head covered-linkway support module with square concrete shaft, base plinth and editable transverse canopy bearing. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-covered-linkway-column",
+        "hdb",
+        "singapore",
+        "neighbourhood",
+        "architecture",
+        "modular",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 31396,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-covered-linkway-column/exports/hdb-covered-linkway-column.glb",
+      "version": null,
+      "triangles": 540,
+      "thumbnail": "thumbnails/hdb-covered-linkway-column.jpg",
+      "asset": {
+        "path": "models/hdb-covered-linkway-column.glb",
+        "bytes": 31396,
+        "sha256": "0a17a0776abdcbbcd4c071f416bba776685c8131781c280525608d16496887a3"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0157",
+      "title": "HDB Drop-Off Porch",
+      "description": "An open-sided residential drop-off canopy with a rear walkway, two independent columns, a shallow ramp, teal fascia and underside light housings. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-drop-off-porch",
+        "hdb",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 80000,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-drop-off-porch/exports/optimized.glb",
+      "version": null,
+      "triangles": 1412,
+      "thumbnail": "thumbnails/hdb-drop-off-porch.jpg",
+      "asset": {
+        "path": "models/hdb-drop-off-porch.glb",
+        "bytes": 80000,
+        "sha256": "621060a1d30f07c65cc45f372c623fc42d7092196ed744e4bcbe026446d6bdc0"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0158",
+      "title": "Hawker Stall Roller Shutter",
+      "description": "A counter-height hawker service-opening shutter with twenty-four editable slats, narrow guide channels, headbox and separate pull bar. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall-roller-shutter",
+        "hawker",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 183256,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall-roller-shutter/exports/optimized.glb",
+      "version": null,
+      "triangles": 3400,
+      "thumbnail": "thumbnails/hawker-stall-roller-shutter.jpg",
+      "asset": {
+        "path": "models/hawker-stall-roller-shutter.glb",
+        "bytes": 183256,
+        "sha256": "17fe8e3bc985fa25454849c09cbb825eeccee6a3956888f40da68b910caaf597"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0159",
+      "title": "Hawker Stall Exhaust Hood",
+      "description": "A compact stainless hawker exhaust canopy with a sloped fascia, four removable underside baffle filters and an upper duct stub. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall-exhaust-hood",
+        "hawker",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 228852,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall-exhaust-hood/exports/optimized.glb",
+      "version": null,
+      "triangles": 4212,
+      "thumbnail": "thumbnails/hawker-stall-exhaust-hood.jpg",
+      "asset": {
+        "path": "models/hawker-stall-exhaust-hood.glb",
+        "bytes": 228852,
+        "sha256": "f834f892c234bab47bfd034b8947e7ca6d53126901334405b08eeb41377239d0"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0160",
+      "title": "Hawker Stall Stainless Counter",
+      "description": "A stainless hawker work counter with an open lower shelf, four levelling feet, backsplash and short side upstands. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall-stainless-counter",
+        "hawker",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 121732,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall-stainless-counter/exports/optimized.glb",
+      "version": null,
+      "triangles": 2324,
+      "thumbnail": "thumbnails/hawker-stall-stainless-counter.jpg",
+      "asset": {
+        "path": "models/hawker-stall-stainless-counter.glb",
+        "bytes": 121732,
+        "sha256": "433e4abfbe60e3e1c9c5a24254054beb4aeda1669bbcf67253a1d30c9899ab8d"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0161",
+      "title": "Hawker Stall Queue Sign",
+      "description": "A teal freestanding hawker queue marker with editable QUEUE HERE lettering, a separate right-pointing arrow and weighted circular base. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall-queue-sign",
+        "hawker",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 69688,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall-queue-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 1552,
+      "thumbnail": "thumbnails/hawker-stall-queue-sign.jpg",
+      "asset": {
+        "path": "models/hawker-stall-queue-sign.glb",
+        "bytes": 69688,
+        "sha256": "8c685c0b8cd9d2158b2fab6b49ea76fd03971416e97a33468122bb0e17c03bc0"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0162",
+      "title": "Hawker Stall Number Plate",
+      "description": "Wall-mounted stall-number plaque with independently editable original geometric digits and four fixing heads. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall-number-plate",
+        "hawker",
+        "kopitiam",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 95568,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall-number-plate/exports/hawker-stall-number-plate.glb",
+      "version": null,
+      "triangles": 1752,
+      "thumbnail": "thumbnails/hawker-stall-number-plate.jpg",
+      "asset": {
+        "path": "models/hawker-stall-number-plate.glb",
+        "bytes": 95568,
+        "sha256": "ab507e2ce9c306795399f113011553cf8e37ff4b7f428773710b1fd0f815fa52"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0163",
+      "title": "Hawker Centre Ceiling Fan",
+      "description": "Three-blade ceiling fan with separate editable rotor, motor, downrod and ceiling canopy; static model only. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-centre-ceiling-fan",
+        "hawker",
+        "kopitiam",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 31044,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-centre-ceiling-fan/exports/hawker-centre-ceiling-fan.glb",
+      "version": null,
+      "triangles": 564,
+      "thumbnail": "thumbnails/hawker-centre-ceiling-fan.jpg",
+      "asset": {
+        "path": "models/hawker-centre-ceiling-fan.glb",
+        "bytes": 31044,
+        "sha256": "6012ee9f37ab9de1cff2103154c58d720e5a92528a9ec93769b61b3ac29b5197"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0164",
+      "title": "Hawker Centre Table Number",
+      "description": "Free-standing double-sided triangular table-number tent with original editable digits, folded faces and a bottom tie. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-centre-table-number",
+        "hawker",
+        "kopitiam",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 100512,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-centre-table-number/exports/hawker-centre-table-number.glb",
+      "version": null,
+      "triangles": 1836,
+      "thumbnail": "thumbnails/hawker-centre-table-number.jpg",
+      "asset": {
+        "path": "models/hawker-centre-table-number.glb",
+        "bytes": 100512,
+        "sha256": "d3a0fe79c6c87bae557c0367b4cb9444984ca063eafbf78b4770546c3213d738"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0165",
+      "title": "Hawker Centre Tray Rack",
+      "description": "Tall open stainless tray-storage rack with ten pairs of slide rails, four casters and one reused project tray for scale. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-centre-tray-rack",
+        "hawker",
+        "kopitiam",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 319088,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-centre-tray-rack/exports/hawker-centre-tray-rack.glb",
+      "version": null,
+      "triangles": 5884,
+      "thumbnail": "thumbnails/hawker-centre-tray-rack.jpg",
+      "asset": {
+        "path": "models/hawker-centre-tray-rack.glb",
+        "bytes": 319088,
+        "sha256": "0067ecb64200224cdd2f9adc87682e3a667cf67ab69f1aaf5e063aa4f84075f6"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0166",
+      "title": "Kopitiam Coffee Sock",
+      "description": "Traditional cloth coffee-filter sock with a hollow tapered fabric bag, metal rim and long independent handle; no liquid simulation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kopitiam-coffee-sock",
+        "hawker",
+        "kopitiam",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 47852,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kopitiam-coffee-sock/exports/kopitiam-coffee-sock.glb",
+      "version": null,
+      "triangles": 1268,
+      "thumbnail": "thumbnails/kopitiam-coffee-sock.jpg",
+      "asset": {
+        "path": "models/kopitiam-coffee-sock.glb",
+        "bytes": 47852,
+        "sha256": "59ad8c9a15466f2c2775305f78e2a3b7ba0dd76dba8954fd87ba12f5b6752e8b"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0167",
+      "title": "Kopitiam Kettle",
+      "description": "A compact aluminium kopitiam kettle with a hollow body, rising open-bore spout, independent lift-off lid and insulated arch handle. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kopitiam-kettle",
+        "kopitiam",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 152424,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/kopitiam-kettle/exports/optimized.glb",
+      "version": null,
+      "triangles": 2888,
+      "thumbnail": "thumbnails/kopitiam-kettle.jpg",
+      "asset": {
+        "path": "models/kopitiam-kettle.glb",
+        "bytes": 152424,
+        "sha256": "fef5f8192497110031216cbcdfe143b5dba6ba9362a9613154beb46259db953a"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0168",
+      "title": "Kopitiam Saucer and Cup",
+      "description": "A warm porcelain kopitiam cup and saucer set with a hollow cup, green rim band and independent curved handle. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kopitiam-saucer-and-cup",
+        "kopitiam",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 133956,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/kopitiam-saucer-and-cup/exports/optimized.glb",
+      "version": null,
+      "triangles": 2708,
+      "thumbnail": "thumbnails/kopitiam-saucer-and-cup.jpg",
+      "asset": {
+        "path": "models/kopitiam-saucer-and-cup.glb",
+        "bytes": 133956,
+        "sha256": "61dfd3673a88072c1d152d3dde91f3e1fcc09579b6ac70090ead8b319769f7d7"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0169",
+      "title": "Kopitiam Condiment Tray",
+      "description": "An oxblood tabletop tray with two opaque sauce bottles and a metal pepper shaker, independently editable. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kopitiam-condiment-tray",
+        "kopitiam",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 174708,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/kopitiam-condiment-tray/exports/optimized.glb",
+      "version": null,
+      "triangles": 3636,
+      "thumbnail": "thumbnails/kopitiam-condiment-tray.jpg",
+      "asset": {
+        "path": "models/kopitiam-condiment-tray.glb",
+        "bytes": 174708,
+        "sha256": "87c36fe7d418afac69bd7908ffa71f13f785e236472dd341978fa498918bc53f"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0170",
+      "title": "Kopitiam Toast Display",
+      "description": "A compact two-level open toast display with six original stylized toast portions, steel trays and a timber frame. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kopitiam-toast-display",
+        "kopitiam",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 222880,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/kopitiam-toast-display/exports/optimized.glb",
+      "version": null,
+      "triangles": 4104,
+      "thumbnail": "thumbnails/kopitiam-toast-display.jpg",
+      "asset": {
+        "path": "models/kopitiam-toast-display.glb",
+        "bytes": 222880,
+        "sha256": "4cead72ba00142bf81a9ce6f78953d607962691ef7d66c21bc94ff4853c4ac9b"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0171",
+      "title": "Bakery Serving Tongs",
+      "description": "A continuous stainless spring joins cherry grips with brass pins and broad evergreen pastry cups. The spring bend and both soft tips rest directly on the bakery pickup tray. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mall-bakery-serving-tongs",
+        "mall",
+        "bakery",
+        "serving tongs",
+        "pastry",
+        "utensil",
+        "retail fixture"
+      ],
+      "publishedAt": "2026-11-24",
+      "bytes": 90032,
+      "license": "CC-BY-4.0",
+      "author": "Blender-3D-Gallery original procedural modeling",
+      "source": "Blender-3D-Gallery/models/mall-bakery-serving-tongs/exports/mall-bakery-serving-tongs.glb",
+      "version": null,
+      "triangles": 4028,
+      "thumbnail": "thumbnails/mall-bakery-serving-tongs.jpg",
+      "asset": {
+        "path": "models/mall-bakery-serving-tongs.glb",
+        "bytes": 90032,
+        "sha256": "963a0063051e0d4a2f8ea64713822f6b71f724ba5abc70a3830eeb9c4ac0d185"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0172",
+      "title": "Mamak Roti Canai Griddle",
+      "description": "A freestanding mamak roti canai griddle with a dark cooking plate, stainless chassis, backsplash, controls and lower shelf. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mamak-roti-canai-griddle",
+        "mamak",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 159808,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/mamak-roti-canai-griddle/exports/optimized.glb",
+      "version": null,
+      "triangles": 3108,
+      "thumbnail": "thumbnails/mamak-roti-canai-griddle.jpg",
+      "asset": {
+        "path": "models/mamak-roti-canai-griddle.glb",
+        "bytes": 159808,
+        "sha256": "95715c09b11b766351fea3f3291deb59f543e9ae93b3a16f9017b600f2ee16f7"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0173",
+      "title": "Mamak Teh Tarik Jug",
+      "description": "Open stainless pouring jug with a formed spout, hollow interior and independent rounded side handle. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mamak-teh-tarik-jug",
+        "mamak",
+        "food-court",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 83840,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mamak-teh-tarik-jug/exports/mamak-teh-tarik-jug.glb",
+      "version": null,
+      "triangles": 2168,
+      "thumbnail": "thumbnails/mamak-teh-tarik-jug.jpg",
+      "asset": {
+        "path": "models/mamak-teh-tarik-jug.glb",
+        "bytes": 83840,
+        "sha256": "47a2e03422b01d1e5f4277426009ca2cf041e8d686b732a084bd287aac4581a4"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0174",
+      "title": "Mamak Curry Pot",
+      "description": "Wide hollow curry pot with independently removable domed lid, knob and two rounded side handles. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mamak-curry-pot",
+        "mamak",
+        "food-court",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 161268,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mamak-curry-pot/exports/mamak-curry-pot.glb",
+      "version": null,
+      "triangles": 4200,
+      "thumbnail": "thumbnails/mamak-curry-pot.jpg",
+      "asset": {
+        "path": "models/mamak-curry-pot.glb",
+        "bytes": 161268,
+        "sha256": "1a2c4d09cfbe6fb200924437468984d625d4ba6d8e340955208187e1d4c9b5dc"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0175",
+      "title": "Mamak Stainless Steel Plate",
+      "description": "Shallow round stainless dining plate with a real recessed bowl, rolled rim and separate underside foot ring. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mamak-stainless-steel-plate",
+        "mamak",
+        "food-court",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 100036,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mamak-stainless-steel-plate/exports/mamak-stainless-steel-plate.glb",
+      "version": null,
+      "triangles": 2428,
+      "thumbnail": "thumbnails/mamak-stainless-steel-plate.jpg",
+      "asset": {
+        "path": "models/mamak-stainless-steel-plate.glb",
+        "bytes": 100036,
+        "sha256": "b3110c770ccae54c6e382cd92a34e18a09f57149f0e19a7c72a898fe1516bdc1"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0176",
+      "title": "Mamak Wall Menu Board",
+      "description": "Framed wall menu with original editable pixel-letter meal labels and separate blank price panels for replacement. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mamak-wall-menu-board",
+        "mamak",
+        "food-court",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 75624,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mamak-wall-menu-board/exports/mamak-wall-menu-board.glb",
+      "version": null,
+      "triangles": 1290,
+      "thumbnail": "thumbnails/mamak-wall-menu-board.jpg",
+      "asset": {
+        "path": "models/mamak-wall-menu-board.glb",
+        "bytes": 75624,
+        "sha256": "fcdc0410c21ca81f02e2ef76e753099fdd675f07a76cf31eaf402e10ae8c97a8"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0177",
+      "title": "Satay Skewer Display",
+      "description": "Six independently editable grilled-skewer assemblies arranged on a reused original project tray; no dietary or cooking simulation claims. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "satay-skewer-display",
+        "mamak",
+        "food-court",
+        "singapore",
+        "malaysia",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 302684,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/satay-skewer-display/exports/satay-skewer-display.glb",
+      "version": null,
+      "triangles": 5572,
+      "thumbnail": "thumbnails/satay-skewer-display.jpg",
+      "asset": {
+        "path": "models/satay-skewer-display.glb",
+        "bytes": 302684,
+        "sha256": "58af28bfc84ad4877939cb6781f241d4cf32fe13072e9ee11aeb6ae980c2bc2d"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0178",
+      "title": "Cendol Dessert Cart",
+      "description": "A pandan-green cendol dessert cart with original editable lettering, four wheels, ingredient bins and two stylized dessert bowls. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "cendol-dessert-cart",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 337692,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/cendol-dessert-cart/exports/optimized.glb",
+      "version": null,
+      "triangles": 6920,
+      "thumbnail": "thumbnails/cendol-dessert-cart.jpg",
+      "asset": {
+        "path": "models/cendol-dessert-cart.glb",
+        "bytes": 337692,
+        "sha256": "f0c3a4ebe29ec5b3e58d7dc6b43f76058b392d3ce9f92917c4f6240a620c5025"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0179",
+      "title": "HDB Car Park Ramp",
+      "description": "Modular illustrative sloped car-park ramp with independent edge parapets, caution stripes and editable connection datums. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hdb-car-park-ramp",
+        "transport",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 16984,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-car-park-ramp/exports/hdb-car-park-ramp.glb",
+      "version": null,
+      "triangles": 168,
+      "thumbnail": "thumbnails/hdb-car-park-ramp.jpg",
+      "asset": {
+        "path": "models/hdb-car-park-ramp.glb",
+        "bytes": 16984,
+        "sha256": "880cc51de63804a43a96ab6397bc2c0984aade26d3018fcbd9fb57b7e7a6b455"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0180",
+      "title": "MRT Station Signage",
+      "description": "Original modular mrt station signage with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-station-signage",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 50556,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-station-signage/exports/optimized.glb",
+      "version": null,
+      "triangles": 1256,
+      "thumbnail": "thumbnails/mrt-station-signage.jpg",
+      "asset": {
+        "path": "models/mrt-station-signage.glb",
+        "bytes": 50556,
+        "sha256": "7890fe46e2206312aa66c0ef64174d20f6e9e433dc39a03db1d40324cab1476c"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0181",
+      "title": "MRT Platform Screen Door",
+      "description": "Original modular mrt platform screen door with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-platform-screen-door",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 138844,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-platform-screen-door/exports/optimized.glb",
+      "version": null,
+      "triangles": 2644,
+      "thumbnail": "thumbnails/mrt-platform-screen-door.jpg",
+      "asset": {
+        "path": "models/mrt-platform-screen-door.glb",
+        "bytes": 138844,
+        "sha256": "f8e88b27a92b1a59a34f5cbddf26eb9674ea01c4dc54235abd2fa7e2e5c7eb09"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0182",
+      "title": "MRT Route Map Panel",
+      "description": "Original modular mrt route map panel with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-route-map-panel",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 153728,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-route-map-panel/exports/optimized.glb",
+      "version": null,
+      "triangles": 3308,
+      "thumbnail": "thumbnails/mrt-route-map-panel.jpg",
+      "asset": {
+        "path": "models/mrt-route-map-panel.glb",
+        "bytes": 153728,
+        "sha256": "11ef636215f150a268d40eaff5213bef50cb5b197c9aa50b8e5b1ca983aae1ac"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0183",
+      "title": "MRT Ceiling Grab Handle",
+      "description": "Original modular mrt ceiling grab handle with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-ceiling-grab-handle",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 47016,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-ceiling-grab-handle/exports/optimized.glb",
+      "version": null,
+      "triangles": 860,
+      "thumbnail": "thumbnails/mrt-ceiling-grab-handle.jpg",
+      "asset": {
+        "path": "models/mrt-ceiling-grab-handle.glb",
+        "bytes": 47016,
+        "sha256": "365754d7455f7ec4918ce7cddbd79a02b0dfc67881310dce4d9985c2e32d5adc"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0184",
+      "title": "MRT Train Seat",
+      "description": "Original modular mrt train seat with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-train-seat",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 114476,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-train-seat/exports/optimized.glb",
+      "version": null,
+      "triangles": 2180,
+      "thumbnail": "thumbnails/mrt-train-seat.jpg",
+      "asset": {
+        "path": "models/mrt-train-seat.glb",
+        "bytes": 114476,
+        "sha256": "072a095012c1c544e88afec87f8ed4a6c3052340b0b2b62155431bd3286a5ed6"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0185",
+      "title": "MRT Train Door",
+      "description": "Original modular mrt train door with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-train-door",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 110584,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-train-door/exports/optimized.glb",
+      "version": null,
+      "triangles": 1944,
+      "thumbnail": "thumbnails/mrt-train-door.jpg",
+      "asset": {
+        "path": "models/mrt-train-door.glb",
+        "bytes": 110584,
+        "sha256": "9fd75adcace7c6e1168c98ee6a20aa8cea36a9f2fe26a508316fa78c165e5c8c"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0186",
+      "title": "LRT Station Entrance",
+      "description": "Original modular lrt station entrance with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "lrt-station-entrance",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 130696,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/lrt-station-entrance/exports/optimized.glb",
+      "version": null,
+      "triangles": 2652,
+      "thumbnail": "thumbnails/lrt-station-entrance.jpg",
+      "asset": {
+        "path": "models/lrt-station-entrance.glb",
+        "bytes": 130696,
+        "sha256": "89322f1ff16331094b0ab6e81f4cded595cc423d0a13ad530ba37023e5042a3a"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0187",
+      "title": "LRT Platform Shelter",
+      "description": "Original modular lrt platform shelter with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "lrt-platform-shelter",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 92984,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/lrt-platform-shelter/exports/optimized.glb",
+      "version": null,
+      "triangles": 1672,
+      "thumbnail": "thumbnails/lrt-platform-shelter.jpg",
+      "asset": {
+        "path": "models/lrt-platform-shelter.glb",
+        "bytes": 92984,
+        "sha256": "e559a6efcb0f3fd23ff7914eea08a17fc6f77de51b76faa0268c848c3b48d4ae"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0188",
+      "title": "Bus Interchange Berth",
+      "description": "Original modular bus interchange berth with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-interchange-berth",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 85872,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-interchange-berth/exports/optimized.glb",
+      "version": null,
+      "triangles": 1676,
+      "thumbnail": "thumbnails/bus-interchange-berth.jpg",
+      "asset": {
+        "path": "models/bus-interchange-berth.glb",
+        "bytes": 85872,
+        "sha256": "2e4a30ef715e61307ebfe0f62d1a0d8c8df0229c857f05d72d0597abf9d51649"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0189",
+      "title": "Bus Interchange Queue Rail",
+      "description": "Original modular bus interchange queue rail with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-interchange-queue-rail",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 75504,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-interchange-queue-rail/exports/optimized.glb",
+      "version": null,
+      "triangles": 1512,
+      "thumbnail": "thumbnails/bus-interchange-queue-rail.jpg",
+      "asset": {
+        "path": "models/bus-interchange-queue-rail.glb",
+        "bytes": 75504,
+        "sha256": "921d5726a1f02d61f1c8f9d49df424a2b103b468261c323149d2cf46e74a32f7"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0190",
+      "title": "Bus Arrival Display",
+      "description": "Original modular bus arrival display with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-arrival-display",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 70860,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-arrival-display/exports/optimized.glb",
+      "version": null,
+      "triangles": 1800,
+      "thumbnail": "thumbnails/bus-arrival-display.jpg",
+      "asset": {
+        "path": "models/bus-arrival-display.glb",
+        "bytes": 70860,
+        "sha256": "485dee6a4e440656a84f22463f649a175fd9fa460416ef464a42d574da55c49d"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0191",
+      "title": "Bus Stop Pole",
+      "description": "Original modular bus stop pole with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-stop-pole",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 87400,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-stop-pole/exports/optimized.glb",
+      "version": null,
+      "triangles": 2048,
+      "thumbnail": "thumbnails/bus-stop-pole.jpg",
+      "asset": {
+        "path": "models/bus-stop-pole.glb",
+        "bytes": 87400,
+        "sha256": "95302949d2f674235367db7db4bc05d97319e2acdd9fefa2e7a3b68a24b6f311"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0192",
+      "title": "Bus Stop Route Panel",
+      "description": "Original modular bus stop route panel with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-stop-route-panel",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 114224,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-stop-route-panel/exports/optimized.glb",
+      "version": null,
+      "triangles": 2768,
+      "thumbnail": "thumbnails/bus-stop-route-panel.jpg",
+      "asset": {
+        "path": "models/bus-stop-route-panel.glb",
+        "bytes": 114224,
+        "sha256": "1538f603ef4c225c810881aef34214d2d010594acf5bf48bfbd56787304d5de5"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0193",
+      "title": "Bus Fare Card Reader",
+      "description": "Original modular bus fare card reader with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-fare-card-reader",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 68468,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-fare-card-reader/exports/optimized.glb",
+      "version": null,
+      "triangles": 1320,
+      "thumbnail": "thumbnails/bus-fare-card-reader.jpg",
+      "asset": {
+        "path": "models/bus-fare-card-reader.glb",
+        "bytes": 68468,
+        "sha256": "9fb2ec37fa156650c05d22d05dcc08b382e4d6b9d9d21cdbb58bc953e2e51c15"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0194",
+      "title": "Bus Interior Seat",
+      "description": "Original modular bus interior seat with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-interior-seat",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 71812,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-interior-seat/exports/optimized.glb",
+      "version": null,
+      "triangles": 1372,
+      "thumbnail": "thumbnails/bus-interior-seat.jpg",
+      "asset": {
+        "path": "models/bus-interior-seat.glb",
+        "bytes": 71812,
+        "sha256": "61a3971abb78eccf0134b2edebb28077245537635cf0ca32fd53d343cae1c847"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0195",
+      "title": "Bus Grab Pole",
+      "description": "Original modular bus grab pole with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-grab-pole",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 92576,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-grab-pole/exports/optimized.glb",
+      "version": null,
+      "triangles": 1896,
+      "thumbnail": "thumbnails/bus-grab-pole.jpg",
+      "asset": {
+        "path": "models/bus-grab-pole.glb",
+        "bytes": 92576,
+        "sha256": "5450d49d79cccb8b2357b15e4bb25ea4aa48fcff2b2b368e4fd39040a6885031"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0196",
+      "title": "Malaysia KTM Station Sign",
+      "description": "Original modular malaysia ktm station sign with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-ktm-station-sign",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 72136,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-ktm-station-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 1692,
+      "thumbnail": "thumbnails/malaysia-ktm-station-sign.jpg",
+      "asset": {
+        "path": "models/malaysia-ktm-station-sign.glb",
+        "bytes": 72136,
+        "sha256": "085d1b01c7f3421f31353a7dd71f80cd310b91d468b497fd2888dc24f7df07ea"
+      },
+      "status": "verified",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0197",
+      "title": "Malaysia KTM Platform Bench",
+      "description": "Original modular malaysia ktm platform bench with independent editable parts. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-ktm-platform-bench",
+        "transport",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 121824,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-ktm-platform-bench/exports/optimized.glb",
+      "version": null,
+      "triangles": 2316,
+      "thumbnail": "thumbnails/malaysia-ktm-platform-bench.jpg",
+      "asset": {
+        "path": "models/malaysia-ktm-platform-bench.glb",
+        "bytes": 121824,
+        "sha256": "b6957f3739202ba2dde54040a7733fd92e92051ffb430aacb75b3eea55e0678c"
+      },
+      "status": "verified",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0198",
+      "title": "MRT Station Entrance",
+      "description": "Generic above-ground MRT station approach module with elevated landing, six approach steps, canopy, side balustrades and replaceable station label. Not a replica of a specific station or an accessibility-certified design. Original illustrative asset, not engineering or safety certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-station-entrance",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 138860,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-station-entrance/exports/mrt-station-entrance.glb",
+      "version": null,
+      "triangles": 2496,
+      "thumbnail": "thumbnails/mrt-station-entrance.jpg",
+      "asset": {
+        "path": "models/mrt-station-entrance.glb",
+        "bytes": 138860,
+        "sha256": "d74f75aaa3cef37aeabf5e05f0962af9e8b343b6a9387795728f4a80d4502a25"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0199",
+      "title": "HDB Block",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-block",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 1137308,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-block/exports/optimized.glb",
+      "version": null,
+      "triangles": 22256,
+      "thumbnail": "thumbnails/hdb-block.jpg",
+      "asset": {
+        "path": "models/hdb-block.glb",
+        "bytes": 1137308,
+        "sha256": "e24f78bab50bf89697e68608d3369192b70625d765a78abd7716eceb5f964a98"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0200",
+      "title": "HDB Void Deck",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-void-deck",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 192360,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-void-deck/exports/optimized.glb",
+      "version": null,
+      "triangles": 3508,
+      "thumbnail": "thumbnails/hdb-void-deck.jpg",
+      "asset": {
+        "path": "models/hdb-void-deck.glb",
+        "bytes": 192360,
+        "sha256": "d01416ca2d9ca2d644da14546f1b45ea659b08cd13e4eb7739bd7c04459fb391"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0201",
+      "title": "Satay Grill",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "satay-grill",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 252788,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/satay-grill/exports/satay-grill.glb",
+      "version": null,
+      "triangles": 4688,
+      "thumbnail": "thumbnails/satay-grill.jpg",
+      "asset": {
+        "path": "models/satay-grill.glb",
+        "bytes": 252788,
+        "sha256": "182cfb939e80d492bef86485a28270ff31e73dc8b18e1ab8bcb1e61c2e7df3ed"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0202",
+      "title": "Bus Stop Shelter",
+      "description": "Original independently editable bus stop shelter. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bus-stop-shelter",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 88384,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bus-stop-shelter/exports/optimized.glb",
+      "version": null,
+      "triangles": 1796,
+      "thumbnail": "thumbnails/bus-stop-shelter.jpg",
+      "asset": {
+        "path": "models/bus-stop-shelter.glb",
+        "bytes": 88384,
+        "sha256": "990b079b43cd31a6f66f6c50a8ace4f856bfa0c9a9e247dd92eb7d3ead15cf5e"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0203",
+      "title": "HDB Corridor",
+      "description": "Original independently editable hdb corridor. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-corridor",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 79912,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-corridor/exports/optimized.glb",
+      "version": null,
+      "triangles": 1780,
+      "thumbnail": "thumbnails/hdb-corridor.jpg",
+      "asset": {
+        "path": "models/hdb-corridor.glb",
+        "bytes": 79912,
+        "sha256": "9b58a3f42adfa944a1f2e81620cde7200a9c9743306416694bb00019c28be16a"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0204",
+      "title": "HDB Lift Lobby",
+      "description": "Original independently editable hdb lift lobby. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "hdb-lift-lobby",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 86452,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hdb-lift-lobby/exports/optimized.glb",
+      "version": null,
+      "triangles": 1512,
+      "thumbnail": "thumbnails/hdb-lift-lobby.jpg",
+      "asset": {
+        "path": "models/hdb-lift-lobby.glb",
+        "bytes": 86452,
+        "sha256": "6b318a35fd1934e3f176c0220d235a9b16118d9ce0fec672499b76f375a4590b"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0205",
+      "title": "Hawker Stall",
+      "description": "Complete independent hawker stall enclosure with wall/roof/service opening and drain zone; integrate existing counter/hood components without recounting them. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-stall",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 128708,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hawker-stall/exports/optimized.glb",
+      "version": null,
+      "triangles": 2356,
+      "thumbnail": "thumbnails/hawker-stall.jpg",
+      "asset": {
+        "path": "models/hawker-stall.glb",
+        "bytes": 128708,
+        "sha256": "612d6e7b8f94ad49371050c4ae8599683356b23de85e55b780b020cdb5144316"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0206",
+      "title": "MRT Platform",
+      "description": "Platform structural segment with edge/tactile strip, seating/service zone and canopy interfaces; not just a platform screen door. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mrt-platform",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 478484,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-platform/exports/optimized.glb",
+      "version": null,
+      "triangles": 8856,
+      "thumbnail": "thumbnails/mrt-platform.jpg",
+      "asset": {
+        "path": "models/mrt-platform.glb",
+        "bytes": 478484,
+        "sha256": "09afd0587df20383c5ca6d69ea3b51d5df02747a46515fa27ac42c0ac7b756b1"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0207",
+      "title": "MRT Train Carriage",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "mrt-train-carriage",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 1215260,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mrt-train-carriage/exports/mrt-train-carriage.glb",
+      "version": null,
+      "triangles": 22540,
+      "thumbnail": "thumbnails/mrt-train-carriage.jpg",
+      "asset": {
+        "path": "models/mrt-train-carriage.glb",
+        "bytes": 1215260,
+        "sha256": "17ec895df170d124314afa77ed4ec27ebe3666092cac8424fcc9bcd35f19f479"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0208",
+      "title": "Bus Driver",
+      "description": "Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "characters",
+      "format": "GLB",
+      "tags": [
+        "bus-driver"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 477004,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/bus-driver/exports/bus-driver.glb",
+      "version": null,
+      "triangles": 4992,
+      "thumbnail": "thumbnails/bus-driver.jpg",
+      "asset": {
+        "path": "models/bus-driver.glb",
+        "bytes": 477004,
+        "sha256": "54be97856b0e4f86a69d0964d91762e7d63b49d2bc1f50d47ceed47d9419dc51"
+      },
+      "status": "verified",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0209",
+      "title": "Hawker",
+      "description": "Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "characters",
+      "format": "GLB",
+      "tags": [
+        "hawker"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 412480,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/hawker/exports/hawker.glb",
+      "version": null,
+      "triangles": 4080,
+      "thumbnail": "thumbnails/hawker.jpg",
+      "asset": {
+        "path": "models/hawker.glb",
+        "bytes": 412480,
+        "sha256": "955e3e81da4b4f37642e4862c49e65dbfbce5b79a7f2339bbeadc6b4d612f876"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0210",
+      "title": "Hawker Tray Return Counterweight Cover",
+      "description": "An original cutaway tray-return bay with a guided stainless cover and a visible pulley and counterweight. Open the 3D model to reveal its fixed empty sample tray as the weight lowers; model demonstration only. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hawker-tray-return-counterweight-cover",
+        "singapore",
+        "hawker centre",
+        "tray return",
+        "cutaway",
+        "counterweight",
+        "interactive"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 228076,
+      "license": "CC-BY-4.0",
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/hawker-tray-return-counterweight-cover/exports/hawker-tray-return-counterweight-cover.glb",
+      "version": null,
+      "triangles": 5150,
+      "thumbnail": "thumbnails/hawker-tray-return-counterweight-cover.jpg",
+      "asset": {
+        "path": "models/hawker-tray-return-counterweight-cover.glb",
+        "bytes": 228076,
+        "sha256": "70dee1e3d3d15aa93b1770b662456bd567a33f87742ba858d7572a8faa14e647"
+      },
+      "status": "verified",
+      "collections": [
+        "kopitiam",
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
     }
   ]
 }
