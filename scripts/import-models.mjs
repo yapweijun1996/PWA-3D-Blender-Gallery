@@ -47,7 +47,14 @@ const mallRule = (col) => (MALL_RE.test(col.id) ? { byCategory: { Characters: 'c
 // Public / workplace batch, keyed on the source asset category.
 const WORKPLACE_CATS = new Set(['Healthcare', 'Public Facilities', 'Office & Workplace', 'Industrial & Warehouse', 'Education', 'Hospitality']);
 const workplaceRule = (col) => (WORKPLACE_CATS.has(col.assets[0]?.category) ? { byCategory: {}, collections: [] } : undefined);
-const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col)))));
+// Streets / housing / heritage / transport batch, keyed on the source asset category; country collections by id prefix.
+const STREET_CATS = new Set(['Streets & Infrastructure', 'Homes & Housing', 'Heritage & Culture', 'Transport']);
+const streetRule = (col) => {
+  if (!STREET_CATS.has(col.assets[0]?.category)) return undefined;
+  const collections = /^(malaysia|kampung|village|traditional-malay|malay-)/.test(col.id) ? ['malaysia'] : /^(singapore|straits|shophouse|peranakan|colonial)/.test(col.id) ? ['singapore'] : [];
+  return { byCategory: LOCAL_BY_CATEGORY, collections };
+};
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');

@@ -15177,6 +15177,4473 @@
       "collections": [],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0478",
+      "title": "Singapore Traffic Signal Pole",
+      "description": "An illustrative Singapore-context roadside signal pole with pale lower section, black signal housing, three independent static lenses and a pedestrian button.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-traffic-signal-pole",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 151980,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/singapore-traffic-signal-pole/exports/optimized.glb",
+      "version": null,
+      "triangles": 2916,
+      "thumbnail": "thumbnails/singapore-traffic-signal-pole.jpg",
+      "asset": {
+        "path": "models/singapore-traffic-signal-pole.glb",
+        "bytes": 151980,
+        "sha256": "b69425253bedbb06773aa394bc7ed46188ed52e01d38f296745ba585f569783b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0479",
+      "title": "Malaysia Traffic Signal Pole",
+      "description": "An illustrative Malaysia-context signal pole with yellow lower bands and backplate, three independent static lenses and a maintenance cover.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-traffic-signal-pole",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 157076,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/malaysia-traffic-signal-pole/exports/optimized.glb",
+      "version": null,
+      "triangles": 3008,
+      "thumbnail": "thumbnails/malaysia-traffic-signal-pole.jpg",
+      "asset": {
+        "path": "models/malaysia-traffic-signal-pole.glb",
+        "bytes": 157076,
+        "sha256": "d52000c95603dc67349b7a911bbc9cb94c12bb5d3db0d085fd66c19f35c3737c"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0480",
+      "title": "Singapore ERP Gantry Concept",
+      "description": "An original blue ERP gantry concept with two supports, three simplified sensor housings and editable ERP lettering; not an official system replica.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-erp-gantry-concept",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 153756,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/singapore-erp-gantry-concept/exports/optimized.glb",
+      "version": null,
+      "triangles": 3048,
+      "thumbnail": "thumbnails/singapore-erp-gantry-concept.jpg",
+      "asset": {
+        "path": "models/singapore-erp-gantry-concept.glb",
+        "bytes": 153756,
+        "sha256": "542689887e7d3c9ea614f4f2eec60afc857423967643db5fd341309db180040b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0481",
+      "title": "Malaysia Toll Plaza Canopy",
+      "description": "A reusable two-lane toll-plaza canopy concept with six columns, three islands, teal fascia and two static lane indicators; no booths or payment system.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-toll-plaza-canopy",
+        "singapore-malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 130920,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/malaysia-toll-plaza-canopy/exports/optimized.glb",
+      "version": null,
+      "triangles": 2376,
+      "thumbnail": "thumbnails/malaysia-toll-plaza-canopy.jpg",
+      "asset": {
+        "path": "models/malaysia-toll-plaza-canopy.glb",
+        "bytes": 130920,
+        "sha256": "76f09ed9d5739e813e94453609f0577d823dc74a6e4500670901686be4dc7a49"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0482",
+      "title": "Malaysia Touch 'n Go Lane Sign",
+      "description": "Generic Malaysian electronic-payment lane sign with editable card pictogram and directional arrow; no proprietary logo or regulatory claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-card-lane-sign",
+        "transport",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 39096,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-card-lane-sign/exports/malaysia-card-lane-sign.glb",
+      "version": null,
+      "triangles": 625,
+      "thumbnail": "thumbnails/malaysia-card-lane-sign.jpg",
+      "asset": {
+        "path": "models/malaysia-card-lane-sign.glb",
+        "bytes": 39096,
+        "sha256": "35766a01dc5d091c19f4e83599c469cbef4399cb9577edca675213bbcdc9ba3a"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0483",
+      "title": "Road Direction Gantry",
+      "description": "Two-post overhead direction gantry with editable twin sign panels, triangulated cross-bracing and original arrow symbols.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-direction-gantry",
+        "transport",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 144684,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-direction-gantry/exports/road-direction-gantry.glb",
+      "version": null,
+      "triangles": 2750,
+      "thumbnail": "thumbnails/road-direction-gantry.jpg",
+      "asset": {
+        "path": "models/road-direction-gantry.glb",
+        "bytes": 144684,
+        "sha256": "faba549b9ea932a92d8e29bbcdf532efef35b3838d1489b4fd272cf7fb6e6ece"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0484",
+      "title": "Motorcycle Parking Bay",
+      "description": "Open three-space motorcycle parking module with painted bay lines, wheel stops and a separate original two-wheel pictogram panel.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "motorcycle-parking-bay",
+        "transport",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 140804,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/motorcycle-parking-bay/exports/motorcycle-parking-bay.glb",
+      "version": null,
+      "triangles": 2592,
+      "thumbnail": "thumbnails/motorcycle-parking-bay.jpg",
+      "asset": {
+        "path": "models/motorcycle-parking-bay.glb",
+        "bytes": 140804,
+        "sha256": "ddbcc58e5caa010108dfa178a1a8da6e917bec89213b1817dedf73935d8b98ea"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0485",
+      "title": "Covered Motorcycle Parking",
+      "description": "One-sided cantilever canopy over three motorcycle spaces, with pitched sheet roof, independent steel braces, painted lines and wheel stops.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "covered-motorcycle-parking",
+        "transport",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 101648,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/covered-motorcycle-parking/exports/covered-motorcycle-parking.glb",
+      "version": null,
+      "triangles": 1848,
+      "thumbnail": "thumbnails/covered-motorcycle-parking.jpg",
+      "asset": {
+        "path": "models/covered-motorcycle-parking.glb",
+        "bytes": 101648,
+        "sha256": "5ffaed3a737fa65944d619d619a3d58512e8e05985a77995f7bed4ccf4a58913"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0486",
+      "title": "Roadside Concrete Drain",
+      "description": "A one-metre open-ended roadside concrete U-drain module with separate base and walls, designed to align with item392 grating.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roadside-concrete-drain",
+        "singapore-malaysia",
+        "infrastructure",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 19416,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/roadside-concrete-drain/exports/optimized.glb",
+      "version": null,
+      "triangles": 324,
+      "thumbnail": "thumbnails/roadside-concrete-drain.jpg",
+      "asset": {
+        "path": "models/roadside-concrete-drain.glb",
+        "bytes": 19416,
+        "sha256": "db724c43103ee222d047438fee44dd44a976b9f3e8f714d6f861335a09296c98"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0487",
+      "title": "Monsoon Drain Section",
+      "description": "A larger two-metre trapezoidal monsoon-drain segment with an open channel and two independently editable coping strips.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "monsoon-drain-section",
+        "singapore-malaysia",
+        "infrastructure",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 15012,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/monsoon-drain-section/exports/optimized.glb",
+      "version": null,
+      "triangles": 244,
+      "thumbnail": "thumbnails/monsoon-drain-section.jpg",
+      "asset": {
+        "path": "models/monsoon-drain-section.glb",
+        "bytes": 15012,
+        "sha256": "b3ff415fbaf25a38f4dcf0f6b286f5ec9334cce39b23e6cc7eb1b0d71841f31e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0488",
+      "title": "Drain Grating",
+      "description": "A rectangular drain grating with independent perimeter frame, thirteen crossbars and two underside rails; fits item390 at a 0.5m elevation.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "drain-grating",
+        "singapore-malaysia",
+        "infrastructure",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 112004,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/drain-grating/exports/optimized.glb",
+      "version": null,
+      "triangles": 2052,
+      "thumbnail": "thumbnails/drain-grating.jpg",
+      "asset": {
+        "path": "models/drain-grating.glb",
+        "bytes": 112004,
+        "sha256": "7e58c56f5abbb6bfe2f04034907016fed2d23e4d6c2c207499f59a6482e4807c"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0489",
+      "title": "Pedestrian Refuge Island",
+      "description": "An illustrative pedestrian refuge module with two raised protective ends, a low central passage, tactile panels and two reflective bollards.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pedestrian-refuge-island",
+        "singapore-malaysia",
+        "infrastructure",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 136592,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/pedestrian-refuge-island/exports/optimized.glb",
+      "version": null,
+      "triangles": 2628,
+      "thumbnail": "thumbnails/pedestrian-refuge-island.jpg",
+      "asset": {
+        "path": "models/pedestrian-refuge-island.glb",
+        "bytes": 136592,
+        "sha256": "bc0773c261f908912d02a2806fba642bd40b07adf5fb4e4c2628ab9749125cde"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0490",
+      "title": "Tactile Paving Tile",
+      "description": "A 300mm square ochre warning tile with 25 separately editable truncated-cone studs, made as an illustrative paving component.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "tactile-paving-tile",
+        "singapore-malaysia",
+        "infrastructure",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 80924,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/tactile-paving-tile/exports/optimized.glb",
+      "version": null,
+      "triangles": 1608,
+      "thumbnail": "thumbnails/tactile-paving-tile.jpg",
+      "asset": {
+        "path": "models/tactile-paving-tile.glb",
+        "bytes": 80924,
+        "sha256": "b35ac4c839ca042549862082029667b2c51e4d06f90909cf3b63644b294285ff"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0491",
+      "title": "Zebra Crossing Beacon",
+      "description": "Illustrative striped crossing-beacon pole with independent amber globe, collar and service hatch; static and not a regulatory device.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "zebra-crossing-beacon",
+        "street",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 58196,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/zebra-crossing-beacon/exports/zebra-crossing-beacon.glb",
+      "version": null,
+      "triangles": 1716,
+      "thumbnail": "thumbnails/zebra-crossing-beacon.jpg",
+      "asset": {
+        "path": "models/zebra-crossing-beacon.glb",
+        "bytes": 58196,
+        "sha256": "8e131157e1fb2ca7d9f14ff18fb0d428bd3af5e9a4fde0a80764287985fa4241"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0492",
+      "title": "Road Speed Hump",
+      "description": "Modular low rounded rubber speed-hump assembly with alternating independently editable segments and inset anchor heads.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-speed-hump",
+        "street",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 54920,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-speed-hump/exports/road-speed-hump.glb",
+      "version": null,
+      "triangles": 1104,
+      "thumbnail": "thumbnails/road-speed-hump.jpg",
+      "asset": {
+        "path": "models/road-speed-hump.glb",
+        "bytes": 54920,
+        "sha256": "29d41ce27361438aea6bed86f48327a0162b7d4b8f4230482eec02689b60c0e4"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0493",
+      "title": "Road Kerb Module",
+      "description": "One-metre precast-style kerb with a chamfered upper traffic face, separate mortar bed and end connection datums.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-kerb-module",
+        "street",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 3644,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-kerb-module/exports/road-kerb-module.glb",
+      "version": null,
+      "triangles": 28,
+      "thumbnail": "thumbnails/road-kerb-module.jpg",
+      "asset": {
+        "path": "models/road-kerb-module.glb",
+        "bytes": 3644,
+        "sha256": "87ff56912bfa4789af7bab6c8d3e57a54f6e93a18d06a050588043834f8e3b29"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0494",
+      "title": "Five-Foot-Way Floor Tile",
+      "description": "Modular shophouse five-foot-way tile panel with individually editable terracotta-and-cream diamond inlays and geometric border strips.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "five-foot-way-floor-tile",
+        "street",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 29324,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/five-foot-way-floor-tile/exports/five-foot-way-floor-tile.glb",
+      "version": null,
+      "triangles": 276,
+      "thumbnail": "thumbnails/five-foot-way-floor-tile.jpg",
+      "asset": {
+        "path": "models/five-foot-way-floor-tile.glb",
+        "bytes": 29324,
+        "sha256": "a761e7461fbd92ba7ced406261514af31c93818d0efba0894457bbc277e7c54e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0495",
+      "title": "Street Utility Pole",
+      "description": "Tapered utility pole with independent crossarm, three ceramic insulators and service box; no energized wiring or certified electrical layout.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "street-utility-pole",
+        "street",
+        "singapore",
+        "malaysia",
+        "modular",
+        "editable",
+        "original",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 76904,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/street-utility-pole/exports/street-utility-pole.glb",
+      "version": null,
+      "triangles": 1496,
+      "thumbnail": "thumbnails/street-utility-pole.jpg",
+      "asset": {
+        "path": "models/street-utility-pole.glb",
+        "bytes": 76904,
+        "sha256": "76903b7a053c4e448acf17945b0b76b1120b3422ab4958b3b765a51c1f1052f9"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0496",
+      "title": "Roadside Bus Bay",
+      "description": "Roadside Bus Bay. Independently editable geometry and materials. Illustrative visual module, not a surveyed site, official standard or construction specification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roadside-bus-bay",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 96780,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/roadside-bus-bay/exports/optimized.glb",
+      "version": null,
+      "triangles": 1596,
+      "thumbnail": "thumbnails/roadside-bus-bay.jpg",
+      "asset": {
+        "path": "models/roadside-bus-bay.glb",
+        "bytes": 96780,
+        "sha256": "62697ec40e8c1ac092a68765d0aa71722bfb4cc898efc89bcfb1c665d04fb911"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0497",
+      "title": "Malaysia Terrace House Gate",
+      "description": "Malaysia Terrace House Gate. Independently editable geometry and materials. Illustrative visual module, not a surveyed site, official standard or construction specification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-terrace-house-gate",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 287260,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-terrace-house-gate/exports/optimized.glb",
+      "version": null,
+      "triangles": 5288,
+      "thumbnail": "thumbnails/malaysia-terrace-house-gate.jpg",
+      "asset": {
+        "path": "models/malaysia-terrace-house-gate.glb",
+        "bytes": 287260,
+        "sha256": "e5a910036937a3e0a69a0809ed70d9096e4f87bd5ca80865238eaf036603e903"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0498",
+      "title": "Malaysia Terrace House Porch",
+      "description": "Malaysia Terrace House Porch. Independently editable geometry and materials. Illustrative visual module, not a surveyed site, official standard or construction specification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-terrace-house-porch",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 170676,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-terrace-house-porch/exports/optimized.glb",
+      "version": null,
+      "triangles": 1860,
+      "thumbnail": "thumbnails/malaysia-terrace-house-porch.jpg",
+      "asset": {
+        "path": "models/malaysia-terrace-house-porch.glb",
+        "bytes": 170676,
+        "sha256": "c98fdc323cbcd750e6da9b3c5d512fd3956ac965e01401bf58960ae2499e97c5"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0499",
+      "title": "Malaysia Car Porch Roof",
+      "description": "Malaysia Car Porch Roof. Independently editable geometry and materials. Illustrative visual module, not a surveyed site, official standard or construction specification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-car-porch-roof",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 349104,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-car-porch-roof/exports/optimized.glb",
+      "version": null,
+      "triangles": 6344,
+      "thumbnail": "thumbnails/malaysia-car-porch-roof.jpg",
+      "asset": {
+        "path": "models/malaysia-car-porch-roof.glb",
+        "bytes": 349104,
+        "sha256": "85433401f380e732ab397fe4dbe04a5d20b8f212f58751b1b2db083c8c564500"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0500",
+      "title": "Malaysia House Boundary Wall",
+      "description": "Malaysia House Boundary Wall. Independently editable geometry and materials. Illustrative visual module, not a surveyed site, official standard or construction specification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-house-boundary-wall",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 100896,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-house-boundary-wall/exports/optimized.glb",
+      "version": null,
+      "triangles": 1836,
+      "thumbnail": "thumbnails/malaysia-house-boundary-wall.jpg",
+      "asset": {
+        "path": "models/malaysia-house-boundary-wall.glb",
+        "bytes": 100896,
+        "sha256": "82334407296121bef0e9b4bdf6b7a2357430c2480924a0af52fceaf78688481a"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0501",
+      "title": "Malaysia Sliding Metal Gate",
+      "description": "Sliding courtyard gate with a 3.18 m slatted steel leaf, two posts, rollers, handle and extended ground track. Open-close translation is supplied as a GLB animation. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-sliding-metal-gate",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 214740,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-sliding-metal-gate/exports/malaysia-sliding-metal-gate.glb",
+      "version": null,
+      "triangles": 3900,
+      "thumbnail": "thumbnails/malaysia-sliding-metal-gate.jpg",
+      "asset": {
+        "path": "models/malaysia-sliding-metal-gate.glb",
+        "bytes": 214740,
+        "sha256": "e7a755f4a0dbeb35bb1cfa1dbd013e8d994666c8fe93000f3dab26226bc07873"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0502",
+      "title": "Malaysia Roof Tile Module",
+      "description": "Twenty solid half-round terracotta tiles arranged in five columns and four overlapping rows. Individual tiles remain editable for roof assembly. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-roof-tile-module",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 64336,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-roof-tile-module/exports/malaysia-roof-tile-module.glb",
+      "version": null,
+      "triangles": 1360,
+      "thumbnail": "thumbnails/malaysia-roof-tile-module.jpg",
+      "asset": {
+        "path": "models/malaysia-roof-tile-module.glb",
+        "bytes": 64336,
+        "sha256": "d9f2724b5d136363a2a3491c616d668166799910b4ef147eb299e77ff970186f"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0503",
+      "title": "Malaysia Window Grille",
+      "description": "Window security grille with a rectangular mounting frame, seven vertical bars, two crossrails and four mounting lugs. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-window-grille",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 101492,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-window-grille/exports/malaysia-window-grille.glb",
+      "version": null,
+      "triangles": 1836,
+      "thumbnail": "thumbnails/malaysia-window-grille.jpg",
+      "asset": {
+        "path": "models/malaysia-window-grille.glb",
+        "bytes": 101492,
+        "sha256": "3555ba41149a1c07a6528760d7e9e236a6c7261e323a3849d022e63832f6bb90"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0504",
+      "title": "Malaysia Outdoor Water Tank",
+      "description": "Ribbed cylindrical outdoor water tank with base, inlet, tap outlet and an independently liftable lid over a recessed neck. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-outdoor-water-tank",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 52980,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-outdoor-water-tank/exports/malaysia-outdoor-water-tank.glb",
+      "version": null,
+      "triangles": 1020,
+      "thumbnail": "thumbnails/malaysia-outdoor-water-tank.jpg",
+      "asset": {
+        "path": "models/malaysia-outdoor-water-tank.glb",
+        "bytes": 52980,
+        "sha256": "bae0853ea58130e60dcfe05cb116a44d49f4b01cc7ef63cd8bd4b2054e54a655"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0505",
+      "title": "Malaysia Water Meter Box",
+      "description": "Compact water-meter enclosure with a hinged opaque door, latch, circular meter and two internal pipe sections. Door opening reveals the meter. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-water-meter-box",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 54144,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-water-meter-box/exports/malaysia-water-meter-box.glb",
+      "version": null,
+      "triangles": 936,
+      "thumbnail": "thumbnails/malaysia-water-meter-box.jpg",
+      "asset": {
+        "path": "models/malaysia-water-meter-box.glb",
+        "bytes": 54144,
+        "sha256": "e7a3af9a3ae3502b8ea9d409e2887706dcbca534df124d71bfe5f979b07ab720"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0506",
+      "title": "Malaysia Electric Meter Cabinet",
+      "description": "Tall electrical meter cabinet with hinged door, reading window, latch and six ventilation louvres. Illustrative only, without live electrical simulation. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-electric-meter-cabinet",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 91848,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-electric-meter-cabinet/exports/malaysia-electric-meter-cabinet.glb",
+      "version": null,
+      "triangles": 1620,
+      "thumbnail": "thumbnails/malaysia-electric-meter-cabinet.jpg",
+      "asset": {
+        "path": "models/malaysia-electric-meter-cabinet.glb",
+        "bytes": 91848,
+        "sha256": "f46d3e14fd60983622c646fed8ac4f4631bed40696e4864c91ed1baefed4c0d8"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0507",
+      "title": "Kampung House Staircase",
+      "description": "Six-tread open-riser timber staircase with sloping stringers, two handrails and rear supports for modular kampung-house assembly. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kampung-house-staircase",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 83656,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-house-staircase/exports/kampung-house-staircase.glb",
+      "version": null,
+      "triangles": 1536,
+      "thumbnail": "thumbnails/kampung-house-staircase.jpg",
+      "asset": {
+        "path": "models/kampung-house-staircase.glb",
+        "bytes": 83656,
+        "sha256": "c4844d4a55e2031180c7219b210e1835860ce69c335f96ff95886f1b1cb0b081"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0508",
+      "title": "Kampung Timber Veranda",
+      "description": "Raised timber veranda module with fifteen deck boards, structural beams, four short stilts and a rear balustrade. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kampung-timber-veranda",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 253336,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-timber-veranda/exports/kampung-timber-veranda.glb",
+      "version": null,
+      "triangles": 4644,
+      "thumbnail": "thumbnails/kampung-timber-veranda.jpg",
+      "asset": {
+        "path": "models/kampung-timber-veranda.glb",
+        "bytes": 253336,
+        "sha256": "d8dfb61c259cd8f2f8141d33fd54a3b09785cf72260a2eb0f2d041142d086781"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0509",
+      "title": "Kampung Stilt Column",
+      "description": "Single tall timber stilt column with concrete footing, top saddle, steel bracket plates and bolts. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kampung-stilt-column",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 37892,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-stilt-column/exports/kampung-stilt-column.glb",
+      "version": null,
+      "triangles": 660,
+      "thumbnail": "thumbnails/kampung-stilt-column.jpg",
+      "asset": {
+        "path": "models/kampung-stilt-column.glb",
+        "bytes": 37892,
+        "sha256": "3b1a453094eba9b1024bc6416cbe2bfcc528c4e41bec6aa4c9a0f33ee209b58c"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0510",
+      "title": "Kampung Zinc Roof",
+      "description": "Thin solid corrugated zinc roof sheet measuring 2.4 by 1.2 metres, with independent roof fasteners. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kampung-zinc-roof",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 50608,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-zinc-roof/exports/kampung-zinc-roof.glb",
+      "version": null,
+      "triangles": 1132,
+      "thumbnail": "thumbnails/kampung-zinc-roof.jpg",
+      "asset": {
+        "path": "models/kampung-zinc-roof.glb",
+        "bytes": 50608,
+        "sha256": "8b223c75a71f5d6a3943640e436be121337dc1a535036e029e75b9a69d05467f"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0511",
+      "title": "Kampung Timber Window",
+      "description": "Timber window with two independently hinged plank shutters, braces, perimeter frame and projecting sill. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kampung-timber-window",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 114424,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-timber-window/exports/kampung-timber-window.glb",
+      "version": null,
+      "triangles": 2052,
+      "thumbnail": "thumbnails/kampung-timber-window.jpg",
+      "asset": {
+        "path": "models/kampung-timber-window.glb",
+        "bytes": 114424,
+        "sha256": "85ac8a61a3616954c562766b9947d7a946b6ce391f1804a907a082ba9443d458"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0512",
+      "title": "Village Roadside Drain",
+      "description": "Two-metre rural trapezoidal drainage channel with separate stone edging. Distinct from the urban precast U-shaped drain asset. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "village-roadside-drain",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 95684,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/village-roadside-drain/exports/village-roadside-drain.glb",
+      "version": null,
+      "triangles": 1748,
+      "thumbnail": "thumbnails/village-roadside-drain.jpg",
+      "asset": {
+        "path": "models/village-roadside-drain.glb",
+        "bytes": 95684,
+        "sha256": "14ca6cfe1bfc994168fdc16f9d8c2b83b64ae5c1292a961bfa1b6248897657d1"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0513",
+      "title": "Village Wooden Fence",
+      "description": "Two-metre timber fence section with thirteen pickets, two horizontal rails and end posts. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "village-wooden-fence",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 100396,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/village-wooden-fence/exports/village-wooden-fence.glb",
+      "version": null,
+      "triangles": 1836,
+      "thumbnail": "thumbnails/village-wooden-fence.jpg",
+      "asset": {
+        "path": "models/village-wooden-fence.glb",
+        "bytes": 100396,
+        "sha256": "407043f04e14a5469db01124e21f2e4b0a5247b42d3b82d24d355dec81f6a939"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0514",
+      "title": "Village Chicken Coop",
+      "description": "Raised village chicken coop with geometric wire-grid walls, timber framing, gabled roof, ridge cap, nesting box and independently opening front door. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "village-chicken-coop",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 655064,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/village-chicken-coop/exports/village-chicken-coop.glb",
+      "version": null,
+      "triangles": 12096,
+      "thumbnail": "thumbnails/village-chicken-coop.jpg",
+      "asset": {
+        "path": "models/village-chicken-coop.glb",
+        "bytes": 655064,
+        "sha256": "fec1133037085e0cff5f239bc01687806d6f04284fe7c47178aeecd029fc9e3b"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0515",
+      "title": "Village Outdoor Washing Area",
+      "description": "Outdoor washing station with a hollow raised basin, tap, ribbed timber washboard, concrete slab and floor drain. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "village-outdoor-washing-area",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 123672,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/village-outdoor-washing-area/exports/village-outdoor-washing-area.glb",
+      "version": null,
+      "triangles": 2232,
+      "thumbnail": "thumbnails/village-outdoor-washing-area.jpg",
+      "asset": {
+        "path": "models/village-outdoor-washing-area.glb",
+        "bytes": 123672,
+        "sha256": "c627b3358d75a5607d7b7c65de267edb5aa11b146334370cb313d1ed37b05c63"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0516",
+      "title": "Malaysia Taman Entrance Sign",
+      "description": "Neighbourhood entrance monument with two pillars, editable signboard, original roof motif, replaceable label bars and decorative base. No real taman name or official branding. Original illustrative asset, not engineering or safety certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "malaysia-taman-entrance-sign",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 55512,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malaysia-taman-entrance-sign/exports/malaysia-taman-entrance-sign.glb",
+      "version": null,
+      "triangles": 984,
+      "thumbnail": "thumbnails/malaysia-taman-entrance-sign.jpg",
+      "asset": {
+        "path": "models/malaysia-taman-entrance-sign.glb",
+        "bytes": 55512,
+        "sha256": "1ad00e133e735a790990cece916d52e8c5ad9e3e0aef893751ac1ebbb528b7aa"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0517",
+      "title": "Temple Incense Burner",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "temple-incense-burner",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 69184,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/temple-incense-burner/exports/temple-incense-burner.glb",
+      "version": null,
+      "triangles": 1348,
+      "thumbnail": "thumbnails/temple-incense-burner.jpg",
+      "asset": {
+        "path": "models/temple-incense-burner.glb",
+        "bytes": 69184,
+        "sha256": "c97816a4855cf1da51327d968fe042f80ccdc8d97ac047b1ed3769424db9787c"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0518",
+      "title": "Mosque Courtyard Fountain",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mosque-courtyard-fountain",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 37400,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mosque-courtyard-fountain/exports/mosque-courtyard-fountain.glb",
+      "version": null,
+      "triangles": 812,
+      "thumbnail": "thumbnails/mosque-courtyard-fountain.jpg",
+      "asset": {
+        "path": "models/mosque-courtyard-fountain.glb",
+        "bytes": 37400,
+        "sha256": "60c9028f7aa067513c87a8e5b6a4fb8733ec7dbd18a6f5b3b34583a6c3ab1282"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0519",
+      "title": "Mosque Geometric Screen",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "mosque-geometric-screen",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 485224,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/mosque-geometric-screen/exports/mosque-geometric-screen.glb",
+      "version": null,
+      "triangles": 9672,
+      "thumbnail": "thumbnails/mosque-geometric-screen.jpg",
+      "asset": {
+        "path": "models/mosque-geometric-screen.glb",
+        "bytes": 485224,
+        "sha256": "3aa7f39d1c9de0e9c5a972bbc4300bfa39396fbaf552b045847499978463d065"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0520",
+      "title": "Heritage Street Lamp",
+      "description": "Original generic SG/MY-inspired interpretation, no official branding, personal data, or infrastructure certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "heritage-street-lamp",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 51252,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/heritage-street-lamp/exports/heritage-street-lamp.glb",
+      "version": null,
+      "triangles": 894,
+      "thumbnail": "thumbnails/heritage-street-lamp.jpg",
+      "asset": {
+        "path": "models/heritage-street-lamp.glb",
+        "bytes": 51252,
+        "sha256": "08ffb4f9bd61e45c956df84a0fcabf3e1c58f9c88068bca3d5620b4b1e617bc1"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0521",
+      "title": "Taxi Stand Sign",
+      "description": "Taxi Stand Sign. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "taxi-stand-sign",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 47096,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/taxi-stand-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 908,
+      "thumbnail": "thumbnails/taxi-stand-sign.jpg",
+      "asset": {
+        "path": "models/taxi-stand-sign.glb",
+        "bytes": 47096,
+        "sha256": "19c1cf5f09ada92feeaebeaf900037e16e9f961448ec23d9d2cea818d1f6ac0a"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0522",
+      "title": "Straits Shophouse Door",
+      "description": "Straits Shophouse Door. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "straits-shophouse-door",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 151464,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/straits-shophouse-door/exports/optimized.glb",
+      "version": null,
+      "triangles": 2632,
+      "thumbnail": "thumbnails/straits-shophouse-door.jpg",
+      "asset": {
+        "path": "models/straits-shophouse-door.glb",
+        "bytes": 151464,
+        "sha256": "9aaa22ab3102d1af0c4a643e70190df847d49ecc9aac512d19d67688b4936a8c"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0523",
+      "title": "Peranakan Ceramic Tile",
+      "description": "Peranakan Ceramic Tile. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "peranakan-ceramic-tile",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 65400,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/peranakan-ceramic-tile/exports/optimized.glb",
+      "version": null,
+      "triangles": 1128,
+      "thumbnail": "thumbnails/peranakan-ceramic-tile.jpg",
+      "asset": {
+        "path": "models/peranakan-ceramic-tile.glb",
+        "bytes": 65400,
+        "sha256": "30847675dae3125f5127d67173c3511898f2349f972eeb235a219235e8e4ddc6"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0524",
+      "title": "Peranakan Timber Shutter",
+      "description": "Peranakan Timber Shutter. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "peranakan-timber-shutter",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 249576,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/peranakan-timber-shutter/exports/optimized.glb",
+      "version": null,
+      "triangles": 4536,
+      "thumbnail": "thumbnails/peranakan-timber-shutter.jpg",
+      "asset": {
+        "path": "models/peranakan-timber-shutter.glb",
+        "bytes": 249576,
+        "sha256": "afefdc78b3ceab5727f14f29d8b2d782852560e1c7f334aef26062e493859268"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0525",
+      "title": "Shophouse Arcade Column",
+      "description": "Shophouse Arcade Column. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-arcade-column",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 36944,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shophouse-arcade-column/exports/optimized.glb",
+      "version": null,
+      "triangles": 648,
+      "thumbnail": "thumbnails/shophouse-arcade-column.jpg",
+      "asset": {
+        "path": "models/shophouse-arcade-column.glb",
+        "bytes": 36944,
+        "sha256": "d2a0c02f7ca55ed7408b17955b62ce2377953432151ee009ec26b218580e040c"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0526",
+      "title": "Shophouse Decorative Vent",
+      "description": "Shophouse Decorative Vent. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-decorative-vent",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 43656,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shophouse-decorative-vent/exports/optimized.glb",
+      "version": null,
+      "triangles": 624,
+      "thumbnail": "thumbnails/shophouse-decorative-vent.jpg",
+      "asset": {
+        "path": "models/shophouse-decorative-vent.glb",
+        "bytes": 43656,
+        "sha256": "8b91a5f16ff24b8c68f481b73a5a085fe80234506b2b61470632fcf922440ebb"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0527",
+      "title": "Shophouse Timber Staircase",
+      "description": "Shophouse Timber Staircase. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-timber-staircase",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 242024,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shophouse-timber-staircase/exports/optimized.glb",
+      "version": null,
+      "triangles": 4676,
+      "thumbnail": "thumbnails/shophouse-timber-staircase.jpg",
+      "asset": {
+        "path": "models/shophouse-timber-staircase.glb",
+        "bytes": 242024,
+        "sha256": "5e0308af2d1ce379b6051f2c1e2a27de69f8c53daaecadf6a0a7ec68c9364b05"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0528",
+      "title": "Shophouse Internal Courtyard",
+      "description": "Shophouse Internal Courtyard. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-internal-courtyard",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 163144,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shophouse-internal-courtyard/exports/optimized.glb",
+      "version": null,
+      "triangles": 2196,
+      "thumbnail": "thumbnails/shophouse-internal-courtyard.jpg",
+      "asset": {
+        "path": "models/shophouse-internal-courtyard.glb",
+        "bytes": 163144,
+        "sha256": "efe03a8be9ab0020bed7e6fcf61ea78f88794e890e2c1bafbd6c32bda82a58a8"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0529",
+      "title": "Shophouse Roof Ridge",
+      "description": "Shophouse Roof Ridge. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-roof-ridge",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 45688,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shophouse-roof-ridge/exports/optimized.glb",
+      "version": null,
+      "triangles": 1012,
+      "thumbnail": "thumbnails/shophouse-roof-ridge.jpg",
+      "asset": {
+        "path": "models/shophouse-roof-ridge.glb",
+        "bytes": 45688,
+        "sha256": "b0a4c69ca9e10c3f76583f522547b2b86256cb3341d9075344036f31a680c3f7"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0530",
+      "title": "Colonial Veranda Column",
+      "description": "Colonial Veranda Column. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "colonial-veranda-column",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 50684,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/colonial-veranda-column/exports/optimized.glb",
+      "version": null,
+      "triangles": 968,
+      "thumbnail": "thumbnails/colonial-veranda-column.jpg",
+      "asset": {
+        "path": "models/colonial-veranda-column.glb",
+        "bytes": 50684,
+        "sha256": "74ee2d6406908b60a0ccfc452d7cad4c84a7aa066b6ec84f2c14db31834f4dbb"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0531",
+      "title": "Colonial Louvered Window",
+      "description": "Colonial Louvered Window. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "colonial-louvered-window",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 239060,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/colonial-louvered-window/exports/optimized.glb",
+      "version": null,
+      "triangles": 4320,
+      "thumbnail": "thumbnails/colonial-louvered-window.jpg",
+      "asset": {
+        "path": "models/colonial-louvered-window.glb",
+        "bytes": 239060,
+        "sha256": "c3c9ecefe6e4e3d1ac359fca38e36563fed3ec8f18f2029273da6e64b5e83e5b"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0532",
+      "title": "Colonial Timber Door",
+      "description": "Colonial Timber Door. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "colonial-timber-door",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 141232,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/colonial-timber-door/exports/optimized.glb",
+      "version": null,
+      "triangles": 2536,
+      "thumbnail": "thumbnails/colonial-timber-door.jpg",
+      "asset": {
+        "path": "models/colonial-timber-door.glb",
+        "bytes": 141232,
+        "sha256": "cad5eb4a497d8e0fafe24bc3366888fbc735dcea63140f7c4201f7ef09ebac8a"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0533",
+      "title": "Traditional Malay Roof Gable",
+      "description": "Traditional Malay Roof Gable. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-malay-roof-gable",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 111912,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/traditional-malay-roof-gable/exports/optimized.glb",
+      "version": null,
+      "triangles": 1964,
+      "thumbnail": "thumbnails/traditional-malay-roof-gable.jpg",
+      "asset": {
+        "path": "models/traditional-malay-roof-gable.glb",
+        "bytes": 111912,
+        "sha256": "19524c2c14342812dd6d0a9d61d97793344f683640f1ce9da5cb5a00baa1cee5"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0534",
+      "title": "Malay House Carved Panel",
+      "description": "Malay House Carved Panel. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malay-house-carved-panel",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 57720,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malay-house-carved-panel/exports/optimized.glb",
+      "version": null,
+      "triangles": 756,
+      "thumbnail": "thumbnails/malay-house-carved-panel.jpg",
+      "asset": {
+        "path": "models/malay-house-carved-panel.glb",
+        "bytes": 57720,
+        "sha256": "ec2d7cc818d2ff38bc70c16991e88ab5c0e433e82c7c62c645bb8301161aa4ee"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0535",
+      "title": "Malay House Timber Floor",
+      "description": "Malay House Timber Floor. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malay-house-timber-floor",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 77188,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/malay-house-timber-floor/exports/optimized.glb",
+      "version": null,
+      "triangles": 1404,
+      "thumbnail": "thumbnails/malay-house-timber-floor.jpg",
+      "asset": {
+        "path": "models/malay-house-timber-floor.glb",
+        "bytes": 77188,
+        "sha256": "72a67cf6f1960ab436f50636c0e1e1846adbb1720d9fc9d8cfb28c806b4b08e7"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0536",
+      "title": "Traditional Chinese Shop Sign",
+      "description": "Traditional Chinese Shop Sign. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-chinese-shop-sign",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 43740,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/traditional-chinese-shop-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 648,
+      "thumbnail": "thumbnails/traditional-chinese-shop-sign.jpg",
+      "asset": {
+        "path": "models/traditional-chinese-shop-sign.glb",
+        "bytes": 43740,
+        "sha256": "b4078f14488c1a1f255be9bd3c6bea9adec17d976da9c45209b269db2926cf34"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0537",
+      "title": "Traditional Temple Roof Module",
+      "description": "Traditional Temple Roof Module. Editable original generic SG/MY-inspired heritage geometry; no surveyed site, brand or certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-temple-roof-module",
+        "singapore",
+        "malaysia",
+        "modular",
+        "metres",
+        "editable",
+        "original"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 244200,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/traditional-temple-roof-module/exports/optimized.glb",
+      "version": null,
+      "triangles": 2484,
+      "thumbnail": "thumbnails/traditional-temple-roof-module.jpg",
+      "asset": {
+        "path": "models/traditional-temple-roof-module.glb",
+        "bytes": 244200,
+        "sha256": "5b38acc210b9429a6eb3ce62d843ba814196534fe7aafbd93c47d5372b04f3be"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0538",
+      "title": "Living Room Sofa",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "living-room-sofa",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 77172,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/living-room-sofa/exports/optimized.glb",
+      "version": null,
+      "triangles": 1404,
+      "thumbnail": "thumbnails/living-room-sofa.jpg",
+      "asset": {
+        "path": "models/living-room-sofa.glb",
+        "bytes": 77172,
+        "sha256": "8a21b3a761855a33bd99fb0adca7ab6776cda094641d5a750a8e4036a082fb64"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0539",
+      "title": "Dining Table",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "dining-table",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 53412,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/dining-table/exports/optimized.glb",
+      "version": null,
+      "triangles": 972,
+      "thumbnail": "thumbnails/dining-table.jpg",
+      "asset": {
+        "path": "models/dining-table.glb",
+        "bytes": 53412,
+        "sha256": "66dfdeb3bae7879c92cdbd9fdd712d23b33baf0a1edd463d1a034521e73f2bf0"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0540",
+      "title": "Kitchen Cabinet",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "kitchen-cabinet",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 77172,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kitchen-cabinet/exports/optimized.glb",
+      "version": null,
+      "triangles": 1348,
+      "thumbnail": "thumbnails/kitchen-cabinet.jpg",
+      "asset": {
+        "path": "models/kitchen-cabinet.glb",
+        "bytes": 77172,
+        "sha256": "a7fb9a5cdbe90f583f5727136bbb0e8d827f57a0b549781b1655cbafee24539d"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0541",
+      "title": "Refrigerator",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "refrigerator",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 94572,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/refrigerator/exports/optimized.glb",
+      "version": null,
+      "triangles": 1672,
+      "thumbnail": "thumbnails/refrigerator.jpg",
+      "asset": {
+        "path": "models/refrigerator.glb",
+        "bytes": 94572,
+        "sha256": "e58073293483a38aeb7e706b38cd0374f89290a9f41f041ed3392304881104e9"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0542",
+      "title": "Bedroom Bed",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "bedroom-bed",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 59584,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bedroom-bed/exports/optimized.glb",
+      "version": null,
+      "triangles": 1080,
+      "thumbnail": "thumbnails/bedroom-bed.jpg",
+      "asset": {
+        "path": "models/bedroom-bed.glb",
+        "bytes": 59584,
+        "sha256": "2212f045fbf64e3aa28bd701ac6c899924ee09344c7c018be4e79d04d12159cc"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0543",
+      "title": "Wardrobe",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "wardrobe",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 81804,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/wardrobe/exports/optimized.glb",
+      "version": null,
+      "triangles": 1428,
+      "thumbnail": "thumbnails/wardrobe.jpg",
+      "asset": {
+        "path": "models/wardrobe.glb",
+        "bytes": 81804,
+        "sha256": "ae0ef88a7952bc01cad4579cd6de8095e900297eb4ddbbb86e0511226c231ae7"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0544",
+      "title": "Bathroom Sink",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "bathroom-sink",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 108236,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bathroom-sink/exports/optimized.glb",
+      "version": null,
+      "triangles": 2116,
+      "thumbnail": "thumbnails/bathroom-sink.jpg",
+      "asset": {
+        "path": "models/bathroom-sink.glb",
+        "bytes": 108236,
+        "sha256": "a37d2716b0344edb40a78077e3739b2776ffb18b13dd2b420dded7e4a60d286f"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0545",
+      "title": "Letterbox Cluster",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "letterbox-cluster",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 277132,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/letterbox-cluster/exports/optimized.glb",
+      "version": null,
+      "triangles": 5272,
+      "thumbnail": "thumbnails/letterbox-cluster.jpg",
+      "asset": {
+        "path": "models/letterbox-cluster.glb",
+        "bytes": 277132,
+        "sha256": "de8cddb6925d3f8b56e78a673857236c7c6bf6d15bf800f6f9dc86f9c9321d80"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0546",
+      "title": "Shoe Cabinet",
+      "description": "Original generic reusable domestic, retail or food-service prop with realistic metre-scale dimensions.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "shoe-cabinet",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 161276,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/shoe-cabinet/exports/optimized.glb",
+      "version": null,
+      "triangles": 2916,
+      "thumbnail": "thumbnails/shoe-cabinet.jpg",
+      "asset": {
+        "path": "models/shoe-cabinet.glb",
+        "bytes": 161276,
+        "sha256": "90d534c8ff6b624df255e89d20b0eabda6392d2974621070b4412360f22375cc"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0547",
+      "title": "Road Barrier",
+      "description": "Original independently editable road barrier.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-barrier",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 31060,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-barrier/exports/optimized.glb",
+      "version": null,
+      "triangles": 540,
+      "thumbnail": "thumbnails/road-barrier.jpg",
+      "asset": {
+        "path": "models/road-barrier.glb",
+        "bytes": 31060,
+        "sha256": "4ed19e174ee1e641a4c08cde0dd9c99122ddc762760ebefb47fd84d2c4e4fba6"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0548",
+      "title": "Street Name Sign",
+      "description": "Original independently editable street name sign.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "street-name-sign",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 43536,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/street-name-sign/exports/optimized.glb",
+      "version": null,
+      "triangles": 904,
+      "thumbnail": "thumbnails/street-name-sign.jpg",
+      "asset": {
+        "path": "models/street-name-sign.glb",
+        "bytes": 43536,
+        "sha256": "08e98d645fd3329a72ebc285878a81b5b83eff28e895851cab1a410076f1d173"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0549",
+      "title": "Manhole Cover",
+      "description": "Original independently editable manhole cover.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "manhole-cover",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 80180,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/manhole-cover/exports/optimized.glb",
+      "version": null,
+      "triangles": 1516,
+      "thumbnail": "thumbnails/manhole-cover.jpg",
+      "asset": {
+        "path": "models/manhole-cover.glb",
+        "bytes": 80180,
+        "sha256": "fbc0e65b8fcd33765625d0fe98de0540de812e1d91a68bc13be11abed83d530a"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0550",
+      "title": "Construction Cone",
+      "description": "Original independently editable construction cone.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "construction-cone",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 79288,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/construction-cone/exports/optimized.glb",
+      "version": null,
+      "triangles": 1528,
+      "thumbnail": "thumbnails/construction-cone.jpg",
+      "asset": {
+        "path": "models/construction-cone.glb",
+        "bytes": 79288,
+        "sha256": "a3f428d9b557fd3e4fedd44abac917780c8fa592ddfa60432fd140b3d54b3a39"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0551",
+      "title": "Construction Fence",
+      "description": "Original independently editable construction fence.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "construction-fence",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 296296,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/construction-fence/exports/optimized.glb",
+      "version": null,
+      "triangles": 6044,
+      "thumbnail": "thumbnails/construction-fence.jpg",
+      "asset": {
+        "path": "models/construction-fence.glb",
+        "bytes": 296296,
+        "sha256": "050fd63cd482c7d1addc4babd4d13fe9a0e97e624985c5051fc03204f689f795"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0552",
+      "title": "Bicycle",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bicycle",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 567848,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bicycle/exports/optimized.glb",
+      "version": null,
+      "triangles": 11212,
+      "thumbnail": "thumbnails/bicycle.jpg",
+      "asset": {
+        "path": "models/bicycle.glb",
+        "bytes": 567848,
+        "sha256": "69a279dc8969672fb881213fda9d34a99a3d30524db12c74b68c35b1c51e9597"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0553",
+      "title": "Parking Barrier",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "parking-barrier",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 66076,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/parking-barrier/exports/optimized.glb",
+      "version": null,
+      "triangles": 1160,
+      "thumbnail": "thumbnails/parking-barrier.jpg",
+      "asset": {
+        "path": "models/parking-barrier.glb",
+        "bytes": 66076,
+        "sha256": "022b1ffd5e980ff6449c038bd6caedc1f147a07e5281259b27200560a4c43bf4"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0554",
+      "title": "Road Segment",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-segment",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 189576,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-segment/exports/optimized.glb",
+      "version": null,
+      "triangles": 3564,
+      "thumbnail": "thumbnails/road-segment.jpg",
+      "asset": {
+        "path": "models/road-segment.glb",
+        "bytes": 189576,
+        "sha256": "6e5ee9563b02614614efc9e3b111d173e852fdf6fa548feae31cecc77188aa8e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0555",
+      "title": "Bollard",
+      "description": "Original generic reusable metric asset; repeated static architectural details grouped by structural bay/storey where appropriate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bollard",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 136276,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bollard/exports/optimized.glb",
+      "version": null,
+      "triangles": 2848,
+      "thumbnail": "thumbnails/bollard.jpg",
+      "asset": {
+        "path": "models/bollard.glb",
+        "bytes": 136276,
+        "sha256": "146bf49f2e8f6102d01562ab98161cd7898705d586414daa96b241ec9e43a5d3"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0556",
+      "title": "Ticket Machine",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "ticket-machine",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 107360,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/ticket-machine/exports/ticket-machine.glb",
+      "version": null,
+      "triangles": 2320,
+      "thumbnail": "thumbnails/ticket-machine.jpg",
+      "asset": {
+        "path": "models/ticket-machine.glb",
+        "bytes": 107360,
+        "sha256": "e6aa403e16d24be18937bbc2255a2ea4a2ea8ba19cd8856180ab9070e8ad6ebb"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0557",
+      "title": "Petrol Pump",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "petrol-pump",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 89104,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/petrol-pump/exports/petrol-pump.glb",
+      "version": null,
+      "triangles": 1904,
+      "thumbnail": "thumbnails/petrol-pump.jpg",
+      "asset": {
+        "path": "models/petrol-pump.glb",
+        "bytes": 89104,
+        "sha256": "b546b576457072900ff1d9b7dec1ee6db8976a0e2f62d2d9b3afcad2e9d0fe6e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0558",
+      "title": "Pedestrian Bridge",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pedestrian-bridge",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 538448,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/pedestrian-bridge/exports/pedestrian-bridge.glb",
+      "version": null,
+      "triangles": 10344,
+      "thumbnail": "thumbnails/pedestrian-bridge.jpg",
+      "asset": {
+        "path": "models/pedestrian-bridge.glb",
+        "bytes": 538448,
+        "sha256": "f8baed814d7d1fc3a3a19137e4b4a74facc410837f3ed8086ddfa10a3f28f5fc"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0559",
+      "title": "Road Junction",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-junction",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 102716,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-junction/exports/road-junction.glb",
+      "version": null,
+      "triangles": 1836,
+      "thumbnail": "thumbnails/road-junction.jpg",
+      "asset": {
+        "path": "models/road-junction.glb",
+        "bytes": 102716,
+        "sha256": "9aaaf36127aad88b537935dca769f774c00f49b1a176b37b2405af411b9c04a3"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0560",
+      "title": "Pedestrian Crossing",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pedestrian-crossing",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 209832,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/pedestrian-crossing/exports/pedestrian-crossing.glb",
+      "version": null,
+      "triangles": 4012,
+      "thumbnail": "thumbnails/pedestrian-crossing.jpg",
+      "asset": {
+        "path": "models/pedestrian-crossing.glb",
+        "bytes": 209832,
+        "sha256": "72c524a6b5ba2db6abcb8eb0e92bc64a3fd57b654c6028081d53fea4118721ad"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0561",
+      "title": "Road Sign",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "road-sign",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 69792,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/road-sign/exports/road-sign.glb",
+      "version": null,
+      "triangles": 1868,
+      "thumbnail": "thumbnails/road-sign.jpg",
+      "asset": {
+        "path": "models/road-sign.glb",
+        "bytes": 69792,
+        "sha256": "3e917d6bc3c38edc16a94e848d559e1cfc8f0dd33cc0f0190296ae1511f108be"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0562",
+      "title": "Condominium Tower",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "condominium-tower",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 429804,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/condominium-tower/exports/condominium-tower.glb",
+      "version": null,
+      "triangles": 4488,
+      "thumbnail": "thumbnails/condominium-tower.jpg",
+      "asset": {
+        "path": "models/condominium-tower.glb",
+        "bytes": 429804,
+        "sha256": "5f77b46d7f021237c54c0d2867b317d41fb1cc26790d2fbd546eb7ec8dd2f93f"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0563",
+      "title": "Terrace House",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "terrace-house",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 148828,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/terrace-house/exports/terrace-house.glb",
+      "version": null,
+      "triangles": 2600,
+      "thumbnail": "thumbnails/terrace-house.jpg",
+      "asset": {
+        "path": "models/terrace-house.glb",
+        "bytes": 148828,
+        "sha256": "dd2e600fd1c825fdf06eb4f33210b26e3ae643ddd26dfa8f3d1bfbd68844cdf6"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0564",
+      "title": "E-Scooter",
+      "description": "Original independently editable e-scooter.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "e-scooter",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 85124,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/e-scooter/exports/optimized.glb",
+      "version": null,
+      "triangles": 1640,
+      "thumbnail": "thumbnails/e-scooter.jpg",
+      "asset": {
+        "path": "models/e-scooter.glb",
+        "bytes": 85124,
+        "sha256": "a55dbbb0fb7d6cc0f42b535ccf5f01c2ee1a4c3d89327c8677edf48e241ba592"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0565",
+      "title": "Train Ticket Gate",
+      "description": "Original independently editable train ticket gate.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "train-ticket-gate",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 44000,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/train-ticket-gate/exports/optimized.glb",
+      "version": null,
+      "triangles": 756,
+      "thumbnail": "thumbnails/train-ticket-gate.jpg",
+      "asset": {
+        "path": "models/train-ticket-gate.glb",
+        "bytes": 44000,
+        "sha256": "2fd63dca59c14968966a3abcf89297d6f866df3fa257da9c46796b58efc3f6f7"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0566",
+      "title": "EV Charger",
+      "description": "Original independently editable ev charger.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "ev-charger",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 81972,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/ev-charger/exports/optimized.glb",
+      "version": null,
+      "triangles": 1548,
+      "thumbnail": "thumbnails/ev-charger.jpg",
+      "asset": {
+        "path": "models/ev-charger.glb",
+        "bytes": 81972,
+        "sha256": "5e08bece5045646fa013c77a06234b951b7e65df7ce4094c17c7f16229fd31bf"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0567",
+      "title": "Condo Guardhouse",
+      "description": "Original independently editable condo guardhouse.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "condo-guardhouse",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 99820,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/condo-guardhouse/exports/optimized.glb",
+      "version": null,
+      "triangles": 1944,
+      "thumbnail": "thumbnails/condo-guardhouse.jpg",
+      "asset": {
+        "path": "models/condo-guardhouse.glb",
+        "bytes": 99820,
+        "sha256": "b7d48efc3bc657797f5f1e0f1037cc46d6d5cdf0facaba5dc2e547b263bda48c"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0568",
+      "title": "Apartment Door",
+      "description": "Solid apartment leaf/frame, hinges, peephole, lever and threshold; independent swing clearance. Not slatted HDB corridor gate.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "apartment-door",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 115448,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/apartment-door/exports/optimized.glb",
+      "version": null,
+      "triangles": 2128,
+      "thumbnail": "thumbnails/apartment-door.jpg",
+      "asset": {
+        "path": "models/apartment-door.glb",
+        "bytes": 115448,
+        "sha256": "20387184c42365064a2a60a567174c66a83e9f3bdbf74c4de2cc6b68a4743981"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0569",
+      "title": "Semi-Detached House",
+      "description": "Paired semi-detached shell with one shared wall, mirrored separate entrances and roof logic; one asset, not two copied houses.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "semi-detached-house",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 229768,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/semi-detached-house/exports/optimized.glb",
+      "version": null,
+      "triangles": 4156,
+      "thumbnail": "thumbnails/semi-detached-house.jpg",
+      "asset": {
+        "path": "models/semi-detached-house.glb",
+        "bytes": 229768,
+        "sha256": "77721efad7cbacdec56174825ae4072e135edbe72504d5fa40dd2ff34108e2f4"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0570",
+      "title": "Bungalow",
+      "description": "Detached bungalow shell with four-sided setbacks and veranda roof; not scaled terrace row.",
+      "category": "architecture",
+      "format": "GLB",
+      "tags": [
+        "bungalow",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 125972,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/bungalow/exports/optimized.glb",
+      "version": null,
+      "triangles": 2240,
+      "thumbnail": "thumbnails/bungalow.jpg",
+      "asset": {
+        "path": "models/bungalow.glb",
+        "bytes": 125972,
+        "sha256": "6819b4a911d397ab2d0578ff3e38e0a62a6216904243cf667e32f0c7f5e01740"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0571",
+      "title": "Hatchback Car",
+      "description": "Original compact hatchback with short rear overhang/liftgate and editable wheels; not existing Proton Saga sedan recolour.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "hatchback-car",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 763808,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/hatchback-car/exports/optimized.glb",
+      "version": null,
+      "triangles": 14648,
+      "thumbnail": "thumbnails/hatchback-car.jpg",
+      "asset": {
+        "path": "models/hatchback-car.glb",
+        "bytes": 763808,
+        "sha256": "46ed01380f5ad863ab046c7379367c07fa523f5868331b5ffa931c8521f77991"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0572",
+      "title": "Motorcycle",
+      "description": "Original two-wheel motorcycle chassis, fork, tank, seat, engine and wheels; editable steering/wheel parts, no physics claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "motorcycle",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 633900,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/motorcycle/exports/optimized.glb",
+      "version": null,
+      "triangles": 12652,
+      "thumbnail": "thumbnails/motorcycle.jpg",
+      "asset": {
+        "path": "models/motorcycle.glb",
+        "bytes": 633900,
+        "sha256": "97f7066f720c2c83f616c6646ffeb5fadbbdaaa9bb38df92e7ae75466967f5bd"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0573",
+      "title": "Wet Market Fish Counter",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "wet-market-fish-counter",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 349056,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/wet-market-fish-counter/exports/wet-market-fish-counter.glb",
+      "version": null,
+      "triangles": 6210,
+      "thumbnail": "thumbnails/wet-market-fish-counter.jpg",
+      "asset": {
+        "path": "models/wet-market-fish-counter.glb",
+        "bytes": 349056,
+        "sha256": "73431d6e8a1887c81e135c94ffe19960919bc3d45474c864b5cff399ba812cfd"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0574",
+      "title": "Kampung House",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "kampung-house",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 215312,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/kampung-house/exports/kampung-house.glb",
+      "version": null,
+      "triangles": 3908,
+      "thumbnail": "thumbnails/kampung-house.jpg",
+      "asset": {
+        "path": "models/kampung-house.glb",
+        "bytes": 215312,
+        "sha256": "e58e3373b4290d95cffc2e5380471cc51518ccaa2a73f0e74ef44108da53e3f8"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0575",
+      "title": "Covered Walkway",
+      "description": "Original Singapore/Malaysia city, commercial and architectural illustrative asset with independently editable components. No commercial or official logos, real personal data, or engineering certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "covered-walkway",
+        "singapore",
+        "malaysia",
+        "city-shells",
+        "modular",
+        "metres",
+        "editable"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 73348,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/covered-walkway/exports/covered-walkway.glb",
+      "version": null,
+      "triangles": 1316,
+      "thumbnail": "thumbnails/covered-walkway.jpg",
+      "asset": {
+        "path": "models/covered-walkway.glb",
+        "bytes": 73348,
+        "sha256": "2a01ebb8cabe18fad08333ef639546b1a202a83060c5cfda419ab1e3df5b0b02"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0576",
+      "title": "Car Park Ticket Machine",
+      "description": "Original independently editable car park ticket machine.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "car-park-ticket-machine",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 137292,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/car-park-ticket-machine/exports/optimized.glb",
+      "version": null,
+      "triangles": 2456,
+      "thumbnail": "thumbnails/car-park-ticket-machine.jpg",
+      "asset": {
+        "path": "models/car-park-ticket-machine.glb",
+        "bytes": 137292,
+        "sha256": "852c3bbbccf1ae99f98edeba0c4a6f798ad43ff7d71b781cb38bd15c9113f8be"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0577",
+      "title": "Wet Market Vegetable Stall",
+      "description": "Original independently editable wet market vegetable stall.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "wet-market-vegetable-stall",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 689928,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/wet-market-vegetable-stall/exports/optimized.glb",
+      "version": null,
+      "triangles": 12544,
+      "thumbnail": "thumbnails/wet-market-vegetable-stall.jpg",
+      "asset": {
+        "path": "models/wet-market-vegetable-stall.glb",
+        "bytes": 689928,
+        "sha256": "867779fb90d6390358364ab0b1dba222be37217973d5947da1ac2266c2463606"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0578",
+      "title": "Traditional Wooden Stall",
+      "description": "Original independently editable traditional wooden stall.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "traditional-wooden-stall",
+        "sgmy",
+        "modular",
+        "editable",
+        "metres"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 290676,
+      "license": null,
+      "author": "Yap Wei Jun project / agent-assisted procedural modeling",
+      "source": "Blender-3D-Gallery/models/traditional-wooden-stall/exports/optimized.glb",
+      "version": null,
+      "triangles": 5292,
+      "thumbnail": "thumbnails/traditional-wooden-stall.jpg",
+      "asset": {
+        "path": "models/traditional-wooden-stall.glb",
+        "bytes": 290676,
+        "sha256": "48309253034577ec9a19f7e51ec5f9026d78a3fbdbc5153f9a5b3ba86dc3419c"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0579",
+      "title": "Public Bicycle Rack",
+      "description": "Public Bicycle Rack; DERIVED EXTRACTION. Independent editable source and export. Illustrative only.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "public-bicycle-rack",
+        "sgmy",
+        "modular",
+        "editable",
+        "derived-extraction"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 29388,
+      "license": null,
+      "author": "Blender-3D-Gallery / agent-assisted original source",
+      "source": "Blender-3D-Gallery/models/public-bicycle-rack/exports/public-bicycle-rack.glb",
+      "version": null,
+      "triangles": 564,
+      "thumbnail": "thumbnails/public-bicycle-rack.jpg",
+      "asset": {
+        "path": "models/public-bicycle-rack.glb",
+        "bytes": 29388,
+        "sha256": "72af69a02c7fae3c1cd423e847ba33878e2f9551862381c94fc4a3853bef0175"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0580",
+      "title": "Singapore Shophouse Facade",
+      "description": "Singapore Shophouse Facade; DERIVED EXTRACTION. Independent editable source and export. Illustrative only.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "singapore-shophouse-facade",
+        "sgmy",
+        "modular",
+        "editable",
+        "derived-extraction"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 166160,
+      "license": null,
+      "author": "Blender-3D-Gallery / agent-assisted original source",
+      "source": "Blender-3D-Gallery/models/singapore-shophouse-facade/exports/singapore-shophouse-facade.glb",
+      "version": null,
+      "triangles": 3024,
+      "thumbnail": "thumbnails/singapore-shophouse-facade.jpg",
+      "asset": {
+        "path": "models/singapore-shophouse-facade.glb",
+        "bytes": 166160,
+        "sha256": "8045241714863f2b5880b94cab7a3b9fa40d6ab08b4e525e2281a2fa66955933"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0581",
+      "title": "Malaysia Shoplot Facade",
+      "description": "Malaysia Shoplot Facade; DERIVED EXTRACTION. Independent editable source and export. Illustrative only.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-shoplot-facade",
+        "sgmy",
+        "modular",
+        "editable",
+        "derived-extraction"
+      ],
+      "publishedAt": "2026-11-13",
+      "bytes": 97320,
+      "license": null,
+      "author": "Blender-3D-Gallery / agent-assisted original source",
+      "source": "Blender-3D-Gallery/models/malaysia-shoplot-facade/exports/malaysia-shoplot-facade.glb",
+      "version": null,
+      "triangles": 1728,
+      "thumbnail": "thumbnails/malaysia-shoplot-facade.jpg",
+      "asset": {
+        "path": "models/malaysia-shoplot-facade.glb",
+        "bytes": 97320,
+        "sha256": "4870f97d7ea364c29dd87a17293e1260b176f52e86db1f916b33662e943fd99f"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0582",
+      "title": "Street Beverage Vending Machine",
+      "description": "Original chilled beverage cabinet with a lit four-shelf display, unbranded cans, physical selection details, recessed pickup chute and ventilated service panels. Static model; no payment or dispensing interaction.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "street-beverage-vending-machine",
+        "street furniture",
+        "retail",
+        "beverage",
+        "vending machine"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1226532,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/street-beverage-vending-machine/exports/street-beverage-vending-machine.glb",
+      "version": null,
+      "triangles": 28984,
+      "thumbnail": "thumbnails/street-beverage-vending-machine.jpg",
+      "asset": {
+        "path": "models/street-beverage-vending-machine.glb",
+        "bytes": 1226532,
+        "sha256": "d14b2b0d766e5333069602f018778f80cee428de24d7f9fee68001a0a5c7a611"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0583",
+      "title": "Heritage Passenger Trishaw",
+      "description": "Original heritage-style cycle with three spoked wheels, a modeled crank and chain, an upholstered sidecar bench, hardwood step and striped canvas canopy. Static model, not an exact historical replica.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "heritage-passenger-trishaw",
+        "trishaw",
+        "cycle rickshaw",
+        "street transport",
+        "heritage",
+        "sidecar"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1618524,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/heritage-passenger-trishaw/exports/heritage-passenger-trishaw.glb",
+      "version": null,
+      "triangles": 49094,
+      "thumbnail": "thumbnails/heritage-passenger-trishaw.jpg",
+      "asset": {
+        "path": "models/heritage-passenger-trishaw.glb",
+        "bytes": 1618524,
+        "sha256": "3c638dc2be2fb7ab4f1935751ae5ac28f334d2f1405642a93fbbc4cfa5de18a6"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0584",
+      "title": "Park Connector Bicycle Repair Stand",
+      "description": "Original compact bicycle repair point with padded support arms, four captive tools, an unnumbered pump dial, hose and generic pictogram. Static display only, with no real repair operation or brand affiliation.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "park-connector-bicycle-repair-stand",
+        "bicycle",
+        "repair station",
+        "street furniture",
+        "park connector",
+        "cycling"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 226020,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/park-connector-bicycle-repair-stand/exports/park-connector-bicycle-repair-stand.glb",
+      "version": null,
+      "triangles": 6018,
+      "thumbnail": "thumbnails/park-connector-bicycle-repair-stand.jpg",
+      "asset": {
+        "path": "models/park-connector-bicycle-repair-stand.glb",
+        "bytes": 226020,
+        "sha256": "2f20a16aab6a35ecefe4462a54e0d3576fa4ab70017044ba4f7add4b3b0116d0"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0585",
+      "title": "Malaysian Rail Service & Reload Counter",
+      "description": "Original station counter with bilingual signs, traveler shelf, receipt slot, staff terminal and a short fictional sample-card acknowledgement. No real reload, data, payment or operator affiliation.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "malaysia-rail-reload-counter",
+        "rail",
+        "malaysia",
+        "klang valley",
+        "customer service",
+        "tambah nilai",
+        "reload",
+        "sample card"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 185760,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/malaysia-rail-reload-counter/exports/malaysia-rail-reload-counter.glb",
+      "version": null,
+      "triangles": 3031,
+      "thumbnail": "thumbnails/malaysia-rail-reload-counter.jpg",
+      "asset": {
+        "path": "models/malaysia-rail-reload-counter.glb",
+        "bytes": 185760,
+        "sha256": "4922683e35c2e0bac7ad6b8f9c2df67cbbeba7c008d40f901c4fb7ba24400486"
+      },
+      "status": "draft",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0586",
+      "title": "Monsoon Underpass Depth Marker",
+      "description": "Original SG/MY-inspired underpass curb cut with a bilingual metric depth ruler, weathered materials and a physically open recessed drain grate. Static and fictional; no safety or travel thresholds.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "monsoon-underpass-depth-marker",
+        "monsoon",
+        "underpass",
+        "water depth",
+        "roadside",
+        "drain grate",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 147432,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/monsoon-underpass-depth-marker/exports/monsoon-underpass-depth-marker.glb",
+      "version": null,
+      "triangles": 2634,
+      "thumbnail": "thumbnails/monsoon-underpass-depth-marker.jpg",
+      "asset": {
+        "path": "models/monsoon-underpass-depth-marker.glb",
+        "bytes": 147432,
+        "sha256": "15a9be038f6683f1713c1aa3f64d3f2afb367bbf38741481983b47a3f6edca98"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0587",
+      "title": "Ferry Jetty Raised Map Pedestal",
+      "description": "Original SG/MY-inspired ferry-jetty pedestal with two raised-relief map plates, abstract shoreline and boarding deck, orange sample paths and Malay/English labels. Fictional static scene; not for navigation or accessibility certification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "ferry-jetty-raised-map-pedestal",
+        "ferry",
+        "jetty",
+        "raised-line map",
+        "fictional wayfinding",
+        "transport fixture",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 214604,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/ferry-jetty-raised-map-pedestal/exports/ferry-jetty-raised-map-pedestal.glb",
+      "version": null,
+      "triangles": 4603,
+      "thumbnail": "thumbnails/ferry-jetty-raised-map-pedestal.jpg",
+      "asset": {
+        "path": "models/ferry-jetty-raised-map-pedestal.glb",
+        "bytes": 214604,
+        "sha256": "c279d5395fe6e7e3eb347ab3b9f23ac58e3a8dee1ffb0c590da20d1e3412653e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0588",
+      "title": "Shophouse Lane Convex Mirror",
+      "description": "Original SG/MY-inspired lane fixture with one genuinely convex lens, orange rim, bolted angled bracket, tiled plaster corner and fictional chevrons. The abstract sheen is decorative only, not a live reflection or a road safety, placement or compliance claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "shophouse-lane-convex-mirror",
+        "shophouse",
+        "lane",
+        "convex mirror",
+        "roadside fixture",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 168508,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/shophouse-lane-convex-mirror/exports/shophouse-lane-convex-mirror.glb",
+      "version": null,
+      "triangles": 4462,
+      "thumbnail": "thumbnails/shophouse-lane-convex-mirror.jpg",
+      "asset": {
+        "path": "models/shophouse-lane-convex-mirror.glb",
+        "bytes": 168508,
+        "sha256": "f4be55f7a37ba05273ffc27764e63d4f4596478ca7e9855c38f4c12641082dc4"
+      },
+      "status": "draft",
+      "collections": [
+        "singapore"
+      ],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0589",
+      "title": "Forecourt Tyre Air Pedestal",
+      "description": "Original SG/MY-inspired tyre air pedestal with an open coil recess, one continuous hose, a stowed air chuck and an unnumbered AIR / ANGIN instrument panel. This is a static prop, not a real pressure reading, procedure or fitting claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "forecourt-tyre-air-pedestal",
+        "forecourt",
+        "tyre air",
+        "air hose",
+        "air chuck",
+        "roadside service",
+        "singapore",
+        "malaysia"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 164272,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/forecourt-tyre-air-pedestal/exports/forecourt-tyre-air-pedestal.glb",
+      "version": null,
+      "triangles": 4952,
+      "thumbnail": "thumbnails/forecourt-tyre-air-pedestal.jpg",
+      "asset": {
+        "path": "models/forecourt-tyre-air-pedestal.glb",
+        "bytes": 164272,
+        "sha256": "00c01c6a071c115d6b8f05dab76349516376490854b4230d674adc7588b463d6"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0590",
+      "title": "Heritage Rubber Sheet Roller",
+      "description": "Original Malaysian heritage-inspired workshop model with separate smooth and ribbed drums, a static hand crank and an already staged embossed mock sheet. No replica, processing, operating or safety claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "heritage-rubber-sheet-roller",
+        "malaysia",
+        "rubber sheet",
+        "heritage equipment",
+        "hand crank",
+        "workshop",
+        "roller"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 216488,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/heritage-rubber-sheet-roller/exports/heritage-rubber-sheet-roller.glb",
+      "version": null,
+      "triangles": 5940,
+      "thumbnail": "thumbnails/heritage-rubber-sheet-roller.jpg",
+      "asset": {
+        "path": "models/heritage-rubber-sheet-roller.glb",
+        "bytes": 216488,
+        "sha256": "7eca00f19bb6a8eb742d652e89b5fe287b1242ec85aaccb54b8da995a35b84c0"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0591",
+      "title": "Pasar Dacing Steelyard Scale",
+      "description": "Original Malaysian pasar-inspired hanging dacing with a short-arm brass sample pan, fixed fulcrum and long-arm sliding counterweight. Balance the staged mangoes to see the beam level in a 3D illustration; no actual weighing or calibration.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "pasar-dacing-steelyard-scale",
+        "malaysia",
+        "pasar",
+        "dacing",
+        "steelyard",
+        "hanging scale",
+        "market equipment",
+        "heritage equipment"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 191016,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/pasar-dacing-steelyard-scale/exports/pasar-dacing-steelyard-scale.glb",
+      "version": null,
+      "triangles": 5073,
+      "thumbnail": "thumbnails/pasar-dacing-steelyard-scale.jpg",
+      "asset": {
+        "path": "models/pasar-dacing-steelyard-scale.glb",
+        "bytes": 191016,
+        "sha256": "131ccfbcfb045dcfd70115f5c1f618e7cab16e5c6f03839abf71476c797ff3f4"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0592",
+      "title": "Roadside Catchpit Cutaway",
+      "description": "Original Singapore-inspired section with an open kerb throat and road grate, a tapered catchpit and sump, and a connected hollow outlet. Static illustration only, not a construction detail or mapped site.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roadside-catchpit-cutaway",
+        "singapore",
+        "roadside",
+        "stormwater",
+        "catchpit",
+        "kerb inlet",
+        "drainage",
+        "cutaway"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 203196,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/roadside-catchpit-cutaway/exports/roadside-catchpit-cutaway.glb",
+      "version": null,
+      "triangles": 3505,
+      "thumbnail": "thumbnails/roadside-catchpit-cutaway.jpg",
+      "asset": {
+        "path": "models/roadside-catchpit-cutaway.glb",
+        "bytes": 203196,
+        "sha256": "b1e484cbe37b863b4fb0d134c78b9d2f8d5e3e354b8997d9887b5c5a52496493"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0593",
+      "title": "Roti Jala Lace Pouring Cup",
+      "description": "Original Malaysian roti jala display with a handled acuan cup, five open pouring bores, a separate open cradle and a real perforated net cr\u00eape sample. Static heritage-inspired illustration, not a recipe or cookware specification.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roti-jala-lace-pouring-cup",
+        "malaysia",
+        "roti jala",
+        "acuan",
+        "lace cr\u00eape",
+        "market equipment",
+        "food heritage",
+        "pouring cup"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 299888,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/roti-jala-lace-pouring-cup/exports/roti-jala-lace-pouring-cup.glb",
+      "version": null,
+      "triangles": 11959,
+      "thumbnail": "thumbnails/roti-jala-lace-pouring-cup.jpg",
+      "asset": {
+        "path": "models/roti-jala-lace-pouring-cup.glb",
+        "bytes": 299888,
+        "sha256": "6a5c1c281c4ecdc29a63ea1097295e4804aa6b1b37999a552048ca40dbe8d070"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0594",
+      "title": "Stair-Side Bicycle Wheeling Channel",
+      "description": "Original Singapore-inspired stair section with one continuous rounded bicycle wheel channel, two flush landings, six separate treads and visibly mounted saddles. Static illustration only, not an installation specification or a mapped location.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "stair-side-bicycle-wheeling-channel",
+        "singapore",
+        "bicycle",
+        "wheeling channel",
+        "staircase",
+        "pedestrian infrastructure",
+        "transport",
+        "landing"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 314400,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/stair-side-bicycle-wheeling-channel/exports/stair-side-bicycle-wheeling-channel.glb",
+      "version": null,
+      "triangles": 6947,
+      "thumbnail": "thumbnails/stair-side-bicycle-wheeling-channel.jpg",
+      "asset": {
+        "path": "models/stair-side-bicycle-wheeling-channel.glb",
+        "bytes": 314400,
+        "sha256": "5e4fcd7bd993c4939800ecc28251143bf68784e6059a50412ee911d3813366a0"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0595",
+      "title": "Batik Canting Tool Rest",
+      "description": "Original Malaysian batik display with an open copper reservoir, a connected curved hollow tip, an offset wooden handle on a separate padded rest and a small original indigo swatch. Static exhibit, not a wax workflow.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "batik-canting-tool-rest",
+        "malaysia",
+        "batik",
+        "batik lukis",
+        "canting",
+        "handicraft",
+        "textile",
+        "copper"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 299108,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/batik-canting-tool-rest/exports/batik-canting-tool-rest.glb",
+      "version": null,
+      "triangles": 12716,
+      "thumbnail": "thumbnails/batik-canting-tool-rest.jpg",
+      "asset": {
+        "path": "models/batik-canting-tool-rest.glb",
+        "bytes": 299108,
+        "sha256": "62b8d4f333e85139587690fd82426a5bba74a90831b0099c73d26948dc4973ff"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0596",
+      "title": "Roadside Wheel-Lift Tow Cradle",
+      "description": "Original unbranded Malaysian roadside recovery display: a cropped rear body, telescoping linkage and paired open wheel grids, with a single reference tyre near-tangent on the two supports of one pocket. Static cutaway, not equipment-use or towing guidance.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "roadside-wheel-lift-tow-cradle",
+        "malaysia",
+        "roadside",
+        "recovery vehicle",
+        "wheel lift",
+        "cutaway",
+        "transport",
+        "static"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 471588,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/roadside-wheel-lift-tow-cradle/exports/roadside-wheel-lift-tow-cradle.glb",
+      "version": null,
+      "triangles": 9983,
+      "thumbnail": "thumbnails/roadside-wheel-lift-tow-cradle.jpg",
+      "asset": {
+        "path": "models/roadside-wheel-lift-tow-cradle.glb",
+        "bytes": 471588,
+        "sha256": "c6373d4082a3e0a0a81a9b2bcbd35c69d830a7870f57d25934e715f5c391287f"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0597",
+      "title": "Funicular Cable-Guide Roller Section",
+      "description": "Original static Malaysian hill-railway exhibit: two inclined rails and one continuous central haul-rope sample seated in three concave guide rollers with visible axle supports. Penang Hill context, not an actual railway component or installation guidance.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "funicular-cable-guide-roller-section",
+        "malaysia",
+        "penang hill",
+        "funicular",
+        "railway",
+        "haul rope",
+        "guide sheave",
+        "static"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 748356,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/funicular-cable-guide-roller-section/exports/funicular-cable-guide-roller-section.glb",
+      "version": null,
+      "triangles": 28503,
+      "thumbnail": "thumbnails/funicular-cable-guide-roller-section.jpg",
+      "asset": {
+        "path": "models/funicular-cable-guide-roller-section.glb",
+        "bytes": 748356,
+        "sha256": "efcfda054709a527588050afe88054dd31f7297f08576a60fed5a4479ff7a257"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0598",
+      "title": "Public Bus Fold-Out Boarding Ramp Cutaway",
+      "description": "Original Singapore-inspired empty rear bus doorway with a deployed sloped bridge, captured pin and alternating hollow hinge barrels. The continuous deck meets the sill and curb at its real modeled joints. Static exhibit; no operating guidance.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "public-bus-fold-out-boarding-ramp-cutaway",
+        "singapore",
+        "public bus",
+        "transit",
+        "boarding ramp",
+        "cutaway",
+        "hinge"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 213956,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/public-bus-fold-out-boarding-ramp-cutaway/exports/public-bus-fold-out-boarding-ramp-cutaway.glb",
+      "version": null,
+      "triangles": 4421,
+      "thumbnail": "thumbnails/public-bus-fold-out-boarding-ramp-cutaway.jpg",
+      "asset": {
+        "path": "models/public-bus-fold-out-boarding-ramp-cutaway.glb",
+        "bytes": 213956,
+        "sha256": "a16b5730d37c8bdcb17faa8fc694ae83f12deca65c981637235703946a5d6dcc"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0599",
+      "title": "Sabah Sompoton Display",
+      "description": "Original static interpretation of the Kadazan-Dusun sompoton from Sabah, Malaysia, with two tied groups of four bamboo tubes, a hollow dried-gourd wind chamber, and a separate stand. No sound or pitch simulation.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "sabah-sompoton-display",
+        "malaysia",
+        "sabah",
+        "kadazan-dusun",
+        "sompoton",
+        "kaamatan",
+        "bamboo",
+        "musical instrument"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 544196,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sabah-sompoton-display/exports/sabah-sompoton-display.glb",
+      "version": null,
+      "triangles": 20043,
+      "thumbnail": "thumbnails/sabah-sompoton-display.jpg",
+      "asset": {
+        "path": "models/sabah-sompoton-display.glb",
+        "bytes": 544196,
+        "sha256": "6131ee373dce3a02b94f43967f37e2dc0dfe959238c47b96d9c9906fce20bcf7"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0600",
+      "title": "Five-Foot-Way Cobbler Repair Stand",
+      "description": "Original static exhibit inspired by Singapore five-foot-way cobblers, with a mounted cast shoe last, a loose sole with genuine raised tread, and a small parked mallet.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "five-foot-way-cobbler-repair-stand",
+        "singapore",
+        "five-foot way",
+        "cobbler",
+        "shoe last",
+        "street trades",
+        "heritage"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 400176,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/five-foot-way-cobbler-repair-stand/exports/five-foot-way-cobbler-repair-stand.glb",
+      "version": null,
+      "triangles": 6271,
+      "thumbnail": "thumbnails/five-foot-way-cobbler-repair-stand.jpg",
+      "asset": {
+        "path": "models/five-foot-way-cobbler-repair-stand.glb",
+        "bytes": 400176,
+        "sha256": "0adac4c547ace66ea2171a186f8582875e7e9493066a8906a78051a672af9bcd"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0601",
+      "title": "Sarawak Iban Backstrap Loom Display",
+      "description": "Original static display of a Sarawak Iban backstrap loom type, with individual warp and weft threads, a raised heddle, an open resting strap and a simple banded sample rather than a reproduction of ceremonial cloth.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "sarawak-iban-backstrap-loom-display",
+        "malaysia",
+        "sarawak",
+        "iban",
+        "backstrap loom",
+        "pua kumbu context",
+        "textile craft",
+        "heritage"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 643972,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/sarawak-iban-backstrap-loom-display/exports/sarawak-iban-backstrap-loom-display.glb",
+      "version": null,
+      "triangles": 37965,
+      "thumbnail": "thumbnails/sarawak-iban-backstrap-loom-display.jpg",
+      "asset": {
+        "path": "models/sarawak-iban-backstrap-loom-display.glb",
+        "bytes": 643972,
+        "sha256": "8936b9e36e9145fd08c3deeee1690fd4bd20a1053dfe4e8787e9d04fb895db45"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0602",
+      "title": "Carpark Suspended Height-Clearance Bar",
+      "description": "Original static Singapore-inspired car park entrance section showing a warning bar on two genuinely interlinked chains, with roof and bar eye assemblies and fictional unnumbered signage.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "carpark-suspended-height-clearance-bar",
+        "singapore",
+        "car park",
+        "entrance",
+        "clearance bar",
+        "suspended chain",
+        "infrastructure"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 297892,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/carpark-suspended-height-clearance-bar/exports/carpark-suspended-height-clearance-bar.glb",
+      "version": null,
+      "triangles": 12286,
+      "thumbnail": "thumbnails/carpark-suspended-height-clearance-bar.jpg",
+      "asset": {
+        "path": "models/carpark-suspended-height-clearance-bar.glb",
+        "bytes": 297892,
+        "sha256": "f18f0b6ebc111e9a158136d583d4da9852843c2c996cc4cea7ec21e842c45c92"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0603",
+      "title": "Penang Heritage Kopi Roasting Station",
+      "description": "Original static exhibit inspired by Penang coffee-roasting workshops: an open recessed pot set into a masonry base, two parked paddles, and a separately displayed pulley and cord.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "penang-heritage-kopi-roasting-station",
+        "malaysia",
+        "penang",
+        "george town",
+        "kopi",
+        "coffee roasting",
+        "workshop",
+        "heritage"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 779708,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/penang-heritage-kopi-roasting-station/exports/penang-heritage-kopi-roasting-station.glb",
+      "version": null,
+      "triangles": 18394,
+      "thumbnail": "thumbnails/penang-heritage-kopi-roasting-station.jpg",
+      "asset": {
+        "path": "models/penang-heritage-kopi-roasting-station.glb",
+        "bytes": 779708,
+        "sha256": "9261e23fd7fa234bdaf29e19c1273de554bcad7eeb9cd493000ab567ec266079"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0604",
+      "title": "Transit Two-Tier Bicycle Tray",
+      "description": "Original Singapore transit-inspired empty bike rack with fixed lower bay and guided upper tray. Try the illustrative slide-then-tip motion and reset; no real bicycle, operating advice or safety claim.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "transit-two-tier-bicycle-tray",
+        "singapore",
+        "transit",
+        "bicycle parking",
+        "two tier",
+        "captive guide",
+        "interactive"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 155736,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/transit-two-tier-bicycle-tray/exports/transit-two-tier-bicycle-tray.glb",
+      "version": null,
+      "triangles": 2856,
+      "thumbnail": "thumbnails/transit-two-tier-bicycle-tray.jpg",
+      "asset": {
+        "path": "models/transit-two-tier-bicycle-tray.glb",
+        "bytes": 155736,
+        "sha256": "2192de32d080a53451c6033a3f5a589ce998db51dac118b79979c9b82820ea73"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": true,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0605",
+      "title": "Woven Bubu Fish-Trap Display",
+      "description": "Original Malaysian heritage display with a genuinely open woven bamboo-style body, a separately woven inward funnel with a clear throat, and two distinct exhibit cradles. Static and empty.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "woven-bubu-fish-trap-display",
+        "malaysia",
+        "bubu",
+        "bamboo weave",
+        "woven craft",
+        "riverside craft",
+        "exhibit"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 688132,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/woven-bubu-fish-trap-display/exports/woven-bubu-fish-trap-display.glb",
+      "version": null,
+      "triangles": 28954,
+      "thumbnail": "thumbnails/woven-bubu-fish-trap-display.jpg",
+      "asset": {
+        "path": "models/woven-bubu-fish-trap-display.glb",
+        "bytes": 688132,
+        "sha256": "1d7035138a93d9424ef200a20073c32177fd6b903b08e058e3a739c40a7bd8e6"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0606",
+      "title": "Straddle-Beam Monorail Bogie Cutaway",
+      "description": "Original static Kuala Lumpur-inspired transit exhibit: larger rubber tyres meet the beam top, while independent horizontal guide and stabilizer wheels meet opposing side faces.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "straddle-beam-monorail-bogie-cutaway",
+        "malaysia",
+        "kuala lumpur",
+        "urban transit",
+        "monorail",
+        "bogie",
+        "cutaway"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 517624,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/straddle-beam-monorail-bogie-cutaway/exports/straddle-beam-monorail-bogie-cutaway.glb",
+      "version": null,
+      "triangles": 14931,
+      "thumbnail": "thumbnails/straddle-beam-monorail-bogie-cutaway.jpg",
+      "asset": {
+        "path": "models/straddle-beam-monorail-bogie-cutaway.glb",
+        "bytes": 517624,
+        "sha256": "a3969932005411f0513ac6b273740a39d21218d35f532564318b6010bad855e9"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0607",
+      "title": "Provision Shop Pulley Tin Display",
+      "description": "Original static Singapore heritage exhibit: two empty enamel tins hang by seated bails from one continuous cord over an overhead grooved pulley.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "provision-shop-pulley-tin-display",
+        "singapore",
+        "provision shop",
+        "retail heritage",
+        "pulley",
+        "tins",
+        "exhibit"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 332988,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/provision-shop-pulley-tin-display/exports/provision-shop-pulley-tin-display.glb",
+      "version": null,
+      "triangles": 13388,
+      "thumbnail": "thumbnails/provision-shop-pulley-tin-display.jpg",
+      "asset": {
+        "path": "models/provision-shop-pulley-tin-display.glb",
+        "bytes": 332988,
+        "sha256": "c03e592d8221bb247af70f4c866a026e0f9ad890ea7fcd3c62c941ef3c874386"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0608",
+      "title": "Five-Foot Way Ice-Ball Shaver Exhibit",
+      "description": "Original static Singapore hawker-heritage display: a wooden shaver deck with a genuine open slot, a staged ice prop and a separate empty enamel bowl.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "five-foot-way-ice-ball-shaver-exhibit",
+        "singapore",
+        "five-foot way",
+        "hawker heritage",
+        "ice ball",
+        "static exhibit"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 115176,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/five-foot-way-ice-ball-shaver-exhibit/exports/five-foot-way-ice-ball-shaver-exhibit.glb",
+      "version": null,
+      "triangles": 2619,
+      "thumbnail": "thumbnails/five-foot-way-ice-ball-shaver-exhibit.jpg",
+      "asset": {
+        "path": "models/five-foot-way-ice-ball-shaver-exhibit.glb",
+        "bytes": 115176,
+        "sha256": "bda9acad937d64926289eb65acc6df7bf98fe62047ccd034dded0fd1d71046e5"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0609",
+      "title": "Container Ship Feeder",
+      "description": "A feeder container ship with coloured stacked containers, stern bridge and funnel. Original generic vessel with simplified geometry for aerial and game use.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "container-ship-feeder",
+        "ship",
+        "maritime",
+        "singapore",
+        "malaysia",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1242860,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/container-ship-feeder/exports/container-ship-feeder.glb",
+      "version": null,
+      "triangles": 22196,
+      "thumbnail": "thumbnails/container-ship-feeder.jpg",
+      "asset": {
+        "path": "models/container-ship-feeder.glb",
+        "bytes": 1242860,
+        "sha256": "c76358f6d3da8ba17735080659adf610320a2fb4f21356ab299dde14a9a1b186"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0610",
+      "title": "Aframax Oil Tanker",
+      "description": "An Aframax-size tanker with stern bridge, pipe manifolds and tank access fittings. Original generic vessel with simplified geometry for aerial and game use.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "oil-tanker-aframax",
+        "ship",
+        "maritime",
+        "singapore",
+        "malaysia",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 394684,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/oil-tanker-aframax/exports/oil-tanker-aframax.glb",
+      "version": null,
+      "triangles": 6064,
+      "thumbnail": "thumbnails/oil-tanker-aframax.jpg",
+      "asset": {
+        "path": "models/oil-tanker-aframax.glb",
+        "bytes": 394684,
+        "sha256": "7e3646beeb6853b404f7503a820cf3445b6a109fe5ba2cd010265d25f50c0f5d"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0611",
+      "title": "Handymax Bulk Carrier",
+      "description": "A Handymax-size bulk carrier with five hatch covers and four deck cranes. Original generic vessel with simplified geometry for aerial and game use.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "bulk-carrier-handymax",
+        "ship",
+        "maritime",
+        "singapore",
+        "malaysia",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 358392,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/bulk-carrier-handymax/exports/bulk-carrier-handymax.glb",
+      "version": null,
+      "triangles": 5172,
+      "thumbnail": "thumbnails/bulk-carrier-handymax.jpg",
+      "asset": {
+        "path": "models/bulk-carrier-handymax.glb",
+        "bytes": 358392,
+        "sha256": "f643ae2e05acdee76a906f59d33694cc9493acb5baf12553a772b7eaf7c0a231"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0612",
+      "title": "Harbour Tug",
+      "description": "A compact harbour tug with a raised wheelhouse and rubber fenders. Original generic vessel with simplified geometry for aerial and game use.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "harbour-tug",
+        "ship",
+        "maritime",
+        "singapore",
+        "malaysia",
+        "metres"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 470180,
+      "license": null,
+      "author": "Yap Wei Jun project",
+      "source": "Blender-3D-Gallery/models/harbour-tug/exports/harbour-tug.glb",
+      "version": null,
+      "triangles": 7504,
+      "thumbnail": "thumbnails/harbour-tug.jpg",
+      "asset": {
+        "path": "models/harbour-tug.glb",
+        "bytes": 470180,
+        "sha256": "a94e82790cdd7b1950ab087487ad5a081f7a9566e00b3eb1ad8f37529a06d27b"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
     }
   ]
 }
