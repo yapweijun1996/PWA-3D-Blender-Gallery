@@ -38,7 +38,13 @@ const festivalRule = (col) => {
   if (cat === 'Festivals & Local Life' || FESTIVAL_EXTRA.has(col.id)) return { byCategory: {}, collections: ['festival'] };
   return undefined;
 };
-const ruleOf = (col) => COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : festivalRule(col));
+// Mall batch (owner: malls are fine, GJH is not). Matched by id prefix; GJH collections and any asset that mentions GJH are never imported.
+const MALL_RE = /^(mall|tv-|atrium|escalator|elevator|led-strip|restaurant|shelf|fashion|lounge|pharmacy|watch|speaker|electronic|battery|cordless|skylight|new-moon|arched|round-event|condiment|instant|medicine|mosquito|vehicle|cashier|glass-storefront)/;
+// Items that are the same as the removed GJH interior models.
+const GJH_DUPES = new Set(['ice-cream-cart-potong', 'stacked-can-pyramid', 'peanut-butter-jar-stand', 'conveyor-belt', 'packing-station', 'headphone-display-stand', 'tv-wall-mounted', 'grand-piano', 'hawker-stall-exhaust-hood']);
+const isGjh = (col) => /gjh/i.test(col.id) || GJH_DUPES.has(col.id) || col.assets.some((a) => /gjh/i.test(JSON.stringify(a)));
+const mallRule = (col) => (MALL_RE.test(col.id) ? { byCategory: { Characters: 'characters' }, collections: [] } : undefined);
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
