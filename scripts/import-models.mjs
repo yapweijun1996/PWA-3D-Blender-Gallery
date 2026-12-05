@@ -16,7 +16,6 @@ const MAX_GLB_BYTES = 25 * 1024 * 1024;
 const COLLECTIONS = {
   billiards: 'props',
   'sports-balls': 'props',
-  'gjh-v11-interiors': 'furniture',
   'singapore-open-world': {
     byCategory: { 'Buildings & Architecture': 'architecture', Vehicles: 'vehicles', Transport: 'props', 'Streets & Infrastructure': 'props', Nature: 'props' },
     collections: ['singapore'],
