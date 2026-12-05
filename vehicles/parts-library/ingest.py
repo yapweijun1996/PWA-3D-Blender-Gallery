@@ -11,9 +11,16 @@ idx_path=H+'/parts.json'
 index=json.load(open(idx_path)) if os.path.exists(idx_path) else {'parts':[]}
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-def import_join(path):
+def import_join(path,keep=None):
     bpy.ops.import_scene.gltf(filepath=path)
     ms=[o for o in bpy.data.objects if o.type=='MESH']
+    if keep:   # normalisation uses the whole model, so remember its extent and keep only the named objects
+        bpy.context.view_layer.update()
+        allv=[o.matrix_world@v.co for o in ms for v in o.data.vertices]
+        global KEEP_EXTENT;KEEP_EXTENT=(Vector([min(v[i] for v in allv) for i in range(3)]),Vector([max(v[i] for v in allv) for i in range(3)]))
+        for o in ms:
+            if o.name not in keep:bpy.data.objects.remove(o,do_unlink=True)
+        ms=[o for o in bpy.data.objects if o.type=='MESH']
     for o in bpy.data.objects:o.select_set(False)
     for o in ms:
         mw=o.matrix_world.copy();o.parent=None;o.matrix_world=mw
@@ -69,16 +76,21 @@ def record(pid,src,cat,o,path,status,notes=''):
 for src in SRC:
     if only and src['key'] not in only:continue
     path=os.path.normpath(os.path.join(H,os.path.expanduser(src['file'])))
-    reset();o=import_join(path);d=os.path.join(LIB,src['key']);os.makedirs(d,exist_ok=True)
+    reset();o=import_join(path,src.get('keep_objects'));d=os.path.join(LIB,src['key']);os.makedirs(d,exist_ok=True)
     if src['kind']=='car':
         mn,mx=bbox(o)
         # orientation: the roof (top 15% of height) sits behind the middle on a sedan -> front is -y
         h=mx.z-mn.z;top=[(o.matrix_world@v.co).y for v in o.data.vertices if (o.matrix_world@v.co).z>mx.z-0.15*h]
         if sum(top)/len(top)<(mn.y+mx.y)/2:xform(o,Matrix.Rotation(math.pi,4,'Z'))
-        mn,mx=bbox(o);s=src['length_m']/(mx.y-mn.y)
-        xform(o,Matrix.Scale(s,4));mn,mx=bbox(o)
-        xform(o,Matrix.Translation((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z)))
+        if src.get('keep_objects'):mn,mx=KEEP_EXTENT
+        else:mn,mx=bbox(o)
+        s=src['length_m']/(mx.y-mn.y)
+        c0=Vector(((mn.x+mx.x)/2,(mn.y+mx.y)/2,mn.z))
+        xform(o,Matrix.Scale(s,4)@Matrix.Translation(-c0))
         downscale_images()
+        if src.get('no_split'):
+            fp=os.path.join(d,src['part_name']+'.glb');export([o],fp)
+            record(src['key']+'/'+src['part_name'],src,src['part_name'],o,fp,'candidate',src.get('note',''));continue
         groups=classify(separate_loose(o))
         for cat,objs in groups.items():
             ob=join(objs,cat);fp=os.path.join(d,cat+'.glb');export([ob],fp)

@@ -1,12 +1,59 @@
 {
   "note": "Downloaded Tripo models split into the parts library by ingest.py. kind=car: whole body scaled to length_m, front -y. Paths are local to the owner's machine.",
   "sources": [
-    {"key": "chassis-a", "kind": "car", "file": "~/Downloads/red car chassis 3d model.glb", "length_m": 4.28},
-    {"key": "chassis-b", "kind": "car", "file": "~/Downloads/red car chassis 3d model (1).glb", "length_m": 4.28},
-    {"key": "chassis-c", "kind": "car", "file": "~/Downloads/red car chassis 3d model (2).glb", "length_m": 4.28},
-    {"key": "chassis-d", "kind": "car", "file": "~/Downloads/red car chassis 3d model (3).glb", "length_m": 4.28},
-    {"key": "shell-textured", "kind": "car", "file": "../proton-saga-1985/parts/body-shell-tripo.glb", "length_m": 4.28},
-    {"key": "mirror-pair", "kind": "mirror_pair", "file": "~/Downloads/86f85650-f2ce-49e0-9b26-056e5d92c615.glb", "mirror_width_m": 0.21},
-    {"key": "wheel-steel", "kind": "wheel", "file": "../proton-saga-1985/parts/wheel-tripo.glb", "decimate": 0.43}
+    {
+      "key": "chassis-a",
+      "kind": "car",
+      "file": "~/Downloads/red car chassis 3d model.glb",
+      "length_m": 4.28
+    },
+    {
+      "key": "chassis-b",
+      "kind": "car",
+      "file": "~/Downloads/red car chassis 3d model (1).glb",
+      "length_m": 4.28
+    },
+    {
+      "key": "chassis-c",
+      "kind": "car",
+      "file": "~/Downloads/red car chassis 3d model (2).glb",
+      "length_m": 4.28
+    },
+    {
+      "key": "chassis-d",
+      "kind": "car",
+      "file": "~/Downloads/red car chassis 3d model (3).glb",
+      "length_m": 4.28
+    },
+    {
+      "key": "shell-textured",
+      "kind": "car",
+      "file": "../proton-saga-1985/parts/body-shell-tripo.glb",
+      "length_m": 4.28
+    },
+    {
+      "key": "mirror-pair",
+      "kind": "mirror_pair",
+      "file": "~/Downloads/86f85650-f2ce-49e0-9b26-056e5d92c615.glb",
+      "mirror_width_m": 0.21
+    },
+    {
+      "key": "wheel-steel",
+      "kind": "wheel",
+      "file": "../proton-saga-1985/parts/wheel-tripo.glb",
+      "decimate": 0.43
+    },
+    {
+      "key": "sedan-full",
+      "kind": "car",
+      "file": "~/Downloads/red sedan 3d model_Clone1.glb",
+      "length_m": 4.28,
+      "keep_objects": [
+        "tripo_part_0"
+      ],
+      "no_split": true,
+      "part_name": "skin",
+      "note": "complete Tripo sedan (MDL-0211 source); tripo_part_0 is the whole outer skin with doors, bonnet and boot fused"
+    }
   ]
 }

@@ -29,6 +29,14 @@ fit=Matrix.Diagonal((dims['width']['value']/sz[0],dims['length']['value']/sz[1],
 body.data.transform(fit)
 for e in P.get('with_body',[]):
     o=load(e['part'],e['part'].split('/')[1],e.get('material'));o.data.transform(fit)
+# closures (doors, bonnet, boot lid): car-space parts with origin at the hinge; OPEN=1 renders them open
+OPEN=os.environ.get('OPEN')=='1'
+if asm.get('closures'):
+    for p in [q for q in lib.values() if q['id'].startswith(asm['closures']['library_key']+'/')]:
+        o=load(p['id'],p['category'],'paint');o.rotation_mode='XYZ';o.rotation_euler=(0,0,0);o.location=p['hinge_m']
+        if OPEN:
+            ax=p['hinge_axis'];ang=math.radians(p['open_deg'])
+            o.rotation_euler=(ang*ax[0],ang*ax[1],ang*ax[2])
 # wheels on anchors
 D=bp['tyre']['diameter']['value']
 for n in ('wheel_fl','wheel_fr','wheel_rl','wheel_rr'):
