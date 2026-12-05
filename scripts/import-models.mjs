@@ -59,7 +59,10 @@ const REST_CATS = new Set(['Retail', 'Food & Beverage', 'Characters', 'Buildings
 const REST_SKIP = /solar|nasa|fish|koi|chibi|tripo|crucible|commerce|original-product|proton/;
 const restRule = (col) => (REST_CATS.has(col.assets[0]?.category) && !REST_SKIP.test(col.id)
   ? { byCategory: { 'Buildings & Architecture': 'architecture', Vehicles: 'vehicles', Characters: 'characters' }, collections: [] } : undefined);
-const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col)))));
+// Small leftovers (retail hub, crucible studies, product packaging); crucible furniture maps to furniture.
+const LEFTOVER = /^(commerce-hub|crucible-studies|original-product-packaging)$/;
+const leftoverRule = (col) => (LEFTOVER.test(col.id) ? { byCategory: { Furniture: 'furniture', Characters: 'characters' }, collections: [] } : undefined);
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col) ?? leftoverRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
