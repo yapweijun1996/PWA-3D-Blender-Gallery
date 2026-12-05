@@ -22530,6 +22530,874 @@
       "collections": [],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0706",
+      "title": "Sun",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3013072,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/sun.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-sun.jpg",
+      "asset": {
+        "path": "models/solar-sun.glb",
+        "bytes": 3013072,
+        "sha256": "87e5326ed9a0239a08709fafb1291fa2a8ea51b5484dcafef82235834aab7119"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0707",
+      "title": "Mercury",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 2708644,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/mercury.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-mercury.jpg",
+      "asset": {
+        "path": "models/solar-mercury.glb",
+        "bytes": 2708644,
+        "sha256": "11c4dbfe8dd2cff085f93f9e93610f8454ac0dabd78f607f3034341e3cf1a1da"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0708",
+      "title": "Venus",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1746704,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/venus.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-venus.jpg",
+      "asset": {
+        "path": "models/solar-venus.glb",
+        "bytes": 1746704,
+        "sha256": "4c989378f69d3b944263061c94194802375b87eff8656cec1dd61a15105fe0fd"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0709",
+      "title": "Earth",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3301212,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/earth.glb",
+      "version": null,
+      "triangles": 22016,
+      "thumbnail": "thumbnails/solar-earth.jpg",
+      "asset": {
+        "path": "models/solar-earth.glb",
+        "bytes": 3301212,
+        "sha256": "f43708a1fc0a1aff3f2f235e937a8d161cf0153bea87407941af76ebc29aa313"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0710",
+      "title": "Mars",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 2596004,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/mars.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-mars.jpg",
+      "asset": {
+        "path": "models/solar-mars.glb",
+        "bytes": 2596004,
+        "sha256": "8a03cb14c26cce7c8840ed886e798fd95d14736ed95480a7793b641cdd955d4a"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0711",
+      "title": "Jupiter",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1672088,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/jupiter.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-jupiter.jpg",
+      "asset": {
+        "path": "models/solar-jupiter.glb",
+        "bytes": 1672088,
+        "sha256": "184d526f725944f44e152eeee3768c81b21d05542242254c5a636fb01c139c23"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0712",
+      "title": "Saturn",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1280740,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/saturn.glb",
+      "version": null,
+      "triangles": 10560,
+      "thumbnail": "thumbnails/solar-saturn.jpg",
+      "asset": {
+        "path": "models/solar-saturn.glb",
+        "bytes": 1280740,
+        "sha256": "e6921d3af51264f6488b0bfbeb93563b512a99743ec9f154626d3f5a77318836"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0713",
+      "title": "Uranus",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 924720,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/uranus.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-uranus.jpg",
+      "asset": {
+        "path": "models/solar-uranus.glb",
+        "bytes": 924720,
+        "sha256": "99f5a909892eb63b68cc8342533fdb9d4e8e97f61bd2ef8261e9615bc6ac0416"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0714",
+      "title": "Neptune",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 619624,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/neptune.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-neptune.jpg",
+      "asset": {
+        "path": "models/solar-neptune.glb",
+        "bytes": 619624,
+        "sha256": "26314e28d136b2188275677fe01a27c53259cbed96abb80bf36023dcade50b02"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0715",
+      "title": "Moon",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3678900,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/moon.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-moon.jpg",
+      "asset": {
+        "path": "models/solar-moon.glb",
+        "bytes": 3678900,
+        "sha256": "8ea7f905257e6b343d6131186dc295db53ea02d1466e03d9264b3e10eaf8daec"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0716",
+      "title": "Pluto",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3321200,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/pluto.glb",
+      "version": null,
+      "triangles": 9024,
+      "thumbnail": "thumbnails/solar-pluto.jpg",
+      "asset": {
+        "path": "models/solar-pluto.glb",
+        "bytes": 3321200,
+        "sha256": "5c33aab8ff995ad5a6f19185a35270ec4189b05affe626815113e3a321c1ba9a"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0717",
+      "title": "Cratered rocky asteroid",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1730300,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-01.glb",
+      "version": null,
+      "triangles": 3968,
+      "thumbnail": "thumbnails/solar-asteroid-01.jpg",
+      "asset": {
+        "path": "models/solar-asteroid-01.glb",
+        "bytes": 1730300,
+        "sha256": "e40c3ef2c37e737f145a0aeb42f2a79545b51d9dac7236b9830414868c460cba"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0718",
+      "title": "Elongated asteroid",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1647500,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-02.glb",
+      "version": null,
+      "triangles": 3968,
+      "thumbnail": "thumbnails/solar-asteroid-02.jpg",
+      "asset": {
+        "path": "models/solar-asteroid-02.glb",
+        "bytes": 1647500,
+        "sha256": "fcbe558d70037b0b9889e7f972fb70e52cda7ac6aa04c332e0df7fb7fafba2b1"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0719",
+      "title": "Angular fractured asteroid",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1706436,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-03.glb",
+      "version": null,
+      "triangles": 872,
+      "thumbnail": "thumbnails/solar-asteroid-03.jpg",
+      "asset": {
+        "path": "models/solar-asteroid-03.glb",
+        "bytes": 1706436,
+        "sha256": "19f49975d3eb61c1186014dbca70198e8e66375f157eca469abdf4cb360f40d5"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0720",
+      "title": "Rubble-pile-inspired asteroid",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1951400,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-04.glb",
+      "version": null,
+      "triangles": 9728,
+      "thumbnail": "thumbnails/solar-asteroid-04.jpg",
+      "asset": {
+        "path": "models/solar-asteroid-04.glb",
+        "bytes": 1951400,
+        "sha256": "326590abd442f27f099844c5cd36619912a618828b8e3fea06858df1a3b225bc"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0721",
+      "title": "Porous rocky asteroid",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1813976,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/asteroid-05.glb",
+      "version": null,
+      "triangles": 3968,
+      "thumbnail": "thumbnails/solar-asteroid-05.jpg",
+      "asset": {
+        "path": "models/solar-asteroid-05.glb",
+        "bytes": 1813976,
+        "sha256": "2eaea737f7762c1b165d98340ca77e41b04e9821ed4fa674d48113a0c2a9abd3"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0722",
+      "title": "Comet nucleus",
+      "description": "Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "solar-system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 1784632,
+      "license": null,
+      "author": "Yap Wei Jun project (source-based maps and procedural interpretations)",
+      "source": "Blender-3D-Gallery/models/solar-system/exports/comet.glb",
+      "version": null,
+      "triangles": 3968,
+      "thumbnail": "thumbnails/solar-comet.jpg",
+      "asset": {
+        "path": "models/solar-comet.glb",
+        "bytes": 1784632,
+        "sha256": "873f858897aa2fd5cfce057c01c4e194168f859283ee486abeef03b5194f8541"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0723",
+      "title": "Saturn (NASA)",
+      "description": "NASA VTAD Saturn model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "saturn",
+        "comparison"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 4133600,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/solar-system/candidates/nasa-saturn/saturn-normalized.glb",
+      "version": null,
+      "triangles": 3328,
+      "thumbnail": "thumbnails/nasa-saturn.jpg",
+      "asset": {
+        "path": "models/nasa-saturn.glb",
+        "bytes": 4133600,
+        "sha256": "40d178c2cb2e0f2dcbe825aba0680af8c4ef65dc1796441615846cd09785447d"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0724",
+      "title": "Sun (NASA)",
+      "description": "NASA Sun model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "sun"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3607216,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/sun/model.glb",
+      "version": null,
+      "triangles": 3072,
+      "thumbnail": "thumbnails/nasa-sun.jpg",
+      "asset": {
+        "path": "models/nasa-sun.glb",
+        "bytes": 3607216,
+        "sha256": "00fd1b6f7b19c54873c24ad6a5078eab28ee891be2ec3e14f4968765a84929f5"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0725",
+      "title": "Earth (NASA)",
+      "description": "NASA Earth model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "earth"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 9913836,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/earth/model.glb",
+      "version": null,
+      "triangles": 3072,
+      "thumbnail": "thumbnails/nasa-earth.jpg",
+      "asset": {
+        "path": "models/nasa-earth.glb",
+        "bytes": 9913836,
+        "sha256": "a430561e5b57e6c27f33e1928f1e0700f6f8b8dbffe235f6078da79f948099f5"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0726",
+      "title": "Mars (NASA)",
+      "description": "NASA Mars model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "mars"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3466656,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/mars/model.glb",
+      "version": null,
+      "triangles": 3072,
+      "thumbnail": "thumbnails/nasa-mars.jpg",
+      "asset": {
+        "path": "models/nasa-mars.glb",
+        "bytes": 3466656,
+        "sha256": "b1691b92b154fbc3fb33e750cc5b86728fc4c3c2cf8979cd00827f2573a1ad3c"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0727",
+      "title": "Mercury (NASA)",
+      "description": "NASA Mercury model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "mercury"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 3049064,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/mercury/model.glb",
+      "version": null,
+      "triangles": 3072,
+      "thumbnail": "thumbnails/nasa-mercury.jpg",
+      "asset": {
+        "path": "models/nasa-mercury.glb",
+        "bytes": 3049064,
+        "sha256": "012b4b0f7053f2647d3822f97675de33cca05181e8a51e17101f654eaaa27bc7"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0728",
+      "title": "Venus (NASA)",
+      "description": "NASA Venus model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "venus"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 298940,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/venus/model.glb",
+      "version": null,
+      "triangles": 6048,
+      "thumbnail": "thumbnails/nasa-venus.jpg",
+      "asset": {
+        "path": "models/nasa-venus.glb",
+        "bytes": 298940,
+        "sha256": "bd5881eb8e9337d6b4e29d0fe148cd191235a6e9cbd9f2c64ae126d8a8be5543"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0729",
+      "title": "Jupiter (NASA)",
+      "description": "NASA Jupiter model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "jupiter"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 8605608,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/jupiter/model.glb",
+      "version": null,
+      "triangles": 3072,
+      "thumbnail": "thumbnails/nasa-jupiter.jpg",
+      "asset": {
+        "path": "models/nasa-jupiter.glb",
+        "bytes": 8605608,
+        "sha256": "6b9ba518384c899fa46a6763bc1467a6fb60dd3d2be7415fad7987d077f244ca"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0730",
+      "title": "Uranus (NASA)",
+      "description": "NASA Uranus model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "uranus"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 172860,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/uranus/model.glb",
+      "version": null,
+      "triangles": 6048,
+      "thumbnail": "thumbnails/nasa-uranus.jpg",
+      "asset": {
+        "path": "models/nasa-uranus.glb",
+        "bytes": 172860,
+        "sha256": "30288182e6e08d13cdd7a76a5b7f8f205a1431248fbe3eac416ee2fb245aac84"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0731",
+      "title": "Neptune (NASA)",
+      "description": "NASA Neptune model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "neptune"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 585320,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/neptune/model.glb",
+      "version": null,
+      "triangles": 6048,
+      "thumbnail": "thumbnails/nasa-neptune.jpg",
+      "asset": {
+        "path": "models/nasa-neptune.glb",
+        "bytes": 585320,
+        "sha256": "d6b57ab9adeddff678f441a44892caa203cecd8e52dbcbed0a530a5740ac55ef"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0732",
+      "title": "Pluto (NASA)",
+      "description": "NASA Pluto model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "pluto"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 6189576,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/pluto/model.glb",
+      "version": null,
+      "triangles": 20448,
+      "thumbnail": "thumbnails/nasa-pluto.jpg",
+      "asset": {
+        "path": "models/nasa-pluto.glb",
+        "bytes": 6189576,
+        "sha256": "667348bf085fb61de05f1b164fa9dd4bddcdbf9c822c9e1df0d07ec21a8a8c66"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0733",
+      "title": "Vesta (NASA)",
+      "description": "NASA Vesta model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "vesta"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 5073376,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/vesta/model.glb",
+      "version": null,
+      "triangles": 34560,
+      "thumbnail": "thumbnails/nasa-vesta.jpg",
+      "asset": {
+        "path": "models/nasa-vesta.glb",
+        "bytes": 5073376,
+        "sha256": "b24c086d27c11ed60ac47fda183214eed1691255a2678705f90b6b428a7baf26"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0734",
+      "title": "Eros (NASA)",
+      "description": "NASA Eros model, normalized for gallery viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "eros"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 2406096,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/eros/model.glb",
+      "version": null,
+      "triangles": 1536,
+      "thumbnail": "thumbnails/nasa-eros.jpg",
+      "asset": {
+        "path": "models/nasa-eros.glb",
+        "bytes": 2406096,
+        "sha256": "56e30b7ca051d2335fe68824db22a2c2c6eb302f4294e51967c98972389be918"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0735",
+      "title": "Moon (NASA)",
+      "description": "NASA LRO color map on a sphere without topography; uniformly scaled for viewing.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "moon",
+        "solar system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 13799992,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/moon/model.glb",
+      "version": null,
+      "triangles": 23232,
+      "thumbnail": "thumbnails/nasa-moon.jpg",
+      "asset": {
+        "path": "models/nasa-moon.glb",
+        "bytes": 13799992,
+        "sha256": "1e66077a02a836c6f4ad127991df2b06c34deeb315cc68e8988c5255714b4b6e"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "MDL-0736",
+      "title": "Comet 9P/Tempel 1 (NASA PDS)",
+      "description": "Farnham and Thomas 2013 nucleus shape model based on Deep Impact and Stardust-NExT images. Uniform grey material is illustrative; no tail or texture. Some regions are poorly constrained.",
+      "category": "props",
+      "format": "GLB",
+      "tags": [
+        "nasa-candidates",
+        "nasa",
+        "tempel-1",
+        "solar system"
+      ],
+      "publishedAt": "2026-12-04",
+      "bytes": 578064,
+      "license": null,
+      "author": "NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)",
+      "source": "Blender-3D-Gallery/models/nasa-solar/tempel-1/model.glb",
+      "version": null,
+      "triangles": 32040,
+      "thumbnail": "thumbnails/nasa-tempel-1.jpg",
+      "asset": {
+        "path": "models/nasa-tempel-1.glb",
+        "bytes": 578064,
+        "sha256": "08c718548009f69dbb56e8e5d60ee7e6e2e5497a959c865175dfecb9538625cb"
+      },
+      "status": "draft",
+      "collections": [],
+      "animated": false,
+      "rigged": false
     }
   ]
 }

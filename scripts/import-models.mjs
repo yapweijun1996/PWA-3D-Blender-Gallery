@@ -62,7 +62,14 @@ const restRule = (col) => (REST_CATS.has(col.assets[0]?.category) && !REST_SKIP.
 // Small leftovers (retail hub, crucible studies, product packaging); crucible furniture maps to furniture.
 const LEFTOVER = /^(commerce-hub|crucible-studies|original-product-packaging)$/;
 const leftoverRule = (col) => (LEFTOVER.test(col.id) ? { byCategory: { Furniture: 'furniture', Characters: 'characters' }, collections: [] } : undefined);
-const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col) ?? leftoverRule(col)))));
+// Planet models. Not all are the owner's originals: the NASA collection is NASA-sourced, so its author is recorded as such
+// and it must not be released under the owner's licence without review.
+const SPACE = {
+  'solar-system': { author: 'Yap Wei Jun project (source-based maps and procedural interpretations)', description: 'Solar-system body built from source-based maps and a procedural interpretation, with documented scientific limits.' },
+  'nasa-candidates': { author: 'NASA-sourced model, normalised for gallery viewing (original author and terms to be reviewed)' },
+};
+const spaceRule = (col) => (SPACE[col.id] ? { byCategory: {}, collections: [], author: SPACE[col.id].author, description: SPACE[col.id].description } : undefined);
+const ruleOf = (col) => (isGjh(col) ? undefined : (COLLECTIONS[col.id] ?? (localRule(col.id) ? { byCategory: LOCAL_BY_CATEGORY, collections: localRule(col.id)[1] } : (festivalRule(col) ?? mallRule(col) ?? workplaceRule(col) ?? streetRule(col) ?? restRule(col) ?? leftoverRule(col) ?? spaceRule(col)))));
 const categoryOf = (col, a) => {
   const rule = ruleOf(col);
   return typeof rule === 'string' ? rule : (rule.byCategory[a.category] ?? 'props');
@@ -115,14 +122,14 @@ for (const col of catalog.filter((c) => ruleOf(c))) {
     registry.models.push({
       id: `MDL-${String(next++).padStart(4, '0')}`,
       title: cleanTitle(a),
-      description: a.description ?? null,
+      description: a.description ?? ruleOf(col).description ?? null,
       category: categoryOf(col, a),
       format: 'GLB',
       tags: [...new Set([col.id, ...(a.tags ?? [])].map((t) => String(t).toLowerCase()))].slice(0, 8),
       publishedAt: a.created ?? '2026-12-04',
       bytes: buf.length,
       license: null,
-      author: a.author ?? 'Yap Wei Jun project',
+      author: a.author ?? ruleOf(col).author ?? 'Yap Wei Jun project',
       source: `Blender-3D-Gallery/${a.file}`,
       version: null,
       triangles: triangles(buf),
