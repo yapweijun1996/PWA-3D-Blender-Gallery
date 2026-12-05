@@ -23436,7 +23436,7 @@
     {
       "id": "MDL-0738",
       "title": "Red snapper",
-      "description": "FISH-002. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-002. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23451,7 +23451,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4106236,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/red-snapper/model.glb",
       "version": null,
@@ -23462,7 +23462,7 @@
         "bytes": 4106236,
         "sha256": "549ecaacb34a10302fa38dc9bf2704350d53ffc8c1f77281f0ba8341644a3e6b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23470,7 +23470,7 @@
     {
       "id": "MDL-0739",
       "title": "Grouper",
-      "description": "FISH-003. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-003. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23485,7 +23485,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4124252,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/grouper/model.glb",
       "version": null,
@@ -23496,7 +23496,7 @@
         "bytes": 4124252,
         "sha256": "86938567e2db3393a4b3695d83a9c440f1ba6a7ae2904f47ca6b511fc6350cd9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23504,7 +23504,7 @@
     {
       "id": "MDL-0740",
       "title": "Golden pomfret",
-      "description": "FISH-004. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-004. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23519,7 +23519,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3911684,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/golden-pomfret/model.glb",
       "version": null,
@@ -23530,7 +23530,7 @@
         "bytes": 3911684,
         "sha256": "09902605b9b647932dfa6b78bd281179f8a65b73028bc67588e88b4cde634070"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23538,7 +23538,7 @@
     {
       "id": "MDL-0741",
       "title": "Silver pomfret",
-      "description": "FISH-005. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-005. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23553,7 +23553,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3685720,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/silver-pomfret/model.glb",
       "version": null,
@@ -23564,7 +23564,7 @@
         "bytes": 3685720,
         "sha256": "68e3acfc7fee0605cb37e4880de3eefa9fbfea69927d898e5ab1b7ca68836655"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23572,7 +23572,7 @@
     {
       "id": "MDL-0742",
       "title": "Black pomfret",
-      "description": "FISH-006. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-006. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23587,7 +23587,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3706016,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/black-pomfret/model.glb",
       "version": null,
@@ -23598,7 +23598,7 @@
         "bytes": 3706016,
         "sha256": "920a7f5de601271c47dc881593266a648d29b06052501ac6d6d55df6da752dc1"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23606,7 +23606,7 @@
     {
       "id": "MDL-0743",
       "title": "Indian mackerel",
-      "description": "FISH-007. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-007. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23621,7 +23621,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3953796,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/indian-mackerel/model.glb",
       "version": null,
@@ -23632,7 +23632,7 @@
         "bytes": 3953796,
         "sha256": "9ef3bc7a705e3e07fdf625456deb85ad36c7aa27772d1fac38f4f4c584db08be"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23640,7 +23640,7 @@
     {
       "id": "MDL-0744",
       "title": "Spanish mackerel",
-      "description": "FISH-008. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-008. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23655,7 +23655,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3975732,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/spanish-mackerel/model.glb",
       "version": null,
@@ -23666,7 +23666,7 @@
         "bytes": 3975732,
         "sha256": "3e108137a0a271a6682469b716e7261db7c136fa5f7bee7137683f059ddc3fe0"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23674,7 +23674,7 @@
     {
       "id": "MDL-0745",
       "title": "Yellowtail scad",
-      "description": "FISH-009. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-009. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23689,7 +23689,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4282752,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/yellowtail-scad/model.glb",
       "version": null,
@@ -23700,7 +23700,7 @@
         "bytes": 4282752,
         "sha256": "e8046193b8afd5bb0d2d085235e6cac0a3a14c9fd935fa3ecc870e2a39328c53"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23708,7 +23708,7 @@
     {
       "id": "MDL-0746",
       "title": "Scad",
-      "description": "FISH-010. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-010. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23723,7 +23723,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3914596,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/scad/model.glb",
       "version": null,
@@ -23734,7 +23734,7 @@
         "bytes": 3914596,
         "sha256": "184383467f3363fe7442b73820e00e997ce45e2e5b5f811a26a797cbf9114a93"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23742,7 +23742,7 @@
     {
       "id": "MDL-0747",
       "title": "Crimson snapper",
-      "description": "FISH-011. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-011. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23757,7 +23757,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4274552,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/crimson-snapper/model.glb",
       "version": null,
@@ -23768,7 +23768,7 @@
         "bytes": 4274552,
         "sha256": "86fde26ded791e264f7db7f6045032ba9fea0d98916d69b4fcff288b1617bdca"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23776,7 +23776,7 @@
     {
       "id": "MDL-0748",
       "title": "Threadfin",
-      "description": "FISH-012. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-012. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23791,7 +23791,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4155888,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/threadfin/model.glb",
       "version": null,
@@ -23802,7 +23802,7 @@
         "bytes": 4155888,
         "sha256": "2fad01565832ac891d9f2de02bfc0cc2dbb3b2cb51aef734e5a5b2b3b8b1623f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23810,7 +23810,7 @@
     {
       "id": "MDL-0749",
       "title": "Fourfinger threadfin",
-      "description": "FISH-013. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-013. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23825,7 +23825,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4157640,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/fourfinger-threadfin/model.glb",
       "version": null,
@@ -23836,7 +23836,7 @@
         "bytes": 4157640,
         "sha256": "6e19e9dff47a0103823b1e6f1b68cba44ee654890f0726671fb7d8b0bc35518a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23844,7 +23844,7 @@
     {
       "id": "MDL-0750",
       "title": "Ribbonfish",
-      "description": "FISH-014. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-014. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23859,7 +23859,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 2362004,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/ribbonfish/model.glb",
       "version": null,
@@ -23870,7 +23870,7 @@
         "bytes": 2362004,
         "sha256": "638433178727e5d895f1d70dbe4c966a30d429097053697e4eb33c3720ef42b9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23878,7 +23878,7 @@
     {
       "id": "MDL-0751",
       "title": "Sardine",
-      "description": "FISH-015. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-015. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23893,7 +23893,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3641124,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/sardine/model.glb",
       "version": null,
@@ -23904,7 +23904,7 @@
         "bytes": 3641124,
         "sha256": "c7d124c9087a287ad2709f97fdf9c24318395b35b8f01109215456792c8e86ec"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23912,7 +23912,7 @@
     {
       "id": "MDL-0752",
       "title": "Anchovy",
-      "description": "FISH-016. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-016. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23927,7 +23927,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3662084,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/anchovy/model.glb",
       "version": null,
@@ -23938,7 +23938,7 @@
         "bytes": 3662084,
         "sha256": "fa9c35b4a0cb65ac96650109a54818806527c9e4aa3fb1747b6d38b7be57251b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23946,7 +23946,7 @@
     {
       "id": "MDL-0753",
       "title": "Rabbitfish",
-      "description": "FISH-017. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-017. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23961,7 +23961,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4119028,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/rabbitfish/model.glb",
       "version": null,
@@ -23972,7 +23972,7 @@
         "bytes": 4119028,
         "sha256": "76e61b4702a194025d44314293a70a57a8ba67b81a81adeef3581b22d4093722"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -23980,7 +23980,7 @@
     {
       "id": "MDL-0754",
       "title": "Red seabream",
-      "description": "FISH-018. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-018. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -23995,7 +23995,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4708812,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/red-seabream/model.glb",
       "version": null,
@@ -24006,7 +24006,7 @@
         "bytes": 4708812,
         "sha256": "882b35066c81eb1902187246f32d82144ef7b60ac6d70aec0a6508e10be8df83"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24014,7 +24014,7 @@
     {
       "id": "MDL-0755",
       "title": "Croaker",
-      "description": "FISH-019. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-019. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24029,7 +24029,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4704152,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/croaker/model.glb",
       "version": null,
@@ -24040,7 +24040,7 @@
         "bytes": 4704152,
         "sha256": "09596c08a1896b930031a0f98ce9bf96880054788bbbba1e7a20a0f3f62c1d7e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24048,7 +24048,7 @@
     {
       "id": "MDL-0756",
       "title": "Trevally",
-      "description": "FISH-020. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-020. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24063,7 +24063,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4264844,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/trevally/model.glb",
       "version": null,
@@ -24074,7 +24074,7 @@
         "bytes": 4264844,
         "sha256": "3fe643aa5a7a2b4cb7fb939efef1baace17101d567f3ba651eeafdd5268ff45a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24082,7 +24082,7 @@
     {
       "id": "MDL-0757",
       "title": "Red tilapia",
-      "description": "FISH-021. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-021. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24097,7 +24097,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4568692,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/red-tilapia/model.glb",
       "version": null,
@@ -24108,7 +24108,7 @@
         "bytes": 4568692,
         "sha256": "894d92c39f0a88ebe86f96c12bb5555a7d6f182dcb5f9b07a82669d44ba4832a"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24116,7 +24116,7 @@
     {
       "id": "MDL-0758",
       "title": "Tilapia",
-      "description": "FISH-022. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-022. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24131,7 +24131,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4569980,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/tilapia/model.glb",
       "version": null,
@@ -24142,7 +24142,7 @@
         "bytes": 4569980,
         "sha256": "01d865c17205d7a403989ed637f1ff0ec5513412f5800687c522782964191681"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24150,7 +24150,7 @@
     {
       "id": "MDL-0759",
       "title": "Marble goby",
-      "description": "FISH-023. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-023. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24165,7 +24165,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4235964,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/marble-goby/model.glb",
       "version": null,
@@ -24176,7 +24176,7 @@
         "bytes": 4235964,
         "sha256": "e360e9a1989dfbb5e8eb449a528f81b1e0bd260059e08380fb471a7b70475cc7"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24184,7 +24184,7 @@
     {
       "id": "MDL-0760",
       "title": "Snakehead",
-      "description": "FISH-024. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-024. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24199,7 +24199,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4042684,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/snakehead/model.glb",
       "version": null,
@@ -24210,7 +24210,7 @@
         "bytes": 4042684,
         "sha256": "83952b9dc84a34b81e83ef225cd21b949bbc2ab3356ba30dac18aa306296b6c2"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24218,7 +24218,7 @@
     {
       "id": "MDL-0761",
       "title": "Giant snakehead",
-      "description": "FISH-025. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-025. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24233,7 +24233,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4011628,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/giant-snakehead/model.glb",
       "version": null,
@@ -24244,7 +24244,7 @@
         "bytes": 4011628,
         "sha256": "16931b9e761891259ca0887b2575d5b8f8ad24f95a27ef54fa23e65d08ee1802"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24252,7 +24252,7 @@
     {
       "id": "MDL-0762",
       "title": "Walking catfish",
-      "description": "FISH-026. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-026. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24267,7 +24267,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4211304,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/walking-catfish/model.glb",
       "version": null,
@@ -24278,7 +24278,7 @@
         "bytes": 4211304,
         "sha256": "97db21bd2185aa221285c6903f577c54480ac6c08e3395887032b66f1fd816af"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24286,7 +24286,7 @@
     {
       "id": "MDL-0763",
       "title": "Pangasius catfish",
-      "description": "FISH-027. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-027. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24301,7 +24301,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4135460,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/pangasius/model.glb",
       "version": null,
@@ -24312,7 +24312,7 @@
         "bytes": 4135460,
         "sha256": "89af8b63382469aaaee8b3604435b1372e9bf9333fabf40f28ea07fa2f0d24bb"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24320,7 +24320,7 @@
     {
       "id": "MDL-0764",
       "title": "Climbing perch",
-      "description": "FISH-028. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-028. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24335,7 +24335,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4578796,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/climbing-perch/model.glb",
       "version": null,
@@ -24346,7 +24346,7 @@
         "bytes": 4578796,
         "sha256": "3a9763d146337d4b8068ea434cf0902f009514c323f86df26b61ebafea84a03f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24354,7 +24354,7 @@
     {
       "id": "MDL-0765",
       "title": "Giant gourami",
-      "description": "FISH-029. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-029. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24369,7 +24369,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4455504,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/giant-gourami/model.glb",
       "version": null,
@@ -24380,7 +24380,7 @@
         "bytes": 4455504,
         "sha256": "80f1f321d5afd635c68b4536dfce489343099785a2b399dfbc2b07162aacc7ed"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24388,7 +24388,7 @@
     {
       "id": "MDL-0766",
       "title": "Three-spot gourami",
-      "description": "FISH-030. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-030. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24403,7 +24403,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4483728,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/three-spot-gourami/model.glb",
       "version": null,
@@ -24414,7 +24414,7 @@
         "bytes": 4483728,
         "sha256": "340f7b2745a4ac895d181a25e4ae58f5f2693b76fc185778b30fe6e5288f43e3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24422,7 +24422,7 @@
     {
       "id": "MDL-0767",
       "title": "Grass carp",
-      "description": "FISH-031. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-031. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24437,7 +24437,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4532184,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/grass-carp/model.glb",
       "version": null,
@@ -24448,7 +24448,7 @@
         "bytes": 4532184,
         "sha256": "05877377ca8a8970012baf16bdd675f3990eec19f7c052470f857635fa643018"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24456,7 +24456,7 @@
     {
       "id": "MDL-0768",
       "title": "Common carp",
-      "description": "FISH-032. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-032. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24471,7 +24471,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4663964,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/common-carp/model.glb",
       "version": null,
@@ -24482,7 +24482,7 @@
         "bytes": 4663964,
         "sha256": "5458e69d40c8341293ce8d465b43dd0dac2b058dacb527f673eb774814263747"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24490,7 +24490,7 @@
     {
       "id": "MDL-0769",
       "title": "Jade perch",
-      "description": "FISH-033. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-033. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24505,7 +24505,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4678656,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/jade-perch/model.glb",
       "version": null,
@@ -24516,7 +24516,7 @@
         "bytes": 4678656,
         "sha256": "3f11a79a935bf6d621c707ba200edd352c4cc0d84d9da5e451c0b29fc0f091d5"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24524,7 +24524,7 @@
     {
       "id": "MDL-0770",
       "title": "Grey mullet",
-      "description": "FISH-034. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-034. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24539,7 +24539,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4527260,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/grey-mullet/model.glb",
       "version": null,
@@ -24550,7 +24550,7 @@
         "bytes": 4527260,
         "sha256": "68fe0762dc7b96ec40f020d1008bc1131de73ba00bd64183b32aff583125bc3f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24558,7 +24558,7 @@
     {
       "id": "MDL-0771",
       "title": "Milkfish",
-      "description": "FISH-035. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-035. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24573,7 +24573,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4057156,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/milkfish/model.glb",
       "version": null,
@@ -24584,7 +24584,7 @@
         "bytes": 4057156,
         "sha256": "599c2c7dae10136e7686aebf3c25eb6c87e943f6380656ba997667c0207b661b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24592,7 +24592,7 @@
     {
       "id": "MDL-0772",
       "title": "Malaysian mahseer",
-      "description": "FISH-036. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-036. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24607,7 +24607,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4262152,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/malaysian-mahseer/model.glb",
       "version": null,
@@ -24618,7 +24618,7 @@
         "bytes": 4262152,
         "sha256": "3211feecb52a17f2e15ce4c80287f99203082af2663859fec400bb9e256973b3"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24626,7 +24626,7 @@
     {
       "id": "MDL-0773",
       "title": "Sultan fish",
-      "description": "FISH-037. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-037. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24641,7 +24641,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4103192,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/sultan-fish/model.glb",
       "version": null,
@@ -24652,7 +24652,7 @@
         "bytes": 4103192,
         "sha256": "95df553e6f8037b0f98ffe704dbab4b1837360a009526564851a6ebb456c6cc9"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24660,7 +24660,7 @@
     {
       "id": "MDL-0774",
       "title": "Hampala barb",
-      "description": "FISH-038. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-038. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24675,7 +24675,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4139040,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/hampala-barb/model.glb",
       "version": null,
@@ -24686,7 +24686,7 @@
         "bytes": 4139040,
         "sha256": "bbc0dfbf0c4b043177881900775546f5d3f5a78739eebd9ea4089561768061f4"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24694,7 +24694,7 @@
     {
       "id": "MDL-0775",
       "title": "Barb",
-      "description": "FISH-039. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-039. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24709,7 +24709,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4893160,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/lampam/model.glb",
       "version": null,
@@ -24720,7 +24720,7 @@
         "bytes": 4893160,
         "sha256": "093cdcba933be5f9f557a53ec70ae042933fafa002b6077f952f1ace4a608608"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24728,7 +24728,7 @@
     {
       "id": "MDL-0776",
       "title": "River catfish",
-      "description": "FISH-040. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-040. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24743,7 +24743,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4509420,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/river-catfish/model.glb",
       "version": null,
@@ -24754,7 +24754,7 @@
         "bytes": 4509420,
         "sha256": "17106e22d1725e7b736a1a14c7637fd0ee3b0bd950fca72fe96b48003a6d79f2"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24762,7 +24762,7 @@
     {
       "id": "MDL-0777",
       "title": "Swamp eel",
-      "description": "FISH-041. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-041. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24777,7 +24777,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 2045400,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/swamp-eel/model.glb",
       "version": null,
@@ -24788,7 +24788,7 @@
         "bytes": 2045400,
         "sha256": "5b0689431529e3f96ce9e2b6ff36f106f10f6f748ad073318fa54fa78d06e978"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24796,7 +24796,7 @@
     {
       "id": "MDL-0778",
       "title": "Freshwater pufferfish",
-      "description": "FISH-042. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-042. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24811,7 +24811,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4109264,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/freshwater-pufferfish/model.glb",
       "version": null,
@@ -24822,7 +24822,7 @@
         "bytes": 4109264,
         "sha256": "bfddb193c7480834b4f75040cd240828165c1489331279eec42aaef829d7b701"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24830,7 +24830,7 @@
     {
       "id": "MDL-0779",
       "title": "Stingray",
-      "description": "Stingray: approved realistic upgrade with animated swimming. Photo-informed maskray reconstruction with pore variation, integrated eyes and travelling wing waves. Artistic interpretation, not a scanned specimen.",
+      "description": "Stingray: approved realistic upgrade with animated swimming. Photo-informed maskray reconstruction with pore variation, integrated eyes and travelling wing waves. Artistic interpretation, not a scanned specimen. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24845,7 +24845,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 12974100,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/stingray/model.glb",
       "version": null,
@@ -24856,7 +24856,7 @@
         "bytes": 12974100,
         "sha256": "f91c95ecc28cd2f1dfec97e47236c8b2715c8d64c356b68858b7617713b6ea14"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": false
@@ -24864,7 +24864,7 @@
     {
       "id": "MDL-0780",
       "title": "Clownfish",
-      "description": "FISH-044. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-044. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24879,7 +24879,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4843528,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/clownfish/model.glb",
       "version": null,
@@ -24890,7 +24890,7 @@
         "bytes": 4843528,
         "sha256": "39b660abc1ef30cd62958c9475f5de9b5e085f4fa12d0e3b5f0c30845bef7a72"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24898,7 +24898,7 @@
     {
       "id": "MDL-0781",
       "title": "Lionfish",
-      "description": "FISH-045. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-045. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24913,7 +24913,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 5158912,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/lionfish/model.glb",
       "version": null,
@@ -24924,7 +24924,7 @@
         "bytes": 5158912,
         "sha256": "2a862ef58926cf408000de75da11d37491d7fcc5bf6cb26b037a0e8551d4a26c"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24932,7 +24932,7 @@
     {
       "id": "MDL-0782",
       "title": "Parrotfish",
-      "description": "FISH-046. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-046. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24947,7 +24947,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4851972,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/parrotfish/model.glb",
       "version": null,
@@ -24958,7 +24958,7 @@
         "bytes": 4851972,
         "sha256": "9f56f0652f6c228c9699eacb94f2a51fd48851e7e80b2ffbda5e6363dbbe21ad"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -24966,7 +24966,7 @@
     {
       "id": "MDL-0783",
       "title": "Butterflyfish",
-      "description": "FISH-047. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-047. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -24981,7 +24981,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4841648,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/butterflyfish/model.glb",
       "version": null,
@@ -24992,7 +24992,7 @@
         "bytes": 4841648,
         "sha256": "71c003eecc7baceea0d3bbe9d3fda0804e2ecd1cae828079b8e5edc27da1a760"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25000,7 +25000,7 @@
     {
       "id": "MDL-0784",
       "title": "Marine angelfish",
-      "description": "FISH-048. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-048. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25015,7 +25015,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4982112,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/marine-angelfish/model.glb",
       "version": null,
@@ -25026,7 +25026,7 @@
         "bytes": 4982112,
         "sha256": "a7a5981e1c2791cb50d8758e0f00162b49086e27b767e0fc807491249c108bc6"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25034,7 +25034,7 @@
     {
       "id": "MDL-0785",
       "title": "Pufferfish",
-      "description": "FISH-049. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-049. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25049,7 +25049,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3963140,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/pufferfish/model.glb",
       "version": null,
@@ -25060,7 +25060,7 @@
         "bytes": 3963140,
         "sha256": "1e6b0b686357313557afa77e5208d8be4e6622c3518bd3f2a2e3396903aa263f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25068,7 +25068,7 @@
     {
       "id": "MDL-0786",
       "title": "Triggerfish",
-      "description": "FISH-050. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-050. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25083,7 +25083,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4543560,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/triggerfish/model.glb",
       "version": null,
@@ -25094,7 +25094,7 @@
         "bytes": 4543560,
         "sha256": "417ab24ed96f7b0dffec737cfd267f3f843815867e93f31a039d660122831eaa"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25102,7 +25102,7 @@
     {
       "id": "MDL-0787",
       "title": "Reef shark",
-      "description": "FISH-051. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-051. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25117,7 +25117,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3525464,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/reef-shark/model.glb",
       "version": null,
@@ -25128,7 +25128,7 @@
         "bytes": 3525464,
         "sha256": "6f1f11161b55b0a6bcc5bf88d457eaf66511f030afa1a5d689be2a79fccdc27c"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25136,7 +25136,7 @@
     {
       "id": "MDL-0788",
       "title": "Whale shark",
-      "description": "FISH-052. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-052. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25151,7 +25151,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3727620,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/whale-shark/model.glb",
       "version": null,
@@ -25162,7 +25162,7 @@
         "bytes": 3727620,
         "sha256": "0037bdd1d1cbc369b2419640e8387d16b1d2d6cbc47354d0f82393062129da50"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25170,7 +25170,7 @@
     {
       "id": "MDL-0789",
       "title": "Wrasse",
-      "description": "FISH-053. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-053. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25185,7 +25185,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 5086340,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/wrasse/model.glb",
       "version": null,
@@ -25196,7 +25196,7 @@
         "bytes": 5086340,
         "sha256": "ae5ab4d0d1187cfadd470fdc0bf94f58f5e04ef7b63531bab41aeeaac6e2e1cd"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25204,7 +25204,7 @@
     {
       "id": "MDL-0790",
       "title": "Surgeonfish",
-      "description": "FISH-054. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-054. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25219,7 +25219,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4818628,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/surgeonfish/model.glb",
       "version": null,
@@ -25230,7 +25230,7 @@
         "bytes": 4818628,
         "sha256": "a6e208633988c948246a8b9866622b0b1c0985834819d27a3d0b822559399dc8"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25238,7 +25238,7 @@
     {
       "id": "MDL-0791",
       "title": "Asian arowana",
-      "description": "FISH-055. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-055. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25253,7 +25253,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4191104,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/asian-arowana/model.glb",
       "version": null,
@@ -25264,7 +25264,7 @@
         "bytes": 4191104,
         "sha256": "2d318f20a0a5e5e4238e94a7999e3dc0c7cc40461fe74a21255590ce36f3afdc"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25306,7 +25306,7 @@
     {
       "id": "MDL-0793",
       "title": "Koi",
-      "description": "FISH-057. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-057. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25321,7 +25321,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4492976,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/koi/model.glb",
       "version": null,
@@ -25332,7 +25332,7 @@
         "bytes": 4492976,
         "sha256": "06a0650ac1808b78fd5d57b713a1ee48b78f86647f9bd7d041bde408d617543f"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25340,7 +25340,7 @@
     {
       "id": "MDL-0794",
       "title": "Goldfish",
-      "description": "FISH-058. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-058. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25355,7 +25355,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4163888,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/goldfish/model.glb",
       "version": null,
@@ -25366,7 +25366,7 @@
         "bytes": 4163888,
         "sha256": "4dcfed2fcc023c79251b669e83498fc67276b8c6058fcbc1ecc54b9e44af828e"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25374,7 +25374,7 @@
     {
       "id": "MDL-0795",
       "title": "Guppy",
-      "description": "FISH-059. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-059. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25389,7 +25389,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 3748212,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/guppy/model.glb",
       "version": null,
@@ -25400,7 +25400,7 @@
         "bytes": 3748212,
         "sha256": "2a3e255da66f09f4bb9d0d716da9a38bb9516c9365f4055b1c2c52fce04b3685"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25408,7 +25408,7 @@
     {
       "id": "MDL-0796",
       "title": "Tiger barb",
-      "description": "FISH-060. Photo-informed Blender fish with looping swimming animation.",
+      "description": "FISH-060. Photo-informed Blender fish with looping swimming animation. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25423,7 +25423,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 4047136,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/fish-realism-release/tiger-barb/model.glb",
       "version": null,
@@ -25434,7 +25434,7 @@
         "bytes": 4047136,
         "sha256": "753993c0caaf507bb38d3a4fe5dcf0cade3e4ceed0e8d24d223af22f19ac7e6d"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
@@ -25442,7 +25442,7 @@
     {
       "id": "MDL-0797",
       "title": "Koi Fish",
-      "description": "Original 0.30 m lightweight P3 atrium koi with an embedded 3-second body, tail and pectoral swim loop. Three shared materials; no textures or brands.",
+      "description": "Original 0.30 m lightweight P3 atrium koi with an embedded 3-second body, tail and pectoral swim loop. Three shared materials; no textures or brands. Unofficial model, not affiliated with or endorsed by any organisation or brand.",
       "category": "props",
       "format": "GLB",
       "tags": [
@@ -25457,7 +25457,7 @@
       ],
       "publishedAt": "2026-12-04",
       "bytes": 543120,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun project",
       "source": "Blender-3D-Gallery/models/koi-fish/exports/optimized.glb",
       "version": null,
@@ -25468,7 +25468,7 @@
         "bytes": 543120,
         "sha256": "ca5f34786a8a305abe89ece924d4abcfbac690fdc26a92f5f12e3b1cd49f0f4b"
       },
-      "status": "draft",
+      "status": "verified",
       "collections": [],
       "animated": true,
       "rigged": true
