@@ -1,6 +1,6 @@
 {
   "name": "pwa-3d-blender-gallery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Browser-first PWA for browsing Blender 3D models.",
