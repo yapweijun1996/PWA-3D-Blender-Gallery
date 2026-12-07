@@ -24999,6 +24999,41 @@
       "collections": [],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0815",
+      "title": "1985 Proton Saga (Detailed Red Sedan)",
+      "description": "Red first-generation Proton Saga with refined bonnet stampings, a smoother boot-lid fold, fitted window seals, calibrated body dimensions and rebuilt steel wheel rims. Unofficial model.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "saga",
+        "malaysia",
+        "red",
+        "detailed"
+      ],
+      "publishedAt": "2026-12-07",
+      "bytes": 8776580,
+      "license": null,
+      "author": "Project owner and Codex",
+      "source": "Tripo-generated sedan and donor tires refined locally. The steel wheel faces are modeled geometry.",
+      "version": "1",
+      "triangles": 126960,
+      "thumbnail": "thumbnails/proton-saga-1985-coachwork.jpg",
+      "asset": {
+        "path": "models/proton-saga-1985-coachwork.glb",
+        "bytes": 8776580,
+        "sha256": "55e69830a4320680823daa04c9060c82ea8906a4e2c7ceca67debc87ce70ce6c"
+      },
+      "status": "qa-pending",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
     }
   ]
 }
