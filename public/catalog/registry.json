@@ -25003,7 +25003,7 @@
     {
       "id": "MDL-0815",
       "title": "1985 Proton Saga (Detailed Red Sedan)",
-      "description": "Red first-generation Proton Saga with refined bonnet stampings, a smoother boot-lid fold, fitted window seals, calibrated body dimensions and rebuilt steel wheel rims. Unofficial model.",
+      "description": "Red first-generation Proton Saga with refined bonnet stampings, boot-lid folds, window seals and wipers, recessed steel wheel faces, fluted headlamp lenses, and calibrated body dimensions. Unofficial model.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25016,17 +25016,17 @@
         "detailed"
       ],
       "publishedAt": "2026-12-07",
-      "bytes": 8776580,
+      "bytes": 9028940,
       "license": null,
       "author": "Project owner and Codex",
       "source": "Tripo-generated sedan and donor tires refined locally. The steel wheel faces are modeled geometry.",
-      "version": "1",
-      "triangles": 126960,
+      "version": "3",
+      "triangles": 130952,
       "thumbnail": "thumbnails/proton-saga-1985-coachwork.jpg",
       "asset": {
         "path": "models/proton-saga-1985-coachwork.glb",
-        "bytes": 8776580,
-        "sha256": "55e69830a4320680823daa04c9060c82ea8906a4e2c7ceca67debc87ce70ce6c"
+        "bytes": 9028940,
+        "sha256": "0f0bcbf9f47d53b9e97b882e383d1339dface8e0e6160e2f9f7f3da3b3f59cfe"
       },
       "status": "qa-pending",
       "collections": [
