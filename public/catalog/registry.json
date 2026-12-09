@@ -25034,6 +25034,40 @@
       ],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0816",
+      "title": "1999 Proton Wira (Untextured Sedan)",
+      "description": "First-generation Proton Wira four-door sedan as an untextured, single-material shape model with no colour or surface detail yet. Unofficial model, not affiliated with any manufacturer or brand.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "wira",
+        "malaysia",
+        "untextured"
+      ],
+      "publishedAt": "2026-12-09",
+      "bytes": 1199472,
+      "license": null,
+      "author": "Project owner",
+      "source": "Downloads/proton wira 3d model.glb (Tripo export), unmodified.",
+      "version": "1",
+      "triangles": 49062,
+      "thumbnail": "thumbnails/proton-wira-1999.jpg",
+      "asset": {
+        "path": "models/proton-wira-1999.glb",
+        "bytes": 1199472,
+        "sha256": "ccc0e86f7ccd9f60d25466e11d22be1c4e29dee3af6764ae722f1ae97d258960"
+      },
+      "status": "qa-pending",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": false,
+      "rigged": false
     }
   ]
 }
