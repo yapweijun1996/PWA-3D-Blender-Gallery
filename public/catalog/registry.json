@@ -25038,7 +25038,7 @@
     {
       "id": "MDL-0816",
       "title": "1999 Proton Wira (Blue Sedan)",
-      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and blank number plates, split into 91 separate parts. Textured; the generated plate lettering and the badge artwork have been removed. Unofficial model, not affiliated with any manufacturer or brand.",
+      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and blank number plates, split into 91 separate parts. Textured; the generated plate lettering, the badge artwork and the painted boot-lid lettering have been removed. Unofficial model, not affiliated with any manufacturer or brand.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25051,17 +25051,17 @@
         "textured"
       ],
       "publishedAt": "2026-12-09",
-      "bytes": 3083140,
+      "bytes": 3082796,
       "license": null,
       "author": "Project owner",
-      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 4 atlases of 2048; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed).",
+      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 4 atlases of 2048; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed, painted boot-lid lettering erased).",
       "version": "2",
       "triangles": 37812,
       "thumbnail": "thumbnails/proton-wira-1999.jpg",
       "asset": {
         "path": "models/proton-wira-1999.glb",
-        "bytes": 3083140,
-        "sha256": "b60ed7aaa7c2da151e5fc4f7c5284efdbc74e0b3aca2f4ceb0bc9ef6359128d1"
+        "bytes": 3082796,
+        "sha256": "efb9e18ec7c5ed4ff698b59e795dda76935ee517d0ed6ecffe01cf5748b4e640"
       },
       "status": "qa-pending",
       "collections": [

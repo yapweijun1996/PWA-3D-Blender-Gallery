@@ -18,6 +18,7 @@ Geometry is not touched. Only textures change:
 4. badge: the loose emblem inlays (front tiger, rear tiger) are removed (DROP_PARTS). The rear badge base
    (LOGO_BASE) would leave a hole in the boot lid, so it stays as an empty boss painted in the lid colour
    (blank_rear_badge). The front shield bezel is part of the grille in the body mesh and also stays, empty.
+5. the chrome "WIRA" / "EVO16" lettering painted on the boot lid is erased from the body texture (erase_lettering).
 Geometry is otherwise untouched; parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
 """
 import sys
@@ -43,6 +44,9 @@ DROP_PARTS = [
     "tripo_part_10",   # front badge inlay
     "tripo_part_11",   # rear badge inlay
 ]
+# chrome lettering painted on the boot lid ("WIRA", "EVO16"): (x, z, half width, half height) in object space
+BODY_LETTERING = [(-0.143, 0.233, 0.035, 0.013), (0.137, 0.233, 0.035, 0.013)]
+LETTER_DELTA = 0.05    # luminance difference from the local paint that counts as lettering
 LOGO_BASE = "tripo_part_13"                  # rear badge base: kept as an empty boss, painted with the lid colour
 LOGO_LID = (0.0, 0.234, 0.027, 0.045)        # (x, z, ring inner radius, ring outer radius): boot lid around the badge
 
@@ -87,7 +91,10 @@ for o, im in parts:
         fill_plate(im, PLATE_TEXT[o.name])
 
 def blank_rear_badge():
-    """Paint the rear badge base with the boot-lid colour (sampled from the body texture) so it is an empty boss."""
+    """Paint the rear badge base with the boot-lid colour (sampled from the body texture) so it is an empty boss.
+
+    Pressing the boss into the lid was tried and rejected: the lid mesh is coarse, so moving its vertices bends
+    the whole boot lid."""
     cx, cz, r_in, r_out = LOGO_LID
     img = base_image(body)
     w, h = img.size
@@ -108,11 +115,42 @@ def blank_rear_badge():
     bimg.pixels.foreach_set(bpx.reshape(-1)); bimg.update()
 
 
+def erase_lettering(img, regions):
+    """Replace the chrome lettering (texels whose luminance departs from the median) in the faces inside each
+    region with the median colour of the remaining paint texels of the same face."""
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+    uvl = body.data.uv_layers.active.data
+    done = np.zeros((h, w), bool)
+    n = 0
+    for cx, cz, rx, rz in regions:
+        for p in body.data.polygons:
+            c = p.center
+            if c.y < 0.45 or p.normal.y < 0.3 or abs(c.x - cx) > rx or abs(c.z - cz) > rz:
+                continue
+            uvs = np.array([uvl[l].uv[:] for l in p.loop_indices])
+            x0, y0 = np.floor(uvs.min(axis=0) * (w, h)).astype(int) - 1
+            x1, y1 = np.ceil(uvs.max(axis=0) * (w, h)).astype(int) + 1
+            x0, y0 = max(0, x0), max(0, y0)
+            if done[y0:y1, x0:x1].all():
+                continue
+            reg = px[y0:y1, x0:x1, :3]
+            lum = reg.mean(axis=2)
+            letter = np.abs(lum - np.median(lum)) > LETTER_DELTA
+            if letter.all() or not letter.any():
+                continue
+            reg[letter] = np.median(reg[~letter], axis=0)
+            done[y0:y1, x0:x1] = True; n += 1
+    img.pixels.foreach_set(px.reshape(-1)); img.update()
+    print("LETTERING cleaned", n, "face regions")
+
+
 # ---- 1. body texture ------------------------------------------------------------------------------------------
 body_img = base_image(body)
 blank_rear_badge()
 assert tuple(body_img.size) == (8192, 8192), body_img.size   # BODY_PLATE_TEXT is in source pixels
 fill_plate(body_img, BODY_PLATE_TEXT, bottom_up=True)
+erase_lettering(body_img, BODY_LETTERING)
 print("BODY", body.name, "tex", tuple(body_img.size), "->", BODY_PX)
 body_img.scale(BODY_PX, BODY_PX)
 
