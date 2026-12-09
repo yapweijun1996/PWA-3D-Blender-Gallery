@@ -1,7 +1,9 @@
 import {
-  Box3, Color, DirectionalLight, Group, HemisphereLight, Material, Mesh, PerspectiveCamera, Scene, Spherical, Texture, Vector3, WebGLRenderer,
+  Box3, Color, DirectionalLight, Group, HemisphereLight, Material, Mesh, PMREMGenerator, PerspectiveCamera, Scene, Spherical, Texture, Vector3,
+  WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { Engine } from './lifecycle';
 
@@ -15,6 +17,8 @@ const FOV = 40;
 const FIT_MARGIN = 1.1; // 10% margin around the finite bounds
 const PHI_EPS = 0.05;
 const RESTORE_WAIT_MS = 2500;
+/** Strength of the procedural studio reflections; the lights below stay the main source of shading. */
+const ENV_INTENSITY = 0.7;
 
 function disposeObject(root: Group): void {
   root.traverse((obj) => {
@@ -43,6 +47,12 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   host.append(canvas);
 
   const scene = new Scene();
+  // Procedural studio environment (no asset to fetch): gives glossy and metallic materials something to reflect.
+  const pmrem = new PMREMGenerator(renderer);
+  const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  scene.environment = envTexture;
+  scene.environmentIntensity = ENV_INTENSITY;
   scene.add(new HemisphereLight(0xffffff, 0x666677, 1.6));
   const sun = new DirectionalLight(0xffffff, 2.2);
   sun.position.set(3, 5, 4);
@@ -223,6 +233,7 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
         disposeObject(content);
         content = null;
       }
+      envTexture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

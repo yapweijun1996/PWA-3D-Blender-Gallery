@@ -51,6 +51,32 @@ DROP_PARTS = [
 # chrome lettering painted on the boot lid ("WIRA", "EVO16"): (x, z, half width, half height) in object space
 BODY_LETTERING = [(-0.143, 0.233, 0.035, 0.013), (0.137, 0.233, 0.035, 0.013)]
 LETTER_DELTA = 0.05    # luminance difference from the local paint that counts as lettering
+
+# Material class per part (names come from the Tripo export). Parts of one class share atlases and one material, so
+# glossy lamps, chrome, rubber and paint react differently to light. Anything unlisted is plain "trim".
+def _ids(*r):
+    return {f"tripo_part_{n}" for a in r for n in (range(a[0], a[1] + 1) if isinstance(a, tuple) else [a])}
+
+PART_CLASS = {}
+for cls, ids in {
+    "wheel": _ids(1, 2, 3, 9),
+    "lamp": _ids(4, 20, 14, 15, (30, 35)),
+    "paint": _ids(6, 12, (16, 19)),
+    "chrome": _ids(56, (58, 68), 70, (74, 82), 90),
+    "rubber": _ids((53, 55), 57, 69, 77, 83, 84, 88, 93),
+}.items():
+    for n in ids:
+        PART_CLASS[n] = cls
+# name -> (metallic, roughness, clearcoat); the body is its own entry
+MATERIAL_SPEC = {
+    "body": (0.25, 0.38, 1.0),
+    "paint": (0.25, 0.38, 1.0),
+    "wheel": (0.55, 0.40, 0.0),
+    "lamp": (0.0, 0.12, 0.0),
+    "chrome": (0.9, 0.25, 0.0),
+    "rubber": (0.0, 0.92, 0.0),
+    "trim": (0.0, 0.70, 0.0),
+}
 REAR_GLASS = "tripo_part_25"                 # rear window: opaque grey in the source, becomes real glass
 GLASS_STEP = 0.003      # ray-scan grid step used to find the window openings (model units, car length = 1)
 GLASS_COLUMN = 4        # keep every n-th scan column in the glass outline
@@ -255,7 +281,8 @@ print("BODY", body.name, "tex", tuple(body_img.size), "->", BODY_PX)
 body_img.scale(BODY_PX, BODY_PX)
 
 
-def make_material(name, image, roughness):
+def make_material(name, image, cls):
+    metallic, roughness, clearcoat = MATERIAL_SPEC[cls]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -264,7 +291,10 @@ def make_material(name, image, roughness):
     tex.image = image
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = roughness
-    bsdf.inputs["Metallic"].default_value = 0.0
+    bsdf.inputs["Metallic"].default_value = metallic
+    if clearcoat:
+        bsdf.inputs["Coat Weight"].default_value = clearcoat       # exported as KHR_materials_clearcoat
+        bsdf.inputs["Coat Roughness"].default_value = 0.06
     return m
 
 
@@ -281,13 +311,16 @@ placement = {}  # part index -> (atlas index, x, y, w, h)
 for i in order:
     w, h = sizes[i]
     pw, ph = w + 2 * PAD, h + 2 * PAD
+    cls = PART_CLASS.get(parts[i][0].name, "trim")
     for ai, a in enumerate(atlases):
+        if a["cls"] != cls:
+            continue
         if a["x"] + pw > ATLAS_PX:                       # new shelf
             a["y"] += a["row_h"]; a["x"] = 0; a["row_h"] = 0
         if a["y"] + ph <= ATLAS_PX and a["x"] + pw <= ATLAS_PX:
             break
     else:
-        a = dict(pix=np.zeros((ATLAS_PX, ATLAS_PX, 4), np.float32), x=0, y=0, row_h=0)
+        a = dict(pix=np.zeros((ATLAS_PX, ATLAS_PX, 4), np.float32), x=0, y=0, row_h=0, cls=cls)
         a["pix"][..., 3] = 1.0
         atlases.append(a); ai = len(atlases) - 1
     placement[i] = (ai, a["x"] + PAD, a["y"] + PAD, w, h)
@@ -306,12 +339,15 @@ for i, (o, im) in enumerate(parts):
     pix[y - PAD:y + h + PAD, x - PAD:x] = pix[y - PAD:y + h + PAD, x:x + 1]
     pix[y - PAD:y + h + PAD, x + w:x + w + PAD] = pix[y - PAD:y + h + PAD, x + w - 1:x + w]
 
-atlas_imgs, atlas_mats = [], []
+atlas_imgs, atlas_mats, atlas_h = [], [], []
 for ai, a in enumerate(atlases):
-    img = bpy.data.images.new(f"wira_atlas_{ai}", ATLAS_PX, ATLAS_PX, alpha=False)
-    img.pixels.foreach_set(a["pix"].reshape(-1)); img.update()
+    used = a["y"] + a["row_h"]
+    ah = 1 << max(6, (used - 1).bit_length())            # smallest power-of-two height holding every shelf
+    atlas_h.append(ah)
+    img = bpy.data.images.new(f"wira_atlas_{ai}", ATLAS_PX, ah, alpha=False)
+    img.pixels.foreach_set(a["pix"][:ah].reshape(-1)); img.update()
     img.pack(); img.file_format = "JPEG"
-    atlas_imgs.append(img); atlas_mats.append(make_material(f"wira_atlas_{ai}", img, 0.7))
+    atlas_imgs.append(img); atlas_mats.append(make_material(f"wira_atlas_{ai}_{a['cls']}", img, a["cls"]))
 
 # ---- 3. remap UVs, swap materials ---------------------------------------------------------------------------------
 outside = 0
@@ -323,11 +359,11 @@ for i, (o, im) in enumerate(parts):
     outside += int(((uv < -1e-4) | (uv > 1 + 1e-4)).any(axis=1).sum())
     uv = np.clip(uv, 0.0, 1.0)
     uv[:, 0] = (x + uv[:, 0] * w) / ATLAS_PX
-    uv[:, 1] = (y + uv[:, 1] * h) / ATLAS_PX
+    uv[:, 1] = (y + uv[:, 1] * h) / atlas_h[ai]
     uvl.data.foreach_set("uv", uv.reshape(-1))
     o.data.materials.clear(); o.data.materials.append(atlas_mats[ai])
-body.data.materials.clear(); body.data.materials.append(make_material("wira_body", body_img, 0.5))
-print("ATLASES", len(atlases), "parts", len(parts), "uv-loops-outside-0..1 (clamped):", outside)
+body.data.materials.clear(); body.data.materials.append(make_material("wira_body", body_img, "body"))
+print("ATLASES", len(atlases), [(a["cls"], h) for a, h in zip(atlases, atlas_h)], "parts", len(parts), "uv-loops-outside-0..1 (clamped):", outside)
 
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_image_format="JPEG", export_jpeg_quality=JPEG_Q,
                           export_apply=False, export_animations=False, export_cameras=False, export_lights=False, export_yup=True)
