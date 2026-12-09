@@ -50,6 +50,14 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   const asset = m.asset;
   const host = h('div', { class: 'viewer-host' });
   const poster = h('span', { class: 'viewer-poster' }, t('card.noThumb'));
+  if (m.thumbnail) {
+    // Show the catalogue thumbnail as the poster until the 3D view starts; fall back to the text on load error.
+    const img = h('img', { src: `${base}${m.thumbnail}`, alt: '', decoding: 'async' });
+    img.addEventListener('load', () => {
+      poster.classList.add('viewer-poster-img');
+      poster.replaceChildren(img);
+    });
+  }
   const stage = h('div', { class: 'stage viewer-surface', role: 'group', 'aria-label': `${t('detail.poster')}: ${m.title}` }, host, poster);
   const status = h('p', { class: 'meta viewer-status', role: 'status', 'aria-live': 'polite' });
   const progress = h('progress', { class: 'viewer-progress', hidden: true, 'aria-label': t('viewer.state.fetching') });

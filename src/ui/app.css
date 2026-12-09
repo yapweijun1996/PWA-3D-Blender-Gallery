@@ -175,6 +175,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 .viewer-surface { position: relative; overflow: hidden; padding: 0; }
 .viewer-host { position: absolute; inset: 0; }
 .viewer-poster { position: relative; padding: var(--sp-5); }
+.viewer-poster-img { position: absolute; inset: 0; padding: 0; }
+.viewer-poster-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .viewer-progress { width: 100%; margin-top: var(--sp-2); }
 .viewer-actions { margin-top: var(--sp-3); }
 .viewer-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-3); }
