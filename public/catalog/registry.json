@@ -25038,7 +25038,7 @@
     {
       "id": "MDL-0816",
       "title": "1999 Proton Wira (Blue Sedan)",
-      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and blank number plates, split into 93 separate parts. Textured; the generated plate lettering has been removed. Unofficial model, not affiliated with any manufacturer or brand.",
+      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and blank number plates, split into 91 separate parts. Textured; the generated plate lettering and the badge artwork have been removed. Unofficial model, not affiliated with any manufacturer or brand.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25051,17 +25051,17 @@
         "textured"
       ],
       "publishedAt": "2026-12-09",
-      "bytes": 3170076,
+      "bytes": 3083140,
       "license": null,
       "author": "Project owner",
-      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except one duplicate plate part removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 93 part textures packed into 4 atlases of 2048; garbled number-plate lettering erased and the duplicate rear-bumper plate part removed).",
+      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 4 atlases of 2048; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed).",
       "version": "2",
-      "triangles": 39355,
+      "triangles": 37812,
       "thumbnail": "thumbnails/proton-wira-1999.jpg",
       "asset": {
         "path": "models/proton-wira-1999.glb",
-        "bytes": 3170076,
-        "sha256": "e352e6e92f359c09d01a2273d8953a8c8b266fcf7191dc827d506c687372c649"
+        "bytes": 3083140,
+        "sha256": "b60ed7aaa7c2da151e5fc4f7c5284efdbc74e0b3aca2f4ceb0bc9ef6359128d1"
       },
       "status": "qa-pending",
       "collections": [

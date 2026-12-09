@@ -15,7 +15,10 @@ Geometry is not touched. Only textures change:
    front and boot-lid plates is erased (PLATE_TEXT) so they read as blank black plates with the frame kept.
    Tripo also put a second plate on the rear bumper: its loose duplicate part is removed (DROP_PARTS) and the
    lettering painted into the body texture is erased the same way (BODY_PLATE_TEXT).
-Parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
+4. badge: the loose emblem inlays (front tiger, rear tiger) are removed (DROP_PARTS). The rear badge base
+   (LOGO_BASE) would leave a hole in the boot lid, so it stays as an empty boss painted in the lid colour
+   (blank_rear_badge). The front shield bezel is part of the grille in the body mesh and also stays, empty.
+Geometry is otherwise untouched; parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
 """
 import sys
 import bpy
@@ -35,7 +38,13 @@ BODY_PLATE_TEXT = [                                              # (x0, row0, x1
     (560, 3932 - 1 - 175, 960, 3932 - 1 - 65),                   # rear-bumper plate
     (2632, 1580, 2752, 2075),                                    # boot-lid plate (lettering lies rotated 90 degrees)
 ]
-DROP_PARTS = ["tripo_part_43"]               # loose, duplicate copy of that bumper plate
+DROP_PARTS = [
+    "tripo_part_43",   # loose, duplicate copy of the bumper plate
+    "tripo_part_10",   # front badge inlay
+    "tripo_part_11",   # rear badge inlay
+]
+LOGO_BASE = "tripo_part_13"                  # rear badge base: kept as an empty boss, painted with the lid colour
+LOGO_LID = (0.0, 0.234, 0.027, 0.045)        # (x, z, ring inner radius, ring outer radius): boot lid around the badge
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=SRC)
@@ -77,8 +86,31 @@ for o, im in parts:
     if o.name in PLATE_TEXT:
         fill_plate(im, PLATE_TEXT[o.name])
 
+def blank_rear_badge():
+    """Paint the rear badge base with the boot-lid colour (sampled from the body texture) so it is an empty boss."""
+    cx, cz, r_in, r_out = LOGO_LID
+    img = base_image(body)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+    uvl = body.data.uv_layers.active.data
+    samples = []
+    for p in body.data.polygons:
+        c = p.center
+        if c.y > 0.44 and p.normal.y > 0.5 and r_in < ((c.x - cx) ** 2 + (c.z - cz) ** 2) ** 0.5 < r_out:
+            u, v = np.mean([uvl[l].uv[:] for l in p.loop_indices], axis=0)
+            samples.append(px[min(h - 1, int(v * h)), min(w - 1, int(u * w)), :3])
+    assert samples, "no boot-lid samples around the badge"
+    colour = np.median(np.array(samples), axis=0).tolist()
+    print("LOGO colour from %d faces: %s" % (len(samples), [round(x, 3) for x in colour]))
+    bimg = dict((o.name, im) for o, im in parts)[LOGO_BASE]
+    bpx = np.empty(bimg.size[0] * bimg.size[1] * 4, np.float32).reshape(-1, 4)
+    bpx[:] = colour + [1.0]
+    bimg.pixels.foreach_set(bpx.reshape(-1)); bimg.update()
+
+
 # ---- 1. body texture ------------------------------------------------------------------------------------------
 body_img = base_image(body)
+blank_rear_badge()
 assert tuple(body_img.size) == (8192, 8192), body_img.size   # BODY_PLATE_TEXT is in source pixels
 fill_plate(body_img, BODY_PLATE_TEXT, bottom_up=True)
 print("BODY", body.name, "tex", tuple(body_img.size), "->", BODY_PX)
