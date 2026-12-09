@@ -18,11 +18,15 @@ Geometry is not touched. Only textures change:
 4. badge: the loose emblem inlays (front tiger, rear tiger) are removed (DROP_PARTS). The rear badge base
    (LOGO_BASE) would leave a hole in the boot lid, so it stays as an empty boss painted in the lid colour
    (blank_rear_badge). The front shield bezel is part of the grille in the body mesh and also stays, empty.
+6. glass: the side windows and the windscreen are open holes in the source (and the rear window is opaque grey).
+   Each opening is found by ray-casting, and a thin pane is added inside it; all panes and the rear window share
+   one translucent material (build_glass).
 5. the chrome "WIRA" / "EVO16" lettering painted on the boot lid is erased from the body texture (erase_lettering).
 Geometry is otherwise untouched; parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
 """
 import sys
 import bpy
+import mathutils
 import numpy as np
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -47,6 +51,9 @@ DROP_PARTS = [
 # chrome lettering painted on the boot lid ("WIRA", "EVO16"): (x, z, half width, half height) in object space
 BODY_LETTERING = [(-0.143, 0.233, 0.035, 0.013), (0.137, 0.233, 0.035, 0.013)]
 LETTER_DELTA = 0.05    # luminance difference from the local paint that counts as lettering
+REAR_GLASS = "tripo_part_25"                 # rear window: opaque grey in the source, becomes real glass
+GLASS_STEP = 0.003      # ray-scan grid step used to find the window openings (model units, car length = 1)
+GLASS_COLUMN = 4        # keep every n-th scan column in the glass outline
 LOGO_BASE = "tripo_part_13"                  # rear badge base: kept as an empty boss, painted with the lid colour
 LOGO_LID = (0.0, 0.234, 0.027, 0.045)        # (x, z, ring inner radius, ring outer radius): boot lid around the badge
 
@@ -71,7 +78,7 @@ body = max(meshes, key=lambda o: len(o.data.polygons))
 parts = []
 for o in meshes:
     assert len(o.material_slots) == 1, o.name
-    if o is not body:
+    if o is not body and o.name != REAR_GLASS:
         parts.append((o, base_image(o)))
 
 def fill_plate(im, rects, bottom_up=False):
@@ -89,6 +96,97 @@ def fill_plate(im, rects, bottom_up=False):
 for o, im in parts:
     if o.name in PLATE_TEXT:
         fill_plate(im, PLATE_TEXT[o.name])
+
+def build_glass():
+    """Add translucent glass panes to every window opening and make the rear window translucent too."""
+    import bmesh
+    mat = bpy.data.materials.new("wira_glass")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (0.06, 0.10, 0.12, 1.0)
+    bsdf.inputs["Alpha"].default_value = 0.28
+    bsdf.inputs["Roughness"].default_value = 0.05
+    bsdf.inputs["Metallic"].default_value = 0.0
+    mat.surface_render_method = "BLENDED"
+    mat.use_backface_culling = False                     # glTF doubleSided
+
+    rear = bpy.data.objects[REAR_GLASS]
+    rear.data.materials.clear(); rear.data.materials.append(mat)
+
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    scene = bpy.context.scene
+    V = mathutils.Vector
+
+    def scan(name, origin, u_axis, v_axis, direction, us, vs, open_beyond):
+        """Cast a grid of rays; a cell is open when nothing is hit nearer than `open_beyond`. Returns panes."""
+        nu, nv = len(us), len(vs)
+        hit = np.full((nu, nv), np.inf)
+        for i, u in enumerate(us):
+            for j, v in enumerate(vs):
+                o = origin + u_axis * u + v_axis * v
+                ok, loc, _n, _i, _ob, _m = scene.ray_cast(dg, o, direction)
+                if ok:
+                    hit[i, j] = (loc - o).length
+        opened = hit > open_beyond
+        label = np.zeros((nu, nv), int); count = 0
+        for i0 in range(nu):
+            for j0 in range(nv):
+                if opened[i0, j0] and not label[i0, j0]:
+                    count += 1; label[i0, j0] = count; stack = [(i0, j0)]
+                    while stack:
+                        i, j = stack.pop()
+                        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                            if 0 <= a < nu and 0 <= b < nv and opened[a, b] and not label[a, b]:
+                                label[a, b] = count; stack.append((a, b))
+        made = 0
+        for c in range(1, count + 1):
+            cells = label == c
+            if cells.sum() < 60 or cells[0].any() or cells[-1].any() or cells[:, 0].any() or cells[:, -1].any():
+                continue                                 # too small, or open to the sky / outside the scan area
+            inner = cells.copy()                         # erode by one cell so the pane stays inside the frame
+            inner[1:-1, 1:-1] = cells[1:-1, 1:-1] & cells[2:, 1:-1] & cells[:-2, 1:-1] & cells[1:-1, 2:] & cells[1:-1, :-2]
+            inner[0, :] = inner[-1, :] = inner[:, 0] = inner[:, -1] = False
+            ring = cells & ~inner                        # frame distance: hits right next to the opening
+            near = np.zeros_like(cells)
+            near[1:-1, 1:-1] = ~cells[1:-1, 1:-1] & (cells[2:, 1:-1] | cells[:-2, 1:-1] | cells[1:-1, 2:] | cells[1:-1, :-2])
+            frame = hit[near & np.isfinite(hit) & (hit < open_beyond)]
+            depth = float(np.median(frame)) + 0.006 if len(frame) else open_beyond
+            cols = [i for i in range(nu) if inner[i].any()]
+            cols = cols[::GLASS_COLUMN] + ([cols[-1]] if cols and (len(cols) - 1) % GLASS_COLUMN else [])
+            bm = bmesh.new()
+            prev = None
+            for i in cols:
+                js = np.nonzero(inner[i])[0]
+                pts = [origin + u_axis * us[i] + v_axis * vs[j] + direction * depth for j in (js.min(), js.max())]
+                cur = [bm.verts.new(p) for p in pts]
+                if prev is not None and abs(i - prev[0]) <= GLASS_COLUMN:
+                    bm.faces.new((prev[1][0], cur[0], cur[1], prev[1][1]))
+                prev = (i, cur)
+            if bm.faces:
+                bmesh.ops.triangulate(bm, faces=bm.faces)
+                me = bpy.data.meshes.new(f"wira_glass_{name}_{c}")
+                bm.to_mesh(me); bm.free()
+                ob = bpy.data.objects.new(f"wira_glass_{name}_{c}", me)
+                scene.collection.objects.link(ob)
+                me.materials.append(mat)
+                made += 1
+            else:
+                bm.free()
+        print("GLASS", name, "openings", count, "panes", made)
+        return made
+
+    rng = lambda a, b: np.arange(a, b, GLASS_STEP)
+    total = 0
+    for side in (1, -1):                                  # side windows: rays travel along -x / +x
+        total += scan("side%+d" % side, V((side * 1.0, 0, 0)), V((0, 1, 0)), V((0, 0, 1)), V((-side, 0, 0)),
+                      rng(-0.30, 0.36), rng(0.225, 0.40), open_beyond=1.0 - 0.12)
+    # windscreen: plane leaning back, rays perpendicular to it
+    s_ax = V((0, 0.822, 0.569)); n_ax = V((0, -0.569, 0.822))
+    org = V((0, -0.228, 0.228)) + n_ax * 0.4
+    total += scan("windscreen", org, V((1, 0, 0)), s_ax, -n_ax, rng(-0.21, 0.21), rng(-0.02, 0.24), open_beyond=0.4 + 0.035)
+    assert total >= 3, "expected at least the two side windows and the windscreen"
+
 
 def blank_rear_badge():
     """Paint the rear badge base with the boot-lid colour (sampled from the body texture) so it is an empty boss.
@@ -144,6 +242,8 @@ def erase_lettering(img, regions):
     img.pixels.foreach_set(px.reshape(-1)); img.update()
     print("LETTERING cleaned", n, "face regions")
 
+
+build_glass()
 
 # ---- 1. body texture ------------------------------------------------------------------------------------------
 body_img = base_image(body)

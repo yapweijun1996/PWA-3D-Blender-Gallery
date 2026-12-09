@@ -25038,7 +25038,7 @@
     {
       "id": "MDL-0816",
       "title": "1999 Proton Wira (Blue Sedan)",
-      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and blank number plates, split into 91 separate parts. Textured; the generated plate lettering, the badge artwork and the painted boot-lid lettering have been removed. Unofficial model, not affiliated with any manufacturer or brand.",
+      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, translucent glass panes in the windows, lamps, alloy wheels and blank number plates, split into 96 separate parts. Textured; the generated plate lettering, the badge artwork and the painted boot-lid lettering have been removed. Unofficial model, not affiliated with any manufacturer or brand.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25051,17 +25051,17 @@
         "textured"
       ],
       "publishedAt": "2026-12-09",
-      "bytes": 2692444,
+      "bytes": 2691776,
       "license": null,
       "author": "Project owner",
-      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 6 atlases of 1024, each capped at 256 px; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed, painted boot-lid lettering erased).",
+      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed and translucent glass panes added to the window openings; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 6 atlases of 1024, each capped at 256 px; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed, painted boot-lid lettering erased).",
       "version": "2",
-      "triangles": 37812,
+      "triangles": 37978,
       "thumbnail": "thumbnails/proton-wira-1999.jpg",
       "asset": {
         "path": "models/proton-wira-1999.glb",
-        "bytes": 2692444,
-        "sha256": "e7f041df66bb3df722d7bf210fee5e4f49354e69d1ab689482afbcb3b1ae6a14"
+        "bytes": 2691776,
+        "sha256": "a071ee3a46d11ebb8ed07bd468d6413ada56fe16f1fb3726b9aba0859f49254e"
       },
       "status": "qa-pending",
       "collections": [
