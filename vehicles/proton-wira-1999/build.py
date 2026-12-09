@@ -11,6 +11,10 @@ Geometry is not touched. Only textures change:
   1. body (the largest part): 8192 -> 2048, own material;
   2. every other part: texture capped at 512 px, packed into shared 2048 px atlases (shelf packing, 4 px edge
      padding), UVs remapped into the atlas, one shared material per atlas.
+3. number plates: Tripo painted garbled lettering ("PFROTON WIRA 1620") on its plates. The lettering on the
+   front and boot-lid plates is erased (PLATE_TEXT) so they read as blank black plates with the frame kept.
+   Tripo also put a second plate on the rear bumper: its loose duplicate part is removed (DROP_PARTS) and the
+   lettering painted into the body texture is erased the same way (BODY_PLATE_TEXT).
 Parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
 """
 import sys
@@ -20,6 +24,18 @@ import numpy as np
 argv = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT = argv[0], argv[1]
 BODY_PX, ATLAS_PX, PART_MAX_PX, PAD, JPEG_Q = 2048, 2048, 512, 4, 85
+# part name -> text rectangles (x0, y0, x1, y1) in the source texture, pixel rows counted from the TOP of the image.
+# Each rectangle lies inside the black plate face (frame excluded) and is flat-filled with the plate's own dark colour.
+PLATE_TEXT = {
+    "tripo_part_24": [(20, 120, 236, 176)],   # front plate, 256 px texture
+    "tripo_part_23": [(32, 235, 470, 357)],   # rear plate on the boot lid, 512 px texture
+}
+# same, for the rear-bumper plate that is painted into the 8192 body texture
+BODY_PLATE_TEXT = [                                              # (x0, row0, x1, row1), rows counted from the BOTTOM
+    (560, 3932 - 1 - 175, 960, 3932 - 1 - 65),                   # rear-bumper plate
+    (2632, 1580, 2752, 2075),                                    # boot-lid plate (lettering lies rotated 90 degrees)
+]
+DROP_PARTS = ["tripo_part_43"]               # loose, duplicate copy of that bumper plate
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=SRC)
@@ -33,6 +49,11 @@ def base_image(obj):
     return nodes[0].image
 
 
+dropped = [o for o in meshes if o.name in DROP_PARTS]
+assert len(dropped) == len(DROP_PARTS), DROP_PARTS
+meshes = [o for o in meshes if o.name not in DROP_PARTS]
+for o in dropped:
+    bpy.data.objects.remove(o, do_unlink=True)
 body = max(meshes, key=lambda o: len(o.data.polygons))
 parts = []
 for o in meshes:
@@ -40,8 +61,26 @@ for o in meshes:
     if o is not body:
         parts.append((o, base_image(o)))
 
+def fill_plate(im, rects, bottom_up=False):
+    """Flat-fill each rectangle with the median of its own dark pixels (the plate colour)."""
+    w, h = im.size
+    px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+    for x0, y0, x1, y1 in rects:
+        r0, r1 = (y0, y1) if bottom_up else (h - y1, h - y0)
+        reg = px[r0:r1, x0:x1]
+        dark = reg[reg[..., :3].max(axis=2) < 0.2]
+        reg[...] = (np.median(dark[:, :3], axis=0).tolist() if len(dark) else [0.03] * 3) + [1.0]
+    im.pixels.foreach_set(px.reshape(-1)); im.update()
+
+
+for o, im in parts:
+    if o.name in PLATE_TEXT:
+        fill_plate(im, PLATE_TEXT[o.name])
+
 # ---- 1. body texture ------------------------------------------------------------------------------------------
 body_img = base_image(body)
+assert tuple(body_img.size) == (8192, 8192), body_img.size   # BODY_PLATE_TEXT is in source pixels
+fill_plate(body_img, BODY_PLATE_TEXT, bottom_up=True)
 print("BODY", body.name, "tex", tuple(body_img.size), "->", BODY_PX)
 body_img.scale(BODY_PX, BODY_PX)
 
