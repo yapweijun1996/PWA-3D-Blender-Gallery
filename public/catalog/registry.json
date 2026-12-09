@@ -25051,17 +25051,17 @@
         "textured"
       ],
       "publishedAt": "2026-12-09",
-      "bytes": 3082796,
+      "bytes": 2692444,
       "license": null,
       "author": "Project owner",
-      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 4 atlases of 2048; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed, painted boot-lid lettering erased).",
+      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged except the duplicate plate and badge inlay parts removed; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 91 part textures packed into 6 atlases of 1024, each capped at 256 px; garbled number-plate lettering erased, duplicate rear-bumper plate and the badge inlays removed, painted boot-lid lettering erased).",
       "version": "2",
       "triangles": 37812,
       "thumbnail": "thumbnails/proton-wira-1999.jpg",
       "asset": {
         "path": "models/proton-wira-1999.glb",
-        "bytes": 3082796,
-        "sha256": "efb9e18ec7c5ed4ff698b59e795dda76935ee517d0ed6ecffe01cf5748b4e640"
+        "bytes": 2692444,
+        "sha256": "e7f041df66bb3df722d7bf210fee5e4f49354e69d1ab689482afbcb3b1ae6a14"
       },
       "status": "qa-pending",
       "collections": [

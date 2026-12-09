@@ -5,11 +5,11 @@ Run:
 
 Source: "proton wira 3d model (1).glb" (Tripo textured export, 95 meshes / 94 materials / 94 JPEG textures, 14.3 MB,
 one 8192x8192 body texture). The gallery viewer rejects more than 32 images (src/features/viewer/glb.ts) and the
-vehicle standard (docs/vehicle-standard.md, section 4) caps a file at 6 MB with textures <= 2048.
+vehicle standard (docs/vehicle-standard.md, section 4) caps a file at 6 MB with textures <= 1024 (hero parts 2048).
 
 Geometry is not touched. Only textures change:
   1. body (the largest part): 8192 -> 2048, own material;
-  2. every other part: texture capped at 512 px, packed into shared 2048 px atlases (shelf packing, 4 px edge
+  2. every other part: texture capped at 256 px, packed into shared 1024 px atlases (shelf packing, 4 px edge
      padding), UVs remapped into the atlas, one shared material per atlas.
 3. number plates: Tripo painted garbled lettering ("PFROTON WIRA 1620") on its plates. The lettering on the
    front and boot-lid plates is erased (PLATE_TEXT) so they read as blank black plates with the frame kept.
@@ -27,7 +27,7 @@ import numpy as np
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT = argv[0], argv[1]
-BODY_PX, ATLAS_PX, PART_MAX_PX, PAD, JPEG_Q = 2048, 2048, 512, 4, 85
+BODY_PX, ATLAS_PX, PART_MAX_PX, PAD, JPEG_Q = 2048, 1024, 256, 4, 85
 # part name -> text rectangles (x0, y0, x1, y1) in the source texture, pixel rows counted from the TOP of the image.
 # Each rectangle lies inside the black plate face (frame excluded) and is flat-filled with the plate's own dark colour.
 PLATE_TEXT = {
