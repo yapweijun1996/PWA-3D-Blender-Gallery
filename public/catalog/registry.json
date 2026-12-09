@@ -25037,8 +25037,8 @@
     },
     {
       "id": "MDL-0816",
-      "title": "1999 Proton Wira (Untextured Sedan)",
-      "description": "First-generation Proton Wira four-door sedan as an untextured, single-material shape model with no colour or surface detail yet. Unofficial model, not affiliated with any manufacturer or brand.",
+      "title": "1999 Proton Wira (Blue Sedan)",
+      "description": "First-generation Proton Wira four-door sedan in metallic blue, with a full interior, tinted glass, lamps, alloy wheels and number plates, split into 94 separate parts. Textured; the number-plate lettering is generated and not real. Unofficial model, not affiliated with any manufacturer or brand.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25047,20 +25047,21 @@
         "proton",
         "wira",
         "malaysia",
-        "untextured"
+        "blue",
+        "textured"
       ],
       "publishedAt": "2026-12-09",
-      "bytes": 1199472,
+      "bytes": 3194144,
       "license": null,
       "author": "Project owner",
-      "source": "Downloads/proton wira 3d model.glb (Tripo export), unmodified.",
-      "version": "1",
-      "triangles": 49062,
+      "source": "Downloads/proton wira 3d model (1).glb (Tripo textured export). Geometry unchanged; textures optimised with vehicles/proton-wira-1999/build.py (body 8192 to 2048, 94 part textures packed into 4 atlases of 2048).",
+      "version": "2",
+      "triangles": 39437,
       "thumbnail": "thumbnails/proton-wira-1999.jpg",
       "asset": {
         "path": "models/proton-wira-1999.glb",
-        "bytes": 1199472,
-        "sha256": "ccc0e86f7ccd9f60d25466e11d22be1c4e29dee3af6764ae722f1ae97d258960"
+        "bytes": 3194144,
+        "sha256": "203a571535f04c7bfa256acfbb8ef1686c1ec17d8d0e210c028a987b7d863dac"
       },
       "status": "qa-pending",
       "collections": [

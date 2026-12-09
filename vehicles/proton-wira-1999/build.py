@@ -1,0 +1,125 @@
+"""Optimise the textured Tripo export of the 1999 Proton Wira for the gallery.
+
+Run:
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P vehicles/proton-wira-1999/build.py -- <tripo.glb> <out.glb>
+
+Source: "proton wira 3d model (1).glb" (Tripo textured export, 95 meshes / 94 materials / 94 JPEG textures, 14.3 MB,
+one 8192x8192 body texture). The gallery viewer rejects more than 32 images (src/features/viewer/glb.ts) and the
+vehicle standard (docs/vehicle-standard.md, section 4) caps a file at 6 MB with textures <= 2048.
+
+Geometry is not touched. Only textures change:
+  1. body (the largest part): 8192 -> 2048, own material;
+  2. every other part: texture capped at 512 px, packed into shared 2048 px atlases (shelf packing, 4 px edge
+     padding), UVs remapped into the atlas, one shared material per atlas.
+Parts stay separate objects (wheels, mirrors, lamps ...) so they can still be animated or recoloured later.
+"""
+import sys
+import bpy
+import numpy as np
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+SRC, OUT = argv[0], argv[1]
+BODY_PX, ATLAS_PX, PART_MAX_PX, PAD, JPEG_Q = 2048, 2048, 512, 4, 85
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=SRC)
+meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+
+
+def base_image(obj):
+    mat = obj.material_slots[0].material
+    nodes = [n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image]
+    assert len(nodes) == 1, (obj.name, len(nodes))
+    return nodes[0].image
+
+
+body = max(meshes, key=lambda o: len(o.data.polygons))
+parts = []
+for o in meshes:
+    assert len(o.material_slots) == 1, o.name
+    if o is not body:
+        parts.append((o, base_image(o)))
+
+# ---- 1. body texture ------------------------------------------------------------------------------------------
+body_img = base_image(body)
+print("BODY", body.name, "tex", tuple(body_img.size), "->", BODY_PX)
+body_img.scale(BODY_PX, BODY_PX)
+
+
+def make_material(name, image, roughness):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = 0.0
+    return m
+
+
+# ---- 2. shelf-pack all other textures into atlases ---------------------------------------------------------------
+sizes = []
+for o, im in parts:
+    w, h = im.size
+    s = min(max(w, h), PART_MAX_PX) / max(w, h)
+    sizes.append((max(1, round(w * s)), max(1, round(h * s))))
+order = sorted(range(len(parts)), key=lambda i: -sizes[i][1])
+
+atlases = []  # each: dict(pixels, x, y, row_h)
+placement = {}  # part index -> (atlas index, x, y, w, h)
+for i in order:
+    w, h = sizes[i]
+    pw, ph = w + 2 * PAD, h + 2 * PAD
+    for ai, a in enumerate(atlases):
+        if a["x"] + pw > ATLAS_PX:                       # new shelf
+            a["y"] += a["row_h"]; a["x"] = 0; a["row_h"] = 0
+        if a["y"] + ph <= ATLAS_PX and a["x"] + pw <= ATLAS_PX:
+            break
+    else:
+        a = dict(pix=np.zeros((ATLAS_PX, ATLAS_PX, 4), np.float32), x=0, y=0, row_h=0)
+        a["pix"][..., 3] = 1.0
+        atlases.append(a); ai = len(atlases) - 1
+    placement[i] = (ai, a["x"] + PAD, a["y"] + PAD, w, h)
+    a["x"] += pw; a["row_h"] = max(a["row_h"], ph)
+
+for i, (o, im) in enumerate(parts):
+    ai, x, y, w, h = placement[i]
+    im.scale(w, h)
+    px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    px[..., 3] = 1.0
+    pix = atlases[ai]["pix"]
+    pix[y:y + h, x:x + w] = px
+    pix[y - PAD:y, x:x + w] = px[0:1]                    # edge padding stops mip-map bleed between parts
+    pix[y + h:y + h + PAD, x:x + w] = px[-1:]
+    pix[y - PAD:y + h + PAD, x - PAD:x] = pix[y - PAD:y + h + PAD, x:x + 1]
+    pix[y - PAD:y + h + PAD, x + w:x + w + PAD] = pix[y - PAD:y + h + PAD, x + w - 1:x + w]
+
+atlas_imgs, atlas_mats = [], []
+for ai, a in enumerate(atlases):
+    img = bpy.data.images.new(f"wira_atlas_{ai}", ATLAS_PX, ATLAS_PX, alpha=False)
+    img.pixels.foreach_set(a["pix"].reshape(-1)); img.update()
+    img.pack(); img.file_format = "JPEG"
+    atlas_imgs.append(img); atlas_mats.append(make_material(f"wira_atlas_{ai}", img, 0.7))
+
+# ---- 3. remap UVs, swap materials ---------------------------------------------------------------------------------
+outside = 0
+for i, (o, im) in enumerate(parts):
+    ai, x, y, w, h = placement[i]
+    uvl = o.data.uv_layers.active
+    n = len(uvl.data)
+    uv = np.empty(n * 2, np.float32); uvl.data.foreach_get("uv", uv); uv = uv.reshape(-1, 2)
+    outside += int(((uv < -1e-4) | (uv > 1 + 1e-4)).any(axis=1).sum())
+    uv = np.clip(uv, 0.0, 1.0)
+    uv[:, 0] = (x + uv[:, 0] * w) / ATLAS_PX
+    uv[:, 1] = (y + uv[:, 1] * h) / ATLAS_PX
+    uvl.data.foreach_set("uv", uv.reshape(-1))
+    o.data.materials.clear(); o.data.materials.append(atlas_mats[ai])
+body.data.materials.clear(); body.data.materials.append(make_material("wira_body", body_img, 0.5))
+print("ATLASES", len(atlases), "parts", len(parts), "uv-loops-outside-0..1 (clamped):", outside)
+
+bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_image_format="JPEG", export_jpeg_quality=JPEG_Q,
+                          export_apply=False, export_animations=False, export_cameras=False, export_lights=False, export_yup=True)
+print("BUILD_OK", OUT)
