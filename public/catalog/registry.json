@@ -25017,7 +25017,7 @@
       ],
       "publishedAt": "2026-12-07",
       "bytes": 9028940,
-      "license": null,
+      "license": "CC-BY-4.0",
       "author": "Yap Wei Jun (original work)",
       "source": "Tripo-generated sedan and donor tires refined locally. The steel wheel faces are modeled geometry.",
       "version": "3",
@@ -25028,7 +25028,7 @@
         "bytes": 9028940,
         "sha256": "0f0bcbf9f47d53b9e97b882e383d1339dface8e0e6160e2f9f7f3da3b3f59cfe"
       },
-      "status": "qa-pending",
+      "status": "verified",
       "collections": [
         "malaysia"
       ],
