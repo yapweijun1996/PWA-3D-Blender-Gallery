@@ -203,9 +203,19 @@ def nose():
             slot = [(s * (0.018 + (h - 0.55) * 0.47), h) for h in (z, z + 0.023)]
             slot += [(s * (0.354 + (h - 0.55) * 0.24), h) for h in (z + 0.023, z)]
             panel("Grille aperture", slot, lambda x, h: rake(x, h) - 0.020, 0.005, black, 0.001)
-            box("Intake lower lip", s * 0.196, rake(0, z) - 0.023, z, 0.30, 0.004, 0.003, rubber)
-        for x in (0.125, 0.234, 0.314):
-            box("Slat brace", s * x, lambda x, h: rake(x, h) - 0.023, 0.585, 0.005, 0.003, 0.053, rubber)
+            lo, hi = sorted((slot[0][0], slot[3][0]))
+            box("Intake lower lip", (lo + hi) / 2, rake(0, z) - 0.023, z, hi - lo, 0.004, 0.003, rubber)
+            for x in (0.125, 0.234, 0.314):
+                box(
+                    "Slat brace",
+                    s * x,
+                    lambda x, h: rake(x, h) - 0.023,
+                    z + 0.012,
+                    0.004,
+                    0.003,
+                    0.021,
+                    rubber,
+                )
     emblem()
     bumper = objects["Front bumper fascia"]
     bumper.data.materials[0] = red
@@ -301,6 +311,22 @@ def bonnet():
                     a = (i - 1) * 4 + k
                     faces.append((a, a + 1, a + 5, a + 4))
         mesh("Bonnet swage", points, faces, red)
+        x = side * 0.317
+        hit, pos, _, _ = body.ray_cast((x, -1.052, 1.12), (0, 0, -1))
+        assert hit
+        box("Washer jet", x, -1.052, pos.z + 0.004, 0.019, 0.024, 0.010, rubber, 0.004)
+
+
+def side_point(sign, y, z, inset=0):
+    return (sign * (0.742 - 0.437 * (z - 0.88) - inset), y, z)
+
+
+def side_panel(name, sign, outline, outside, inside, mat):
+    vertices = [side_point(sign, y, z, depth) for depth in (outside, inside) for y, z in outline]
+    n = len(outline)
+    faces = [tuple(range(n)), tuple(reversed(range(n, 2 * n)))]
+    faces.extend((i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n))
+    return mesh(name, vertices, faces if sign > 0 else [f[::-1] for f in faces], mat)
 
 
 def glazing():
@@ -315,36 +341,47 @@ def glazing():
         if side:
             rear = "rear" in name
             sign = 1 if "Left" in name else -1
-            outline = (
-                [
-                    (0.245, 0.884),
-                    (0.25, 0.95),
-                    (0.317, 1.247),
-                    (0.329, 1.273),
-                    (0.349, 1.283),
-                    (0.697, 1.283),
-                    (0.766, 1.275),
-                    (0.798, 1.259),
-                    (1.049, 0.953),
-                    (1.055, 0.934),
-                    (1.046, 0.906),
-                    (1.028, 0.893),
-                    (0.932, 0.888),
+            if rear:
+                outline = [
+                    (0.241, 0.879),
+                    (0.313, 1.238),
+                    (0.322, 1.257),
+                    (0.335, 1.266),
+                    (0.352, 1.269),
+                    (0.713, 1.269),
+                    (0.761, 1.265),
+                    (0.784, 1.257),
+                    (0.801, 1.242),
+                    (1.044, 0.949),
+                    (1.053, 0.931),
+                    (1.053, 0.906),
+                    (1.047, 0.891),
+                    (1.035, 0.882),
+                    (1.02, 0.879),
                 ]
-                if rear
-                else [
-                    (-0.652, 0.885),
-                    (-0.636, 0.917),
-                    (-0.261, 1.25),
-                    (-0.222, 1.27),
-                    (-0.14, 1.281),
-                    (0.175, 1.283),
-                    (0.202, 1.273),
-                    (0.207, 1.25),
-                    (0.132, 0.882),
+                side_panel(
+                    "Quarter light " + name.split()[0],
+                    sign,
+                    [(0.745, 0.885), (0.765, 0.885), (0.788, 1.255), (0.768, 1.255)],
+                    -0.003,
+                    0.005,
+                    rubber,
+                )
+            else:
+                outline = [
+                    (-0.65, 0.879),
+                    (-0.632, 0.917),
+                    (-0.26, 1.231),
+                    (-0.236, 1.247),
+                    (-0.208, 1.257),
+                    (-0.144, 1.268),
+                    (0.174, 1.269),
+                    (0.193, 1.265),
+                    (0.203, 1.254),
+                    (0.206, 1.238),
+                    (0.132, 0.879),
                 ]
-            )
-            rim = np.array([(sign * (0.742 - 0.437 * (z - 0.88)), y, z) for y, z in outline])
+            rim = np.array([side_point(sign, y, z) for y, z in outline])
         else:
             rim = (np.roll(rim, 1, 0) + rim * 6 + np.roll(rim, -1, 0)) / 8
             rim = rim.mean(0) + (rim - rim.mean(0)) * 1.019
@@ -352,18 +389,28 @@ def glazing():
         normal = np.cross(rim[1] - center, rim[2] - center)
         if normal @ (center - [0, 0.3, 0.78]) < 0:
             rim = rim[::-1]
-        inner = []
+        # Offset parallel to both neighbouring edges, preserving the width
+        # around acute corners. The reveal has depth and shares its inner
+        # contour with the pane, even when viewed through an open door.
+        inner, back = [], []
         for i, pt in enumerate(rim):
-            a = rim[i - 1] - pt
-            b = rim[(i + 1) % len(rim)] - pt
+            a, b = pt - rim[i - 1], rim[(i + 1) % len(rim)] - pt
             a /= np.linalg.norm(a)
             b /= np.linalg.norm(b)
-            inward = np.cross(np.cross(pt - center, b), b - a)
-            if np.dot(inward, pt - center) > 0:
-                inward = -inward
-            inner.append(pt + inward / np.linalg.norm(inward) * (0.012 if side else 0.011))
+            normal = np.cross(pt - center, a + b)
+            normal /= np.linalg.norm(normal)
+            inward = np.cross(normal, a + b)
+            width = 0.017 if side else 0.014
+            inner.append(pt + inward * width / (1 + a @ b))
+            back.append(pt - normal * (0.008 if side else 0.005))
         n = len(rim)
-        mesh(name, [*rim, *inner], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], rubber)
+        points = [*rim, *inner, *back, *(np.array(back) + inner - rim)]
+        faces = []
+        for u, v in [(0, 1), (1, 3), (3, 2), (2, 0)]:
+            for i in range(n):
+                j = (i + 1) % n
+                faces.append((u * n + i, u * n + j, v * n + j, v * n + i))
+        mesh(name, points, faces, rubber)
         pane = mesh(
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],
@@ -371,6 +418,27 @@ def glazing():
             glass,
         )
         pane.data.shade_smooth()
+        if name.startswith("Rear window"):
+            demister(inner, center)
+
+
+def demister(inner, center):
+    # Intersect the fan triangulation at each height, following its shallow bow.
+    copper = material("Heater traces", (0.093, 0.049, 0.024), 0.65, 0.25)
+    points, faces = [], []
+    for z in np.linspace(1.022, 1.257, 11):
+        line = []
+        for i, a in enumerate(inner):
+            for b in [center, inner[i - 1]]:
+                if min(a[2], b[2]) < z <= max(a[2], b[2]):
+                    line.append(a + (b - a) * ((z - a[2]) / (b[2] - a[2])))
+        line.sort(key=lambda p: p[0])
+        for i, (x, y, _) in enumerate(line):
+            n = len(points)
+            points.extend([(x, y + 0.0005, z + d) for d in (-0.0005, 0.0005)])
+            if i:
+                faces.append((n - 2, n - 1, n + 1, n))
+    mesh("Heated rear screen", points, faces, copper)
 
 
 def trim():
@@ -402,29 +470,20 @@ def trim():
         def sweep(x, z):
             return -0.635 + 0.33 * (abs(x) - 0.79)
 
-        box("Mirror shell " + side, s * 0.803, sweep, 0.926, 0.175, 0.074, 0.106, red, 0.017)
-        box(
-            "Mirror bezel " + side,
-            s * 0.803,
-            lambda x, z: sweep(x, z) + 0.036,
-            0.926,
-            0.164,
-            0.008,
-            0.096,
-            rubber,
-            0.003,
-        )
-        box(
-            "Mirror pane " + side,
-            s * 0.803,
-            lambda x, z: sweep(x, z) + 0.041,
-            0.926,
-            0.158,
-            0.005,
-            0.090,
-            mirror,
-            0.002,
-        )
+        def mirror_layer(name, width, height, radius, offset, depth, mat, bevel, s=s, side=side):
+            contour = []
+            for i, (sx, sz) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+                for a in np.linspace(i * math.pi / 2, (i + 1) * math.pi / 2, 6):
+                    x = s * 0.803 + sx * (width / 2 - radius) + radius * math.cos(a)
+                    z = 0.926 + sz * (height / 2 - radius) + radius * math.sin(a)
+                    contour.append((x, z))
+            panel(
+                "Mirror " + name + " " + side, contour, lambda x, z: sweep(x, z) + offset, depth, mat, bevel
+            )
+
+        mirror_layer("shell", 0.175, 0.106, 0.017, 0, 0.074, red, 0.006)
+        mirror_layer("bezel", 0.168, 0.099, 0.014, 0.037, 0.006, rubber, 0.001)
+        mirror_layer("pane", 0.16, 0.091, 0.010, 0.040, 0.002, mirror, 0)
 
 
 def tail():
@@ -434,7 +493,12 @@ def tail():
     label("Rear display", "SAGA  1985", 0, 2.085, 0.729, 0.080, pearlescent, True)
     label("Manufacturer", "PROTON", 0.468, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
     label("Model", "SAGA", -0.502, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
-    box("Boot latch", 0, 2.060, 0.864, 0.025, 0.026, 0.024, chrome, 0.006)
+    lock = [
+        (0.014 * math.cos(a), 0.864 + 0.014 * math.sin(a))
+        for a in np.linspace(0, math.tau, 24, endpoint=False)
+    ]
+    panel("Boot latch", lock, 2.060, 0.024, chrome, 0.002)
+    box("Boot key slot", 0, 2.072, 0.864, 0.003, 0.002, 0.015, black)
     for s in (-1, 1):
         box("Rear return", s * 0.793, 1.976, 0.546, 0.049, 0.304, 0.043, rubber, 0.01)
 

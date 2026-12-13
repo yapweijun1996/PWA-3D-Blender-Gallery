@@ -1,6 +1,7 @@
 """Check exported hinge animations in Blender 5.1 at 30 fps."""
 
 import sys
+from collections import Counter
 from itertools import combinations, product
 from math import radians
 
@@ -48,10 +49,58 @@ for side in ("left", "right"):
 for axle, track_width in (("front", 1.39), ("rear", 1.34)):
     assert abs(wheels[axle + " left"][0] - wheels[axle + " right"][0] - track_width) < 0.002
 
+# A seal must have closed returns, meet the pane and follow its own door.
+# glTF splits coincident vertices at hard normal boundaries, so weld by
+# position before testing whether each triangle edge has two adjacent faces.
+
+
+def vertex_keys(obj):
+    return [tuple(round(c, 6) for c in v.co) for v in obj.data.vertices]
+
+
+for prefix in (
+    "Windshield",
+    "Rear window",
+    "Left front door window",
+    "Right front door window",
+    "Left rear door window",
+    "Right rear door window",
+):
+    door = "door" in prefix
+    seal = scene.objects[prefix + (" seal" if door else " rubber seal")]
+    pane = scene.objects[prefix + " glass"]
+    assert seal.parent == pane.parent and seal.matrix_world == pane.matrix_world, prefix
+    vertices = vertex_keys(seal)
+    edges = Counter(
+        tuple(sorted((vertices[a], vertices[b]))) for face in seal.data.polygons for a, b in face.edge_keys
+    )
+    assert set(edges.values()) == {2}, (prefix, "open seal")
+    assert len(set(vertex_keys(pane)) - set(vertices)) == 1, (prefix, "detached pane")
+    if door:
+        side, row = prefix.split()[:2]
+        key = row.title() + side
+        assert seal.parent == scene.objects[key + "Hinge"], key
+        assert tree([seal]).overlap(tree([scene.objects[key]])), (key, "floating at belt")
+        if row == "rear":
+            bar = scene.objects["Quarter light " + side]
+            assert bar.parent == seal.parent and tree([bar]).overlap(tree([seal])), key
+print("Passed closed perimeter, glazing registration and belt contact checks.")
+
+# Probe both painted shoulders where folded donor faces were removed.
+shell = scene.objects["Shell"]
+for sign in (-1, 1):
+    for y in np.linspace(1.100, 1.165, 131):
+        for z in np.linspace(0.872, 0.912, 81):
+            hit, point, _, _ = shell.ray_cast((sign, y, z), (-sign, 0, 0))
+            assert hit and sign * point.x > 0.674, (sign, y, z, "open quarter")
+print("Passed 21222 quarter panel probes.")
+
 fixed = tree([o for o in meshes if o.parent not in hinges])
 poses = {h: [] for h in hinges}
-for frame in range(1, 26):
-    scene.frame_set(frame)
+# Check midpoint poses between the original 30 fps samples as well.
+for step in range(49):
+    frame = 1 + step / 2
+    scene.frame_set(int(frame), subframe=frame % 1)
     for h in hinges:
         if frame == 1:
             assert h.rotation_quaternion.angle < 1e-4
@@ -63,9 +112,9 @@ for frame in range(1, 26):
 
 # Independent controls allow any two panels to be at different times.
 for a, b in combinations(hinges, 2):
-    for (i, first), (j, second) in product(enumerate(poses[a], 1), enumerate(poses[b], 1)):
-        assert not first.overlap(second), (a.name, i, b.name, j)
-print("Passed wheel, face and hinge checks for 25 poses and 9375 panel pairs.")
+    for (i, first), (j, second) in product(enumerate(poses[a]), enumerate(poses[b])):
+        assert not first.overlap(second), (a.name, 1 + i / 2, b.name, 1 + j / 2)
+print("Passed wheel, face and hinge checks for 49 poses and 36015 panel pairs.")
 
 # Wheel axes in Blender are X (roll) and Z (steer). Sample just beyond the
 # viewer's maximum inside-wheel angle, including intermediate tread phases.

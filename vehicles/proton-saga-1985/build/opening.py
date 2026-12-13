@@ -1,5 +1,6 @@
 """Panel cuts, jambs and rigid motion in the existing body coordinate system."""
 
+import itertools
 import math
 
 import bpy
@@ -153,12 +154,61 @@ def build(api):
             [[1, 0, 0, 0.613], [-1, 0, 0, 0.613], [0, 1, 0, 1.931], [0, -1, 0, -0.947], [0, 0, 1, -0.703]]
         )
     }
+    profile = [
+        (0.327, 0.754),
+        (0.36, 0.768),
+        (0.43, 0.787),
+        (0.5, 0.799),
+        (0.545, 0.807),
+        (0.595, 0.805),
+        (0.69, 0.801),
+        (0.78, 0.797),
+        (0.819, 0.795),
+        (0.831, 0.791),
+        (0.846, 0.779),
+        (0.875, 0.747),
+        (0.89, 0.73),
+    ]
+    # A rear door follows the wheel arch, then turns up into the C pillar.
+    # Use the same stations to clip the body, loft the door and fit its return.
+    rear_edge = [
+        (0.326, 0.626),
+        (0.43, 0.650),
+        (0.50, 0.682),
+        (0.545, 0.718),
+        (0.595, 0.768),
+        (0.63, 0.818),
+        (0.66, 0.879),
+        (0.685, 0.948),
+        (0.705, 1.038),
+        (0.715, 1.066),
+        (0.735, 1.076),
+        (0.899, 1.089),
+    ]
+    stations, offsets = zip(*rear_edge)
+
+    def trailing_edge(z):
+        return np.interp(z, stations, offsets)
+
+    heights, widths = zip(*profile)
+    profile = [(z, np.interp(z, heights, widths)) for z in sorted(set(heights) | set(stations[1:-1]))]
+    rear_cuts = []
     for s, side in [(1, "Left"), (-1, "Right")]:
         common = [[s, 0, 0, -0.608], [0, 0, 1, -0.326], [0, 0, -1, 0.899]]
-        regions["Front" + side] = np.array(common + [[0, 1, 0, 0.756], [0.132 * s, -1, 0, 0.0254]])
-        regions["Rear" + side] = np.array(
-            common + [[0, 1, 0, -0.155], [0.68 * s, -1, 0.91, -0.219], [0, -1, 0, 1.089]]
-        )
+        regions["Front" + side] = np.array(common + [[0, 1, 0, 0.756], [0, -1, 0, 0.155]])
+        for i, ((z0, y0), (z1, y1)) in enumerate(itertools.pairwise(rear_edge)):
+            slope = (y1 - y0) / (z1 - z0)
+            key = "Rear" + side + str(i)
+            rear_cuts.append(key)
+            regions[key] = np.array(
+                [
+                    common[0],
+                    [0, 1, 0, -0.155],
+                    [0, 0, 1, -z0],
+                    [0, 0, -1, z1],
+                    [0, -1, slope, y0 - z0 * slope],
+                ]
+            )
         # Replace the fixed divider embedded in the donor with a moving quarter-light bar.
         regions["Divider" + side] = np.array(
             [[s, 0, 0, -0.49], [0, 1, 0, -0.74], [0, -1, 0, 0.847], [0, 0, 1, -0.899], [0, 0, -1, 1.215]]
@@ -170,6 +220,7 @@ def build(api):
         )
     panels = split_shell(objects["tripo_part_0"], regions)
     for name in [
+        *rear_cuts,
         "ShelfLeft",
         "ShelfRight",
         "DividerLeft",
@@ -181,11 +232,33 @@ def build(api):
 
     # Remove the painted-in seam left by the scan and restore the raised side strips separately.
     shell = panels["Shell"].data
+    # Fair the cut edges into the pressed doors. Keep the original arch outside
+    # the blend and leave the wheel well and inside faces untouched.
+    for v in shell.vertices:
+        x, y, z = v.co
+        if not 0.326 <= z <= 0.899 or abs(x) < 0.685:
+            continue
+        edge = trailing_edge(z)
+        distance = min(abs(y + 0.756), abs(y - edge))
+        if 0.65 < y < 0.83 and 0.505 < z < 0.60 and abs(x) > 0.79:
+            v.co.x = math.copysign(min(0.807, abs(x)), x)
+            x = v.co.x
+        if distance < 0.095:
+            blend = (1 - distance / 0.095) ** 2
+            target = np.interp(z, heights, widths)
+            if abs(x) > target - 0.053:
+                v.co.x = math.copysign(abs(x) + blend * (target - abs(x)), x)
+    shell.update()
     shell.materials.append(paint)
     for f in shell.polygons:
         x, y, z = f.center
         if f.material_index == 0 and (
-            (abs(x) > 0.64 and 0.32 < z < 0.9 and -0.94 < y < 1.5 and not 0.50 < z < 0.585)
+            (
+                abs(x) > 0.64
+                and 0.32 < z < 0.9
+                and -0.94 < y < 1.5
+                and (0.61 < y < 0.88 or not 0.50 < z < 0.585)
+            )
             or (y < -0.92 and z > 0.69)
             or (
                 0.897 < z < 1.34
@@ -207,6 +280,28 @@ def build(api):
         )
     bm.to_mesh(shell)
     bm.free()
+    # The donor has a folded lip below the rear quarter glass. Fair the
+    # shoulder after smoothing to keep the edge just under the sail trim.
+    for v in shell.vertices:
+        x, y, z = v.co
+        if 1.055 < y < 1.24 and 0.855 < z < 0.96 and abs(x) > 0.674:
+            target = np.interp(z, [0.855, 0.875, 0.89, 0.9, 0.96], [0.769, 0.747, 0.724, 0.719, 0.69])
+            blend = min(1, (1.24 - y) / 0.08, (z - 0.855) / 0.025, (0.96 - z) / 0.045)
+            v.co.x = math.copysign(abs(x) + blend * (target - abs(x)), x)
+    shell.update()
+    # A few triangles of the folded scan double back onto the painted face
+    # after projection. Remove the inverted layer to avoid coplanar flicker.
+    bm = bmesh.new()
+    bm.from_mesh(shell)
+    bm.normal_update()
+    folded = []
+    for face in bm.faces:
+        x, y, z = face.calc_center_median()
+        if 1.091 < y < 1.165 and 0.872 < z < 0.912 and abs(x) > 0.693 and face.normal.x * x < 0:
+            folded.append(face)
+    bmesh.ops.delete(bm, geom=folded, context="FACES")
+    bm.to_mesh(shell)
+    bm.free()
     normals = [n.vector[:] for n in shell.corner_normals]
     for i, loop in enumerate(shell.loops):
         v = shell.vertices[loop.vertex_index]
@@ -216,7 +311,32 @@ def build(api):
                 normals[i] = Vector((math.copysign(1, x), 0, 0.415)).normalized()[:]
             else:
                 normals[i] = v.normal[:]
+        x, y, z = v.co
+        if 0.65 < y < 0.83 and 0.50 < z < 0.60 and abs(x) > 0.788:
+            normals[i] = (math.copysign(1, x), 0, 0)
+        # Blend out the scanned seam normals behind the quarter light.
+        if abs(x) > 0.636 and 0.70 < z < 0.975 and 0.94 < y < 1.31:
+            slope = np.interp(
+                z, [0.70, 0.81, 0.831, 0.855, 0.89, 0.93], [0.04, 0.05, 0.52, 1.02, 0.83, 0.44]
+            )
+            weight = min(1, (1.31 - y) / 0.09, (z - 0.70) / 0.04, (0.975 - z) / 0.035)
+            target = Vector((math.copysign(1, x), 0, slope)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
     shell.normals_split_custom_set(normals)
+    bpy.context.view_layer.update()
+    # Follow the actual curvature of the left quarter instead of floating a
+    # flat disc off the paint. The narrow dark gap outlines the filler door.
+    ring = []
+    for i in range(48):
+        a = i * math.tau / 48
+        for radius in (0.080, 0.0835):
+            y, z = 1.344 + radius * math.cos(a), 0.728 + radius * math.sin(a)
+            hit, point, _, _ = panels["Shell"].ray_cast((1, y, z), (-1, 0, 0))
+            assert hit and point.x > 0.72
+            ring.append((point.x + 0.0014, y, z))
+    mesh(
+        "Fuel door reveal", ring, [(i, i + 1, (i + 3) % 96, (i + 2) % 96) for i in range(0, 96, 2)], rubber
+    )
     shell.materials.append(rubber)
     for f in shell.polygons:
         x, y, z = f.center
@@ -256,9 +376,9 @@ def build(api):
     deck["Deck"].data.materials[0] = paint
     attach(deck["Deck"], boot)
     for obj in list(objects):
-        if obj.name.startswith("Bonnet swage"):
+        if obj.name.startswith(("Bonnet swage", "Washer jet")):
             attach(obj, hood)
-        if obj.name in ("Manufacturer", "Model", "Boot latch"):
+        if obj.name in ("Manufacturer", "Model", "Boot latch", "Boot key slot"):
             attach(obj, boot)
     grouped(boot, box, "Boot return", 0, 2.015, 0.881, 1.095, 0.038, 0.108, paint, 0.006)
     for name, y, z, w in [("Radiator support", -1.79, 0.613, 1.16), ("Firewall", -0.98, 0.727, 1.24)]:
@@ -339,39 +459,43 @@ def build(api):
             leaf = pivot(key + "Hinge", (s * 0.823, y0, 0.59), "Z", -s * (54 if rear else 62))
             # The donor has a second baked seam and uneven handle recesses. Loft a clean
             # pressed panel between the sill and belt, with an inner return at each jamb.
-            objects.remove(panels[key], do_unlink=True)
-            profile = [
-                (0.327, 0.754),
-                (0.36, 0.768),
-                (0.43, 0.787),
-                (0.5, 0.799),
-                (0.545, 0.807),
-                (0.595, 0.805),
-                (0.69, 0.801),
-                (0.78, 0.797),
-                (0.819, 0.795),
-                (0.831, 0.791),
-                (0.846, 0.779),
-                (0.875, 0.747),
-                (0.89, 0.73),
-            ]
+            if not rear:
+                objects.remove(panels[key], do_unlink=True)
             points = []
             for z, x in profile:
-                if rear:
-                    x += 0.005
-                end = min(1.075, 0.68 * x + 0.91 * z - 0.228) if rear else 0.132 * x + 0.016
+                end = trailing_edge(z) - 0.005 if rear else 0.152
                 for y in (y0 + 0.004, end):
                     points.extend([(s * x, y, z), (s * (x - 0.046), y - (0.016 if y == end else 0), z)])
+            # A recessed return follows the whole rear cut and the narrow shut
+            # line between the two doors, including the shoulder above the arch.
+            jamb = []
+            for z, x in profile:
+                if rear:
+                    cut = trailing_edge(z)
+                    jamb.extend(
+                        [
+                            (s * (x - d), cut + y, z)
+                            for d, y in [(0.003, -0.004), (0.003, 0.002), (x - 0.66, 0.012)]
+                        ]
+                    )
+                else:
+                    jamb.extend([(s * (x - 0.009), y, z) for y in (0.151, 0.154, 0.158)])
+            quads = [
+                (i + j, i + j + 1, i + j + 4, i + j + 3)
+                for i in range(0, len(jamb) - 3, 3)
+                for j in range(2)
+            ]
+            backing = mesh(
+                "Rear jamb backing" if rear else "Jamb backing",
+                jamb,
+                quads if s > 0 else [f[::-1] for f in quads],
+                rubber,
+            )
             if rear:
-                # Close the back of the shut line against the C pillar above the wheel arch.
-                jamb = [(s * (x - 0.054), y, z) for z, x in profile if z >= 0.78 for y in (1.047, 1.13)]
-                quads = [(i, i + 1, i + 3, i + 2) for i in range(0, len(jamb) - 2, 2)]
-                mesh("Rear jamb backing", jamb, quads if s > 0 else [f[::-1] for f in quads], paint)
-            if not rear:
-                # A recessed pillar backing closes the light gap between the two door skins.
-                jamb = [(s * (x - 0.01), y, z) for z, x in profile for y in (0.132 * x + 0.0136, 0.158)]
-                quads = [(i, i + 1, i + 3, i + 2) for i in range(0, len(jamb) - 2, 2)]
-                mesh("Jamb backing", jamb, quads if s > 0 else [f[::-1] for f in quads], paint)
+                backing.data.materials.append(paint)
+                for f in backing.data.polygons:
+                    f.material_index = f.index % 2
+                    f.use_smooth = True
             faces = []
             for i in range(0, len(points) - 4, 4):
                 faces.extend(
@@ -392,37 +516,65 @@ def build(api):
                 a, b = e.vertices
                 if a % 2 == 0 and b % 2 == 0 and abs(a - b) == 4:
                     e.use_edge_sharp = True
-            end = 0.80 if rear else 0.119
+            strip = [
+                (y0 + 0.007, 0.522),
+                (0.688 if rear else 0.149, 0.522),
+                (0.727 if rear else 0.149, 0.568),
+                (y0 + 0.007, 0.568),
+            ]
+            points = [(s * x, y, z) for x in (0.797, 0.823) for y, z in strip]
+            faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
             grouped(
                 leaf,
-                box,
+                mesh,
                 "Door protection",
-                s * 0.814,
-                (y0 + end) / 2,
-                0.545,
-                0.018,
-                end - y0 - 0.013,
-                0.047,
+                points,
+                faces if s > 0 else [f[::-1] for f in faces],
                 rubber,
                 0.004,
             )
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
             if rear:
-                tube(
-                    "Quarter light",
-                    [(s * 0.74, 0.762, 0.89), (s * 0.575, 0.788, 1.259)],
-                    0.006,
-                    rubber,
-                    leaf,
-                )
+                attach(objects["Quarter light " + side], leaf)
             attach(seal, leaf)
             attach(objects[window + "glass"], leaf)
-            attach(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], leaf)
+            objects.remove(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], do_unlink=True)
+            # The lever sits above a finger recess with a narrow bright sill.
+            y = 0.908 if rear else 0.009
+            grouped(leaf, box, "Handle pocket", s * 0.797, y, 0.774, 0.016, 0.151, 0.065, black, 0.006)
+            grouped(leaf, box, "Lift handle", s * 0.808, y, 0.788, 0.021, 0.148, 0.035, rubber, 0.006)
+            grouped(leaf, box, "Handle lip", s * 0.806, y, 0.751, 0.006, 0.136, 0.011, alloy, 0.002)
             if not rear:
+                for radius, x, mat in [(0.016, 0.800, rubber), (0.013, 0.804, api["chrome"])]:
+                    bpy.ops.mesh.primitive_cylinder_add(
+                        vertices=24,
+                        radius=radius,
+                        depth=0.006,
+                        location=(s * x, y + 0.051, 0.708),
+                        rotation=(0, math.pi / 2, 0),
+                    )
+                    lock = bpy.context.object
+                    lock.name = "Door lock"
+                    lock.data.uv_layers.remove(lock.data.uv_layers.active)
+                    lock.data.materials.append(mat)
+                    attach(lock, leaf)
+                grouped(leaf, box, "Key slot", s * 0.807, y + 0.051, 0.708, 0.002, 0.0025, 0.015, black)
+            if not rear:
+                grouped(
+                    leaf,
+                    api["side_panel"],
+                    "Mirror plinth",
+                    s,
+                    [(-0.687, 0.878), (-0.568, 0.878), (-0.568, 0.964), (-0.595, 0.964)],
+                    -0.004,
+                    0.007,
+                    rubber,
+                )
                 for obj in list(objects):
                     if (
                         obj.name.startswith("Mirror ")
+                        and obj.parent is None
                         and obj.type == "MESH"
                         and obj.data.vertices[0].co.x * s > 0
                     ):
@@ -478,9 +630,9 @@ def build(api):
                     leaf, box, "Hinge barrel", s * 0.704, y0 + 0.053, z, 0.051, 0.039, 0.066, paint, 0.005
                 )
             # The return bridges the upholstered panel to the tapered pressed outer edge.
-            contour = [(y0 + 0.009, 0.333), (0.586 if rear else y1 - 0.032, 0.333)]
+            contour = [(y0 + 0.009, 0.333), (0.563 if rear else y1 - 0.032, 0.333)]
             if rear:
-                contour.extend([(0.853, 0.623), (1.044, 0.828)])
+                contour.extend([(0.695, 0.623), (1.022, 0.828)])
             contour.extend([(y1 - 0.027, 0.855), (y0 + 0.01, 0.855)])
             for i, (a, b) in enumerate(zip(edge, edge[1:] + edge[:1])):
                 if a[1] >= 0.85 and b[1] >= 0.85:
@@ -488,23 +640,80 @@ def build(api):
                 c, d = contour[i], contour[(i + 1) % len(edge)]
                 points = [(s * x, y, z) for x, yz in [(0.666, (a, b)), (0.742, (c, d))] for y, z in yz]
                 grouped(leaf, mesh, "Door hem", points, [(0, 1, 3, 2)], paint)
-        # A straight satin pillar cover bridges the gap between the two moving panes.
-        for name, profile in [
-            ("B pillar trim", [(0.136, 0.895), (0.244, 0.895), (0.317, 1.276), (0.218, 1.276)]),
-            ("Sail trim", [(1.05, 0.902), (1.143, 0.9), (0.86, 1.253), (0.812, 1.253)]),
+        # Recess solid pillar linings behind the movable glass. Each has an
+        # inner return to the shell, including the base of the quarter light.
+        for name, outline in [
+            ("B pillar trim", [(0.125, 0.892), (0.266, 0.892), (0.342, 1.268), (0.198, 1.268)]),
+            ("Front pillar trim", [(-0.604, 0.961), (-0.522, 0.961), (-0.18, 1.265), (-0.252, 1.257)]),
         ]:
-            vertices = [(s * (0.738 - 0.437 * (z - 0.88)), y, z) for y, z in profile]
-            mesh(name, vertices, [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], rubber)
+            api["side_panel"](name, s, outline, 0.012, 0.069, rubber)
+        api["side_panel"](
+            "Cant rail",
+            s,
+            [(-0.212, 1.245), (0.805, 1.245), (0.824, 1.264), (-0.235, 1.264)],
+            0.014,
+            0.067,
+            rubber,
+        )
+        api["side_panel"](
+            "Quarter return",
+            s,
+            [(1.062, 0.891), (1.119, 0.896), (0.862, 1.27), (0.78, 1.27)],
+            0.044,
+            0.122,
+            vinyl,
+        )
         tube(
             "Pillar seal",
             [(s * 0.626, 0.137, 0.806), (s * 0.610, 0.155, 0.954), (s * 0.531, 0.217, 1.226)],
             0.018,
             vinyl,
         )
-        box("B pillar post", s * 0.683, 0.143, 0.598, 0.088, 0.016, 0.534, rubber, 0.006)
+        box("B pillar post", s * 0.661, 0.143, 0.616, 0.044, 0.016, 0.572, rubber, 0.006)
         box("Front jamb", s * 0.668, -0.783, 0.583, 0.105, 0.037, 0.507, paint, 0.006)
         box("Rocker step", s * 0.668, -0.031, 0.293, 0.126, 1.391, 0.044, vinyl, 0.007)
-        tube("Wheelhouse seal", [(s * 0.693, 0.636, 0.34), (s * 0.693, 1.044, 0.846)], 0.017, black)
+        # Seat the inner weatherstrip along the return all the way to the C pillar.
+        rail = [
+            (s * x, trailing_edge(z) + y, z)
+            for z, _ in profile
+            for x, y in [(0.657, 0.011), (0.676, 0.007), (0.685, 0.012)]
+        ]
+        mesh(
+            "Wheelhouse seal",
+            rail,
+            [
+                (i + j, i + j + 1, i + j + 4, i + j + 3)
+                for i in range(0, len(rail) - 3, 3)
+                for j in range(2)
+            ],
+            rubber,
+        )
+        api["side_panel"](
+            "Mirror gusset",
+            s,
+            [(-0.682, 0.892), (-0.527, 0.892), (-0.527, 0.963), (-0.60, 0.963)],
+            0.046,
+            0.108,
+            rubber,
+        )
+        # Keep the sail and its foot continuous, just behind the moving seal.
+        api["side_panel"](
+            "Sail trim",
+            s,
+            [
+                (1.014, 0.8905),
+                (1.084, 0.8905),
+                (1.093, 0.894),
+                (1.098, 0.904),
+                (1.096, 0.919),
+                (1.089, 0.935),
+                (0.842, 1.262),
+                (0.755, 1.262),
+            ],
+            0.010,
+            0.069,
+            rubber,
+        )
     # Shade the opening on the underside of the B pillars and the firewall.
     box("Cowl lining", 0, -0.829, 0.809, 1.249, 0.171, 0.134, vinyl, 0.009)
     for part in ["tripo_part_1", "tripo_part_13"]:
