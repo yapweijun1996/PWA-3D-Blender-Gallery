@@ -4,3 +4,4 @@ mask_*.png
 dbg_*.png
 *.npy
 regions.json
+__pycache__/

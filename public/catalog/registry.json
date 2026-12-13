@@ -25003,7 +25003,7 @@
     {
       "id": "MDL-0815",
       "title": "1985 Proton Saga (Detailed Red Sedan)",
-      "description": "Red first-generation Proton Saga with refined bonnet stampings, boot-lid folds, window seals and wipers, recessed steel wheel faces, fluted headlamp lenses, and calibrated body dimensions. Unofficial model.",
+      "description": "Red 1985 Proton Saga inspired by the Proton gallery exhibit. Open all four doors, the bonnet and the boot, or inspect the right-hand-drive cabin. Period styling, upholstery and mechanical details are approximate. Unofficial model.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25016,23 +25016,23 @@
         "detailed"
       ],
       "publishedAt": "2026-12-07",
-      "bytes": 9028940,
+      "bytes": 5818880,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun (original work)",
       "source": "Tripo-generated sedan and donor tires refined locally. The steel wheel faces are modeled geometry.",
-      "version": "3",
-      "triangles": 130952,
+      "version": "5",
+      "triangles": 112952,
       "thumbnail": "thumbnails/proton-saga-1985-coachwork.jpg",
       "asset": {
         "path": "models/proton-saga-1985-coachwork.glb",
-        "bytes": 9028940,
-        "sha256": "0f0bcbf9f47d53b9e97b882e383d1339dface8e0e6160e2f9f7f3da3b3f59cfe"
+        "bytes": 5818880,
+        "sha256": "d6a90cc3761f4dbeb325778d33e9181fd548b76b4cfdc53c1e8463ef711292ec"
       },
       "status": "verified",
       "collections": [
         "malaysia"
       ],
-      "animated": false,
+      "animated": true,
       "rigged": false
     },
     {

@@ -2,7 +2,7 @@ import type { ModelRecord } from '../../domain/catalog/types';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../../ui/dom';
 import { webglSupported } from './capability';
-import { ViewerSession, type Engine, type ViewerErrorKind, type ViewerSnapshot, type ViewerState } from './lifecycle';
+import { ViewerSession, type Engine, type VehicleControls, type ViewerErrorKind, type ViewerSnapshot, type ViewerState } from './lifecycle';
 import { fetchVerifiedAsset } from './loader';
 
 const ROTATE_STEP = (15 * Math.PI) / 180;
@@ -99,12 +99,53 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   const ctl = () => session.controls;
   // Only the touch "interact" switch stays visible; mouse drag/wheel and keyboard shortcuts drive the view.
   const toolbar = h('div', { class: 'viewer-toolbar', role: 'toolbar', 'aria-label': t('viewer.toolbar'), hidden: true }, interactBtn);
-  root.append(h('div', { class: 'actions viewer-actions' }, primary), toolbar);
+  const parts = h('div', { class: 'vehicle-controls', role: 'group', 'aria-label': t('vehicle.parts'), hidden: true });
+  root.append(h('div', { class: 'actions viewer-actions' }, primary), toolbar, parts);
+  let current: VehicleControls | undefined;
+  let inside = false;
+
+  function bindVehicle(vehicle?: VehicleControls) {
+    if (vehicle === current) return;
+    current = vehicle;
+    inside = false;
+    interactBtn.disabled = false;
+    parts.replaceChildren();
+    parts.hidden = !vehicle;
+    if (!vehicle) return;
+    const button = (text: string, onclick: () => void) =>
+      h('button', { type: 'button', class: 'btn', onclick }, text);
+    const buttons = vehicle.panels.map((panel) => button(t(`vehicle.${panel}`), () => {
+      vehicle.setOpen(panel, !vehicle.isOpen(panel));
+      sync();
+    }));
+    const all = button('', () => {
+      const open = !vehicle.panels.every(vehicle.isOpen);
+      for (const panel of vehicle.panels) vehicle.setOpen(panel, open);
+      sync();
+    });
+    const sync = () => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(vehicle.isOpen(vehicle.panels[i]))));
+      all.textContent = t(vehicle.panels.every(vehicle.isOpen) ? 'vehicle.closeAll' : 'vehicle.openAll');
+    };
+    parts.append(...buttons, all);
+    if (vehicle.cabin) {
+      const view = button(t('vehicle.inside'), () => {
+        inside = !inside;
+        interactBtn.disabled = inside;
+        vehicle.cabin?.(inside);
+        view.textContent = t(inside ? 'vehicle.outside' : 'vehicle.inside');
+      });
+      view.classList.add('btn-primary');
+      parts.append(view);
+    }
+    sync();
+  }
 
   // ---- keyboard (only while the canvas itself has focus; nothing is captured globally) ---------
   const onKey = (e: KeyboardEvent) => {
     const c = ctl();
     if (!c || !(e.target instanceof HTMLCanvasElement) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (inside && e.key !== 'Escape') return;
     const pan = e.shiftKey;
     let handled = true;
     switch (e.key) {
@@ -148,7 +189,10 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
       progress.value = p.received;
     }
     poster.hidden = s === 'ready' || s === 'suspended' || s === 'context-lost';
-    toolbar.hidden = !LIVE.has(s);
+    if (s === 'ready') bindVehicle(session.controls?.vehicle);
+    else if (!LIVE.has(s)) bindVehicle();
+    parts.hidden = !current || s === 'context-lost';
+    toolbar.hidden = !LIVE.has(s) || !coarse.matches;
     interactBtn.hidden = !coarse.matches || !LIVE.has(s);
 
     const hadFocus = root.contains(document.activeElement) || document.activeElement === document.body;

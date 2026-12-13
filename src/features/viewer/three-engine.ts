@@ -5,7 +5,8 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { Engine } from './lifecycle';
+import { vehicleMotion } from './vehicle';
+import type { Engine, VehicleControls } from './lifecycle';
 
 /** Loaded lazily as its own chunk; nothing from three.js is imported by the gallery shell. */
 
@@ -72,13 +73,25 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   let suspended = false;
   let destroyed = false;
   let raf = 0;
+  let motion: ReturnType<typeof vehicleMotion>;
+  let vehicle: VehicleControls | undefined;
+  let cabin: PerspectiveCamera | undefined;
+  let inside = false;
+  let engaged = false;
+  let lastFrame = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const size = () => ({ w: Math.max(1, host.clientWidth), h: Math.max(1, host.clientHeight) });
 
   function renderNow() {
     if (destroyed || suspended || renderer.getContext().isContextLost()) return;
     controls.update();
-    renderer.render(scene, camera);
+    const now = performance.now();
+    const seconds = lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0;
+    const moving = motion?.step(reduced.matches ? Infinity : seconds);
+    lastFrame = moving ? now : 0;
+    if (moving) requestRender();
+    renderer.render(scene, inside && cabin ? cabin : camera);
   }
   function requestRender() {
     if (destroyed || suspended || raf) return;
@@ -91,13 +104,22 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
     const { w, h } = size();
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    if (cabin) {
+      cabin.aspect = camera.aspect;
+      cabin.updateProjectionMatrix();
+    }
     camera.updateProjectionMatrix();
   }
   function fit() {
     const vHalf = (FOV * Math.PI) / 360;
     const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
     fitDistance = Math.max(radius / Math.sin(vHalf), radius / Math.sin(hHalf)) * FIT_MARGIN;
-    const dir = new Vector3(0.35, 0.25, 1).normalize(); // 3/4 view from the front (+Z)
+    const dir = new Vector3(0.35, 0.25, 1);
+    if (vehicle) {
+      dir.set(0.84, 0.38, 1);
+      fitDistance *= 0.68;
+    }
+    dir.normalize();
     camera.position.copy(center).addScaledVector(dir, fitDistance);
     camera.near = Math.max(fitDistance / 1000, 1e-4);
     camera.far = fitDistance + radius * 20;
@@ -137,6 +159,7 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   canvas.addEventListener('webglcontextrestored', onRestored);
 
   const engine: Engine<Group> = {
+    get vehicle() { return vehicle; },
     async decode(buffer) {
       const gltf = await new GLTFLoader().parseAsync(buffer, '');
       const root = gltf.scene;
@@ -147,8 +170,29 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
         disposeObject(root);
         throw new BoundsError('degenerate bounds');
       }
+      if (destroyed) return root;
+      const controlsForModel = vehicleMotion(root, gltf.animations);
+      if (controlsForModel) {
+        motion = controlsForModel;
+        const view = root.getObjectByName('Cabin');
+        if (view instanceof PerspectiveCamera) cabin = view;
+        vehicle = {
+          panels: motion.panels,
+          isOpen: motion.isOpen,
+          setOpen(panel, value) {
+            controlsForModel.setOpen(panel, value);
+            requestRender();
+          },
+          cabin: cabin ? (value) => {
+            inside = value;
+            engine.setEngaged(engaged);
+            requestRender();
+          } : undefined,
+        };
+      }
       center = box.getCenter(new Vector3());
       radius = s.length() / 2;
+      if (vehicle) center.y -= radius * 0.055;
       return root;
     },
     async present(handle) {
@@ -165,6 +209,7 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
     },
     suspend() {
       suspended = true;
+      lastFrame = 0;
       cancelAnimationFrame(raf);
       raf = 0;
     },
@@ -214,8 +259,9 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       requestRender();
     },
     setEngaged(on) {
-      controls.enabled = on;
-      canvas.style.touchAction = on ? 'none' : 'pan-y';
+      engaged = on;
+      controls.enabled = on && !inside;
+      canvas.style.touchAction = controls.enabled ? 'none' : 'pan-y';
     },
     destroy() {
       if (destroyed) return;
@@ -227,6 +273,7 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       restoreWaiter?.();
+      motion?.dispose();
       controls.dispose();
       if (content) {
         scene.remove(content);

@@ -24,7 +24,18 @@ export interface ViewerSnapshot {
   progress?: { received: number; total: number };
 }
 
+export const PANELS = ['FrontLeft', 'FrontRight', 'RearLeft', 'RearRight', 'Bonnet', 'Boot'] as const;
+export type Panel = (typeof PANELS)[number];
+
+export interface VehicleControls {
+  panels: Panel[];
+  isOpen(panel: Panel): boolean;
+  setOpen(panel: Panel, value: boolean): void;
+  cabin?: (inside: boolean) => void;
+}
+
 export interface ViewControls {
+  readonly vehicle?: VehicleControls;
   rotate(dTheta: number, dPhi: number): void;
   pan(fx: number, fy: number): void;
   zoom(factor: number): void;

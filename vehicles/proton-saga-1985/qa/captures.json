@@ -1,0 +1,281 @@
+{
+  "viewer": "Gallery three-engine",
+  "chrome": "158.0.8127.109",
+  "asset": "d6a90cc3761f4dbeb325778d33e9181fd548b76b4cfdc53c1e8463ef711292ec",
+  "views": {
+    "hero": [
+      3.7,
+      1.38,
+      5.8,
+      0,
+      0.63,
+      0.16,
+      22
+    ],
+    "back": [
+      -4,
+      1.64,
+      -5.8,
+      0,
+      0.63,
+      -0.14,
+      22
+    ],
+    "open": [
+      4.8,
+      3.45,
+      5.93,
+      0,
+      0.78,
+      0,
+      25
+    ],
+    "cargo": [
+      -3.6,
+      3.87,
+      -5.8,
+      0,
+      0.78,
+      0,
+      26
+    ],
+    "doors": [
+      4,
+      1.9,
+      1.45,
+      0.4,
+      0.75,
+      0.18,
+      28
+    ],
+    "engine": [
+      0.4,
+      2.74,
+      3.44,
+      0,
+      0.645,
+      1.5,
+      32
+    ],
+    "trunk": [
+      -0.17,
+      2.4,
+      -3.85,
+      0,
+      0.74,
+      -1.7,
+      34
+    ],
+    "inside": [
+      0.046,
+      1.118,
+      -0.39,
+      -0.086,
+      0.76,
+      0.47,
+      55
+    ],
+    "left": [
+      10,
+      0.76,
+      0,
+      0,
+      0.66,
+      0,
+      16
+    ],
+    "right": [
+      -10,
+      0.76,
+      0,
+      0,
+      0.66,
+      0,
+      16
+    ],
+    "top": [
+      0,
+      10,
+      0.001,
+      0,
+      0.6,
+      0,
+      29
+    ],
+    "above": [
+      0,
+      10,
+      0.001,
+      0,
+      0.6,
+      0,
+      31
+    ],
+    "side": [
+      -3,
+      1.5,
+      1.5,
+      -0.33,
+      0.74,
+      0.1,
+      38
+    ],
+    "mid": [
+      3.7,
+      2,
+      5.8,
+      0,
+      0.65,
+      0.16,
+      25
+    ],
+    "front": [
+      0,
+      0.73,
+      8,
+      0,
+      0.68,
+      0,
+      15
+    ],
+    "rear": [
+      0,
+      0.73,
+      -8,
+      0,
+      0.68,
+      0,
+      15
+    ],
+    "arch": [
+      2.35,
+      0.44,
+      1.62,
+      0.7,
+      0.36,
+      1.34,
+      31
+    ],
+    "cowl": [
+      0.2,
+      2,
+      2,
+      0,
+      0.92,
+      0.78,
+      34
+    ],
+    "tail": [
+      -0.1,
+      0.85,
+      -4.35,
+      0,
+      0.63,
+      -2,
+      27
+    ],
+    "mirror1": [
+      1.8,
+      1.06,
+      -0.03,
+      0.77,
+      0.91,
+      0.65,
+      21
+    ],
+    "frontHandle1": [
+      1.8,
+      1.06,
+      -0.23,
+      0.79,
+      0.78,
+      0,
+      21
+    ],
+    "rearHandle1": [
+      1.8,
+      1.06,
+      -1.19,
+      0.79,
+      0.82,
+      -0.925,
+      21
+    ],
+    "mirror-1": [
+      -1.8,
+      1.06,
+      -0.03,
+      -0.77,
+      0.91,
+      0.65,
+      21
+    ],
+    "frontHandle-1": [
+      -1.8,
+      1.06,
+      -0.23,
+      -0.79,
+      0.78,
+      0,
+      21
+    ],
+    "rearHandle-1": [
+      -1.8,
+      1.06,
+      -1.19,
+      -0.79,
+      0.82,
+      -0.925,
+      21
+    ]
+  },
+  "images": {
+    "above.png": "eda17c4b5626223929a1667e7b3581d3f21564e7d35187dd866cc4d8f32e4afb",
+    "arch.png": "24a01e0294c59c8320e71a40f3db5677a2b84ef4afd7f77eb7670716f54aa97f",
+    "back.png": "6292624ba8bc9bcc0c0e97fdc04559d032f13df1aed14171b86e410eed60cd01",
+    "cargo.png": "e4646e471e253f9aaed2ab62cc63eb1e28c66bbbe32830f4a7a8cfd8a9b6d61c",
+    "cowl.png": "472c6f877e0f66cf52bf575fb5132fd7c2bba2f579e26c064bd51d47424a145e",
+    "default.jpg": "5e695292d55241f297e1e0e7ded0c84e1dfe1079b5a8c593da7ffa813d45c795",
+    "doors.png": "106ad92a34a41712320a0a464e2aa87a307b1f3e40daeb22413990795f5ded5b",
+    "engine.png": "50d9e28b8e31dc2369051b3b089175504500c1f7bbf2f6a1e30d4b6a4e1dd2ae",
+    "front.png": "47e2c9ace96d6993f1ea4d36745269adcff4d8d832b0659b94ade767597a1c99",
+    "frontHandle-1.png": "c9f0b399893aa4d1a71270201e52bb4107a45dce5b6ae761b003048604325220",
+    "frontHandle1.png": "95a3fdf86831aadf41aa6ed6ba4fa13bfa879bdd8a07e13ef7333f77a26d8a78",
+    "hero.png": "7a50be431550f7a1f8b35f465757d91af43263d596f119543fe1846bc2e1e1d0",
+    "inside.png": "60fef35551c0b3ce0c18d58b15db9cd16a8eb8e2251d169271fd0cf9e98859d7",
+    "left.png": "8b816fea68020a46526c462d5559d999f18d37f461f3d85f7844c3f5e4625d0c",
+    "mid.png": "399d84e75a31ac1bf26f2fbc3b64dcfd7f7a95f4bead16a1992b33f68ce3ac49",
+    "mirror-1.png": "918df0ca3ef8ad9ca32ae589f16de19c980baaa142b9984383291337fa551b2e",
+    "mirror1.png": "023b9d7ee84dc454377234accb76800be91052707966095c39c4078ec8270dac",
+    "open.png": "3e2bdfead0c76c91654debe48223c65c736df03659d9dcbbb2546a136bcffcc3",
+    "rear.png": "b4c94f931aefaa09ba55d7e418a18e6b049fbf1cdc583719ecdd4357557b4b6a",
+    "rearHandle-1.png": "f9a64ed4decf2ec69e74b3b5e58a1f8c7eda2ed645e8462819a61b0b4b6d5bc6",
+    "rearHandle1.png": "2205d863afc9161a73854e780093c2c54fa890c8b77643ea493ac1a324fc2be0",
+    "right.png": "d00a3013eec3aa45566ed439e60f8e35426cc90d17e7f9906bb4145293868c62",
+    "side.png": "309c9c9c1ada4e483bfbaef69f01f0ed1cb2060ab146dc01e0c8124104401af7",
+    "tail.png": "9f4ff9a186d3bc4a1c8a18aedb3016c2ee652a69852802557c8b7562dae09825",
+    "top.png": "b0517d592087a6113b320d3f65048763062ca411d8b0ff8e07010fc4a6506b30",
+    "trunk.png": "a983e4db20512f2dddb08a599a0f8cad2a365bd2dc8795254e7233c2217782a3"
+  },
+  "comparison": {
+    "asset": "4783b62f1d7b3116eed306d74e5de87c068d9d6fab64259670c2a4e5f6cb19d1",
+    "images": {
+      "default.jpg": "8572bd9a70443187f2131b6f9598657e334ad8caf8ed7a6bbefe877326929c22",
+      "hero.png": "132152fc90a7f89470294bf1f60ab0c54718e8788a114ef24ce1f481ed830fb8",
+      "side.png": "3a6943e4cd2eb1d5c80455aef521ba13308cec7495dd8246732c900edad1ab48"
+    }
+  },
+  "camera": "Eye XYZ, look-at XYZ and vertical FOV in degrees. Y up, front +Z. 1000 x 580 or 800 x 1060 overhead. Mid at 50% clip time. Open, cargo, doors, engine, trunk, above and side at 100%.",
+  "files": {
+    "vehicles/proton-saga-1985/qa/comparison.jpg": "0f129cdf14d17a1f43e0a7eb46f2f3d1906c5d02ede7470b536962171ab1fb33",
+    "vehicles/proton-saga-1985/qa/details.jpg": "9b1e770c65a9c0ac60b485f050adb4cfbc78e9337cd77cd7ae0ecb8a9c7f975d",
+    "vehicles/proton-saga-1985/qa/overhead.jpg": "95616ad2e1a9aee792703ccb7c048afc6cff6cf8c0aad98ec4a832834d219cac",
+    "vehicles/proton-saga-1985/qa/overview.jpg": "6db66fe46265d56b069074bfa0b581821e56492fb222a28c6b99f856169b7bad",
+    "vehicles/proton-saga-1985/qa/touch.jpg": "b8fcce85055212a79eb03f0123f70ad40741e6caec396b5e944ce393c6c0d18a",
+    "vehicles/proton-saga-1985/qa/viewer.jpg": "a0ca77ec4cd34527c5a9ac66adcb4dca0af2a89f3bf8263e9e4e72ac875701a1",
+    "public/thumbnails/proton-saga-1985-coachwork.jpg": "20ad590c7123f2080f8a2e3a8785e82ef7edeb24a862cef521d73a29ca38f036",
+    "vehicles/proton-saga-1985/build/opening.py": "9b975f1fd9b346162901e13823df2caceddba62810e12a7874c818ddf6b0fea6",
+    "vehicles/proton-saga-1985/build/coachwork.py": "f30fc7497c5b91e1a247b164c6b3cfb8d741e941a8c216f8965fbd616fb2d12b",
+    "vehicles/proton-saga-1985/build/check_opening.py": "893c480b750231e93f495da98bebdde1a52ea162c841d0d6adde119db009c414"
+  }
+}
