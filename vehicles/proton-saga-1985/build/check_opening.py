@@ -95,6 +95,45 @@ for sign in (-1, 1):
             assert hit and sign * point.x > 0.674, (sign, y, z, "open quarter")
 print("Passed 21222 quarter panel probes.")
 
+# Sample the repaired boot face and both washer recesses at 2 x 1 mm.
+deck = scene.objects["Deck"]
+bonnet = scene.objects["Bonnet"]
+for mm in range(-570, 571, 2):
+    for z in range(836, 928):
+        hit, point, _, _ = deck.ray_cast((mm / 1000, 2.2, z / 1000), (0, -1, 0))
+        assert hit and point.y > 2.0, (mm, z, "open boot skin")
+    if abs(abs(mm) - 316) <= 35:
+        for y in range(-1065, -984):
+            hit, point, _, _ = bonnet.ray_cast((mm / 1000, y / 1000, 1.2), (0, 0, -1))
+            assert hit and point.z > 0.868, (mm, y, "open bonnet skin")
+
+blades = [o for o in meshes if o.name.startswith("Wiper blade")]
+assert len(blades) == 2
+screen = scene.objects["Windshield glass"]
+for blade in blades:
+    xs = [v.co.x for v in blade.data.vertices]
+    assert max(xs) - min(xs) > 0.45
+    for x in np.linspace(min(xs) + 0.005, max(xs) - 0.005, 21):
+        origin = (x, -0.771 + 0.204 * x * x, 1.4)
+        glass_hit, glass_pt, _, _ = screen.ray_cast(origin, (0, 0, -1))
+        hit, pt, _, _ = blade.ray_cast(origin, (0, 0, -1))
+        assert hit and glass_hit and 0.008 < pt.z - glass_pt.z < 0.011, (blade.name, x)
+
+# The viewer routes lights by lens name and material. Verify that the
+# exposed face at each sample belongs to the right circuit.
+deps = bpy.context.evaluated_depsgraph_get()
+for side in (-1, 1):
+    for x, circuit, material in [
+        (0.34, "reverse", "Clear corner reflector"),
+        (0.50, "brake", "Ruby lens"),
+        (0.69, "indicator", "Tangerine lens"),
+    ]:
+        for z in np.linspace(0.66, 0.79, 27):
+            hit, _, _, index, obj, _ = scene.ray_cast(deps, (side * x, 2.35, z), (0, -1, 0))
+            assert hit and obj.name.startswith("Rear lens " + circuit), (side, x, z)
+            assert obj.data.materials[obj.data.polygons[index].material_index].name == material
+print("Passed painted surface, wiper profile and rear lens checks.")
+
 fixed = tree([o for o in meshes if o.parent not in hinges])
 poses = {h: [] for h in hinges}
 # Check midpoint poses between the original 30 fps samples as well.

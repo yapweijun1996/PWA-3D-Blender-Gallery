@@ -240,6 +240,15 @@ def build(api):
             continue
         edge = trailing_edge(z)
         distance = min(abs(y + 0.756), abs(y - edge))
+        if 1.385 < y < 1.848 and 0.468 < z < 0.614 and abs(x) > 0.77:
+            weight = min(1, (y - 1.385) / 0.045, (z - 0.468) / 0.044, (0.614 - z) / 0.039)
+            v.co.x = math.copysign(abs(x) + weight * min(0, 0.799 - 0.04 * (y - 1.55) - abs(x)), x)
+        if -0.99 < y < -0.755 and 0.432 < z < 0.61 and abs(x) > 0.757:
+            # Fair out the two slices of the donor rubbing strip.
+            target = np.interp(z, heights, widths)
+            weight = min(1, (y + 0.99) / 0.027, (z - 0.432) / 0.044, (0.61 - z) / 0.036)
+            v.co.x = math.copysign(abs(x) + weight * (target - abs(x)), x)
+            x = v.co.x
         if 0.65 < y < 0.83 and 0.505 < z < 0.60 and abs(x) > 0.79:
             v.co.x = math.copysign(min(0.807, abs(x)), x)
             x = v.co.x
@@ -259,6 +268,9 @@ def build(api):
                 and -0.94 < y < 1.5
                 and (0.61 < y < 0.88 or not 0.50 < z < 0.585)
             )
+            or (-0.984 < y < -0.75 and 0.457 < z < 0.611 and abs(x) > 0.78)
+            or (1.35 < y < 1.842 and 0.468 < z < 0.615 and abs(x) > 0.75)
+            or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
             or (y < -0.92 and z > 0.69)
             or (
                 0.897 < z < 1.34
@@ -312,8 +324,12 @@ def build(api):
             else:
                 normals[i] = v.normal[:]
         x, y, z = v.co
-        if 0.65 < y < 0.83 and 0.50 < z < 0.60 and abs(x) > 0.788:
+        if (-0.989 < y < -0.755 and 0.45 < z < 0.61 and abs(x) > 0.777) or (
+            0.65 < y < 0.83 and 0.50 < z < 0.60 and abs(x) > 0.788
+        ):
             normals[i] = (math.copysign(1, x), 0, 0)
+        if 1.391 < y < 1.847 and 0.48 < z < 0.612 and abs(x) > 0.768:
+            normals[i] = Vector((math.copysign(1, x), 0.04, 0.02)).normalized()[:]
         # Blend out the scanned seam normals behind the quarter light.
         if abs(x) > 0.636 and 0.70 < z < 0.975 and 0.94 < y < 1.31:
             slope = np.interp(
@@ -349,6 +365,12 @@ def build(api):
     skin = panels["Bonnet"]
     for v in skin.data.vertices:
         v.co.z += 0.0015
+    # Blend the old washer dimples into the bonnet crown.
+    for v in skin.data.vertices:
+        x, y, z = v.co
+        if abs(abs(x) - 0.316) < 0.05 and -1.083 < y < -0.966 and z > 0.864:
+            weight = min(1, (0.05 - abs(abs(x) - 0.316)) / 0.024, (y + 1.083) / 0.028, (-0.966 - y) / 0.03)
+            v.co.z += (0.891 + 0.092 * (y + 1.02) - 0.036 * (abs(x) - 0.316) - z) * weight
     bpy.context.view_layer.update()
     for side in [-1, 1]:
         points = []
@@ -373,14 +395,56 @@ def build(api):
         if v.co.y < 1.47:
             v.co.y += 0.003
             v.co.x *= 0.993
-    deck["Deck"].data.materials[0] = paint
+    # Remove the original stamped lettering and fair the surface under the
+    # new badges. Keep the folded perimeter and boot-to-wing clearance.
+    lid = deck["Deck"].data
+    for v in lid.vertices:
+        x, y, z = v.co
+        if y > 1.986 and z < 0.944:
+            weight = min(
+                1,
+                (y - 1.986) / 0.034,
+                (0.944 - z) / 0.024,
+                max(0, (z - 0.818) / 0.021),
+                max(0, (0.636 - abs(x)) / 0.05),
+            )
+            target = 2.057 - 0.062 * x * x - 0.17 * (z - 0.864)
+            v.co.y += (target - y) * weight
+    # Discard the inverted scan layer inside the projected lettering and jet
+    # recesses. It otherwise flickers against the surrounding enamel.
+    for data, axis, region in [
+        (lid, 1, lambda x, y, z: y > 2.012 and 0.837 < z < 0.926),
+        (skin.data, 2, lambda x, y, z: abs(abs(x) - 0.316) < 0.03 and -1.065 < y < -0.984 and z > 0.868),
+    ]:
+        bm = bmesh.new()
+        bm.from_mesh(data)
+        bm.normal_update()
+        folded = [f for f in bm.faces if f.normal[axis] < 0 and region(*f.calc_center_median())]
+        bmesh.ops.delete(bm, geom=folded, context="FACES")
+        bm.to_mesh(data)
+        bm.free()
+    paint_normals = [n.vector[:] for n in skin.data.corner_normals]
+    for i, loop in enumerate(skin.data.loops):
+        x, y, z = skin.data.vertices[loop.vertex_index].co
+        if abs(abs(x) - 0.316) < 0.045 and -1.083 < y < -0.966 and z > 0.864:
+            paint_normals[i] = Vector((math.copysign(0.036, x), -0.092, 1)).normalized()[:]
+    skin.data.normals_split_custom_set(paint_normals)
+    lid_normals = [n.vector[:] for n in lid.corner_normals]
+    for i, loop in enumerate(lid.loops):
+        x, y, z = lid.vertices[loop.vertex_index].co
+        if y > 2.00 and 0.819 < z < 0.948:
+            weight = min(1, (y - 2.0) / 0.018, (0.948 - z) / 0.022, (z - 0.819) / 0.013)
+            normal = Vector((0.124 * x, 1, 0.17)).normalized()
+            lid_normals[i] = Vector(lid_normals[i]).lerp(normal, weight).normalized()[:]
+    lid.normals_split_custom_set(lid_normals)
+    lid.materials[0] = paint
     attach(deck["Deck"], boot)
     for obj in list(objects):
         if obj.name.startswith(("Bonnet swage", "Washer jet")):
             attach(obj, hood)
         if obj.name in ("Manufacturer", "Model", "Boot latch", "Boot key slot"):
             attach(obj, boot)
-    grouped(boot, box, "Boot return", 0, 2.015, 0.881, 1.095, 0.038, 0.108, paint, 0.006)
+    grouped(boot, box, "Boot return", 0, 1.986, 0.875, 1.095, 0.038, 0.096, paint, 0.006)
     for name, y, z, w in [("Radiator support", -1.79, 0.613, 1.16), ("Firewall", -0.98, 0.727, 1.24)]:
         box(name, 0, y, z, w, 0.062, 0.095, rubber, 0.012)
     for s in [-1, 1]:

@@ -251,6 +251,7 @@ def nose():
     for s in (-1, 1):
         box("Fog surround", s * 0.315, -2.102, 0.351, 0.153, 0.037, 0.064, rubber, 0.009)
         box("Fog lamp", s * 0.315, -2.123, 0.351, 0.128, 0.009, 0.044, white, 0.004)
+        box("Wing moulding", s * 0.804, -0.866, 0.545, 0.032, 0.208, 0.047, rubber, 0.004)
         box("Side rubbing strip", s * 0.787, -1.868, 0.516, 0.041, 0.390, 0.041, rubber, 0.009)
         box("Side repeater", s * 0.808, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
         for x in (0.464, 0.636):
@@ -441,6 +442,128 @@ def demister(inner, center):
     mesh("Heated rear screen", points, faces, copper)
 
 
+def scuttle():
+    # The old blades are separate pieces, but the driver's arm and the
+    # ventilation trough are also baked into the top of the dash scan.
+    for name in ["Wiper cowl leading edge", "tripo_part_27", "tripo_part_36"]:
+        objects.remove(objects[name], do_unlink=True)
+    for v in objects["tripo_part_13"].data.vertices:
+        if v.co.y < -0.665 and v.co.z > 0.866:
+            v.co.z = 0.866 + 0.08 * (v.co.z - 0.866)
+
+    def crown(x):
+        return 0.903 - 0.054 * x * x
+
+    # Pressed plenum with a curved rear flange beneath the screen.
+    points, faces = [], []
+    for i, x in enumerate(np.linspace(-0.632, 0.632, 49)):
+        z = crown(x)
+        rear = -0.83 + 0.193 * x * x
+        points.extend(
+            [
+                (x, -0.939, z - 0.024),
+                (x, -0.939, z - 0.002),
+                (x, -0.922, z),
+                (x, -0.864, z + 0.006),
+                (x, rear, 0.914),
+                (x, rear + 0.021, 0.917),
+                (x, rear + 0.021, 0.864),
+            ]
+        )
+        if i:
+            for j in range(6):
+                a = (i - 1) * 7 + j
+                faces.append((a, a + 7, a + 8, a + 1))
+    plenum = mesh("Scuttle", points, faces, red)
+    plenum.data.shade_smooth()
+    plenum.data.materials.append(rubber)
+    for face in plenum.data.polygons:
+        face.material_index = int(face.index % 6 >= 4)
+
+    for side in (-1, 1):
+        box("Scuttle end cap", side * 0.637, -0.839, 0.886, 0.029, 0.162, 0.019, red, 0.007)
+
+    slots, faces = [], []
+    for sign in (-1, 1):
+        for x in np.linspace(0.065, 0.396, 24) * sign:
+            n = len(slots)
+            for dx, dy in [(-0.004, -0.018), (0.004, -0.018), (0.004, 0.018), (-0.004, 0.018)]:
+                slots.append((x + dx, -0.892 + dy, crown(x + dx) + 0.004 + dy * 0.103))
+            faces.append((n, n + 1, n + 2, n + 3))
+    mesh("Scuttle vents", slots, faces, black)
+
+    steel = material("Satin wiper steel", (0.032, 0.036, 0.041), 0.34, 0.47)
+    glass_obj = objects["Windshield glass"]
+    bpy.context.view_layer.update()
+
+    def arm(name, path, width, thickness, mat):
+        vertices, faces = [], [(0, 3, 2, 1)]
+        for i, (x, y, z) in enumerate(path):
+            for a, b in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
+                vertices.append((x, y + a * width / 2, z + b * thickness / 2))
+            if i:
+                for j in range(4):
+                    a, b = 4 * i + j, 4 * i + (j + 1) % 4
+                    faces.append((a - 4, b - 4, b, a))
+        faces.append(tuple(range(len(vertices) - 4, len(vertices))))
+        mesh(name, vertices, faces, mat, 0.001)
+
+    for pivot, center in [(-0.536, -0.298), (0.014, 0.272)]:
+        base = crown(pivot) + 0.006
+        for r, z, h, mat in [(0.024, base, 0.017, rubber), (0.014, base + 0.015, 0.022, steel)]:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=h, location=(pivot, -0.868, z))
+            obj = bpy.context.object
+            obj.data.uv_layers.remove(obj.data.uv_layers.active)
+            obj.name = "Wiper pivot"
+            obj.data.materials.append(mat)
+
+        # Use the exported pane profile instead of a flat approximation.
+        def blade(x, lift, screen=glass_obj):
+            y = -0.771 + 0.204 * x * x
+            hit, point, _, _ = screen.ray_cast((x, y, 1.4), (0, 0, -1))
+            assert hit, (x, y)
+            return (x, y, point.z + lift)
+
+        arm(
+            "Wiper blade",
+            [blade(x, 0.005) for x in np.linspace(center - 0.23, center + 0.23, 21)],
+            0.010,
+            0.009,
+            rubber,
+        )
+        for side in [-1, 1]:
+            start = center + side * 0.126
+            arm(
+                "Blade yoke",
+                [blade(start + d, z) for d, z in [(-0.085, 0.008), (0, 0.021), (0.085, 0.008)]],
+                0.009,
+                0.006,
+                steel,
+            )
+        arm(
+            "Blade bridge",
+            [
+                blade(center + d, z)
+                for d, z in [(-0.13, 0.020), (-0.035, 0.030), (0.035, 0.030), (0.13, 0.020)]
+            ],
+            0.012,
+            0.007,
+            steel,
+        )
+        arm(
+            "Wiper arm",
+            [
+                (pivot - 0.009, -0.868, base + 0.019),
+                (pivot + 0.05, -0.845, base + 0.028),
+                (center - 0.036, -0.801, blade(center, 0.031)[2]),
+                blade(center, 0.034),
+            ],
+            0.017,
+            0.012,
+            steel,
+        )
+
+
 def trim():
     # The scanned bumper corners and the tail bumper belong to the shell.
     body = objects["tripo_part_0"].data
@@ -488,61 +611,114 @@ def trim():
 
 def tail():
     impact_strip(1, 0.546, 0.043, 2.156, 0.027)
-    box("Rear plate recess", 0, 2.066, 0.73, 0.626, 0.018, 0.164, rubber, 0.004)
-    box("Rear exhibition plate", 0, 2.078, 0.73, 0.57, 0.009, 0.139, plate, 0.003)
-    label("Rear display", "SAGA  1985", 0, 2.085, 0.729, 0.080, pearlescent, True)
-    label("Manufacturer", "PROTON", 0.468, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
-    label("Model", "SAGA", -0.502, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
+    box("Rear plate recess", 0, 2.069, 0.73, 0.626, 0.033, 0.164, rubber, 0.004)
+    box("Rear exhibition plate", 0, 2.088, 0.73, 0.57, 0.009, 0.139, plate, 0.003)
+    label("Rear display", "SAGA  1985", 0, 2.093, 0.729, 0.080, pearlescent, True)
+    for name, text, x in [("Manufacturer", "PROTON", 0.468), ("Model", "SAGA", -0.502)]:
+        badge = label(name, text, x, 2.05, 0.864, 0.052, pearlescent, True)
+        badge.data.shear = 0.23
+        badge.data.extrude = 0.0025
     lock = [
         (0.014 * math.cos(a), 0.864 + 0.014 * math.sin(a))
         for a in np.linspace(0, math.tau, 24, endpoint=False)
     ]
-    panel("Boot latch", lock, 2.060, 0.024, chrome, 0.002)
-    box("Boot key slot", 0, 2.072, 0.864, 0.003, 0.002, 0.015, black)
+    panel("Boot latch", lock, 2.056, 0.019, chrome, 0.002)
+    reflector = material("Amber reflector", (0.42, 0.045, 0.001), 0.2, 0.21, 0.38)
+    box("Boot key slot", 0, 2.066, 0.864, 0.003, 0.002, 0.015, black)
     for s in (-1, 1):
+        strip = box("Rear moulding", s * 0.806, 1.685, 0.545, 0.030, 0.332, 0.047, rubber, 0.004)
+        for v in strip.data.vertices:
+            if v.co.y < 1.6:
+                v.co.y -= 0.101 + (v.co.z - 0.545) * 0.82
         box("Rear return", s * 0.793, 1.976, 0.546, 0.049, 0.304, 0.043, rubber, 0.01)
 
-        def line(x, z):
-            return 2.079 - 0.06 * (z - 0.65) - 0.123 * max(0, abs(x) - 0.48)
+        # The three optics share one raked perimeter. Stations progress from
+        # the number plate to the curved return along the rear wing.
+        reverse = [(0.316, 2.089), (0.379, 2.089)]
+        brake = [(0.384, 2.089), (0.485, 2.087), (0.562, 2.081), (0.639, 2.075)]
+        corner = [
+            (0.644, 2.074),
+            (0.716, 2.068),
+            (0.76, 2.061),
+            (0.778, 2.053),
+            (0.786, 2.044),
+            (0.791, 2.03),
+            (0.792, 2.010),
+            (0.793, 1.94),
+            (0.793, 1.887),
+        ]
 
-        box("Tail lamp housing", s * 0.542, line, 0.733, 0.467, 0.024, 0.169, rubber, 0.005)
-        for a, b, m in [(0.318, 0.383, white), (0.389, 0.638, stop), (0.644, 0.770, amber)]:
+        def lamp(name, stations, mat, backing=False, sign=s):
+            points, faces = [], []
+            if backing:
+                profile = [
+                    (0.644, -0.022),
+                    (0.644, -0.004),
+                    (0.650, 0),
+                    (0.81, 0),
+                    (0.817, -0.004),
+                    (0.817, -0.022),
+                ]
+            else:
+                profile = [(0.651, -0.006), (0.651, 0.002), (0.655, 0.006)]
+                for h in np.linspace(0.663, 0.799, 17):
+                    profile.extend([(h - 0.002, 0.006), (h, 0.00645), (h + 0.002, 0.006)])
+                profile.extend([(0.806, 0.006), (0.810, 0.002), (0.810, -0.006)])
+            count = len(profile)
+            for i, (x, y) in enumerate(stations):
+                blend = min(1, max(0, (x - 0.751) / 0.04))
+                theta = blend * math.pi / 2
+                for h, depth in profile:
+                    u = x + depth * math.sin(theta) - (h - 0.65) * 0.070 * blend
+                    v = (
+                        y
+                        + depth * math.cos(theta)
+                        + (h - 0.65) * (-0.078 + 0.35 * max(0, min(1, (2.02 - y) / 0.133)))
+                    )
+                    points.append((sign * u, v, h))
+                if i:
+                    for j in range(count):
+                        a, b = i * count + j, i * count + (j + 1) % count
+                        faces.append((a - count, b - count, b, a))
+            faces.extend([tuple(reversed(range(count))), tuple(range(len(points) - count, len(points)))])
+            obj = mesh(name, points, faces if sign > 0 else [f[::-1] for f in faces], mat)
+            return obj
+
+        lamp("Tail lamp housing", [(0.31, 2.089), *reverse, *brake, *corner, (0.793, 1.879)], rubber, True)
+        lamp("Rear lens reverse", reverse, white)
+        lamp("Rear lens brake", brake, stop)
+        lamp("Rear lens indicator", corner, amber)
+        for x in (0.382, 0.6415):
             box(
-                "Rear lens",
-                s * (a + b) / 2,
-                lambda x, z: line(x, z) + 0.014,
-                0.733,
-                b - a,
-                0.015,
-                0.152,
-                m,
-                0.005,
+                "Lens divider",
+                s * x,
+                lambda x, z: 2.09 - 0.055 * (abs(x) - 0.38) - 0.078 * (z - 0.65),
+                0.73,
+                0.004,
+                0.010,
+                0.156,
+                rubber,
+                0.001,
             )
-        for z in (0.674, 0.699, 0.724, 0.749, 0.774, 0.799):
-            for a, b, m in [(0.389, 0.638, stop), (0.644, 0.770, amber)]:
-                box(
-                    "Lens prism",
-                    s * (a + b) / 2,
-                    lambda x, h: line(x, h) + 0.022,
-                    z,
-                    b - a - 0.01,
-                    0.003,
-                    0.004,
-                    m,
-                    0.001,
-                )
-        # The forward edge of the amber return slopes back toward the boot.
-        wrap = panel(
-            "Corner wrap",
-            [(s * 0.75, 0.653), (s * 0.795, 0.653), (s * 0.785, 0.81), (s * 0.75, 0.81)],
-            1.981,
-            0.157,
-            amber,
-            0.007,
-        )
-        for v in wrap.data.vertices:
-            if v.co.y < 1.981:
-                v.co.y += 0.18 * (v.co.z - 0.73)
+        # Small recessed reflectors are visible on the outboard faces.
+        inset = [(1.914, 0.672), (2.002, 0.672), (2.016, 0.744), (1.939, 0.744)]
+        for name, margin, offset, mat in [
+            ("Repeater rim", 0, 0.000, amber),
+            ("Repeater reflector", 0.006, 0.002, reflector),
+        ]:
+            points = []
+            for d in [0.004, 0.009]:
+                for y, z in inset:
+                    h = z + math.copysign(margin, 0.71 - z)
+                    points.append(
+                        (
+                            s * (0.793 + d + offset - (h - 0.65) * 0.07),
+                            y + math.copysign(margin, 1.96 - y),
+                            h,
+                        )
+                    )
+            faces = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+            mesh(name, points, faces if s > 0 else [f[::-1] for f in faces], mat, 0.001)
 
 
 def optimize():
@@ -570,8 +746,6 @@ def optimize():
             "tripo_part_0",
             "tripo_part_5",
             "tripo_part_17",
-            "tripo_part_27",
-            "tripo_part_36",
         ]:
             ratio = 0.38
         else:
@@ -583,6 +757,7 @@ def optimize():
 nose()
 bonnet()
 glazing()
+scuttle()
 trim()
 tail()
 sys.path.insert(0, str(Path(__file__).parent))
@@ -596,6 +771,15 @@ optimize()
 bpy.ops.object.select_all(action="SELECT")
 bpy.context.view_layer.objects.active = objects["Shell"]
 bpy.ops.object.convert(target="MESH")
+# Set the backs of the raised letters into the actual curved boot surface.
+deck = objects["Deck"]
+for name in ("Manufacturer", "Model"):
+    badge = objects[name]
+    for v in badge.data.vertices:
+        x, y, z = badge.matrix_world @ v.co
+        hit, pt, _, _ = deck.ray_cast((x, 2.2, z), (0, -1, 0))
+        assert hit and pt.y > 2.0
+        v.co.z += pt.y + 0.001 - badge.matrix_world.translation.y
 # The underbody donor contains zero-area triangles, also after decimation.
 underbody = objects["tripo_part_7"].data
 bm = bmesh.new()
