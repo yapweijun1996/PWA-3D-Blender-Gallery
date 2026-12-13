@@ -108,6 +108,47 @@ def tilt(obj, axis, angle):
     )
 
 
+def boot_skin(mesh, paint):
+    # The deck falls gently to a tighter radius above the lettering. Roll
+    # that edge through a quadratic arc tangent to the top and rear faces.
+    vertices, faces = [], []
+    for i, x in enumerate(np.linspace(-0.628, 0.628, 49)):
+        crown = x * x
+        y0 = 2.008 - 0.047 * crown
+        z0 = 0.948 - 0.026 * crown
+        path = [(1.429, 0.976 - 0.026 * crown)]
+        for t in np.linspace(0, 1, 12)[1:]:
+            path.append((1.429 + t * (y0 - 1.429), z0 + 0.024 * (1 - t) + 0.004 * (1 - t**5)))
+
+        def rear(z, crown=crown):
+            return 2.057 - 0.062 * crown - 0.17 * (z - 0.864)
+
+        z1 = z0 - 0.035
+        dy = (rear(z0) - y0) / (1 - 0.17 * 0.076)
+        for t in np.linspace(0, 1, 11)[1:]:
+            path.append(
+                (
+                    y0 + 2 * t * (1 - t) * dy + t * t * (rear(z1) - y0),
+                    z0 - 2 * t * (1 - t) * dy * 0.076 + t * t * (z1 - z0),
+                )
+            )
+        path.extend([(rear(z), z) for z in (0.896, 0.854, 0.830)])
+        path.extend(
+            [(rear(0.83) - 0.002, 0.826), (rear(0.83) - 0.006, 0.824), (2.011 - 0.03 * crown, 0.824)]
+        )
+        n = len(path)
+        for j, (y, z) in enumerate(path):
+            a = len(vertices)
+            vertices.append((x, y, z))
+            if i and j:
+                faces.append((a - n - 1, a - 1, a, a - n))
+    lid = mesh("Deck", vertices, faces, paint)
+    lid.data.shade_smooth()
+    hem = lid.modifiers.new("Folded rim", "SOLIDIFY")
+    hem.thickness = 0.003
+    return lid
+
+
 def build(api):
     box, mesh, paint, black, rubber, material = [
         api[k] for k in ("box", "mesh", "red", "black", "rubber", "material")
@@ -330,6 +371,14 @@ def build(api):
             normals[i] = (math.copysign(1, x), 0, 0)
         if 1.391 < y < 1.847 and 0.48 < z < 0.612 and abs(x) > 0.768:
             normals[i] = Vector((math.copysign(1, x), 0.04, 0.02)).normalized()[:]
+        # Fair the dimple above the corner lens into the wing crown.
+        if y < -1.79 and 0.63 < abs(x) < 0.76 and 0.68 < z < 0.77:
+            weight = min(
+                1, (abs(x) - 0.63) / 0.03, (-1.79 - y) / 0.072, (0.77 - z) / 0.035, (z - 0.68) / 0.012
+            )
+            slope = np.interp(abs(x), [0.63, 0.69, 0.715, 0.74, 0.76], [0.18, 0.29, 0.64, 1.85, 3.6])
+            target = Vector((math.copysign(slope, x), -0.64, 1)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
         # Blend out the scanned seam normals behind the quarter light.
         if abs(x) > 0.636 and 0.70 < z < 0.975 and 0.94 < y < 1.31:
             slope = np.interp(
@@ -388,57 +437,29 @@ def build(api):
     for m in objects["tripo_part_17"].data.materials:
         m.use_backface_culling = False
     deck = split_shell(objects["tripo_part_17"], {"Deck": np.array([[0, 1, 0, -1.425]])})
-    for v in deck["Deck"].data.vertices:
-        v.co.z += 0.003
-        if v.co.y > 1.98:
-            v.co.x *= 0.996
-        if v.co.y < 1.47:
-            v.co.y += 0.003
-            v.co.x *= 0.993
-    # Remove the original stamped lettering and fair the surface under the
-    # new badges. Keep the folded perimeter and boot-to-wing clearance.
-    lid = deck["Deck"].data
-    for v in lid.vertices:
-        x, y, z = v.co
-        if y > 1.986 and z < 0.944:
-            weight = min(
-                1,
-                (y - 1.986) / 0.034,
-                (0.944 - z) / 0.024,
-                max(0, (z - 0.818) / 0.021),
-                max(0, (0.636 - abs(x)) / 0.05),
-            )
-            target = 2.057 - 0.062 * x * x - 0.17 * (z - 0.864)
-            v.co.y += (target - y) * weight
-    # Discard the inverted scan layer inside the projected lettering and jet
-    # recesses. It otherwise flickers against the surrounding enamel.
-    for data, axis, region in [
-        (lid, 1, lambda x, y, z: y > 2.012 and 0.837 < z < 0.926),
-        (skin.data, 2, lambda x, y, z: abs(abs(x) - 0.316) < 0.03 and -1.065 < y < -0.984 and z > 0.868),
-    ]:
-        bm = bmesh.new()
-        bm.from_mesh(data)
-        bm.normal_update()
-        folded = [f for f in bm.faces if f.normal[axis] < 0 and region(*f.calc_center_median())]
-        bmesh.ops.delete(bm, geom=folded, context="FACES")
-        bm.to_mesh(data)
-        bm.free()
+    # Keep the scanned parcel shelf. Replace the rippled lid and its folded
+    # lettering with a pressed skin shaped to the measured opening.
+    objects.remove(deck["Deck"], do_unlink=True)
+    attach(boot_skin(mesh, paint), boot)
+
+    # Remove the inverted layer in the two washer recesses.
+    bm = bmesh.new()
+    bm.from_mesh(skin.data)
+    bm.normal_update()
+    folded = []
+    for f in bm.faces:
+        x, y, z = f.calc_center_median()
+        if f.normal.z < 0 and abs(abs(x) - 0.316) < 0.03 and -1.065 < y < -0.984 and z > 0.868:
+            folded.append(f)
+    bmesh.ops.delete(bm, geom=folded, context="FACES")
+    bm.to_mesh(skin.data)
+    bm.free()
     paint_normals = [n.vector[:] for n in skin.data.corner_normals]
     for i, loop in enumerate(skin.data.loops):
         x, y, z = skin.data.vertices[loop.vertex_index].co
         if abs(abs(x) - 0.316) < 0.045 and -1.083 < y < -0.966 and z > 0.864:
             paint_normals[i] = Vector((math.copysign(0.036, x), -0.092, 1)).normalized()[:]
     skin.data.normals_split_custom_set(paint_normals)
-    lid_normals = [n.vector[:] for n in lid.corner_normals]
-    for i, loop in enumerate(lid.loops):
-        x, y, z = lid.vertices[loop.vertex_index].co
-        if y > 2.00 and 0.819 < z < 0.948:
-            weight = min(1, (y - 2.0) / 0.018, (0.948 - z) / 0.022, (z - 0.819) / 0.013)
-            normal = Vector((0.124 * x, 1, 0.17)).normalized()
-            lid_normals[i] = Vector(lid_normals[i]).lerp(normal, weight).normalized()[:]
-    lid.normals_split_custom_set(lid_normals)
-    lid.materials[0] = paint
-    attach(deck["Deck"], boot)
     for obj in list(objects):
         if obj.name.startswith(("Bonnet swage", "Washer jet")):
             attach(obj, hood)
@@ -451,6 +472,8 @@ def build(api):
         box("Bonnet gutter", s * 0.616, -1.419, 0.668, 0.049, 0.895, 0.044, paint, 0.008)
         box("Inner wing", s * 0.456, -1.398, 0.487, 0.053, 0.838, 0.266, rubber, 0.014)
         box("Luggage side", s * 0.597, 1.688, 0.647, 0.073, 0.59, 0.52, rubber, 0.018)
+        # The shut line should reveal the dark channel behind the wing.
+        box("Boot seal return", s * 0.627, 1.975, 0.873, 0.025, 0.015, 0.112, rubber, 0.003)
         box("Deck lip", s * 0.626, 1.71, 0.899, 0.044, 0.54, 0.025, paint, 0.008)
     box("Luggage carpet", 0, 1.674, 0.445, 1.19, 0.628, 0.042, rubber, 0.008)
     box("Luggage bulkhead", 0, 1.392, 0.674, 1.22, 0.045, 0.51, rubber)
@@ -596,6 +619,19 @@ def build(api):
                 faces if s > 0 else [f[::-1] for f in faces],
                 rubber,
                 0.004,
+            )
+            # Cap the painted belt at the base of each pane and continue
+            # it across the foot of the pillar, stopping at the shut line.
+            start, end = (0.161, 1.033) if rear else (-0.652, 0.149)
+            grouped(
+                leaf,
+                api["side_panel"],
+                "Window scraper " + key,
+                s,
+                [(start, 0.878), (end, 0.878), (end, 0.898), (start, 0.898)],
+                -0.005,
+                0.008,
+                rubber,
             )
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]

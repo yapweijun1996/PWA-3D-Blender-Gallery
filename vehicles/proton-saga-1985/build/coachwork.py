@@ -165,7 +165,10 @@ def emblem():
 def impact_strip(sign, z, height, extent, bow):
     # Match the ends of the strip to the v3 bumper returns, including the
     # slight crown across the front. A straight beam overhangs both corners.
-    for h, offset, depth, mat in [(height, 0, 0.064, rubber), (0.007, 0.003, 0.005, black)]:
+    for h, offset, depth, mat in [
+        (height, 0, 0.147 if sign < 0 else 0.064, rubber),
+        (0.007, 0.003, 0.005, black),
+    ]:
         pts, faces = [], []
         for i, x in enumerate(np.linspace(-0.798, 0.798, 13)):
             y = sign * (extent + offset - bow * (x / 0.798) ** 2)
@@ -240,7 +243,7 @@ def nose():
     for i in lens_vertices:
         v = bumper.data.vertices[i]
         v.co.y += 0.17 * (abs(v.co.x) - 0.515)
-    impact_strip(-1, 0.516, 0.044, 2.139, 0.080)
+    impact_strip(-1, 0.518, 0.050, 2.139, 0.080)
     box("Lower air intake", 0, -2.079, 0.339, 0.818, 0.022, 0.067, black, 0.006)
     for z in (0.322, 0.344, 0.366):
         box("Valance slat", 0, -2.093, z, 0.813, 0.010, 0.008, rubber, 0.002)
@@ -267,31 +270,87 @@ def nose():
                 0.002,
             )
 
-        # Taper the sidelight back to meet the existing wing at the corner.
-        def corner(x, z):
-            return -1.996 + 0.35 * (z - 0.55) + 0.37 * (abs(x) - 0.672)
+        front_corner(s)
 
-        panel(
-            "Sidelight gasket",
-            [(s * 0.664, 0.546), (s * 0.761, 0.546), (s * 0.743, 0.688), (s * 0.660, 0.688)],
-            lambda x, z: corner(x, z) + 0.022,
-            0.068,
-            white,
-            0.004,
-        )
-        panel(
-            "Clear sidelight",
-            [(s * 0.674, 0.552), (s * 0.752, 0.552), (s * 0.736, 0.682), (s * 0.670, 0.682)],
-            lambda x, z: corner(x, z) - 0.014,
-            0.01,
-            white,
-            0.003,
-        )
-        for i in range(9):
-            x = s * (0.681 + i * 0.0065)
-            box(
-                "Sidelight flute", x, lambda x, z: corner(x, z) - 0.019, 0.617, 0.0016, 0.002, 0.118, chrome
+
+def front_corner(sign):
+    # The lamp meets a narrow dark reveal below the bonnet, continuing
+    # around the clear corner. The outer face sweeps back into the wing.
+    def brow(x, z):
+        return -1.944 + 0.091 * (abs(x) - 0.38) + 0.32 * (z - 0.681)
+
+    box("Headlamp upper reveal", sign * 0.525, brow, 0.691, 0.295, 0.041, 0.016, rubber, 0.002)
+    box(
+        "Headlamp sill",
+        sign * 0.524,
+        lambda x, z: -1.978 + 0.085 * (abs(x) - 0.38),
+        0.544,
+        0.292,
+        0.064,
+        0.007,
+        rubber,
+        0.002,
+    )
+
+    def corner(x, z):
+        return -1.985 + 0.32 * (z - 0.55) + 0.48 * (abs(x) - 0.676)
+
+    outline = [(0.666, 0.542), (0.754, 0.542), (0.729, 0.698), (0.666, 0.698)]
+    panel(
+        "Sidelight gasket",
+        [(sign * x, z) for x, z in outline],
+        lambda x, z: corner(x, z) + 0.032,
+        0.062,
+        rubber,
+        0.004,
+    )
+    # Each optical flute runs between the sloping edges. The side return
+    # is part of the lens so the corner has no opaque end plate.
+    points, faces = [], []
+    for i, t in enumerate(np.linspace(0, 1, 33)):
+        for z in [0.551, 0.557, 0.682, 0.690]:
+            x = sign * (0.672 + t * (0.076 - 0.16 * (z - 0.551)))
+            depth = 0.009 + (0.002 * (i % 2) + 0.003 if 0.557 <= z <= 0.682 else 0)
+            points.append((x, corner(x, z) - depth, z))
+        if i:
+            for j in range(3):
+                a = 4 * i + j
+                faces.append((a - 4, a, a + 1, a - 3))
+    for x, y in [
+        (0.757, -1.951),
+        (0.763, -1.945),
+        (0.765, -1.936),
+        (0.765, -1.914),
+        (0.765, -1.888),
+        (0.765, -1.870),
+        (0.755, -1.868),
+    ]:
+        a = len(points)
+        for j, z in enumerate([0.551, 0.557, 0.682, 0.690]):
+            points.append((sign * (x - 0.14 * (z - 0.551)), y + 0.235 * (z - 0.551), z))
+            if j:
+                faces.append((a + j - 5, a + j - 1, a + j, a + j - 4))
+    mesh("Fluted corner lens", points, faces if sign > 0 else [f[::-1] for f in faces], white)
+    # Fold the backing around the top and bottom of the lens return.
+    for row, z in [(0, 0.542), (3, 0.697)]:
+        rim, quads = [], []
+        for edge in points[row::4]:
+            x, y, h = edge
+            i = len(rim)
+            rim.extend(
+                [(x, y + 0.001, h), (x - 0.003 * sign, y + 0.002, z), (x - 0.015 * sign, y + 0.018, z)]
             )
+            if i:
+                for a in [i - 3, i - 2]:
+                    quads.append((a, a + 3, a + 4, a + 1))
+        mesh("Corner lens seal", rim, quads if sign * (z - 0.62) > 0 else [q[::-1] for q in quads], rubber)
+
+    # A shallow reflector shield sits just ahead of the bulb inside the lens.
+    contour = [
+        (sign * 0.526 + 0.014 * math.cos(t), 0.617 + 0.012 * math.sin(t))
+        for t in np.linspace(0, math.tau, 24, endpoint=False)
+    ]
+    panel("Headlamp shield", contour, -1.924, 0.003, chrome, 0.001)
 
 
 def bonnet():
@@ -567,12 +626,20 @@ def scuttle():
 def trim():
     # The scanned bumper corners and the tail bumper belong to the shell.
     body = objects["tripo_part_0"].data
-    body.materials.append(white)
+    body.materials.append(red)
+    # Recess the painted scan below the clear return of each corner lens.
+    for v in body.vertices:
+        x, y, z = v.co
+        if abs(x) > 0.723 and -1.95 < y < -1.796 and 0.543 < z < 0.697:
+            limit = 0.757 - 0.14 * (z - 0.551)
+            blend = min(1, (z - 0.543) / 0.01, (0.697 - z) / 0.009, (-1.796 - y) / 0.031)
+            v.co.x = math.copysign(abs(x) - blend * max(0, abs(x) - limit), x)
+    body.update()
     for f in body.polygons:
         x, y, z = f.center
         if (y > 1.83 and 0.39 < z < 0.631) or (y < -1.65 and 0.34 < z < 0.502):
             f.material_index = 1
-        elif y < -1.823 and abs(x) > 0.666 and 0.542 < z < 0.686:
+        elif y < -1.795 and abs(x) > 0.649 and 0.527 < z < 0.708:
             f.material_index = 2
     apron = objects["tripo_part_5"].data
     apron.materials[0] = red

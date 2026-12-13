@@ -80,6 +80,14 @@ for prefix in (
         side, row = prefix.split()[:2]
         key = row.title() + side
         assert seal.parent == scene.objects[key + "Hinge"], key
+        scraper = scene.objects["Window scraper " + key]
+        assert scraper.parent == seal.parent, key
+        for neighbor in [seal, scene.objects[key]]:
+            assert tree([scraper]).overlap(tree([neighbor])), (
+                key,
+                "detached window scraper",
+                neighbor.name,
+            )
         assert tree([seal]).overlap(tree([scene.objects[key]])), (key, "floating at belt")
         if row == "rear":
             bar = scene.objects["Quarter light " + side]
@@ -107,6 +115,20 @@ for mm in range(-570, 571, 2):
             hit, point, _, _ = bonnet.ray_cast((mm / 1000, y / 1000, 1.2), (0, 0, -1))
             assert hit and point.z > 0.868, (mm, y, "open bonnet skin")
 
+# Check for folds and ripples in the rolled transition from deck to rear
+# face. Each longitudinal section should turn down progressively.
+for x in np.linspace(-0.60, 0.60, 41):
+    previous = 0
+    last = 0
+    for y in np.arange(1.90, 2.035 - 0.062 * x * x, 0.001):
+        hit, pt, _, _ = deck.ray_cast((x, y, 1.2), (0, 0, -1))
+        assert hit and pt.z > 0.895, (x, y, "missing deck")
+        slope = (last - pt.z) * 1000
+        if last:
+            assert -0.001 < slope < 3.5 and slope >= previous - 0.02, (x, y, slope, "uneven lid")
+        previous = slope
+        last = pt.z
+
 blades = [o for o in meshes if o.name.startswith("Wiper blade")]
 assert len(blades) == 2
 screen = scene.objects["Windshield glass"]
@@ -123,6 +145,10 @@ for blade in blades:
 # exposed face at each sample belongs to the right circuit.
 deps = bpy.context.evaluated_depsgraph_get()
 for side in (-1, 1):
+    for x, prefix in [(0.53, "headlamp and indicator lens"), (0.694, "Fluted corner lens")]:
+        for z in np.linspace(0.57, 0.665, 20):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))
+            assert hit and prefix in obj.name, (side, x, z, "obscured front lamp")
     for x, circuit, material in [
         (0.34, "reverse", "Clear corner reflector"),
         (0.50, "brake", "Ruby lens"),

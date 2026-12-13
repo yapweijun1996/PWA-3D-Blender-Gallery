@@ -1,17 +1,17 @@
-# 1985 Proton Saga · MDL-0815 · v8
+# 1985 Proton Saga · MDL-0815 · v9
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v7 on the left and v8 on the right.
+The [matched comparison](comparison.jpg) shows the published v8 on the left and v9 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
 
-The [review comparison](review.jpg) shows two rejected iterations on the left and
-the corrected export on the right. Rows 1 and 2 show the folded lens corner and the
-boot face. Rows 3 and 4 show paint spilling onto the wheel liner and remnants of
-the scanned side strip. The accepted GLB has SHA-256
-`4a869232cbdc09ec59533acaea26138162dc546b9f4fdf5ba9045ed37d948948`.
+The [review comparison](review.jpg) shows rejected exports on the left and the
+corrected export on the right. The first row shows the old lamp protruding
+through the corner. Rows 2–4 cover the projecting wing edge and lens flutes
+showing through the black seal. Accepted GLB SHA-256
+`0c67b44f863b7301be80cd55b168c6065978e40c91d4afc6e22e1e6ff4945b41`.
 
 ## Reference and scope
 
@@ -22,6 +22,9 @@ the scanned side strip. The accepted GLB has SHA-256
   The red museum front is `web2` and the 1989 rear is `photo4`. Reference cameras are unknown.
   Matched views compare revisions. Real-car comparisons are qualitative.
 
+- The [National Museum Saga](https://www.muziumnegara.gov.my/en/proton-saga-car)
+  (capture `museum`) provided a second angle on the dark lamp borders, clear corner
+  lenses, central crest and bumper strip. The trim and paint vary between cars.
 - [Proton gallery](https://www.proton.com/happenings/2021/november/proton-unveils-new-brand-gallery)
   and [front detail](https://engear.tv/wp-content/uploads/2022/07/Proton-Saga-1985-01.jpg)
   informed the red paint, twin grille openings, badge, rectangular lamps, bumper and original proportions. The six-spoke alloys, wide patterned tyres, fog lamps and projected welcome marks are custom features requested for v6.
@@ -40,27 +43,30 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v8.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v8.glb
-cmp /tmp/saga-v8.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v9.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v9.glb
+cmp /tmp/saga-v9.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
 
 ## Geometry and interaction checks
 
-- Technical review passed. The exported GLB has 112,803 triangles including instances and
-  occupies 5,513,144 bytes. Khronos glTF Validator reported zero errors and warnings.
+- Technical review passed. The exported GLB has 118,000 triangles including instances and
+  occupies 5,588,512 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 107 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. The wheel geometry and drive code are unchanged.
 - The six closed seals share their inner boundaries with the panes. The check welds hard
   edges by position, checks side-window contact with each door and tests both divider bars.
+  All four window scrapers touch the respective seals and doors and share their hinges.
   The shoulder test returned 21,222 surface hits across both sides.
 - Rays at 2 × 1 mm spacing found no gaps in the repaired regions of the boot and
   bonnet. The checker samples each parked wiper at 21 points relative to the curved
   windscreen and probes the six rear optics at 27 heights each for visibility and
-  the material names expected by the viewer.
+  the material names expected by the viewer. Front optics are visible at 20 heights
+  per lens on each side. A 1 mm longitudinal sampling interval across 41 sections
+  checks that the boot edge curves down progressively without a reversal.
 - The exported front doors open 62 degrees, rear doors 54, bonnet 48 and boot 56.
   Tests covered 49 positions per panel over 0.8 seconds, including half frames at 30 fps,
   against fixed geometry and all 36,015 independent two-panel combinations. Wheel checks
@@ -70,26 +76,25 @@ npm run build
   Checks covered panel opening and closing, light switches, welcome projections, acceleration,
   steering, braking, reverse, reset, camera changes and exit. The mobile viewport used
   simulated touch for buttons and pointer input for held pedals. No physical phone was tested.
-
-- In the local WebKit viewer, each rear indicator alternated between off and lit
-  independently. Hazards activated both. The brake switch illuminated both red
-  lenses. The driving captures show the white reversing lights and the brake lights.
+- The gallery shots use the exported GLB in the viewer with a cloned camera and
+  fixed panel poses. The two interactive browser runs use the normal viewer controls.
 
 ## Visual acceptance
 
-Independent reviewer `exterior_review` identified the wheel liner and strip defects.
-After the paint boundary and surface normals were corrected, the reviewer checked
-the final export again, including the opposite front arch and wing. Visual review
-passed for the requested refinements. The manifest records 45 final Gallery views.
-Owner review of the final appearance has not been recorded.
+The first wider lid and the initial lamp cap interfered with the rear wing and
+bonnet. The lid was narrowed and the return behind the boot moved inboard.
+Independent reviewer `exterior_review` flagged pointed red edges and ribbing
+crossing the upper seal. The final wing uses the body surface with blended normals.
+Lens fluting now fades into a plain narrow border. The reviewer checked the
+corrected GLB again against the reference views. The manifest records 53 final
+Gallery views. Owner review of the final appearance has not been recorded.
 
 | Feature | Evidence and verdict |
 | --- | --- |
-| Wipers and scuttle | PASS. Wipers, blade and motor show two separate arms, pivots, blades and vents. The wipers are static. |
-| Tail lights | PASS. Wrap, corner and quarter show tapered amber returns, fluting and a continuous border. The rear reference is a 1989 car. |
-| Boot | PASS. RearPanel, back and cargo show the slanted badges and central lock following the lid. Slight uneven reflections remain along its upper edge. |
-| Side trim | PASS. Left, right and trim show the wing strips aligned with the door strips. |
-| Front arches | PASS after rework. Arch, archOpposite, moulding and stripOpposite show dark liners and mudflaps on both sides with the old strip marks removed. |
-| Shape and glazing | PASS. Default, hero, ref, front, side and window retain the three-box silhouette, rectangular lamps, badge, framed windows and broad C pillars. |
-| Custom features | PASS. Both arch views, front and hero retain the six-spoke alloys, patterned wide tyres and additional lamps. |
-| Opening poses | PASS. Above, mid, open, doors, motor and cargo show all six panels with no visible new misalignment. |
+| Front corner lights | PASS after rework. Light, lampEdge and bright show a continuous dark border without projecting paint or ribs through the seal. |
+| Headlamps and grille | PASS. Eye, nose and ref show rectangular lamps with the upper gaps closed. |
+| Bumper | PASS. Front and grille show the black strip seated under the lamps. |
+| Boot and badges | PASS. BootLid, bootEdge and corner show a smooth roll into the rear face with seated lettering and lock. The lid follows the model opening and the rear reference is a 1989 car. |
+| Window trim | PASS. Post and window show an even belt across the foot of the centre pillar. |
+| Opening poses | PASS. Mid, open, above, motor, doors and cargo show the six panels with no visible new misalignment. |
+| Shape and custom details | PASS. Default, hero, both sides and both arch views retain the three-box shape, six-spoke alloys, wide tyres and extra lamps. The wipers remain static. |
