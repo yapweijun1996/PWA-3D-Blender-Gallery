@@ -22,6 +22,16 @@ reference-image use confirmed by the project owner) and 41 models imported with 
 (billiards and sports balls; original procedural assets with no third-party content, released by the project owner under CC-BY-4.0, `status: verified`) plus the `singapore` collection (147 models from two batches, same source and licence), plus shopping-mall, festival and nature batches from the same source (550 models incl. fish, public, workplace, street, housing, heritage, retail, building and character items, same licence; landmarks and brands are unofficial, with a non-affiliation note in each description).
 Sample entries have no license and cannot be downloaded.
 
+## Animation playback
+
+Open **Boy Character** (`MDL-0817`) and choose **View in 3D**. **Walk to chair** plays the approach, turn, sit-down, seated pose, stand-up and idle in order. Choose **Sit** to stay seated or **Laptop** to type on a laptop. The clips include animated facial morphs and ground contact corrections. Click the canvas, use **WASD** to walk relative to the camera and hold **Shift** to run. Release the movement keys to stop. Press **0** to restore the original position and camera. The chair appears during the seating sequence and disappears once the character stands. The model is QA pending with an unreviewed license, so the gallery download stays disabled.
+
+**Walk to laptop** plays the approach, sit-down, lid opening and a full typing cycle before continuing with **Laptop**. **Talk** animates the mouth without audio. Move the mouse over a playing character to guide the eyes and head. Gaze is disabled during computer use and falls. On touch devices the joystick starts at rest. Push partway to walk, push to the outer ring to run and release to stop.
+
+The lazy viewer reads animation clips from verified GLBs. Manual clip changes blend over 0.36 seconds. Playback pauses while the viewer is off-screen. Static models and paused animations render on demand. Standard animated models start paused. The character starts in Idle, paused when reduced motion is requested.
+
+Optional GLB scene extras configure the character viewer. `motionSequences` maps an entry clip name to an ordered list of subsequent clip names. The clips must meet at matching poses. `followNode` names the Three.js node to track horizontally, `shadowFloor` sets the floor height for the tracked character, and `visibilityNodes` lists props keyed with uniform zero or unit scale. A single `visibilityNode` is also supported. For a tracked character with a shadow floor, `movement` maps `idle`, `walk` and `run` to clip names for keyboard control. The optional `gaze` object names the `head` node and lists clips to `ignore`. LookX and LookY morphs respond to pointer input. Travel and pointer tracking run in the viewers. Standalone GLB players can play the individual clips. Automatic chaining and blending run in the gallery and the local HTML viewer.
+
 ## Develop
 
 ```bash

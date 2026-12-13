@@ -36,8 +36,18 @@ export interface VehicleControls {
   cabin?: (inside: boolean) => void;
 }
 
+export interface MotionControls {
+  readonly canMove: boolean;
+  readonly labels: string[];
+  readonly index: number;
+  readonly playing: boolean;
+  select(index: number): void;
+  toggle(): void;
+}
+
 export interface ViewControls {
   readonly vehicle?: VehicleControls;
+  readonly motion?: MotionControls;
   rotate(dTheta: number, dPhi: number): void;
   pan(fx: number, fy: number): void;
   zoom(factor: number): void;

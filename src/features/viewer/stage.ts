@@ -74,7 +74,7 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   let session: ViewerSession<unknown>;
   const loadEngine = async (): Promise<Engine<unknown>> => {
     const { createThreeEngine } = await import('./three-engine');
-    const engine = createThreeEngine({ host, onContextLost: () => session.contextLost() }) as Engine<unknown>;
+    const engine = createThreeEngine({ host, onContextLost: () => session.contextLost(), onMotionChange: syncMotion }) as Engine<unknown>;
     trackEngines(1);
     const destroy = engine.destroy.bind(engine);
     let done = false;
@@ -101,7 +101,6 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   // Only the touch "interact" switch stays visible; mouse drag/wheel and keyboard shortcuts drive the view.
   const toolbar = h('div', { class: 'viewer-toolbar', role: 'toolbar', 'aria-label': t('viewer.toolbar'), hidden: true }, interactBtn);
   const parts = h('div', { class: 'vehicle-controls', role: 'group', 'aria-label': t('vehicle.parts'), hidden: true });
-  root.append(h('div', { class: 'actions viewer-actions' }, primary), toolbar, parts);
   let current: VehicleControls | undefined;
   let inside = false;
   let driving = false;
@@ -159,6 +158,30 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
     sync();
   }
 
+  const clips = h('select', {
+    'aria-label': t('viewer.motion'),
+    onchange: () => ctl()?.motion?.select(clips.selectedIndex),
+  });
+  const play = h('button', { type: 'button', class: 'btn btn-primary', onclick: () => ctl()?.motion?.toggle() });
+  const playback = h('div', { class: 'viewer-playback', hidden: true }, clips, play);
+  const movementHint = h('p', { class: 'meta', hidden: true }, t(coarse.matches ? 'viewer.joystick' : 'viewer.movement'));
+  root.append(playback, movementHint, h('div', { class: 'actions viewer-actions' }, primary), toolbar, parts);
+
+  function syncMotion() {
+    const motion = ctl()?.motion;
+    playback.hidden = !motion;
+    movementHint.hidden = !motion?.canMove;
+    if (!motion) {
+      clips.replaceChildren();
+      return;
+    }
+    if (!clips.options.length) {
+      motion.labels.forEach((name, index) => clips.add(new Option(name || String(index + 1))));
+    }
+    clips.selectedIndex = motion.index;
+    play.textContent = t(motion.playing ? 'viewer.pause' : 'viewer.play');
+  }
+
   // ---- keyboard (only while the canvas itself has focus; nothing is captured globally) ---------
   const onKey = (e: KeyboardEvent) => {
     const c = ctl();
@@ -197,6 +220,7 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   function render(snap: ViewerSnapshot) {
     const s = snap.state;
     root.dataset.viewerState = s;
+    syncMotion();
     stage.setAttribute('aria-busy', String(BUSY.has(s)));
     const key = s === 'error' && snap.error ? ERROR_TEXT[snap.error] : STATE_TEXT[s];
     status.textContent = key ? t(key) : '';

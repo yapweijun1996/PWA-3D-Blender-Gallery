@@ -178,6 +178,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 .viewer-poster-img { position: absolute; inset: 0; padding: 0; }
 .viewer-poster-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .viewer-progress { width: 100%; margin-top: var(--sp-2); }
+.viewer-playback { display: flex; gap: var(--sp-3); max-width: 100%; margin-block: var(--sp-3); }
+.viewer-playback select { flex: 1; min-width: 0; }
+.viewer-playback button { min-width: 6em; }
 .viewer-actions { margin-top: var(--sp-3); }
 .viewer-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-3); }
 h1:has(+ .detail .vehicle-controls:not([hidden])) { text-wrap: balance; }
@@ -240,3 +243,16 @@ h1:has(+ .detail .vehicle-controls:not([hidden])) { text-wrap: balance; }
 @keyframes upd-spin { to { transform: rotate(360deg); } }
 @keyframes upd-pulse { 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .upd .upd-ico, .upd .upd-ico svg { animation: none !important; } }
+.motion-stick {
+  display: none; position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  width: clamp(74px, 22vw, 106px); aspect-ratio: 1; place-items: center;
+  border: 1px solid #ffffffd9; border-radius: 50%; background: #26354521;
+  box-shadow: inset 0 0 0 6px #ffffff38, 0 2px 8px #182d421c;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.motion-stick span {
+  width: 45%; aspect-ratio: 1; border: 2px solid white; border-radius: 50%; pointer-events: none;
+  background: var(--c-primary, #ee5626); box-shadow: 0 2px 7px #182d4259;
+}
+.motion-stick.running { box-shadow: inset 0 0 0 4px var(--c-primary, #ee5626); }
+@media (any-pointer: coarse), (max-width: 740px) { .motion-stick { display: grid; } }

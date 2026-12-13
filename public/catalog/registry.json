@@ -25069,6 +25069,46 @@
       ],
       "animated": false,
       "rigged": false
+    },
+    {
+      "id": "MDL-0817",
+      "title": "Boy Character",
+      "description": "14 motions including Talk and Walk to laptop. Watch him sit down, lift the lid and type. Move with WASD or the touch joystick.",
+      "category": "characters",
+      "format": "GLB",
+      "tags": [
+        "boy",
+        "character",
+        "animation",
+        "idle",
+        "walk",
+        "chair",
+        "sit",
+        "stand",
+        "dance",
+        "run",
+        "laptop",
+        "typing",
+        "talk",
+        "gaze"
+      ],
+      "publishedAt": "2026-12-13",
+      "bytes": 8670752,
+      "license": null,
+      "author": null,
+      "source": "Tripo character with custom speech and gaze shapes, seating and laptop animations, chair, hinged laptop and optimized 2K textures.",
+      "version": "3",
+      "triangles": 91702,
+      "thumbnail": "thumbnails/boy-character.jpg",
+      "asset": {
+        "path": "models/boy-character.glb",
+        "bytes": 8670752,
+        "sha256": "d318a9a9520581118fab17edb36123183f92a22974f81582ee7e352e055cfad9"
+      },
+      "status": "qa-pending",
+      "collections": [],
+      "animated": true,
+      "rigged": true
     }
   ]
 }

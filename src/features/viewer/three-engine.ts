@@ -1,5 +1,6 @@
 import {
-  Box3, Color, DirectionalLight, Group, HemisphereLight, Material, Mesh, PMREMGenerator, PerspectiveCamera, Scene, Spherical, Texture, Vector3,
+  Box3, Color, DirectionalLight, Group, HemisphereLight, Material, Mesh, PCFShadowMap, PlaneGeometry, PMREMGenerator,
+  PerspectiveCamera, Scene, ShadowMaterial, SkinnedMesh, Spherical, Texture, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -8,7 +9,10 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Drive } from './drive';
 import { driveScene } from './drive-scene';
 import { vehicleMotion } from './vehicle';
-import type { Engine, VehicleControls } from './lifecycle';
+import { bindGaze } from './gaze';
+import { bindMovement } from './movement';
+import { MotionPlayer, clipLabel } from './motion';
+import type { Engine, MotionControls, VehicleControls } from './lifecycle';
 
 /** Loaded lazily as its own chunk; nothing from three.js is imported by the gallery shell. */
 
@@ -27,6 +31,7 @@ function disposeObject(root: Group): void {
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     mesh.geometry?.dispose();
+    if (mesh instanceof SkinnedMesh) mesh.skeleton.dispose();
     const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
     for (const m of mats as Material[]) {
       for (const v of Object.values(m)) if (v instanceof Texture) v.dispose();
@@ -38,9 +43,10 @@ function disposeObject(root: Group): void {
 export interface ThreeEngineOptions {
   host: HTMLElement;
   onContextLost: () => void;
+  onMotionChange?: () => void;
 }
 
-export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): Engine<Group> {
+export function createThreeEngine({ host, onContextLost, onMotionChange }: ThreeEngineOptions): Engine<Group> {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(new Color(0x000000), 0);
@@ -59,11 +65,15 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   scene.add(new HemisphereLight(0xffffff, 0x666677, 1.6));
   const sun = new DirectionalLight(0xffffff, 2.2);
   sun.position.set(3, 5, 4);
-  scene.add(sun);
+  const studio = new Group();
+  studio.add(sun, sun.target);
+  scene.add(studio);
+  let gaze: ReturnType<typeof bindGaze>;
+  let movement: ReturnType<typeof bindMovement>;
 
   const camera = new PerspectiveCamera(FOV, 1, 0.01, 1000);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = false; // render-on-demand: no continuous animation, also honours reduced motion
+  controls.enableDamping = false; // Static and paused models render on demand.
   controls.enabled = false;
   controls.enableZoom = false; // wheel zoom only while the canvas is focused, so page scroll is never hijacked
   canvas.style.touchAction = 'pan-y';
@@ -85,15 +95,73 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   let lastFrame = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  let player: MotionPlayer | undefined;
+  let playback: MotionControls | undefined;
+  let floor: Mesh<PlaneGeometry, ShadowMaterial> | undefined;
+  const offset = new Vector3();
+  const focus = new Vector3();
+
+  function addShadowFloor(height: number) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = PCFShadowMap;
+    scene.environmentIntensity = 0.16;
+    sun.position.set(-2, 4, 2.5);
+    sun.castShadow = true;
+    const span = radius * 3;
+    Object.assign(sun.shadow.camera, { left: -span, right: span, bottom: -span, top: span });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.bias = -0.0003;
+    sun.shadow.radius = 4;
+    floor = new Mesh(new PlaneGeometry(span * 4, span * 4), new ShadowMaterial({ opacity: 0.16 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = height;
+    floor.receiveShadow = true;
+    studio.add(floor);
+  }
+
+  function bindMotion(root: Group, current: MotionPlayer): MotionControls {
+    function changed() {
+      lastFrame = 0;
+      onMotionChange?.();
+      requestRender();
+    }
+    gaze = bindGaze(root, current, canvas, camera);
+    movement = bindMovement(root, current, canvas, camera, studio, changed);
+    return {
+      canMove: !!movement,
+      labels: current.clips.map(c => clipLabel(c.name)),
+      get index() { return current.index; },
+      get playing() { return current.playing; },
+      select(index) { movement?.stop(); current.select(index); changed(); },
+      toggle() { movement?.stop(); current.toggle(); changed(); },
+    };
+  }
+
   const size = () => ({ w: Math.max(1, host.clientWidth), h: Math.max(1, host.clientHeight) });
 
   function renderNow(forcedSeconds?: number) {
     if (destroyed || suspended || renderer.getContext().isContextLost()) return;
-    controls.update();
     const now = performance.now();
     const seconds = forcedSeconds ?? (lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0);
+    if (player?.playing) {
+      const index = player.index;
+      movement?.advance(seconds);
+      player.advance(seconds);
+      if (index !== player.index || !player.playing) onMotionChange?.();
+    }
+    if (player?.focus) {
+      // Follow horizontal travel while keeping the floor level and preserving user pan.
+      player.focus.getWorldPosition(focus);
+      focus.y = center.y;
+      focus.x = (focus.x + center.x + studio.position.x) / 2;
+      focus.sub(center).sub(offset);
+      controls.target.add(focus);
+      camera.position.add(focus);
+      offset.add(focus);
+    }
+    controls.update();
     const swinging = motion?.step(reduced.matches || drive?.active ? Infinity : seconds);
-    const moving = drive?.step(seconds) || swinging;
+    const moving = drive?.step(seconds) || swinging || player?.playing;
     const startingDrive = drive?.active && !scene.fog;
     const view = road?.render(camera.aspect);
     if (drive) {
@@ -103,7 +171,9 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
     }
     lastFrame = moving ? now : 0;
     if (moving) requestRender();
+    gaze?.pose(seconds);
     renderer.render(scene, view ?? (inside && cabin ? cabin : camera));
+    gaze?.restore();
   }
   function requestRender() {
     if (destroyed || suspended || raf) return;
@@ -123,6 +193,7 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
     camera.updateProjectionMatrix();
   }
   function fit() {
+    offset.set(0, 0, 0);
     const vHalf = (FOV * Math.PI) / 360;
     const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
     fitDistance = Math.max(radius / Math.sin(vHalf), radius / Math.sin(hHalf)) * FIT_MARGIN;
@@ -184,9 +255,11 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   }
   const engine: Engine<Group> = {
     get vehicle() { return vehicle; },
+    get motion() { return playback; },
     async decode(buffer) {
       const gltf = await new GLTFLoader().parseAsync(buffer, '');
       const root = gltf.scene;
+      root.animations = gltf.animations.filter(clip => Number.isFinite(clip.duration) && clip.duration > 0);
       const box = new Box3().setFromObject(root);
       const s = box.getSize(new Vector3());
       const finite = [box.min, box.max].every((v) => Number.isFinite(v.x + v.y + v.z));
@@ -229,6 +302,24 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       if (destroyed) return;
       content = handle;
       scene.add(handle);
+      if (!vehicle && handle.animations.length) {
+        player = new MotionPlayer(handle, handle.animations);
+        playback = bindMotion(handle, player);
+        if (player.focus) {
+          // Skinned bounds from the rest pose do not follow the walking character.
+          handle.traverse(obj => {
+            if (obj instanceof Mesh) {
+              obj.frustumCulled = false;
+              obj.castShadow = true;
+            }
+          });
+          const posed = new Box3().setFromObject(handle, true);
+          center = posed.getCenter(new Vector3());
+          radius = posed.getSize(new Vector3()).length() / 2;
+          if (Number.isFinite(handle.userData.shadowFloor)) addShadowFloor(handle.userData.shadowFloor);
+          player.playing = !reduced.matches;
+        }
+      }
       resize();
       fit();
       renderNow();
@@ -240,11 +331,14 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
     suspend() {
       suspended = true;
       lastFrame = 0;
+      gaze?.reset();
+      movement?.stop();
       cancelAnimationFrame(raf);
       raf = 0;
     },
     resume() {
       suspended = false;
+      lastFrame = 0;
       resize();
       requestRender();
     },
@@ -285,6 +379,8 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       requestRender();
     },
     reset() {
+      gaze?.reset();
+      movement?.reset();
       fit();
       requestRender();
     },
@@ -310,11 +406,19 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       road?.dispose();
       motion?.dispose();
       controls.dispose();
+      gaze?.dispose();
+      movement?.dispose();
+      player?.dispose();
+      player = undefined;
+      playback = undefined;
       if (content) {
         scene.remove(content);
         disposeObject(content);
         content = null;
       }
+      floor?.geometry.dispose();
+      floor?.material.dispose();
+      sun.shadow.dispose();
       envTexture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
