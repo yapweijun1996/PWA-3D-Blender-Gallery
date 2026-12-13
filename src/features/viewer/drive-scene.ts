@@ -1,0 +1,235 @@
+import {
+  AdditiveBlending,
+  NormalBlending,
+  Box3,
+  Color,
+  Fog,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  Sprite,
+  SpriteMaterial,
+  Vector3,
+} from 'three';
+import { circuit, paintTexture } from './circuit';
+import { Drive, WHEELBASE, type Light } from './drive';
+
+type Circuit = Light | 'reverse';
+
+function lamps(root: Group) {
+  const emitters: Array<{ key: Circuit; material: MeshStandardMaterial }> = [];
+  root.traverse((m) => {
+    if (!(m instanceof Mesh) || !(m.material instanceof MeshStandardMaterial)) return;
+    const mat = m.material.name;
+    let key: Circuit;
+    if (/headlamp_and_indicator_lens/.test(m.name) || mat.startsWith('Lamp bulb glass')) key = 'head';
+    else if (m.name.startsWith('Fog_lamp')) key = 'fog';
+    else if (mat === 'Ruby lens') key = 'stop';
+    else if (mat === 'Clear corner reflector' && m.name.startsWith('Rear_lens')) key = 'reverse';
+    else if (mat === 'Tangerine lens' || /^(Left|Right) indicator/.test(mat)) {
+      key = new Box3().setFromObject(m).getCenter(new Vector3()).x > 0 ? 'left' : 'right';
+    } else return;
+    // glTF shares materials between several lenses. Split the electrical circuits.
+    const material = m.material.clone();
+    material.emissive.setHex(
+      key === 'stop'
+        ? 0xff1006
+        : key === 'left' || key === 'right'
+          ? 0xff6000
+          : key === 'fog'
+            ? 0xffca53
+            : 0xfff5cf,
+    );
+    m.material = material;
+    emitters.push({ key, material });
+  });
+  const glow = paintTexture(128, (c) => {
+    const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.28, '#ffffff69');
+    g.addColorStop(1, '#ffffff00');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 128, 128);
+  });
+  const logo = paintTexture(256, (c) => {
+    c.drawImage(glow.image, 0, 0, 256, 256);
+    c.strokeStyle = '#fff';
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(128, 128, 84, 0, 2 * Math.PI);
+    c.stroke();
+    c.textAlign = 'center';
+    c.fillStyle = '#fff';
+    c.font = 'italic bold 48px sans-serif';
+    c.fillText('SAGA', 128, 136);
+    c.font = 'bold 20px sans-serif';
+    c.fillText('1 9 8 5', 128, 164);
+  });
+  const effects: Array<{ key: Circuit; object: Sprite | Mesh; hinge?: Group }> = [];
+  for (const s of [1, -1]) {
+    const turn = s > 0 ? 'left' : 'right';
+    for (const [key, x, y, z, size, color] of [
+      ['head', 0.53, 0.632, 2.025, 0.83, 0xfff2c7],
+      ['fog', 0.315, 0.35, 2.14, 0.44, 0xffbb44],
+      ['stop', 0.52, 0.73, -2.12, 0.73, 0xff1a0a],
+      [turn, 0.55, 0.41, 2.14, 0.48, 0xff8900],
+      [turn, 0.7, 0.73, -2.1, 0.48, 0xff8900],
+      ['reverse', 0.35, 0.73, -2.12, 0.32, 0xffffff],
+    ] as const) {
+      const sprite = new Sprite(
+        new SpriteMaterial({ map: glow, color, blending: AdditiveBlending, depthWrite: false }),
+      );
+      sprite.position.set(x * s, y, z);
+      sprite.scale.set(size, size * 0.82, 1);
+      root.add(sprite);
+      effects.push({ key, object: sprite });
+    }
+    for (const [key, x, z, width, length, color] of [
+      ['head', 0.72, 4.5, 3.3, 7, 0xffefc4],
+      ['fog', 0.56, 2.95, 2.3, 2.4, 0xffbb4d],
+      ['stop', 0.54, -2.38, 1.3, 1.3, 0xf8351c],
+      ['welcome', 1.43, 0.1, 1.04, 1.04, 0xffedbb],
+      ['welcome', 1.4, -0.86, 0.84, 0.84, 0xffedbb],
+    ] as const) {
+      const welcome = key === 'welcome';
+      const plane = new Mesh(
+        new PlaneGeometry(width, length),
+        new MeshBasicMaterial({
+          map: welcome ? logo : glow,
+          color,
+          transparent: true,
+          opacity: welcome ? 0.95 : 0.52,
+          blending: welcome ? NormalBlending : AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      plane.rotation.x = -Math.PI / 2;
+      if (welcome) plane.rotation.z = (s * Math.PI) / 2;
+      plane.position.set(s * x, 0.003, z);
+      root.add(plane);
+      const name = (z > 0 ? 'Front' : 'Rear') + (s > 0 ? 'Left' : 'Right') + 'Hinge';
+      effects.push({ key, object: plane, hinge: welcome ? (root.getObjectByName(name) as Group) : undefined });
+    }
+  }
+  return (drive: Drive) => {
+    const lit = (key: Circuit) => {
+      if (key === 'reverse') return drive.car.speed < 0;
+      if (key === 'stop') return drive.braking;
+      if (key === 'left' || key === 'right')
+        return drive.flash < 0.45 && (drive.lights.has(key) || drive.lights.has('hazard'));
+      return drive.lights.has(key);
+    };
+    for (const { key, material } of emitters) {
+      material.emissiveIntensity = lit(key)
+        ? key === 'head'
+          ? 3
+          : 1.65
+        : key === 'stop' && lit('head')
+          ? 0.29
+          : 0;
+    }
+    for (const { key, object, hinge } of effects) {
+      object.visible = lit(key) && (!hinge || Math.abs(hinge.quaternion.y) > 0.09);
+    }
+  };
+}
+
+export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: PerspectiveCamera) {
+  const updateLights = lamps(root);
+  const wheels = root.children.filter((o) => o.name.startsWith('Sport_wheel_'));
+  const column = new Group();
+  column.position.set(-0.334, 0.826, 0.287);
+  const axis = new Vector3(0, 0.39, -1).normalize();
+  root.add(column);
+  for (const m of [...root.children]) {
+    if (/^(Steering_(rim|spoke|crest)|Horn_(pad|logo))/.test(m.name)) column.attach(m);
+  }
+  const camera = new PerspectiveCamera(49, 1, 0.04, 350);
+  const driver = cabin.clone();
+  driver.position.set(-0.303, 1.14, -0.03);
+  driver.rotation.set(-0.105, Math.PI, 0, 'YXZ');
+  driver.fov = 78;
+  root.add(driver);
+  const shade = paintTexture(128, (c) => {
+    const g = c.createRadialGradient(64, 64, 0, 64, 64, 63);
+    g.addColorStop(0, '#050810e6');
+    g.addColorStop(0.57, '#050810aa');
+    g.addColorStop(1, '#05081000');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 128, 128);
+  });
+  const shadow = new Mesh(
+    new PlaneGeometry(3.6, 6.6),
+    new MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false }),
+  );
+  shadow.position.set(0.26, -0.004, 0.15);
+  shadow.rotation.x = -Math.PI / 2;
+  root.add(shadow);
+  const target = new Vector3();
+  let course: ReturnType<typeof circuit> | undefined;
+  const fog = new Fog(0xd4e6eb, 50, 224);
+  const studio = new Color(0x202937);
+  return {
+    render(aspect: number) {
+      const car = drive.car;
+      root.position.set(car.x, 0, car.z);
+      root.rotation.y = car.yaw;
+      for (const wheel of wheels) {
+        const steering = wheel.name.includes('_front_')
+          ? Math.atan2(WHEELBASE * Math.tan(car.steer), WHEELBASE - wheel.position.x * Math.tan(car.steer))
+          : 0;
+        wheel.rotation.set(car.roll, steering, 0, 'YXZ');
+      }
+      column.quaternion.setFromAxisAngle(axis, car.steer * 7);
+      shadow.visible = drive.active;
+      updateLights(drive);
+      if (!drive.active) {
+        if (course?.group.parent) {
+          course.group.removeFromParent();
+          scene.fog = null;
+        }
+        scene.background = drive.lights.size ? studio : null;
+        return;
+      }
+      if (!course) course = circuit();
+      if (!course.group.parent) {
+        scene.add(course.group);
+        scene.background = course.sky;
+        scene.fog = fog;
+      }
+      const view = drive.camera === 'cabin' ? driver : camera;
+      if (view !== driver) {
+        const side = drive.camera === 'side';
+        const zoom = Math.max(1, Math.min(1.68, (side ? 1.55 : 1.03) / aspect));
+        camera.position
+          .set(side ? 5.8 * zoom : 0, side ? 1.6 : 2.34, side ? 3.95 * zoom : -6.1 * zoom)
+          .applyQuaternion(root.quaternion)
+          .add(root.position);
+        target
+          .set(0, side ? 0.69 : 0.58, side ? 0 : 1.6)
+          .applyQuaternion(root.quaternion)
+          .add(root.position);
+        camera.lookAt(target);
+      }
+      view.aspect = aspect;
+      view.updateProjectionMatrix();
+      return view;
+    },
+    dispose() {
+      if (!course) return;
+      course.group.removeFromParent();
+      course.sky.dispose();
+      for (const m of course.group.children)
+        if (m instanceof Mesh) {
+          m.geometry.dispose();
+          m.material.map?.dispose();
+          m.material.dispose();
+          if ('dispose' in m) (m as import('three').InstancedMesh).dispose();
+        }
+    },
+  };
+}

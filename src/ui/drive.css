@@ -1,0 +1,61 @@
+.drive-tools { display: grid; gap: var(--sp-3); grid-template-columns: 1fr 1fr 1.2fr; margin-top: var(--sp-3); }
+.drive-tools .btn, .drive-tools .btn[aria-pressed=true] { padding: 4px; min-height: 44px; white-space: normal; line-height: 1.2; }
+.drive-tools + .vehicle-controls .btn-primary { background: var(--c-surface); color: var(--c-primary); }
+.drive-modal {
+  width: 100vw; height: 100dvh; max-height: none; max-width: none; border: 0; margin: 0;
+  border-radius: 0; background: #132032; overflow: hidden; color: white; user-select: none; touch-action: none;
+  --glass: rgb(11 26 41 / .89);
+}
+body:has(.drive-modal[open]) { overflow: hidden; }
+.drive-modal .viewer-host { z-index: 0; }
+.drive-bar, .drive-switches, .drive-bottom, .drive-move, .drive-pedals, .drive-dial {
+  display: flex; align-items: center; gap: 8px;
+}
+.drive-bar, .drive-switches, .drive-bottom {
+  position: absolute; z-index: 1; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
+  pointer-events: none;
+}
+.drive-bar { top: max(16px, env(safe-area-inset-top)); }
+.drive-dial {
+  font-size: 13px; background: var(--glass); padding: 8px 16px; border-radius: 14px;
+  margin-right: auto; font-variant-numeric: tabular-nums; height: 60px;
+}
+.drive-dial strong { font-size: 32px; line-height: 1; }
+.drive-gear { color: #70f7df; font-size: 18px; font-weight: 750; }
+.drive-switches { top: calc(max(16px, env(safe-area-inset-top)) + 72px); }
+.drive-bottom { bottom: max(24px, env(safe-area-inset-bottom)); justify-content: space-between; }
+.drive-hint { font-size: 13px; padding: 8px 14px; border-radius: 10px; background: var(--glass); }
+.drive-modal .btn, .drive-modal .btn[aria-pressed] {
+  background: var(--glass); color: white; border: 1px solid rgb(255 255 255 / .32);
+  padding: 0 14px; min-width: 46px; min-height: 46px; pointer-events: auto;
+  white-space: normal; touch-action: none; line-height: 1.15; border-radius: 13px;
+}
+.drive-modal .btn:hover { background: #27405a; }
+.drive-modal .btn[aria-pressed=true], .drive-modal .btn:active { color: #0b2630; background: #76f4da; }
+.drive-switches .btn:nth-child(n+3) { font-size: 23px; }
+.drive-modal .drive-bottom .btn { height: 72px; min-width: 80px; font-size: 16px; }
+.drive-modal .drive-move .btn { font-size: 22px; }
+.drive-modal .btn.drive-gas { background: #006e60; }
+.drive-modal .btn.drive-brake { background: #b32639; }
+.drive-modal .drive-bottom .btn[aria-pressed=true] { background: #76f4da; color: #07232c; transform: translateY(2px); }
+@media (max-width: 920px), (pointer: coarse) { .drive-hint { display: none; } }
+@media (max-width: 600px), (max-height: 480px) {
+  .drive-bar, .drive-switches, .drive-bottom { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+  .drive-bar, .drive-switches, .drive-move, .drive-pedals { gap: 5px; }
+  .drive-bar { top: max(8px, env(safe-area-inset-top)); }
+  .drive-switches { top: calc(max(8px, env(safe-area-inset-top)) + 54px); }
+  .drive-dial { gap: 4px; height: 47px; padding: 4px 8px; font-size: 11px; }
+  .drive-dial strong { font-size: 22px; }
+  .drive-modal .btn, .drive-modal .btn[aria-pressed] { padding: 4px 6px; font-size: 12px; min-width: 44px; min-height: 44px; }
+  .drive-modal .drive-bottom .btn { font-size: 13px; min-width: clamp(50px, 16vw, 78px); height: 60px; padding: 2px; }
+  .drive-modal .drive-move .btn { font-size: 18px; }
+  .drive-bottom { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+.drive-modal .btn { transition: none; }
+.drive-indicator span { font-size: 12px; }
+.drive-switches .drive-indicator { color: #ffcb71; }
+.drive-switches .btn.drive-indicator[aria-pressed=true] { background: #ffcb71; color: #102435; }
+@media (max-width: 680px), (max-height: 480px) {
+  .drive-indicator span { display: none; }
+  .drive-switches .drive-indicator::after { content: ''; width: 5px; height: 11px; background: currentColor; border-radius: 2px; }
+}

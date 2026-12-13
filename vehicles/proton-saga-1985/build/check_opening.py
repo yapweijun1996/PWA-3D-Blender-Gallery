@@ -2,9 +2,11 @@
 
 import sys
 from itertools import combinations, product
+from math import radians
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,11 +37,12 @@ meshes = [o for o in scene.objects if o.type == "MESH"]
 wheels = {}
 for o in meshes:
     assert all(f.area >= 1e-12 for f in o.data.polygons), o.name
-    if o.name.startswith("Steel wheel"):
+    if o.name.startswith("Sport wheel"):
         points = np.array([o.matrix_world @ v.co for v in o.data.vertices])
         assert abs(points[:, 2].min()) < 0.001
-        wheels[o.name.removeprefix("Steel wheel ")] = (points.min(0) + points.max(0)) / 2
+        wheels[o.name.removeprefix("Sport wheel ")] = (points.min(0) + points.max(0)) / 2
 
+assert len(wheels) == 4
 for side in ("left", "right"):
     assert abs(wheels["rear " + side][1] - wheels["front " + side][1] - 2.38) < 0.005
 for axle, track_width in (("front", 1.39), ("rear", 1.34)):
@@ -63,3 +66,22 @@ for a, b in combinations(hinges, 2):
     for (i, first), (j, second) in product(enumerate(poses[a], 1), enumerate(poses[b], 1)):
         assert not first.overlap(second), (a.name, i, b.name, j)
 print("Passed wheel, face and hinge checks for 25 poses and 9375 panel pairs.")
+
+# Wheel axes in Blender are X (roll) and Z (steer). Sample just beyond the
+# viewer's maximum inside-wheel angle, including intermediate tread phases.
+
+scene.frame_set(1)
+tyres = [o for o in meshes if o.name.startswith("Sport wheel")]
+body = tree([o for o in meshes if o not in tyres and o.name != "Contact patch"])
+for tyre in tyres:
+    origin = tyre.matrix_world.copy()
+    angles = range(-25, 26, 5) if "front" in tyre.name else (0,)
+    for steer in angles:
+        for roll in (0, 3, 6):
+            tyre.matrix_world = (
+                origin @ Matrix.Rotation(radians(steer), 4, "Z") @ Matrix.Rotation(radians(roll), 4, "X")
+            )
+            bpy.context.view_layer.update()
+            assert not tree([tyre]).overlap(body), (tyre.name, steer, roll)
+    tyre.matrix_world = origin
+print("Passed tyre clearance at 72 wheel poses.")

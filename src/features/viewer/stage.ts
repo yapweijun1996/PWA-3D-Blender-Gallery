@@ -1,3 +1,4 @@
+import { driveControls } from './drive-controls';
 import type { ModelRecord } from '../../domain/catalog/types';
 import { t, type MessageKey } from '../../i18n';
 import { h } from '../../ui/dom';
@@ -103,9 +104,13 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   root.append(h('div', { class: 'actions viewer-actions' }, primary), toolbar, parts);
   let current: VehicleControls | undefined;
   let inside = false;
+  let driving = false;
+  let controls: ReturnType<typeof driveControls> | undefined;
 
   function bindVehicle(vehicle?: VehicleControls) {
     if (vehicle === current) return;
+    controls?.destroy();
+    controls = undefined;
     current = vehicle;
     inside = false;
     interactBtn.disabled = false;
@@ -138,13 +143,26 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
       view.classList.add('btn-primary');
       parts.append(view);
     }
+    if (vehicle.drive) {
+      controls = driveControls(vehicle.drive, host, parts, () => {
+        for (const panel of vehicle.panels) vehicle.setOpen(panel, false);
+        sync();
+      }, on => {
+        for (const panel of vehicle.panels) if (panel !== 'Bonnet' && panel !== 'Boot') vehicle.setOpen(panel, on);
+        sync();
+      }, active => {
+        driving = active;
+        session.controls?.setEngaged(!active && interact);
+        applyVisibility();
+      });
+    }
     sync();
   }
 
   // ---- keyboard (only while the canvas itself has focus; nothing is captured globally) ---------
   const onKey = (e: KeyboardEvent) => {
     const c = ctl();
-    if (!c || !(e.target instanceof HTMLCanvasElement) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (driving || !c || !(e.target instanceof HTMLCanvasElement) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (inside && e.key !== 'Escape') return;
     const pan = e.shiftKey;
     let handled = true;
@@ -191,7 +209,8 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
     poster.hidden = s === 'ready' || s === 'suspended' || s === 'context-lost';
     if (s === 'ready') bindVehicle(session.controls?.vehicle);
     else if (!LIVE.has(s)) bindVehicle();
-    parts.hidden = !current || s === 'context-lost';
+    if (controls) controls.update(s !== 'context-lost');
+    else parts.hidden = !current || s === 'context-lost';
     toolbar.hidden = !LIVE.has(s) || !coarse.matches;
     interactBtn.hidden = !coarse.matches || !LIVE.has(s);
 
@@ -204,7 +223,7 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
       if (hadFocus && !root.contains(document.activeElement)) primary.focus({ preventScroll: true });
     }
     if (s === 'ready') {
-      session.controls?.setEngaged(interact);
+      session.controls?.setEngaged(!driving && interact);
       const canvas = host.querySelector('canvas');
       canvas?.setAttribute('aria-label', t('viewer.canvasLabel', { title: m.title }));
       applyVisibility();
@@ -221,7 +240,7 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   // ---- suspend while hidden or off-screen ------------------------------------------------------
   let inView = true;
   function applyVisibility() {
-    if (inView && !document.hidden) session.resume();
+    if ((inView || driving) && !document.hidden) session.resume();
     else session.suspend();
   }
   const io = new IntersectionObserver((entries) => {
@@ -236,6 +255,7 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
   return {
     el: root,
     destroy() {
+      controls?.destroy();
       io.disconnect();
       document.removeEventListener('visibilitychange', applyVisibility);
       host.removeEventListener('keydown', onKey);

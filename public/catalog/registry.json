@@ -25003,7 +25003,7 @@
     {
       "id": "MDL-0815",
       "title": "1985 Proton Saga (Detailed Red Sedan)",
-      "description": "Red 1985 Proton Saga inspired by the Proton gallery exhibit. Open all four doors, the bonnet and the boot, or inspect the right-hand-drive cabin. Period styling, upholstery and mechanical details are approximate. Unofficial model.",
+      "description": "A custom red 1985 Proton Saga with six-spoke sports wheels, wide tyres and a right-hand-drive cabin. Try the lights, open all six panels and take a test drive in the gallery. Unofficial model with approximate period details.",
       "category": "vehicles",
       "format": "GLB",
       "tags": [
@@ -25016,17 +25016,17 @@
         "detailed"
       ],
       "publishedAt": "2026-12-07",
-      "bytes": 5818880,
+      "bytes": 5228400,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun (original work)",
-      "source": "Tripo-generated sedan and donor tires refined locally. The steel wheel faces are modeled geometry.",
-      "version": "5",
-      "triangles": 112952,
+      "source": "Tripo-generated sedan refined locally with custom Blender geometry, glazing, cabin and wheels.",
+      "version": "6",
+      "triangles": 106138,
       "thumbnail": "thumbnails/proton-saga-1985-coachwork.jpg",
       "asset": {
         "path": "models/proton-saga-1985-coachwork.glb",
-        "bytes": 5818880,
-        "sha256": "d6a90cc3761f4dbeb325778d33e9181fd548b76b4cfdc53c1e8463ef711292ec"
+        "bytes": 5228400,
+        "sha256": "788370cf32cd07db2def8d3af56aa315ccac96c16c85d105bc1b2933cf7e3cdd"
       },
       "status": "verified",
       "collections": [

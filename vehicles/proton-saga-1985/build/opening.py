@@ -163,10 +163,66 @@ def build(api):
         regions["Divider" + side] = np.array(
             [[s, 0, 0, -0.49], [0, 1, 0, -0.74], [0, -1, 0, 0.847], [0, 0, 1, -0.899], [0, 0, -1, 1.215]]
         )
+        # The donor has a thin fixed shelf below each quarter light. Remove
+        # it with the divider so it cannot protrude through the open window.
+        regions["Shelf" + side] = np.array(
+            [[s, 0, 0, -0.60], [0, 1, 0, -0.79], [0, -1, 0, 1.06], [0, 0, 1, -0.899], [0, 0, -1, 0.934]]
+        )
     panels = split_shell(objects["tripo_part_0"], regions)
-    for name in ["DividerLeft", "DividerRight", "tripo_part_29", "tripo_part_37"]:
+    for name in [
+        "ShelfLeft",
+        "ShelfRight",
+        "DividerLeft",
+        "DividerRight",
+        "tripo_part_29",
+        "tripo_part_37",
+    ]:
         objects.remove(objects[name], do_unlink=True)
 
+    # Remove the painted-in seam left by the scan and restore the raised side strips separately.
+    shell = panels["Shell"].data
+    shell.materials.append(paint)
+    for f in shell.polygons:
+        x, y, z = f.center
+        if f.material_index == 0 and (
+            (abs(x) > 0.64 and 0.32 < z < 0.9 and -0.94 < y < 1.5 and not 0.50 < z < 0.585)
+            or (y < -0.92 and z > 0.69)
+            or (
+                0.897 < z < 1.34
+                and abs(x) > 0.48
+                and -0.75 < y < 1.25
+                and abs(x) > 0.66 - 0.42 * (z - 0.90)
+            )
+        ):
+            f.material_index = len(shell.materials) - 1
+    # Smooth only the pillar interiors. Preserve all boundary vertices at panel cuts.
+    import bmesh
+
+    bm = bmesh.new()
+    bm.from_mesh(shell)
+    pillars = [v for v in bm.verts if abs(v.co.x) > 0.48 and 0.905 < v.co.z < 1.31 and not v.is_boundary]
+    for _ in range(6):
+        bmesh.ops.smooth_vert(
+            bm, verts=pillars, factor=0.55, use_axis_x=True, use_axis_y=True, use_axis_z=True
+        )
+    bm.to_mesh(shell)
+    bm.free()
+    normals = [n.vector[:] for n in shell.corner_normals]
+    for i, loop in enumerate(shell.loops):
+        v = shell.vertices[loop.vertex_index]
+        if abs(v.co.x) > 0.48 and 0.907 < v.co.z < 1.31:
+            x, y, z = v.co
+            if abs(x) > 0.68 - 0.415 * (z - 0.9) and abs(v.normal.x) > 0.18:
+                normals[i] = Vector((math.copysign(1, x), 0, 0.415)).normalized()[:]
+            else:
+                normals[i] = v.normal[:]
+    shell.normals_split_custom_set(normals)
+    shell.materials.append(rubber)
+    for f in shell.polygons:
+        x, y, z = f.center
+        if 0.905 < z < 1.26 and abs(x) > 0.47 and 0.143 < y < 0.265:
+            f.material_index = len(shell.materials) - 1
+    panels["Bonnet"].data.materials[0] = paint
     hood = pivot("BonnetHinge", (0, -0.947, 0.9), "X", -48)
     boot = pivot("BootHinge", (0, 1.425, 0.991), "X", 56)
     # Connect the folded lips to the actual crown instead of leaving a thin floating skin.
@@ -197,6 +253,7 @@ def build(api):
         if v.co.y < 1.47:
             v.co.y += 0.003
             v.co.x *= 0.993
+    deck["Deck"].data.materials[0] = paint
     attach(deck["Deck"], boot)
     for obj in list(objects):
         if obj.name.startswith("Bonnet swage"):
@@ -208,7 +265,7 @@ def build(api):
         box(name, 0, y, z, w, 0.062, 0.095, rubber, 0.012)
     for s in [-1, 1]:
         box("Bonnet gutter", s * 0.616, -1.419, 0.668, 0.049, 0.895, 0.044, paint, 0.008)
-        box("Inner wing", s * 0.559, -1.398, 0.487, 0.135, 0.838, 0.266, rubber, 0.014)
+        box("Inner wing", s * 0.456, -1.398, 0.487, 0.053, 0.838, 0.266, rubber, 0.014)
         box("Luggage side", s * 0.597, 1.688, 0.647, 0.073, 0.59, 0.52, rubber, 0.018)
         box("Deck lip", s * 0.626, 1.71, 0.899, 0.044, 0.54, 0.025, paint, 0.008)
     box("Luggage carpet", 0, 1.674, 0.445, 1.19, 0.628, 0.042, rubber, 0.008)
@@ -222,7 +279,7 @@ def build(api):
     # Fill the bay with a transverse four-cylinder layout. Estimated mechanical shapes.
     charcoal = material("Cast iron", (0.045, 0.05, 0.054), 0.59, 0.44)
     alloy = material("Cast aluminium", (0.27, 0.28, 0.29), 0.45, 0.63)
-    box("Bay floor", 0, -1.43, 0.332, 1.11, 0.9, 0.044, black)
+    box("Bay floor", 0, -1.43, 0.332, 0.964, 0.9, 0.044, black)
     box("Block", 0.068, -1.402, 0.475, 0.62, 0.372, 0.306, charcoal, 0.025)
     box("Cam cover", 0.068, -1.412, 0.657, 0.52, 0.2, 0.083, alloy, 0.021)
     for i in range(5):
@@ -280,37 +337,85 @@ def build(api):
             y0 = 0.155 if rear else -0.756
             y1 = 1.089 if rear else 0.131
             leaf = pivot(key + "Hinge", (s * 0.823, y0, 0.59), "Z", -s * (54 if rear else 62))
-            for v in panels[key].data.vertices:
-                v.co.x += s * 0.002
-                # Leave a paint gap between the edge returning into the jamb and the fixed pillar.
-                if v.co.y > y1 - 0.055:
-                    v.co.y -= 0.003
-            attach(panels[key], leaf)
+            # The donor has a second baked seam and uneven handle recesses. Loft a clean
+            # pressed panel between the sill and belt, with an inner return at each jamb.
+            objects.remove(panels[key], do_unlink=True)
+            profile = [
+                (0.327, 0.754),
+                (0.36, 0.768),
+                (0.43, 0.787),
+                (0.5, 0.799),
+                (0.545, 0.807),
+                (0.595, 0.805),
+                (0.69, 0.801),
+                (0.78, 0.797),
+                (0.819, 0.795),
+                (0.831, 0.791),
+                (0.846, 0.779),
+                (0.875, 0.747),
+                (0.89, 0.73),
+            ]
+            points = []
+            for z, x in profile:
+                if rear:
+                    x += 0.005
+                end = min(1.075, 0.68 * x + 0.91 * z - 0.228) if rear else 0.132 * x + 0.016
+                for y in (y0 + 0.004, end):
+                    points.extend([(s * x, y, z), (s * (x - 0.046), y - (0.016 if y == end else 0), z)])
+            if rear:
+                # Close the back of the shut line against the C pillar above the wheel arch.
+                jamb = [(s * (x - 0.054), y, z) for z, x in profile if z >= 0.78 for y in (1.047, 1.13)]
+                quads = [(i, i + 1, i + 3, i + 2) for i in range(0, len(jamb) - 2, 2)]
+                mesh("Rear jamb backing", jamb, quads if s > 0 else [f[::-1] for f in quads], paint)
+            if not rear:
+                # A recessed pillar backing closes the light gap between the two door skins.
+                jamb = [(s * (x - 0.01), y, z) for z, x in profile for y in (0.132 * x + 0.0136, 0.158)]
+                quads = [(i, i + 1, i + 3, i + 2) for i in range(0, len(jamb) - 2, 2)]
+                mesh("Jamb backing", jamb, quads if s > 0 else [f[::-1] for f in quads], paint)
+            faces = []
+            for i in range(0, len(points) - 4, 4):
+                faces.extend(
+                    [
+                        (i, i + 2, i + 6, i + 4),
+                        (i, i + 4, i + 5, i + 1),
+                        (i + 2, i + 3, i + 7, i + 6),
+                        (i + 1, i + 5, i + 7, i + 3),
+                    ]
+                )
+            n = len(points)
+            faces.extend([(0, 1, 3, 2), (n - 4, n - 2, n - 1, n - 3)])
+            obj = grouped(leaf, mesh, key, points, [f if s > 0 else f[::-1] for f in faces], paint)
+            for f in obj.data.polygons:
+                if f.index % 4 == 0 and f.index < len(faces) - 2:
+                    f.use_smooth = True
+            for e in obj.data.edges:
+                a, b = e.vertices
+                if a % 2 == 0 and b % 2 == 0 and abs(a - b) == 4:
+                    e.use_edge_sharp = True
+            end = 0.80 if rear else 0.119
+            grouped(
+                leaf,
+                box,
+                "Door protection",
+                s * 0.814,
+                (y0 + end) / 2,
+                0.545,
+                0.018,
+                end - y0 - 0.013,
+                0.047,
+                rubber,
+                0.004,
+            )
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
-            if not rear:
-                for item in [seal, objects[window + "glass"]]:
-                    for v in item.data.vertices:
-                        if v.co.y < -0.37:
-                            v.co.x += s * 0.012
             if rear:
-                for item in [seal, objects[window + "glass"]]:
-                    for v in item.data.vertices:
-                        if v.co.y < 0.46:
-                            v.co.y += 0.018
-                            v.co.x += s * 0.009
                 tube(
                     "Quarter light",
-                    [(s * 0.726, 0.779, 0.885), (s * 0.662, 0.795, 1.045), (s * 0.553, 0.811, 1.269)],
-                    0.012,
+                    [(s * 0.74, 0.762, 0.89), (s * 0.575, 0.788, 1.259)],
+                    0.006,
                     rubber,
                     leaf,
                 )
-            for item in [seal, objects[window + "glass"]]:
-                for v in item.data.vertices:
-                    v.co.x += s * (0.032 if rear and v.co.y > 0.84 and v.co.z < 0.96 else 0.023)
-            rim = np.array([v.co[:] for v in seal.data.vertices]).reshape(-1, 6, 3).mean(axis=1)
-            tube("Window channel", rim, 0.011, rubber, leaf, True)
             attach(seal, leaf)
             attach(objects[window + "glass"], leaf)
             attach(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], leaf)
@@ -335,7 +440,7 @@ def build(api):
                 return grouped(leaf, mesh, name, points, [f if s == 1 else f[::-1] for f in faces], mat)
 
             card("Inner door", 0.654, 0.070, edge, vinyl)
-            tube("Door perimeter", [(s * 0.716, y, z) for y, z in edge], 0.009, rubber, leaf, True)
+
             mid = (y0 + y1) / 2
             card(
                 "Door insert",
@@ -373,7 +478,7 @@ def build(api):
                     leaf, box, "Hinge barrel", s * 0.704, y0 + 0.053, z, 0.051, 0.039, 0.066, paint, 0.005
                 )
             # The return bridges the upholstered panel to the tapered pressed outer edge.
-            contour = [(y0 + 0.009, 0.333), (0.586 if rear else y1 - 0.015, 0.333)]
+            contour = [(y0 + 0.009, 0.333), (0.586 if rear else y1 - 0.032, 0.333)]
             if rear:
                 contour.extend([(0.853, 0.623), (1.044, 0.828)])
             contour.extend([(y1 - 0.027, 0.855), (y0 + 0.01, 0.855)])
@@ -383,6 +488,13 @@ def build(api):
                 c, d = contour[i], contour[(i + 1) % len(edge)]
                 points = [(s * x, y, z) for x, yz in [(0.666, (a, b)), (0.742, (c, d))] for y, z in yz]
                 grouped(leaf, mesh, "Door hem", points, [(0, 1, 3, 2)], paint)
+        # A straight satin pillar cover bridges the gap between the two moving panes.
+        for name, profile in [
+            ("B pillar trim", [(0.136, 0.895), (0.244, 0.895), (0.317, 1.276), (0.218, 1.276)]),
+            ("Sail trim", [(1.05, 0.902), (1.143, 0.9), (0.86, 1.253), (0.812, 1.253)]),
+        ]:
+            vertices = [(s * (0.738 - 0.437 * (z - 0.88)), y, z) for y, z in profile]
+            mesh(name, vertices, [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], rubber)
         tube(
             "Pillar seal",
             [(s * 0.626, 0.137, 0.806), (s * 0.610, 0.155, 0.954), (s * 0.531, 0.217, 1.226)],
@@ -392,7 +504,7 @@ def build(api):
         box("B pillar post", s * 0.683, 0.143, 0.598, 0.088, 0.016, 0.534, rubber, 0.006)
         box("Front jamb", s * 0.668, -0.783, 0.583, 0.105, 0.037, 0.507, paint, 0.006)
         box("Rocker step", s * 0.668, -0.031, 0.293, 0.126, 1.391, 0.044, vinyl, 0.007)
-        tube("Wheelhouse seal", [(s * 0.693, 0.699, 0.34), (s * 0.693, 1.154, 0.846)], 0.027, black)
+        tube("Wheelhouse seal", [(s * 0.693, 0.636, 0.34), (s * 0.693, 1.044, 0.846)], 0.017, black)
     # Shade the opening on the underside of the B pillars and the firewall.
     box("Cowl lining", 0, -0.829, 0.809, 1.249, 0.171, 0.134, vinyl, 0.009)
     for part in ["tripo_part_1", "tripo_part_13"]:
@@ -416,8 +528,8 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     # The rectangular padded dash, paired air outlets and low twin spokes
     # follow the early right-hand-drive car. Negative X is the driver side.
     box("Parcel shelf", 0, 1.18, 0.89, 1.157, 0.438, 0.069, vinyl, 0.019)
-    box("Rear cushion", 0, 0.645, 0.475, 1.22, 0.435, 0.164, cloth, 0.045)
-    rear = box("Seat back", 0, 0.923, 0.727, 1.206, 0.174, 0.59, cloth, 0.052)
+    box("Rear cushion", 0, 0.645, 0.475, 1.126, 0.435, 0.164, cloth, 0.045)
+    rear = box("Seat back", 0, 0.923, 0.727, 1.13, 0.174, 0.59, cloth, 0.052)
     tilt(rear, "X", -0.22)
     for s in [-1, 1]:
         x = s * 0.346
@@ -461,7 +573,7 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
                 0.004,
                 vinyl,
             )
-    box("Carpet", 0, 0.076, 0.371, 1.258, 1.52, 0.033, rubber, 0.009)
+    box("Carpet", 0, 0.076, 0.371, 1.126, 1.52, 0.033, rubber, 0.009)
     box("Firewall lining", 0, -0.75, 0.603, 1.247, 0.07, 0.55, black, 0.014)
     box("Padded dashboard", 0, -0.623, 0.805, 1.181, 0.348, 0.148, vinyl, 0.031)
     box("Lower fascia", 0, -0.597, 0.685, 1.132, 0.268, 0.171, rubber, 0.021)

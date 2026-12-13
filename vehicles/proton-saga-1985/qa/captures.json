@@ -1,7 +1,7 @@
 {
   "viewer": "Gallery three-engine",
   "chrome": "158.0.8127.109",
-  "asset": "d6a90cc3761f4dbeb325778d33e9181fd548b76b4cfdc53c1e8463ef711292ec",
+  "asset": "788370cf32cd07db2def8d3af56aa315ccac96c16c85d105bc1b2933cf7e3cdd",
   "views": {
     "hero": [
       3.7,
@@ -47,24 +47,6 @@
       0.75,
       0.18,
       28
-    ],
-    "engine": [
-      0.4,
-      2.74,
-      3.44,
-      0,
-      0.645,
-      1.5,
-      32
-    ],
-    "trunk": [
-      -0.17,
-      2.4,
-      -3.85,
-      0,
-      0.74,
-      -1.7,
-      34
     ],
     "inside": [
       0.046,
@@ -112,13 +94,22 @@
       31
     ],
     "side": [
-      -3,
-      1.5,
-      1.5,
-      -0.33,
-      0.74,
-      0.1,
-      38
+      1.75,
+      1.19,
+      -1.98,
+      0.73,
+      0.81,
+      -0.56,
+      46
+    ],
+    "window": [
+      2.7,
+      1.23,
+      -0.4,
+      0.67,
+      1.05,
+      -0.13,
+      36
     ],
     "mid": [
       3.7,
@@ -147,14 +138,41 @@
       0,
       15
     ],
+    "badge": [
+      0.08,
+      0.7,
+      2.65,
+      0,
+      0.63,
+      2,
+      18
+    ],
+    "wind": [
+      0.5,
+      1.87,
+      2.1,
+      0,
+      1.1,
+      0.61,
+      38
+    ],
+    "glass": [
+      -0.3,
+      1.75,
+      -2.5,
+      0,
+      1.16,
+      -1.16,
+      35
+    ],
     "arch": [
-      2.35,
+      2.1,
       0.44,
-      1.62,
+      1.93,
       0.7,
       0.36,
       1.34,
-      31
+      34
     ],
     "cowl": [
       0.2,
@@ -175,107 +193,166 @@
       27
     ],
     "mirror1": [
-      1.8,
+      1.55,
       1.06,
       -0.03,
       0.77,
       0.91,
       0.65,
-      21
+      23
     ],
     "frontHandle1": [
-      1.8,
+      1.55,
       1.06,
       -0.23,
       0.79,
       0.78,
       0,
-      21
+      23
     ],
     "rearHandle1": [
-      1.8,
+      1.55,
       1.06,
       -1.19,
       0.79,
       0.82,
       -0.925,
-      21
+      23
     ],
     "mirror-1": [
-      -1.8,
+      -1.55,
       1.06,
       -0.03,
       -0.77,
       0.91,
       0.65,
-      21
+      23
     ],
     "frontHandle-1": [
-      -1.8,
+      -1.55,
       1.06,
       -0.23,
       -0.79,
       0.78,
       0,
-      21
+      23
     ],
     "rearHandle-1": [
-      -1.8,
+      -1.55,
       1.06,
       -1.19,
       -0.79,
       0.82,
       -0.925,
-      21
+      23
     ]
   },
   "images": {
-    "above.png": "eda17c4b5626223929a1667e7b3581d3f21564e7d35187dd866cc4d8f32e4afb",
-    "arch.png": "24a01e0294c59c8320e71a40f3db5677a2b84ef4afd7f77eb7670716f54aa97f",
-    "back.png": "6292624ba8bc9bcc0c0e97fdc04559d032f13df1aed14171b86e410eed60cd01",
-    "cargo.png": "e4646e471e253f9aaed2ab62cc63eb1e28c66bbbe32830f4a7a8cfd8a9b6d61c",
-    "cowl.png": "472c6f877e0f66cf52bf575fb5132fd7c2bba2f579e26c064bd51d47424a145e",
-    "default.jpg": "5e695292d55241f297e1e0e7ded0c84e1dfe1079b5a8c593da7ffa813d45c795",
-    "doors.png": "106ad92a34a41712320a0a464e2aa87a307b1f3e40daeb22413990795f5ded5b",
-    "engine.png": "50d9e28b8e31dc2369051b3b089175504500c1f7bbf2f6a1e30d4b6a4e1dd2ae",
-    "front.png": "47e2c9ace96d6993f1ea4d36745269adcff4d8d832b0659b94ade767597a1c99",
-    "frontHandle-1.png": "c9f0b399893aa4d1a71270201e52bb4107a45dce5b6ae761b003048604325220",
-    "frontHandle1.png": "95a3fdf86831aadf41aa6ed6ba4fa13bfa879bdd8a07e13ef7333f77a26d8a78",
-    "hero.png": "7a50be431550f7a1f8b35f465757d91af43263d596f119543fe1846bc2e1e1d0",
-    "inside.png": "60fef35551c0b3ce0c18d58b15db9cd16a8eb8e2251d169271fd0cf9e98859d7",
-    "left.png": "8b816fea68020a46526c462d5559d999f18d37f461f3d85f7844c3f5e4625d0c",
-    "mid.png": "399d84e75a31ac1bf26f2fbc3b64dcfd7f7a95f4bead16a1992b33f68ce3ac49",
-    "mirror-1.png": "918df0ca3ef8ad9ca32ae589f16de19c980baaa142b9984383291337fa551b2e",
-    "mirror1.png": "023b9d7ee84dc454377234accb76800be91052707966095c39c4078ec8270dac",
-    "open.png": "3e2bdfead0c76c91654debe48223c65c736df03659d9dcbbb2546a136bcffcc3",
-    "rear.png": "b4c94f931aefaa09ba55d7e418a18e6b049fbf1cdc583719ecdd4357557b4b6a",
-    "rearHandle-1.png": "f9a64ed4decf2ec69e74b3b5e58a1f8c7eda2ed645e8462819a61b0b4b6d5bc6",
-    "rearHandle1.png": "2205d863afc9161a73854e780093c2c54fa890c8b77643ea493ac1a324fc2be0",
-    "right.png": "d00a3013eec3aa45566ed439e60f8e35426cc90d17e7f9906bb4145293868c62",
-    "side.png": "309c9c9c1ada4e483bfbaef69f01f0ed1cb2060ab146dc01e0c8124104401af7",
-    "tail.png": "9f4ff9a186d3bc4a1c8a18aedb3016c2ee652a69852802557c8b7562dae09825",
-    "top.png": "b0517d592087a6113b320d3f65048763062ca411d8b0ff8e07010fc4a6506b30",
-    "trunk.png": "a983e4db20512f2dddb08a599a0f8cad2a365bd2dc8795254e7233c2217782a3"
+    "above.png": "4c511bf400733e8d3c69a5f7a38e8d3fa5fceba17686f97e91949aba15989c6d",
+    "arch.png": "efc2b530081fa1ef9d9bae1deca0f58a14d99826e7a0b2ac41723a3bb95c069a",
+    "back.png": "8749c6024d225716d62761df2048f7c88a1a9a438c5022ad96b0263e0f648404",
+    "badge.png": "47602933c45f322131ebe9862b6fc4e729b771550d827119fb218b2df2b67698",
+    "cargo.png": "e878454ba507a706b5ba9e82aac15c7d9e92f9fb19c82fb81f674d84fe2d5a5f",
+    "cowl.png": "97ddfffcd7989b2d704981d95c6d22a4a360cd6234dfbb33c7e3a3805747a6c5",
+    "doors.png": "f4796aa71d7060a596ef173a164cdf68e3247cf36b68768a47c5fff3c9364ad0",
+    "front.png": "503cd74aaff184f871ab7ffe8ce3eb3dc6a45c6edd18602b906954a295c2adf4",
+    "frontHandle-1.png": "a8fcafd2f4ad2ae55d2aa9bb8971c8a894069808ec7f4bac3e8cbe6f382be35f",
+    "frontHandle1.png": "3f65f2d31179e606302d86a4a3415ea581a9bb9ec6cf9a0824473e14c32cabaf",
+    "glass.png": "047013e7bde69d2e953a4caa69897997647023864ea124154c4a2d6019b631b1",
+    "hero.png": "6136c8e5925b9e82bd87b9f508f4d963866dc06cbd206d9005135309a92bd14e",
+    "inside.png": "405e060d4e00fbbb46f64644b2c657e14b27d564ffd4785d1528d9099f8295e9",
+    "left.png": "f8e786dab7dac072716e5f9aa86f2380f614de15034b4023fd255870ecb82dfd",
+    "mid.png": "5c8e2d5a7e4547141b2c9561b5c63b9186f2da00af7e86cf8dab54c08e8c2458",
+    "mirror-1.png": "062265688ac69395da6defbb2a9b7d12b3d852abbdf50bbe6bd117fe29c9fd84",
+    "mirror1.png": "5f23972b665c6f37171e2e707041769c9d60c64817dfc5f53f1d705a38f5ee94",
+    "open.png": "bad2140613965d77041dfb411db191146084edf39d15d55b8ba9a6494486c69f",
+    "rear.png": "025d57443f52ef719bbda34aeaf567dc327a0f2394bc4c16eace631d48750de9",
+    "rearHandle-1.png": "b8ce8a3548333683e669868402be651383a5769be73e9c487836202ed6bd0ef5",
+    "rearHandle1.png": "468ec29a3d24b5a9928cb62cfd095863a665a7c6540863da7cb7020e6352ab87",
+    "right.png": "533152bda41d8b327725e07ca64ce5fec7df0b44b1e925b1fe706affec2af2e9",
+    "side.png": "6d2becd97c3d4b23966bd9b0da716fcfb9eac4f278a8f45e2669cde4529edd51",
+    "tail.png": "8e33a32110bc134f7b023edf75ea8c101a8c6844a1a5bf49cba554c671664003",
+    "top.png": "691d433ac01b87412cbb9f270e8cfa8e6575484718b235ab1f73eb9083d21e14",
+    "wind.png": "0f811f9eebfdc6daeaf995488565bc2e1ea2d104f138c0560a97b6948010296c",
+    "window.png": "7aa2b345292fb9d723d9e7da70f97afe14161b33fded63941ebf6680122f2bfa"
   },
   "comparison": {
-    "asset": "4783b62f1d7b3116eed306d74e5de87c068d9d6fab64259670c2a4e5f6cb19d1",
+    "asset": "d6a90cc3761f4dbeb325778d33e9181fd548b76b4cfdc53c1e8463ef711292ec",
     "images": {
-      "default.jpg": "8572bd9a70443187f2131b6f9598657e334ad8caf8ed7a6bbefe877326929c22",
-      "hero.png": "132152fc90a7f89470294bf1f60ab0c54718e8788a114ef24ce1f481ed830fb8",
-      "side.png": "3a6943e4cd2eb1d5c80455aef521ba13308cec7495dd8246732c900edad1ab48"
+      "above.png": "eda17c4b5626223929a1667e7b3581d3f21564e7d35187dd866cc4d8f32e4afb",
+      "arch.png": "d5f2e34c99696e5f7b836225f5714365b55d5e29be454ecd25217ca85c86e11e",
+      "back.png": "6292624ba8bc9bcc0c0e97fdc04559d032f13df1aed14171b86e410eed60cd01",
+      "badge.png": "84c776b82ea27de9f4db0e62d6d186187a81eaa4af732ff11f7e8b55432b1b55",
+      "cargo.png": "41ce9b2e541e57c752975952f215f25d33a0df622270aba22631bd2fe4dac5b6",
+      "cowl.png": "d299b15d9cece2414cc3fadf6469a6a29e0313417d2dafa817f8f86c4829bdae",
+      "doors.png": "4d9908030a2a108bbe97e6e5a83b68f916b33a10812ac49e0f4f4f25556cfece",
+      "front.png": "47e2c9ace96d6993f1ea4d36745269adcff4d8d832b0659b94ade767597a1c99",
+      "frontHandle-1.png": "2d90baafb1737d92e653e2b06863968fac580b3353caccc9deba667d29a804df",
+      "frontHandle1.png": "ca6cadce2560af7bfafeb2dac470c4aa9d2737c466d74b3ecc1a90234fe7eaa9",
+      "glass.png": "4ca47caf5ad4064853d45c0459f7f0258474e7edade5f84f6ce6f876b0ad9b16",
+      "hero.png": "543a103fec6d119ba9e03e82d4f3f1f6dbd69871c9ab2b74bea046b4cc17a81e",
+      "inside.png": "ffe311f139347067e66a8266e81f32149e0bf8ca2818f54c0dc7c6b19013962a",
+      "left.png": "8b816fea68020a46526c462d5559d999f18d37f461f3d85f7844c3f5e4625d0c",
+      "mid.png": "3a2d35fb324a822c715c0548717efe14a7355169e76b292bf27085bcd7ecb5e9",
+      "mirror-1.png": "1c2b1feabfa633520aaa935bcdff90eeb0dd920735271d87f08bad443e48ec3e",
+      "mirror1.png": "0753bd9a5121311ba26cc0bc23123f861920a40d6beda0c46e6d734da07d1e24",
+      "open.png": "4fb0dce5d042023482c37cc2523c53aac9ac228df68162b2771fdcfcece1e33b",
+      "rear.png": "b4c94f931aefaa09ba55d7e418a18e6b049fbf1cdc583719ecdd4357557b4b6a",
+      "rearHandle-1.png": "fbd1e0ddb47c991dcf70bfe6cec4c52dc34757835c14293dfb45d66d1ec6738a",
+      "rearHandle1.png": "30e328233571177d54146e2dd0ed0063705299d2234c4ac84b58407a78030a97",
+      "right.png": "d00a3013eec3aa45566ed439e60f8e35426cc90d17e7f9906bb4145293868c62",
+      "side.png": "76f6d7c21958fcb41336d87a694ce1219e6352c8bbe2eaa386cf124effc5dab3",
+      "tail.png": "9f4ff9a186d3bc4a1c8a18aedb3016c2ee652a69852802557c8b7562dae09825",
+      "top.png": "b0517d592087a6113b320d3f65048763062ca411d8b0ff8e07010fc4a6506b30",
+      "wind.png": "da32b541847dbb2795285e8431e2599c277e4a7e75c11ff652f434557a5e33fd",
+      "window.png": "02c2d63b22959cf7148f6ac84b7744a30c5a4ecc74a8c628cfb1cfcde1aa1bcc"
     }
   },
-  "camera": "Eye XYZ, look-at XYZ and vertical FOV in degrees. Y up, front +Z. 1000 x 580 or 800 x 1060 overhead. Mid at 50% clip time. Open, cargo, doors, engine, trunk, above and side at 100%.",
+  "camera": "Eye XYZ, look-at XYZ and vertical FOV in degrees. Y up, front +Z. 1000 x 580 or 800 x 1060 overhead. Mid at 50% clip time. Open, cargo, doors and above at 100%.",
+  "viewerImages": {
+    "Chrome 1440x900/body.png": "54a560fad998caae2363e3624660120c49539899da8a0ed87cc32707a538d1f5",
+    "Chrome 1440x900/brake.png": "2f1e088d4946d019f7a1b811af0159983f8c2514995f44418b5e901d9bc207f9",
+    "Chrome 1440x900/cabin.png": "52c645875fe8c3003c9edacda3dc15616375f90338becc606d07f59545281a60",
+    "Chrome 1440x900/exit.png": "cf926e06b69b21a6caf4a62a25e25cee2e6e8c3e5a173701fb7587b72f3c319d",
+    "Chrome 1440x900/gas.png": "f0afef3b61f3c3892dde4e36eba3ffc8bcc8ddbd77a5264785fbaf40b4533238",
+    "Chrome 1440x900/lights.png": "ba69de27ebefabef862e58c3dad9e1ff93a34b45f188c40552b0e71102cfa9a8",
+    "Chrome 1440x900/reset.png": "b4db764d280c7dba0f86e6b52b3e99562e400b8f05538e949ad9966b3420193a",
+    "Chrome 1440x900/reverse.png": "c12489c1e86ec46b98b9d9baef9391c9963a5e13ca0a7066da6cb766d47e756b",
+    "Chrome 1440x900/side.png": "4512aa02fee85b304374f15e1b51ea47e70699c1d5eb270141b32643161fc793",
+    "Chrome 1440x900/start.png": "c483295a32a713b1828b1c01c0080e79b2796283fa8e748a6ce417a7e3143d40",
+    "Chrome 1440x900/welcome.png": "fe23f6bfb8db252cc14f253f4617ccb97481f31ecd1ebe5a71d752b838ae7333",
+    "WebKit 390x844/body.png": "d7af8450c8ac8eb33778195657a22fe054054200a1c15d4b51772a1c8b78d8d8",
+    "WebKit 390x844/brake.png": "330edf742ea7ece42ce80d1fd8a2927e5fe82f13675fcea2be1e16e52db0cb96",
+    "WebKit 390x844/cabin.png": "71267b0a6ea55e1386cbfd3c465139f042bd357be850351eeaa9cc21ddf86164",
+    "WebKit 390x844/exit.png": "aa02755ff4c5e34650351890e9fd1c0e203113482fdfe71cce82f294bbd142da",
+    "WebKit 390x844/gas.png": "79dcaa8a30a8c7926d34daedc5cf2b1abf03e029e4cea734292b1cb641de4044",
+    "WebKit 390x844/lights.png": "befb11af188805bfc2c9143c414740195e0439319a4c78a567278ef42e107dda",
+    "WebKit 390x844/reset.png": "ecd4a4cd33bbe4be0a6df940e1e6a0d914a6b146584e6a84d6389b020aeeb149",
+    "WebKit 390x844/reverse.png": "8eeae4c731854daf9a1622e33b7969d5dc7265c308937ff685ad5e9150dff0e2",
+    "WebKit 390x844/side.png": "4d2a07da134406e791136bf07ecfd2cc11c4d2419a4f599b68c41a96a9c21b18",
+    "WebKit 390x844/start.png": "1be0f5a252685558f37d5752631d3cded7da8c82bd9007717de8db9371128e5f",
+    "WebKit 390x844/welcome.png": "35fc057abc58685c4f4729116e1b1ac54b3cd02abcb77c9ae7a1ca30dc69e91a"
+  },
   "files": {
-    "vehicles/proton-saga-1985/qa/comparison.jpg": "0f129cdf14d17a1f43e0a7eb46f2f3d1906c5d02ede7470b536962171ab1fb33",
-    "vehicles/proton-saga-1985/qa/details.jpg": "9b1e770c65a9c0ac60b485f050adb4cfbc78e9337cd77cd7ae0ecb8a9c7f975d",
-    "vehicles/proton-saga-1985/qa/overhead.jpg": "95616ad2e1a9aee792703ccb7c048afc6cff6cf8c0aad98ec4a832834d219cac",
-    "vehicles/proton-saga-1985/qa/overview.jpg": "6db66fe46265d56b069074bfa0b581821e56492fb222a28c6b99f856169b7bad",
-    "vehicles/proton-saga-1985/qa/touch.jpg": "b8fcce85055212a79eb03f0123f70ad40741e6caec396b5e944ce393c6c0d18a",
-    "vehicles/proton-saga-1985/qa/viewer.jpg": "a0ca77ec4cd34527c5a9ac66adcb4dca0af2a89f3bf8263e9e4e72ac875701a1",
-    "public/thumbnails/proton-saga-1985-coachwork.jpg": "20ad590c7123f2080f8a2e3a8785e82ef7edeb24a862cef521d73a29ca38f036",
-    "vehicles/proton-saga-1985/build/opening.py": "9b975f1fd9b346162901e13823df2caceddba62810e12a7874c818ddf6b0fea6",
-    "vehicles/proton-saga-1985/build/coachwork.py": "f30fc7497c5b91e1a247b164c6b3cfb8d741e941a8c216f8965fbd616fb2d12b",
-    "vehicles/proton-saga-1985/build/check_opening.py": "893c480b750231e93f495da98bebdde1a52ea162c841d0d6adde119db009c414"
+    "vehicles/proton-saga-1985/qa/comparison.jpg": "f27d04e2dc04c7d0d555676bbede471b95ae6eca1215107ef1d48c01bf0bd3c8",
+    "vehicles/proton-saga-1985/qa/details.jpg": "a918bab627f947798ea44da7115d6d7a3da8b7c60a9334f06b8593458801ba19",
+    "vehicles/proton-saga-1985/qa/overhead.jpg": "3d93cadc2c2099c3badc8f0309444c51a2e35faa771ce11ab82c1daebe5edb9f",
+    "vehicles/proton-saga-1985/qa/overview.jpg": "e6cb8c1b6b15f157bef72fd50337e55f94e6e279880702183a615ba24020a994",
+    "vehicles/proton-saga-1985/qa/touch.jpg": "dcfbe69f699d69f7923ce59bf5c26c75d18e513525dcd8d44cbdb731f194b1f9",
+    "vehicles/proton-saga-1985/qa/viewer.jpg": "2141dc620dc7946252f2eb4bf394447d9e83e315a1fa86d60a4f2930c3634058",
+    "public/thumbnails/proton-saga-1985-coachwork.jpg": "c1b8de91ff3fbcd474a78cd6ef640cf417876624deb706807266acd6a6fcc5b9",
+    "vehicles/proton-saga-1985/build/opening.py": "7617521dd27f65b746b31916965a206fcd7b6ff7d6993a190691babebe9be04a",
+    "vehicles/proton-saga-1985/build/coachwork.py": "bd1dc1ecadfd77e10ded603d541ed64318e0403d1310c1dbf48921a31cdc2c35",
+    "vehicles/proton-saga-1985/build/sport.py": "2311619c2fa649a37085784d139446e938884db0fc8f616e8f6599d41b627112",
+    "vehicles/proton-saga-1985/build/check_opening.py": "81eb9678f93aa76f24be0005f9589855a5f6ca0fe478d2fc92ecf99707e5bb32",
+    "src/features/viewer/drive.ts": "3e758d3e5b5f8af4cd4c1d5457f476f5a03269ecd3810395757d2123da1e8aca",
+    "src/features/viewer/drive-controls.ts": "60354906f13d0adca0a56b712b5571107d52c1e535f565742d6dfceddfe09c41",
+    "src/features/viewer/drive-scene.ts": "7771fb4c48aa1d637760aa0541e7adc484c7844e25c0d90b949a78b09adfa99b",
+    "src/features/viewer/circuit.ts": "d2f0fdff7062aab3aa2bfa45767e5ecee5b973f427268dafb9d55c922a415643",
+    "src/features/viewer/three-engine.ts": "4c4d9af5f9b76ae3f4308e7c5ab2f381012a6480f4f54566f14054ea4c92ea89",
+    "src/features/viewer/vehicle.ts": "ae741ecd88c415ae4e254764c4fddda33ce2f27677b81903d58602499d38651e",
+    "src/features/viewer/stage.ts": "21dadab21d4f144d21cf58a7f330fbc12dc76a1a81a7a60aaf6be74a84ba6cc3",
+    "src/features/viewer/lifecycle.ts": "0213287822d0170918cd42468fa834b0e9a4c1b90b2098ddbd189badfcc9edfb",
+    "src/ui/drive.css": "0d83b522bcd5db038030586a35924defa3437f5fcec574cfa19e7c7b9dea179e"
   }
 }

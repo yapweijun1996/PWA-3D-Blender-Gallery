@@ -1,3 +1,4 @@
+import type { Drive } from './drive';
 import type { FetchHooks } from './loader';
 
 /** MDS viewer states V01–V12. */
@@ -28,6 +29,7 @@ export const PANELS = ['FrontLeft', 'FrontRight', 'RearLeft', 'RearRight', 'Bonn
 export type Panel = (typeof PANELS)[number];
 
 export interface VehicleControls {
+  drive?: Drive;
   panels: Panel[];
   isOpen(panel: Panel): boolean;
   setOpen(panel: Panel, value: boolean): void;

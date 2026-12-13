@@ -113,7 +113,7 @@ def label(name, text, x, y, z, height, mat, rear=False):
     curve.body = text
     curve.align_x = curve.align_y = "CENTER"
     curve.size = height
-    curve.extrude = 0.0008
+    curve.extrude = 0.0015
     curve.resolution_u = 2
     curve.materials.append(mat)
     obj = objects.new(name, curve)
@@ -153,11 +153,13 @@ def emblem():
     moon += arc(0.005, 0.651, 0.021, -0.96, -math.tau + 0.96, 20)
     panel("Crescent", moon, lambda x, z: rake(x, z) - 0.012, 0.001, gold)
     star = [
-        (0.006 + r * math.sin(a), 0.651 + r * math.cos(a))
+        (0.007 + r * math.sin(a), 0.651 + r * math.cos(a))
         for i in range(28)
-        for a, r in [(i * math.pi / 14, 0.018 if i % 2 == 0 else 0.009)]
+        for a, r in [(i * math.pi / 14, 0.016 if i % 2 == 0 else 0.007)]
     ]
-    panel("Star", star, lambda x, z: rake(x, z) - 0.012, 0.001, gold)
+    panel("Star", star, lambda x, z: rake(x, z) - 0.013, 0.001, gold)
+    # Align the lettering with the sloped face of the badge.
+    label("Shield wordmark", "PROTON", 0, -2.028, 0.608, 0.009, blue).rotation_euler.x -= 0.30
 
 
 def impact_strip(sign, z, height, extent, bow):
@@ -209,6 +211,15 @@ def nose():
     bumper.data.materials[0] = red
     bumper.data.materials[1] = rubber
     bumper.data.materials[3] = amber
+    # Separate the left and right bumper circuits, including the lens ribs.
+    for idx in (3, 4):
+        for side in ("Left", "Right"):
+            lens = bumper.data.materials[idx].copy()
+            lens.name = side + " indicator " + str(idx)
+            bumper.data.materials.append(lens)
+            for f in bumper.data.polygons:
+                if f.material_index == idx and (f.center.x > 0) == (side == "Left"):
+                    f.material_index = len(bumper.data.materials) - 1
     # Round the formerly vertical lower edge back toward the valance.
     for v in bumper.data.vertices:
         x, _, z = v.co
@@ -228,6 +239,8 @@ def nose():
     label("Display name", "SAGA", 0, -2.144, 0.410, 0.073, pearlescent).data.shear = 0.21
     label("Display year", "1985", 0, -2.144, 0.357, 0.054, pearlescent)
     for s in (-1, 1):
+        box("Fog surround", s * 0.315, -2.102, 0.351, 0.153, 0.037, 0.064, rubber, 0.009)
+        box("Fog lamp", s * 0.315, -2.123, 0.351, 0.128, 0.009, 0.044, white, 0.004)
         box("Side rubbing strip", s * 0.787, -1.868, 0.516, 0.041, 0.390, 0.041, rubber, 0.009)
         box("Side repeater", s * 0.808, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
         for x in (0.464, 0.636):
@@ -282,7 +295,7 @@ def bonnet():
             for dx, dz in [(-0.014, -0.002), (-0.002, rise), (0.002, rise), (0.017, -0.002)]:
                 hit, pos, _, _ = body.ray_cast((x + dx, y, 1.12), (0, 0, -1))
                 assert hit and pos.z > 0.67
-                points.append((x + dx, y, pos.z + dz))
+                points.append((x + dx, y, pos.z + dz + 0.0018))
             if i:
                 for k in range(3):
                     a = (i - 1) * 4 + k
@@ -291,26 +304,73 @@ def bonnet():
 
 
 def glazing():
-    # Each station of the v3 window gasket is a six-vertex tube section.
+    # Use one thin, flat reveal on the same surface as each pane.
     for obj in list(objects):
         if not obj.name.endswith("seal"):
             continue
+        name = obj.name
+        side = "door" in name
         rim = np.array([v.co[:] for v in obj.data.vertices]).reshape(-1, 6, 3).mean(axis=1)
+        objects.remove(obj, do_unlink=True)
+        if side:
+            rear = "rear" in name
+            sign = 1 if "Left" in name else -1
+            outline = (
+                [
+                    (0.245, 0.884),
+                    (0.25, 0.95),
+                    (0.317, 1.247),
+                    (0.329, 1.273),
+                    (0.349, 1.283),
+                    (0.697, 1.283),
+                    (0.766, 1.275),
+                    (0.798, 1.259),
+                    (1.049, 0.953),
+                    (1.055, 0.934),
+                    (1.046, 0.906),
+                    (1.028, 0.893),
+                    (0.932, 0.888),
+                ]
+                if rear
+                else [
+                    (-0.652, 0.885),
+                    (-0.636, 0.917),
+                    (-0.261, 1.25),
+                    (-0.222, 1.27),
+                    (-0.14, 1.281),
+                    (0.175, 1.283),
+                    (0.202, 1.273),
+                    (0.207, 1.25),
+                    (0.132, 0.882),
+                ]
+            )
+            rim = np.array([(sign * (0.742 - 0.437 * (z - 0.88)), y, z) for y, z in outline])
+        else:
+            rim = (np.roll(rim, 1, 0) + rim * 6 + np.roll(rim, -1, 0)) / 8
+            rim = rim.mean(0) + (rim - rim.mean(0)) * 1.019
         center = rim.mean(axis=0)
         normal = np.cross(rim[1] - center, rim[2] - center)
         if normal @ (center - [0, 0.3, 0.78]) < 0:
             rim = rim[::-1]
-        # Extend the pane just under the seal to cover the irregular aperture.
-        rim = center + (rim - center) * 1.024
-        points = [*rim, center]
+        inner = []
+        for i, pt in enumerate(rim):
+            a = rim[i - 1] - pt
+            b = rim[(i + 1) % len(rim)] - pt
+            a /= np.linalg.norm(a)
+            b /= np.linalg.norm(b)
+            inward = np.cross(np.cross(pt - center, b), b - a)
+            if np.dot(inward, pt - center) > 0:
+                inward = -inward
+            inner.append(pt + inward / np.linalg.norm(inward) * (0.012 if side else 0.011))
+        n = len(rim)
+        mesh(name, [*rim, *inner], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], rubber)
         pane = mesh(
-            obj.name.replace("rubber seal", "glass").replace("seal", "glass"),
-            points,
-            [(i, (i + 1) % len(rim), len(rim)) for i in range(len(rim))],
+            name.replace("rubber seal", "glass").replace("seal", "glass"),
+            [*inner, center],
+            [(i, (i + 1) % n, n) for i in range(n)],
             glass,
         )
-        for face in pane.data.polygons:
-            face.use_smooth = True
+        pane.data.shade_smooth()
 
 
 def trim():
@@ -326,25 +386,6 @@ def trim():
     apron = objects["tripo_part_5"].data
     apron.materials[0] = red
     apron.uv_layers.remove(apron.uv_layers.active)
-    wheel = objects["Steel wheel front left"].data
-    wheel.materials.append(red)
-    for f in wheel.polygons:
-        y = f.center.y
-        if (
-            f.material_index == 1
-            and y < -0.052
-            and all(math.hypot(wheel.vertices[i].co.x, wheel.vertices[i].co.z) < 0.122 for i in f.vertices)
-        ):
-            f.material_index = 4
-
-    # Widen the stamped cap without stretching the rim, tyre or bolt circle.
-    for i in {i for f in wheel.polygons if f.material_index == 4 for i in f.vertices}:
-        v = wheel.vertices[i]
-        v.co.x *= 1.15
-        v.co.z *= 1.15
-        if v.co.y < -0.137:
-            v.co.y = -0.137 + (v.co.y + 0.137) * 0.3
-
     mirror = material("Silvered mirror glass", (0.38, 0.47, 0.53), 0.19, 0.83)
     for s, side in [(1, "L"), (-1, "R")]:
         objects.remove(objects["Door mirror " + side], do_unlink=True)
@@ -367,22 +408,22 @@ def trim():
             s * 0.803,
             lambda x, z: sweep(x, z) + 0.036,
             0.926,
-            0.174,
-            0.015,
-            0.105,
+            0.164,
+            0.008,
+            0.096,
             rubber,
-            0.007,
+            0.003,
         )
         box(
             "Mirror pane " + side,
             s * 0.803,
-            lambda x, z: sweep(x, z) + 0.044,
+            lambda x, z: sweep(x, z) + 0.041,
             0.926,
-            0.150,
-            0.007,
-            0.082,
+            0.158,
+            0.005,
+            0.090,
             mirror,
-            0.003,
+            0.002,
         )
 
 
@@ -391,8 +432,8 @@ def tail():
     box("Rear plate recess", 0, 2.066, 0.73, 0.626, 0.018, 0.164, rubber, 0.004)
     box("Rear exhibition plate", 0, 2.078, 0.73, 0.57, 0.009, 0.139, plate, 0.003)
     label("Rear display", "SAGA  1985", 0, 2.085, 0.729, 0.080, pearlescent, True)
-    label("Manufacturer", "PROTON", 0.485, 2.057, 0.862, 0.049, chrome, True).data.shear = 0.2
-    label("Model", "SAGA", -0.522, 2.057, 0.862, 0.050, chrome, True).data.shear = 0.2
+    label("Manufacturer", "PROTON", 0.468, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
+    label("Model", "SAGA", -0.502, 2.064, 0.862, 0.055, pearlescent, True).data.shear = 0.2
     box("Boot latch", 0, 2.060, 0.864, 0.025, 0.026, 0.024, chrome, 0.006)
     for s in (-1, 1):
         box("Rear return", s * 0.793, 1.976, 0.546, 0.049, 0.304, 0.043, rubber, 0.01)
@@ -461,9 +502,7 @@ def optimize():
     for obj in list(objects):
         if obj.type != "MESH":
             continue
-        if obj.name.startswith("Steel wheel"):
-            ratio = 0.545
-        elif obj.name.startswith("tripo_part_") and obj.name not in [
+        if obj.name.startswith("tripo_part_") and obj.name not in [
             "tripo_part_0",
             "tripo_part_5",
             "tripo_part_17",
@@ -484,6 +523,9 @@ trim()
 tail()
 sys.path.insert(0, str(Path(__file__).parent))
 import opening
+import sport
+
+sport.fit_wheels(material)
 
 hinges = opening.build(globals())
 optimize()

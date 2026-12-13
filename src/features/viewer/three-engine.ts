@@ -5,6 +5,8 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { Drive } from './drive';
+import { driveScene } from './drive-scene';
 import { vehicleMotion } from './vehicle';
 import type { Engine, VehicleControls } from './lifecycle';
 
@@ -76,6 +78,8 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   let motion: ReturnType<typeof vehicleMotion>;
   let vehicle: VehicleControls | undefined;
   let cabin: PerspectiveCamera | undefined;
+  let drive: Drive | undefined;
+  let road: ReturnType<typeof driveScene> | undefined;
   let inside = false;
   let engaged = false;
   let lastFrame = 0;
@@ -83,15 +87,23 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
 
   const size = () => ({ w: Math.max(1, host.clientWidth), h: Math.max(1, host.clientHeight) });
 
-  function renderNow() {
+  function renderNow(forcedSeconds?: number) {
     if (destroyed || suspended || renderer.getContext().isContextLost()) return;
     controls.update();
     const now = performance.now();
-    const seconds = lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0;
-    const moving = motion?.step(reduced.matches ? Infinity : seconds);
+    const seconds = forcedSeconds ?? (lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0);
+    const swinging = motion?.step(reduced.matches || drive?.active ? Infinity : seconds);
+    const moving = drive?.step(seconds) || swinging;
+    const startingDrive = drive?.active && !scene.fog;
+    const view = road?.render(camera.aspect);
+    if (drive) {
+      sun.intensity = drive.active ? 1.7 : 2.2;
+      scene.environmentIntensity = drive.active ? 0.055 : ENV_INTENSITY;
+      if (startingDrive) requestRender();
+    }
     lastFrame = moving ? now : 0;
     if (moving) requestRender();
-    renderer.render(scene, inside && cabin ? cabin : camera);
+    renderer.render(scene, view ?? (inside && cabin ? cabin : camera));
   }
   function requestRender() {
     if (destroyed || suspended || raf) return;
@@ -158,6 +170,18 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
 
+  const hooks = window as Window & {
+    render_game_to_text?: () => string;
+    advanceTime?: (ms: number) => void;
+  };
+  function installTestHooks(state: Drive) {
+    hooks.render_game_to_text = () => JSON.stringify({
+      mode: state.active ? state.camera : 'showroom', axes: '+Z forward at start, +X left, metres',
+      ...state.car, kmh: state.kmh, lights: [...state.lights], braking: state.braking,
+      pedals: [...state.held], blink: state.flash < .45 && state.signal,
+    });
+    hooks.advanceTime = ms => renderNow(ms / 1000);
+  }
   const engine: Engine<Group> = {
     get vehicle() { return vehicle; },
     async decode(buffer) {
@@ -176,7 +200,13 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
         motion = controlsForModel;
         const view = root.getObjectByName('Cabin');
         if (view instanceof PerspectiveCamera) cabin = view;
+        if (cabin && root.getObjectByName('Sport_wheel_front_left')) {
+          drive = new Drive(requestRender);
+          road = driveScene(root, scene, drive, cabin);
+          if (import.meta.env.DEV) installTestHooks(drive);
+        }
         vehicle = {
+          drive,
           panels: motion.panels,
           isOpen: motion.isOpen,
           setOpen(panel, value) {
@@ -273,6 +303,11 @@ export function createThreeEngine({ host, onContextLost }: ThreeEngineOptions): 
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       restoreWaiter?.();
+      if (drive && import.meta.env.DEV) {
+        delete hooks.advanceTime;
+        delete hooks.render_game_to_text;
+      }
+      road?.dispose();
       motion?.dispose();
       controls.dispose();
       if (content) {
