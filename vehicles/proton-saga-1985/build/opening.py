@@ -1181,6 +1181,19 @@ def build(api):
 
     cloth = material("Smoke grey cloth", (0.076, 0.083, 0.091), 0.87)
     vinyl = material("Slate vinyl", (0.044, 0.054, 0.066), 0.60)
+    # The fixed outer lip and lining share the same three-dimensional
+    # seam around the A post. Two independent sweeps cross at the bend.
+    front_seam = [
+        (0.573, -0.296, 1.224), (0.570, -0.282, 1.237),
+        (0.565, -0.258, 1.257), (0.562, -0.237, 1.270),
+    ]
+
+    def join_front_seam(rows, sign, start, column):
+        bend = slice(start, start + len(front_seam))
+        for row, (x, y, z) in zip(rows[bend], front_seam, strict=True):
+            row[column] = (sign * x, y, z)
+        rows[bend] = api["round_stations"](rows[bend], front_seam)
+
     soft = material("Upholstery inserts", (0.142, 0.15, 0.16), 0.92)
     for s, side in [(1, "Left"), (-1, "Right")]:
         # Door seal, glass, handle and mirror travel with their respective leaf.
@@ -1468,6 +1481,7 @@ def build(api):
                          for offset, depth in [(-0.011, 0.019), (0.002, 0.017), (0.007, 0.022),
                                                (0.013, 0.049), (0.014, 0.066), (0.013, 0.074),
                                                (0.010, 0.081), (0.004, 0.093), (-0.009, 0.107)]])
+        join_front_seam(rows, s, start=3, column=0)
         pressing(mesh, "Cant rail", rows, vinyl, s > 0)
         # Tuck the inner edge of the headlining into the channel above
         # the door. Keep the front corner behind the glass.
@@ -1687,13 +1701,13 @@ def build(api):
         floor.materials[0] = rubber
         floor.uv_layers.remove(floor.uv_layers.active)
     objects["tripo_part_13"].scale.x = 0.935
-    roof_trim(api, tube, vinyl, crown_normal, roof_normal, front_corner_normal)
+    roof_trim(api, tube, vinyl, front_seam, join_front_seam, crown_normal, roof_normal, front_corner_normal)
     cabin(api, tube, vinyl, cloth, soft, alloy)
     contact_shadow(api)
     return hinges
 
 
-def roof_trim(api, tube, vinyl, crown_normal, roof_normal, front_corner_normal):
+def roof_trim(api, tube, vinyl, front_seam, join_front_seam, crown_normal, roof_normal, front_corner_normal):
     mesh, paint, rubber, box = [api[k] for k in ("mesh", "red", "rubber", "box")]
     # The rail turns down behind the moving door tops. Its dark outer
     # fold is separate from the seals and stays with the body.
@@ -1703,29 +1717,33 @@ def roof_trim(api, tube, vinyl, crown_normal, roof_normal, front_corner_normal):
             part.data.materials[0] = edging
     for sign in (-1, 1):
         rows = []
-        for y, height in [(-0.282, 1.222), (-0.267, 1.241), (-0.256, 1.258), (-0.239, 1.27), (-0.215, 1.277), (-0.191, 1.285),
-                          (-0.153, 1.291), (-0.09, 1.294), (0.16, 1.296), (0.50, 1.296),
-                          (0.705, 1.295), (0.741, 1.294), (0.762, 1.292), (0.779, 1.288),
-                          (0.790, 1.284), (0.799, 1.279), (0.806, 1.271), (0.813, 1.257)]:
+        for y, height in [
+            (-0.327, 1.175), (-0.311, 1.198), *((y, z) for _, y, z in front_seam),
+            (-0.215, 1.278), (-0.191, 1.285), (-0.153, 1.291), (-0.09, 1.294),
+            (0.16, 1.296), (0.50, 1.296), (0.705, 1.295), (0.741, 1.294),
+            (0.762, 1.292), (0.779, 1.288), (0.790, 1.284), (0.799, 1.279),
+            (0.806, 1.271), (0.813, 1.257),
+        ]:
             x = api["side_point"](1, y, height)[0]
-            # Tuck the channel under the curved quarter return as the seal turns down.
-            x -= np.interp(y, [-0.292, -0.273, -0.239, 0.762, 0.790, 0.799, 0.806, 0.813],
-                           [0.032, 0.014, 0, 0, 0, 0.001, 0.005, 0.016])
+            x -= np.interp(y, [-0.327, -0.311, -0.296, -0.215, 0.790, 0.799, 0.806, 0.813],
+                           [0.033, 0.02, 0.012, 0, 0, 0.001, 0.005, 0.016])
             # Continue the painted land through the bend before turning
             # the dark return below the fixed quarter.
             drop = np.interp(y, [0.747, 0.772, 0.795, 0.813], [0, 0, -0.001, 0.003])
             # Narrow the underside at the A post so it stays behind the headlining.
             return_width = np.interp(y, [-0.292, -0.262, -0.23], [0.032, 0.039, 0.063])
-            # Let the two ends disappear into the fixed pillar skins.
-            drop += np.interp(y, [-0.292, -0.267, -0.242, -0.18, 0.699, 0.764, 0.813],
-                              [0.017, 0.008, 0.003, 0, 0, 0.002, 0.007])
+            # Lap the painted skin under the windscreen surround. The
+            # narrower underside must stay behind it at oblique angles.
+            overlap = np.interp(y, [-0.327, -0.296, -0.258, -0.23], [0, 0.016, 0.016, 0])
+            drop += np.interp(y, [0.699, 0.764, 0.813], [0, 0.002, 0.007])
             # Reduce the depth of the return as the pressing merges
             # with the raked front post above the cabin lining.
             depth = np.interp(y, [-0.278, -0.252, -0.215, -0.17], [0.08, 0.28, 0.72, 1])
             rows.append([(sign * (x - inset), y, height + rise * depth - drop) for inset, rise in [
-                (min(0.069, return_width), -0.003), (min(0.040, return_width - 0.009), 0.001), (0.018, 0.003), (0.008, 0.001),
+                (return_width + overlap, -0.003), (min(0.040, return_width - 0.009), 0.001), (0.018, 0.003), (0.008, 0.001),
                 (0.007, -0.004 - 0.005 * np.clip((y - 0.748) / 0.047, 0, 1)), (0.009, -0.020), (0.013, -0.036), (return_width, -0.035)
             ]])
+        join_front_seam(rows, sign, start=2, column=4)
         rail = pressing(mesh, "Roof edge", rows, paint, sign > 0)
         rail.data.materials.append(edging)
         for f in rail.data.polygons:

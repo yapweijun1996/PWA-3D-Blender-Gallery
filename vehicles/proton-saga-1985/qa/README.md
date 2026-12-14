@@ -1,8 +1,14 @@
-# 1985 Proton Saga · MDL-0815 · v18
+# 1985 Proton Saga · MDL-0815 · v19
+
+The front roof channels are shown below at the same scale. The left column
+is v18 and the right is v19. The rows are crops from joint and jointOpp,
+400 × 245 pixels each, starting at (289, 158) and (311, 158) respectively.
+
+![Front roof channel close-ups on both sides](corners.jpg)
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v17 on the left and v18 on the right.
+The [matched comparison](comparison.jpg) shows the published v18 on the left and v19 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
@@ -10,18 +16,19 @@ The [capture manifest](captures.json) records camera settings, source, GLB and i
 The [turnaround](turnaround.jpg) samples 24 azimuths in 15° steps, starting
 at the front. The [closer views](zoom.jpg) use the same angles at 71.5% of the
 camera distance. The [review comparison](review.jpg) pairs each intermediate
-export on the left with the final model on the right. Each group of nine rows
-shows the windscreen, right and left door glass, inner sill, rear channel,
-front roof corner, inside A post, mirror base and opposite rear roof channel.
-The final GLB has SHA-256 `0820a709361e9afa6a5a86167d0f13015f714fc484b29ef84ba0eebac731a7ab`.
+export on the left with the final model on the right. Each group of twelve rows
+covers both close corners, the top and raking views, the original two
+channel views, a door-open view, a side profile and four views across the windscreen.
+The final GLB has SHA-256 `4b3a43b1315a289e0502de2515e44c579607d136261271992450e33905b28653`.
 
 ## Reference and scope
 
-- The first four rows of the matched comparison approximate the four supplied
-  screenshots in order. They show the front roof corners from above,
-  both side windows and the rear corner of the channel above the door. Original
-  camera settings are unknown. Both model versions use identical cameras.
-  The manifest records the screenshot hashes. Private screenshots are excluded.
+- The reference is the v18 roof joint visible in fore and foreOpp at
+  commit `200d204`. The first six rows compare joint, steep and fore from
+  both sides. They are followed by oblique and side profiles, then the
+  fully open and half-open positions. Both exports use identical views.
+  The goal is to remove the pointed notch while preserving the surrounding
+  body, trim and moving door. Historical styling references follow.
 
 - The [1985 Kuala Lumpur car](https://commons.wikimedia.org/wiki/File:%2785_Proton_Saga_in_Kuala_Lumpur.jpg)
   and the [1987 saloon](https://commons.wikimedia.org/wiki/File:1987_Proton_Saga_1.5_GLX_Saloon_(6819389105).jpg)
@@ -63,17 +70,17 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v18.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v18.glb
-cmp /tmp/saga-v18.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v19.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v19.glb
+cmp /tmp/saga-v19.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
 
 ## Geometry and interaction checks
 
-- Technical review passed. The exported GLB has 177,213 triangles including instances and
-  occupies 7,074,472 bytes. Khronos glTF Validator reported zero errors and warnings.
+- Technical review passed. The exported GLB has 177,869 triangles including instances and
+  occupies 7,083,320 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 108 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. Wheel geometry and driving physics are unchanged.
@@ -98,6 +105,11 @@ npm run build
   mirror check for exposed paint. Eight rows of 259 samples on each side follow rays
   through the visible front glass and check that no near-side painted inner
   return is visible there. The angled ends are also reviewed in the Gallery.
+- The new plan-view test scans the front bend at 106 sections per side,
+  spaced 1 mm apart. A ray every 0.25 mm across each section locates the
+  dark strip between the roof and the painted moving frame. It must stay
+  continuous and its inner edge must follow the widening body without
+  reversing direction. The same probe fails on v18 at y = −243 mm.
 - Across both sides, 588 probes check the rear bumper strip, 784 check the
   adjacent red panel and 1,470 check the front wing enamel above the arches.
   Two oblique sight lines check the lamp backing through the outer lenses.
@@ -147,47 +159,32 @@ npm run build
 - The comparison views use a fixed perspective camera and fixed panel positions in the Gallery.
   Browser interaction tests use normal controls.
 
-## Visual acceptance
+## Repair history
 
-The red band behind the front door glass was part of the old body shell.
-The cut at the middle pillar left its end visible through the glass. The
-new aperture follows the front pillar rake into the headlining. The body
-retains the upper trim while the lower vinyl caps travel with each door.
-The exterior roof channels share the painted roof and quarter normal fields.
+On v18 the painted roof edge descended through the inner lining at
+the front door bend. The first trial extended the roof lip along the
+A post. The notch moved towards the windscreen and remained visible in
+the steep view. The second trial gave the roof lip and lining one shared
+edge. The third pass rounds both parts along that same path and smooths
+the black return on the front door frames. The crease at the paint
+boundary stays sharp. The front door hinges and seal positions are unchanged.
 
-The first pass exposed parts of the lining from above and the sill caps
-touched fixed trim. Shortening the front return and rolling the caps down
-cleared the mirror pivots and posts. A subsequent return extended through
-the upper glass corner. The new tests check the imported lining against the
-glass and verify attachment of the caps. The windscreen now has a separate
-material so the side and rear windows retain their original finish.
-
-The first independent review found an uneven highlight at the front roof
-joint, a point at the rear channel bend and exposed grey vinyl by each
-mirror. A common normal field now controls the transition between the A
-post and the roof. The paint follows the channel bend without pushing
-the quarter fold into the moving door. The front cap starts beneath the
-mirror mount. The supporting flange keeps its width.
-
-The roofView greyscale crop (172,336), 584 × 178 pixels, includes the
-seats and the dashboard behind the screen. At the same camera and lighting
-the 99th percentile fell from 157 to 138 on the 0–255 scale. This is an
-image comparison. The simulated reflection is not a measured glass property.
+Independent review caught a thin black line beside the windscreen in
+roofView, roofViewOpp, visor and visorOpp on the third export. An
+oblique ray hit the graphite underside between the roof shell and the
+new lip. Extending only the painted flange covers the underside without
+moving the seam. A further 819 oblique rays per side check the overlap.
+This check fails on the third export at y = −253 mm.
 
 ## Visual acceptance
 
-Independent visual review by exterior_review covered all 251 Gallery captures,
-including 24 full and 24 close turntable views of this export. Owner review is
-pending. At extreme zoom the front channel joint remains slightly angular in
-foreOpp. Mirror reflections are simulated and the wipers remain parked.
+Independent reviewer exterior_review inspected all 263 Gallery captures
+of the final GLB against v18. The third export failed the paint check.
+All four items passed on the final export. Owner review is unrecorded.
 
 | Feature | Independent verdict and evidence |
 | --- | --- |
-| Front roof corners | Pass. The paint flows into the A posts without the red points in roofView, fore and foreOpp. |
-| Windscreen | Pass. Reduced glare keeps the dashboard legible in glassSky, wind and visorOpp. |
-| Front window lining | Pass. Both sides have continuous lining without the red strip in pane, plain and sideView. |
-| Dashboard ends | Pass. No hanging red blocks or new gaps in inner, innerOpp and inside. |
-| Sills and door seams | Pass. Paint remains visible beneath both mirror mounts in aBase, aBaseOpp and screenFoot. The dark trim and door gaps are distinct in ledge and bJoint. |
-| Rear roof channels | Pass. The black channel follows the bend on both sides in cEnd, rail and rearTrack. |
-| Rear pillars | Pass. Both rearView angles show continuous highlights across the C posts. |
-| Overall shape | Pass. Default, spin, zoom and door poses retain the silhouette, wheels, lamp surrounds and bumper corner repairs. |
+| Front channels | Pass. Both sides turn continuously without the v18 point in fore, joint, steep, profile and high. |
+| Surrounding paint | Pass. Both roofView, visor and glassSky angles and wind show continuous paint without the isolated dark line. |
+| Door frames and seals | Pass. Both jointMid, jointOpen, ajarSide and ajarTop views show separation from the fixed roof with no new holes or hanging trim. |
+| Overall body and cabin | Pass. Default, all 24 spin and 24 zoom frames, cEnd, rearTrack, inner and inside retain the previous silhouette, rear channels, lining and glazing. |

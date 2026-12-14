@@ -187,6 +187,42 @@ for sign in (-1, 1):
         assert material.name == "Refinished bonnet enamel", (sign, y, z, material.name)
 print("Passed closed perimeter, glazing registration, windscreen and belt contact checks.")
 
+# Cross the shut line in plan at 1 mm intervals. The fixed roof and
+# moving door should be separated by one unbroken dark band. A return
+# through the lining shows up as a second painted interval or a reversal.
+for sign, side in [(1, "Left"), (-1, "Right")]:
+    previous = 0
+    frame = side + " front door window seal frame"
+    for y in np.linspace(-0.205, -0.310, 106):
+        edge = None
+        for x in np.arange(0.547, 0.598, 0.00025):
+            hit, p, _, index, obj, _ = scene.ray_cast(deps, (sign * x, y, 1.45), (0, 0, -1))
+            assert hit and p.z > 1.16, (side, y, x, "gap")
+            mat = obj.data.materials[obj.data.polygons[index].material_index]
+            if mat.name == "Refinished bonnet enamel":
+                if obj.name == frame:
+                    break
+                assert edge is None, (side, y, x, "split channel")
+            elif edge is None:
+                edge = x
+        else:
+            raise AssertionError((side, y, "missing frame"))
+        assert edge is not None and edge >= previous, (side, y, previous, edge)
+        previous = edge
+
+# The painted flange must cover the dark underside when viewed obliquely
+# across the windscreen. Follow the narrow join with the original roof skin.
+for sign in (-1, 1):
+    eye = np.array((-sign * 0.397, -1.69, 3.03))
+    for x, y, z in np.linspace((0.529, -0.251, 1.251), (0.547, -0.289, 1.226), 39):
+        for dx in np.linspace(-0.005, 0.005, 21):
+            direction = np.array((sign * (x + dx), y, z)) - eye
+            hit, _, _, index, obj, _ = scene.ray_cast(deps, eye, direction)
+            assert hit and obj.data.materials[obj.data.polygons[index].material_index].name == (
+                "Refinished bonnet enamel"
+            ), (sign, y, x + dx, "exposed roof return")
+print("Passed both front roof channel profiles.")
+
 # Inspect the roof over and around the aerial. A deleted triangle here
 # can expose the headlining even though the perimeter is still intact.
 for x in np.linspace(0.19, 0.34, 51):

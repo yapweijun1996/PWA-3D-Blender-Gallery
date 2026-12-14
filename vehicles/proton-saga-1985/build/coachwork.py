@@ -718,7 +718,13 @@ def door_frame(name, sign, inner, rear):
     for f in frame.data.polygons:
         if f.index < len(faces) - 2:
             f.material_index = int(f.index % n >= 6)
-            f.use_smooth = 1 <= f.index % n <= 5
+            f.use_smooth = 1 <= f.index % n <= 5 or (not rear and f.index % n == 6)
+    if not rear:
+        # Smooth along the black return without rounding the paint boundary.
+        for edge in frame.data.edges:
+            a, b = edge.vertices
+            if a % n == b % n == 6:
+                edge.use_edge_sharp = True
 
 
 def glazing():
