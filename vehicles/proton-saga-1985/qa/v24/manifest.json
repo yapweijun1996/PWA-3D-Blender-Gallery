@@ -1,0 +1,1017 @@
+{
+  "asset": "6f503971315f146d20053c000c53f234122e0c5538c93986badc9fd3287f6c72",
+  "files": {
+    "public/catalog/registry.json": "bfd93f27325289233fe6c1df640818bb82c57c8006cb4425a0eafb7fe7b36ede",
+    "public/thumbnails/proton-saga-1985-coachwork.jpg": "89e553c517792858a2fe6205dff9f9efd7a0b3aadd8dfc6e0c2c4b7f0ccfa4bb",
+    "tests/wipers.test.ts": "4c9acef47c9684204a5338927dcae757a0d56f1731ba6ac8dc6e09ab3e3297b2",
+    "src/features/viewer/three-engine.ts": "e760d6a91d70b4afd76b53a3e878bca5f780681b476a9442e46b90f7ad87c8d0",
+    "src/features/viewer/drive-scene.ts": "765eed95273f860d2ddff6bef594a76f222167800c32dc7ca31863e7d7e5fa46",
+    "src/features/viewer/drive.ts": "5c3736887b6282ae269638c9cfc65e6c408b615ef675c6c331488d657a35bf48",
+    "src/features/viewer/drive-controls.ts": "662e6564c0fd219062922a2c232f41774b466969c78a243f01a2197377467581",
+    "src/features/viewer/weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+    "src/features/viewer/wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+  },
+  "renderer": "Gallery three-engine, Playwright WebKit 27.2, scale 1, 1440x900 initial page, camera arrays in car frame [eyeXYZ,targetXYZ,verticalFOV]. Studio lighting and tone mapping unchanged. Offscreen 1120x640 over #242d38 for sweep, water and rework.",
+  "ownerScreenshotSha256": "7e2454ab04a26440ee075bf4701e3b18ad626b4b390f217b432b8c8c09cb9eae",
+  "photos": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/%2785_Proton_Saga_in_Kuala_Lumpur.jpg",
+      "previewSha256": "f4790c30d8b746c2cd65875500ec0e9dab850c04b99cf6b608d088dd6dd9c662"
+    },
+    {
+      "url": "https://engear.tv/wp-content/uploads/2022/07/Proton-Saga-1985-01.jpg",
+      "previewSha256": "87e0626d91cad9d55633672ef61dcbdc145138459a807f81078dbae19ab73547"
+    }
+  ],
+  "motionViews": {
+    "front": [
+      0,
+      1.18,
+      3.42,
+      0,
+      1.005,
+      0.67,
+      18.5
+    ],
+    "owner": [
+      -0.08,
+      1.145,
+      3.35,
+      -0.125,
+      0.951,
+      0.7,
+      17.5
+    ],
+    "raised": [
+      0,
+      2.07,
+      1.99,
+      0,
+      1.015,
+      0.63,
+      30
+    ],
+    "pilot": [
+      -0.303,
+      1.14,
+      -0.03,
+      -0.303,
+      1.035,
+      0.97,
+      73
+    ],
+    "driver": [
+      -0.84,
+      1.18,
+      1.56,
+      -0.29,
+      0.974,
+      0.73,
+      19
+    ],
+    "inner": [
+      0.83,
+      1.14,
+      1.53,
+      0.29,
+      0.976,
+      0.73,
+      20
+    ],
+    "nose": [
+      2.46,
+      1.6,
+      5.1,
+      0,
+      0.875,
+      0,
+      22
+    ],
+    "low": [
+      -0.88,
+      1,
+      1.05,
+      -0.36,
+      0.942,
+      0.815,
+      14
+    ],
+    "left": [
+      -1.4,
+      1.4,
+      0.58,
+      -0.22,
+      1.07,
+      0.58,
+      33
+    ],
+    "right": [
+      1.4,
+      1.4,
+      0.58,
+      0.22,
+      1.07,
+      0.58,
+      33
+    ],
+    "overhead": [
+      0,
+      2.44,
+      0.81,
+      0,
+      1,
+      0.72,
+      30
+    ],
+    "base": [
+      -0.53,
+      1.04,
+      1.14,
+      -0.5,
+      0.915,
+      0.844,
+      21
+    ]
+  },
+  "seconds": {
+    "park": 0,
+    "mid": 0.375,
+    "owner": 0.54,
+    "peak": 0.75,
+    "down": 1.125,
+    "stop": 1.5
+  },
+  "runs": [
+    {
+      "id": "old",
+      "asset": "cfb6039db2a370a1b091630032690cc9daf7448413467896273f8e41b099c10e",
+      "inputs": {
+        "check_opening.py": "3c395f59edd3ee76220789eb8f4582617b067f40428514d24098f87e97f522ae",
+        "coachwork.py": "81651813bc44e035bef285c5a03fbade033d811c233bb2e0ee9e087eb93b090d",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "84abab898b6ea5b4c530b246496366ad4ddce75eb602a5c156ed308d9e5f5a2a"
+      },
+      "images": {
+        "base-mid.jpg": "825e45de5756be82058f515209be54c3ce1afaa31d134056ca57c1cb20d58405",
+        "base-owner.jpg": "af5f31b3c9f78ae7e3f4d77c63f3845ac2c607b9c335a2db593daa11122c6124",
+        "base-park.jpg": "cfc1e077e9836e29c37343a30975acdb1d9e28c6559be30d970fce14f54b84dd",
+        "base-peak.jpg": "2477d7844880719248c302c07b6995e2020774e4880e723d52075fd1df234a76",
+        "default.jpg": "3da79444cd84dd0ca17873744bb2bc0c2f6147943139e6ce3dcec1a36c87efcb",
+        "driver-mid.jpg": "e640cc1b97eb7797c6fd61fa5dcaa9f9efc67342258de8d0e037ae23d79233fb",
+        "driver-owner.jpg": "81d9c7c8b45e3722bf584f02b0894f3d49e6ed9054ab39f88f83180576a761c2",
+        "driver-park.jpg": "ffae937178490dc3ea8887725f9332388b80e19ee1e2f4039c00f0be0e57c78e",
+        "driver-peak.jpg": "9396e4bfd9b6925bbed9fed3d0c6278fc0072e195b4856db58630dfcb73bd3e8",
+        "front-down.jpg": "468c6ba52034b60256da6f64c6de5bec17f40cbb291c9f245fed33beeda1e104",
+        "front-mid.jpg": "468c6ba52034b60256da6f64c6de5bec17f40cbb291c9f245fed33beeda1e104",
+        "front-owner.jpg": "6ec8e5610589bb2dc7bfccd8ebd7ce3dad1070bb1d5be55da43f8474ed8d5436",
+        "front-park.jpg": "ba2a73749eb2ab91047181185adf26e5314b7e88a4ff928b36fbde75ecd49307",
+        "front-peak.jpg": "a72e595afe717d931d649d47a6fb35eb23c04286e5d5ba86248d3cc9fa1ee042",
+        "front-stop.jpg": "ba2a73749eb2ab91047181185adf26e5314b7e88a4ff928b36fbde75ecd49307",
+        "inner-mid.jpg": "322bea8baa35536aa234073b0893c996b960e42c319cca6c32996ee35c3672bb",
+        "inner-owner.jpg": "269cca1dda9125a4f2e43391217d55a2e80c42657ba7e06ce98db68b85f0c3e7",
+        "inner-park.jpg": "caed2ad8a17093ace0ece9a4a7c11087d3a420c552c504f20db2d0966b18d4ac",
+        "inner-peak.jpg": "ea4c1b06893bf07bffad58f6314e6b42e800e7b2af4ee0259555d17123c3f05f",
+        "left-mid.jpg": "508b40c47b35a4771e203d26cfc9357dacacb55718a890d681045656f251b3d6",
+        "left-owner.jpg": "1a7274ab91fcd095185dff90445e9cf1ccd9947fe01e3f6761890a3e12ffa5bd",
+        "left-park.jpg": "8410e83c07212b6ee56f1d1e80141d05030aff34d44719f55a3ca2b1c6010814",
+        "left-peak.jpg": "5341b9fbf433ef36148cbb2da89e87b44cb750b9e191b9625d7727ca15fdabc6",
+        "low-mid.jpg": "2ea9ba6965a8a3e0211ac7fe7860fc54e9421930a265d2fea089650b9878a961",
+        "low-owner.jpg": "93726eb53f33c84ec138be0ea9cc6c21289207d8db4174806f2431e4261a062d",
+        "low-park.jpg": "5c9791a096b95baf0e885ca98bb667f6affa0964597c86a4f4d81dc2b14fc8b0",
+        "low-peak.jpg": "e49a72d9039ad119565f08f432c5a4b9ae189d23f1d14d3be7ba3f044957e696",
+        "nose-mid.jpg": "dbca3cc7e9c626a8dbe3e42eb979726cd7ade181c5929ceadd7a82844514c4dd",
+        "nose-owner.jpg": "2ae57eb3caf9eeb88851c66e9709c7294c58d95aaf630e51bcdf96e40dcac774",
+        "nose-park.jpg": "75f1bd29ce765e033ad5f7f3a8051548266bdf73aeb0e8f17016113ab6722023",
+        "nose-peak.jpg": "31c43e96e4d2f11ceb562913bd2a552ca9b6cecc333546728ed66c09d8dde2eb",
+        "overhead-mid.jpg": "02b3ed266406f05fa1f2f915532a894f0cc0cbd43cce6ab104495f4e29ab36c3",
+        "overhead-owner.jpg": "1bb6b33ead785e341f5a2af97e6cfbfe95e75212015ec4fa5f7d04050cb80954",
+        "overhead-park.jpg": "8cf1de22f1c97e8d22e57c0efd3c65f60cd94506c6caba2d636a55ee5af217b2",
+        "overhead-peak.jpg": "c9f6526a4c4d8afc9eb85cd1afdeb381352741411b8729ff0e85c9ea8fbeca3d",
+        "owner-mid.jpg": "bd173822ad47c72df0e216080ce1ecf71ec7386e129c231d54ed2e73730960f0",
+        "owner-owner.jpg": "2a1b1d83ec38beca7926f702d16d252f595736fe1986defc52ab0d522e8de1ef",
+        "owner-park.jpg": "ad9ad25a86e7290a3b6dc97f9c0bcdbed08f71286a2709efc033bcd2c7131f18",
+        "owner-peak.jpg": "bfd8ae418026346a4a052769b1d0995000407c7b42333e7f8c65c477700a6230",
+        "pilot-mid.jpg": "632649cac977a5d3b23a76d36243aaf506ef21e84386565ff5204b5c6dd1e841",
+        "pilot-owner.jpg": "15f2b896b8b157e42e98405742611b33d398cba5b5e0db92189d4468e0769675",
+        "pilot-park.jpg": "ad83bcfe5994a0723d79d271b60233d4d9a06c8ad1c6b869e66e2bcb5232aacf",
+        "pilot-peak.jpg": "1668784261f90ef1c8b24d5d94728d7fdd33302de95a943f36afc2ef6446fa1e",
+        "raised-down.jpg": "3c870f386f15c873c809eb80555d63f9a1e95959722b1807c680621ce8576692",
+        "raised-mid.jpg": "3c870f386f15c873c809eb80555d63f9a1e95959722b1807c680621ce8576692",
+        "raised-owner.jpg": "0bc1789de33a17530be46041868a2e94baa81f3aea549a75a56e90c77222e641",
+        "raised-park.jpg": "a6fd533a079a857af876e7983e0746e8495b2da66179b4f7bb4b28a0d986e88a",
+        "raised-peak.jpg": "ae859b7df339442d82e0e81fb8b846e735208e5ed7897d4115ef910425b33fc0",
+        "raised-stop.jpg": "a6fd533a079a857af876e7983e0746e8495b2da66179b4f7bb4b28a0d986e88a",
+        "right-mid.jpg": "3ca423dc100a014db4fcf12ef604cef8ee2f0ad04d0800657116f112e02523e2",
+        "right-owner.jpg": "67ea0a559cad46b11c155cce8722870ecb540d61f14ba8fa5d88558a8975c5fe",
+        "right-park.jpg": "50fc3098a6e8486d366d92394a1dec86653f493e6336a433b15ef8a09fae86b4",
+        "right-peak.jpg": "600d0d75cd7eef45fbd1140be8bdd1ddb47f1cda612a4aa7c33a76a98faa3309"
+      }
+    },
+    {
+      "id": "trial",
+      "asset": "90f04a771dd3770565e98a9245bcbaaea7bd1e674cb9804f09175b9dd07c18f8",
+      "inputs": {
+        "check_opening.py": "3c395f59edd3ee76220789eb8f4582617b067f40428514d24098f87e97f522ae",
+        "coachwork.py": "0cc5dcd5e75491fc25170de602f456f8011a573a62ce9e201c3b2a599787561f",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+      },
+      "images": {
+        "base-mid.jpg": "2481ff32664ef506d61fe2c2f85472d2511f9fd86df5db1588c6ab2e6f9b8277",
+        "base-owner.jpg": "fb47462049fa4a2dcf3a5d409f26bdf49b206615a566d884c58c64fdc3c2ac40",
+        "base-park.jpg": "6cbe6544dbe53fceac043af4f3207414434a8acbf4066eb130e11df087c72a14",
+        "base-peak.jpg": "2ac26d1124d3e10bb3b446e42dea132ac0dc6907e2d17386079876dec4b71cab",
+        "default.jpg": "e7c03d104b10763ecbdf4c5d2f472204a4f98288fead4545b8851ed74f798de9",
+        "driver-mid.jpg": "8467edc1d57ab72b5fdc402bc74d1c17f321eebb1c7f8c34f1a9a60522bbceef",
+        "driver-owner.jpg": "4e7f11f82d19b057dadaa04ff821708610728570cff744fadd0a28fe342cbf54",
+        "driver-park.jpg": "4ba46fa1ef50792fb6b76427d93db5ec41a69f6356c91ec416fe604ba5af2434",
+        "driver-peak.jpg": "57bb04f6c8ed949f3a3e2f492776ea6a7129c7706c7e01fdc817750fe8a99ad0",
+        "front-down.jpg": "a9a94dfe7ff0f9eb26b28946d1887cdd69d2becf133efacc6c2d589a2409b888",
+        "front-mid.jpg": "a9a94dfe7ff0f9eb26b28946d1887cdd69d2becf133efacc6c2d589a2409b888",
+        "front-owner.jpg": "fc80a611e2e5a250b9644c623d9c60344ae5ba0dfc71bccff6ff09b635c0c33c",
+        "front-park.jpg": "43474963d9391c8e10c620c24071afedcad498da4c8cac53fca0d1edfb1d39ef",
+        "front-peak.jpg": "738f43f05fae733df505f5c9ae1a84c3ec1c49053a835b896abfd3067259c83c",
+        "front-stop.jpg": "43474963d9391c8e10c620c24071afedcad498da4c8cac53fca0d1edfb1d39ef",
+        "inner-mid.jpg": "7614a82e52f16f2d52f1a602cc46480282a5bc1495798f63b0863a21b442c38e",
+        "inner-owner.jpg": "dabff36b45e43b80d5f7b7b1babd2a6c50983d7efbf9774e830d3277311d36c9",
+        "inner-park.jpg": "7d5595d3f30485d61685ef3617e6878f2b566cc219b95b0aa2940bbc69eafed0",
+        "inner-peak.jpg": "53dbb5ac0623bb39df93b85c858e311fb321aa999739e1127476681202f17fa8",
+        "left-mid.jpg": "53aac30725b8fa3631df7c894908545719c78d650d5266969de4f1a01bf73251",
+        "left-owner.jpg": "c5a932768f7aa1d68869781086468194398563b76ff724a8aa76c1cf4c0812af",
+        "left-park.jpg": "cbb920f0b03e153fd093e2f461e0a09cf5fdf44d9fc03d172720914bb2e26be0",
+        "left-peak.jpg": "45b56dc82eec420bd8f0d5c2fb1cd7e0fadf570aee813b2506af22bca24895a0",
+        "low-mid.jpg": "a7a190951f33131a33449cb28b1bc04a48ae601085f03441a29f649f5941a315",
+        "low-owner.jpg": "67ded7412f1a1fd89aed95a7d0fbfe84fd87cdb247c8de7761e173184f6cd3fa",
+        "low-park.jpg": "ec22cb9901866cff2b357dce3c079db7349cce40eb64e9dd81673c1f4818fd70",
+        "low-peak.jpg": "321a1269a91cda712602f1343aae78885b72c5942a2750337abfcee33333ccff",
+        "nose-mid.jpg": "bcfe49fa27f01108f827f16826f940ff56ce090b62b47cb63eb2fcb75f3e7cf9",
+        "nose-owner.jpg": "ede21d3b7787da6a1991c55fdcda6d64618f2c2c373cf4b3ad0a91793b5cf37e",
+        "nose-park.jpg": "00b9d97e8928089acdcc74de9d727b20e6f9838fb11538436714de2d70875603",
+        "nose-peak.jpg": "14540fb9755288016875b7ca31ea52d3ae3d72f824a042ea5dc5abfeb60704c3",
+        "overhead-mid.jpg": "04850b01c7b34d201ffb293a370022d9fff5a9911b48a3227332feacc32da0f0",
+        "overhead-owner.jpg": "87ef33f5b1341c779cf59e29e9f0f06ab535174ec0c0c44291a5541b09f04933",
+        "overhead-park.jpg": "1bfc5515a7ff0596e6321ad5d55f955883d2a40069ccf89ef0a38f891f7f2563",
+        "overhead-peak.jpg": "182ce64a40f66e196fd8c1a9d7d6672ef7c3e0b5317d2ab4e18731a267407ef3",
+        "owner-mid.jpg": "1cec64c490142c366e7cbbc0bde790b599d66fefd68256947f80f9e772bdb3de",
+        "owner-owner.jpg": "f411512217cabc362b6333ba5f5f1426e76b7263ebf2aaf598c6e1ab5878b466",
+        "owner-park.jpg": "276b493d4e10b3cf631d8aa75cba063fc27601eb741a4778999b5abd9f31de22",
+        "owner-peak.jpg": "937cf928eecdbc54dbb1a87100f6820018531747d1b54cc8d5bd21c74f37baf1",
+        "pilot-mid.jpg": "bdc2d5e1522a9b5f01f3fcc2e87b6500de6247348327cee7bb9c6a6cfbdde3bb",
+        "pilot-owner.jpg": "94a4d13c987eaae017e6b62ceb82000b5a3437d828a7dc1e13b9ae65ebea6d96",
+        "pilot-park.jpg": "5a9128de1a4a7c49668b8384c3e538aa0edda9ee36e02683423281e3021af12b",
+        "pilot-peak.jpg": "837ee05517dcc9683d830929b05dcdd49cacd2b472a7ed1198194d8eafe75b9f",
+        "raised-down.jpg": "6d402558510b825e8701bdedeab7adc6f2b2e18577689ce492ada890a6f854c7",
+        "raised-mid.jpg": "6d402558510b825e8701bdedeab7adc6f2b2e18577689ce492ada890a6f854c7",
+        "raised-owner.jpg": "521c565793d2b5e9fa682587a36f68bc073ceb6471cc88f99dee03a8a9890ba0",
+        "raised-park.jpg": "9a3a9d179c6cd59dd124bb11eecaf0ff8fdc4cc690e558bc970622264333d0f0",
+        "raised-peak.jpg": "95190dd265e287533e8d890756d0e7baebc46738404269180f78f796fc5d104a",
+        "raised-stop.jpg": "9a3a9d179c6cd59dd124bb11eecaf0ff8fdc4cc690e558bc970622264333d0f0",
+        "right-mid.jpg": "6d3eb92f874b5aa10c2803e66ab7fb5d0ca5ffebc709789abfd2494391c286a3",
+        "right-owner.jpg": "b6842457b42cf96850641910e7a5971469fd35d62134f6026bad81863bb7825e",
+        "right-park.jpg": "c0620ee9082ebac2f84f3ed2ee63e56252d2954d7d4b2b2d733322810fba080f",
+        "right-peak.jpg": "d61e4645085f1181a7ea685eaab8c047f3eeb74809450b62ef4a0bfbacee8527"
+      }
+    },
+    {
+      "id": "v24",
+      "asset": "6438f9ff5b5db5e21f985555eb08c68997cd24984ba88686254472ce03958751",
+      "inputs": {
+        "check_opening.py": "3c395f59edd3ee76220789eb8f4582617b067f40428514d24098f87e97f522ae",
+        "coachwork.py": "0ec5e031d4349de5621400e98612f8ee195b911a614db4a02367ed530a75fff6",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+      },
+      "images": {
+        "base-mid.jpg": "2481ff32664ef506d61fe2c2f85472d2511f9fd86df5db1588c6ab2e6f9b8277",
+        "base-owner.jpg": "fb47462049fa4a2dcf3a5d409f26bdf49b206615a566d884c58c64fdc3c2ac40",
+        "base-park.jpg": "6cbe6544dbe53fceac043af4f3207414434a8acbf4066eb130e11df087c72a14",
+        "base-peak.jpg": "2ac26d1124d3e10bb3b446e42dea132ac0dc6907e2d17386079876dec4b71cab",
+        "default.jpg": "e20c4bb7db1b01c6bd48b90c3799ad71a451cfc4b14842fff6166166f50455a3",
+        "driver-mid.jpg": "5ffb34dd1c3cb25fca5e60f94134330d02d780d5045b468d57913d6b70acd6ec",
+        "driver-owner.jpg": "b2c145cee63e1acef57c43354b758491294f6067e2f343bd9e8ed6f966844530",
+        "driver-park.jpg": "4ba46fa1ef50792fb6b76427d93db5ec41a69f6356c91ec416fe604ba5af2434",
+        "driver-peak.jpg": "2428ad7413d597a5b645d4b2b166e7aa3d535ad93190d1a326b8e39799ed3853",
+        "front-down.jpg": "d7fefdba7ee94e494dc29d1f476fa12af299447761a69edf07693f752306d083",
+        "front-mid.jpg": "d7fefdba7ee94e494dc29d1f476fa12af299447761a69edf07693f752306d083",
+        "front-owner.jpg": "a39db343f72445352199d0b934a4a9cb530cac09a8b6cf91383938dd56ddc66a",
+        "front-park.jpg": "58cfc7291d5f493525dce116222489775fd5cf6c51c1531205577a0110fe3f04",
+        "front-peak.jpg": "7b5aa807052a64d7519125d7fdf0ef9e960c76393aa53924f003fd853edd9dfb",
+        "front-stop.jpg": "58cfc7291d5f493525dce116222489775fd5cf6c51c1531205577a0110fe3f04",
+        "inner-mid.jpg": "f3b7f56c32ad48c55ebc70756de46367c1f1e0dcc567af949ddc99099adf34b5",
+        "inner-owner.jpg": "d0c6626a784d63ea2ea467127ee4f4ff9e351a4cce0534b405609dcc483dc61c",
+        "inner-park.jpg": "a4a7b4310c01bc185041f77f7fcd6477cc33a64eb107c8aa15acd6a4bebb9a6c",
+        "inner-peak.jpg": "bc0050c4f629e64a7a840212ac9549ebfaed16b0bb6b19a3828fe4569026dd8e",
+        "left-mid.jpg": "79695863c61eb863d22fce1dc54c05466eaa5fd97216c6991d07f09414fcbf9f",
+        "left-owner.jpg": "f3c2771a71ea205fed28758b05c27d4bedc8c3385443b906375950f1fe7bb6ef",
+        "left-park.jpg": "7db29aa066c8700bbcacec23bcd2848382b2e06a1b8ef9b1a0f03e6aa0d6960b",
+        "left-peak.jpg": "3733e22d7988090555d49f3e1c3e4f85600efe1813758d3c3b7e381de2637aa8",
+        "low-mid.jpg": "d82a368be9bb8aadba92faa7d3d032f9aebdf21b63eb25e58e7a5f7e6cb2aa88",
+        "low-owner.jpg": "b25f4f0a24d258f4015c2afa511d1a6df240b5fbb41c0cfe1c996230948514f0",
+        "low-park.jpg": "4e2563359737c0bd448fa85fb87b8cc81c89b77c756858607c6f9650c055b240",
+        "low-peak.jpg": "3a171f855ae45f85cf4afa1fb22f9224ecab7860b733eb1f36b3ecb89e65e9ef",
+        "nose-mid.jpg": "18551db54c604d206ee6e48602f123c1bad0840f915bec1f0712cd436cc94c86",
+        "nose-owner.jpg": "efb3c6e3ce072e41931d406d489b656adaa9eee8ad695a2be6878777fb47cc04",
+        "nose-park.jpg": "e29eeb1bda90dbe3dac3b18d85953d146f72cb774fbd060406f86c782bdbdd25",
+        "nose-peak.jpg": "e28eaf798545f92852f8fcf3f4daddf1b14ce81bbe7d1751f6396152a075aebc",
+        "overhead-mid.jpg": "e5c0c6cfcf008dfd7819d0d6777f6fde4684596c426ba5f93c46f672a6739be8",
+        "overhead-owner.jpg": "c6364ec0f7c6a461a0191098d84c4dc18fbaf50b9b5fe26df991ff36d014e227",
+        "overhead-park.jpg": "043ea6b5f25a912758fc6fb87e354297c6d6d45eb0f9f4cb327cd4d671f27162",
+        "overhead-peak.jpg": "863b86b01503766e927e3a24a29f6e8d75565a1f1c98d58b214f01838a30806e",
+        "owner-mid.jpg": "cd81eada37c9248faa47f492cce17960a49fa5eb0f9acf6e5ab2cb5fcf27ceb3",
+        "owner-owner.jpg": "ef4922b7428838cc58ea6e4a14e4a9bc68ec0c3d90337d704409e18d99aca17f",
+        "owner-park.jpg": "511da856d7383432b0a6c050ae74e64ec6b5c4697c1b4a7e596ef01ecfb80772",
+        "owner-peak.jpg": "1e98d80ef1236410656eb5d2125af946d8f44f9cb8ea4187ff373a101f8191a0",
+        "pilot-mid.jpg": "8a99d2febe3f6c13577628aed444afd034f028c6e02a27d29a9bdf799af309d2",
+        "pilot-owner.jpg": "f4b337c0e7ea394abd3ca02bb6360d618c80022f6db4a999a73e8c34fc89606b",
+        "pilot-park.jpg": "985e0fd83b44efb69f79cd9fbd2dc1f6542577de61a69b07fc11ea80a662d004",
+        "pilot-peak.jpg": "933fff422edc3c761f4ce33d65c427b8a4fc43ea39393be46de7e39d12ff6bb2",
+        "raised-down.jpg": "bccc06c12149c6b0520788c8f1516e2304e2deb51746469931c8d0d089749afa",
+        "raised-mid.jpg": "bccc06c12149c6b0520788c8f1516e2304e2deb51746469931c8d0d089749afa",
+        "raised-owner.jpg": "6fa31d31cc6c3d724c4c5230881618f7b08095c86a263a4b08123caffe7eb08a",
+        "raised-park.jpg": "8734308e63b0f5969184b44a9415859b202afbacba7efbb7e2d7849d0275c053",
+        "raised-peak.jpg": "c04bb2d66e1fffce72320c77d8266568ee7264a158fb21d3fe50e139ef9f1bd2",
+        "raised-stop.jpg": "8734308e63b0f5969184b44a9415859b202afbacba7efbb7e2d7849d0275c053",
+        "right-mid.jpg": "724f96da7e9dd0b78c565456d0f0da68a8bce34ae5319a1633317ad819535546",
+        "right-owner.jpg": "9e52dca348947a01a114292a084f0a1ceb827ad1827324ab0686c0ec6efc1462",
+        "right-park.jpg": "af5a6ff8e4cd5637473b63e5011d40203f3b74e2e8a15577baa758046c8727e9",
+        "right-peak.jpg": "006cd9e2dd124ce0704f8e6ca8bd7941d3a89a89b8344d681934189a15f2244a"
+      }
+    },
+    {
+      "id": "heel",
+      "asset": "88b84cef12e674547cfc09e608fdb4a9ce045ea8af08cd698ed87f912af4f8f0",
+      "inputs": {
+        "check_opening.py": "3c395f59edd3ee76220789eb8f4582617b067f40428514d24098f87e97f522ae",
+        "coachwork.py": "1900857c798cb7aa7480768c8848c1c70c332f96991b477dc2c8d9fff2c294f9",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+      },
+      "images": {
+        "base-mid.jpg": "416f70a75f992964fb4435adb694c92e2c828d00e3f63f7fdf4b013054523d38",
+        "base-owner.jpg": "50989a41814794614273e062ebbd6e495741fb42b2dc1fa47e70abd56bc9774f",
+        "base-park.jpg": "eb960d8cf34f8d47a77cdc38b92301399db08f2df3dc4208f4c94f2a47073586",
+        "base-peak.jpg": "fc504a42752e4ab77db22e8decffa4b279d7c46eab61d36d9f7fa5ef9de29bbf",
+        "default.jpg": "2273c6eb0cb680efdca3f07fc1094636eb09ca91e152dd0d87d9639147d76dac",
+        "driver-mid.jpg": "cd15b100be9227141a90b75452e424ec7747e0439fbe49c5d71ed3f4d321fd40",
+        "driver-owner.jpg": "ca8fad6c491f5f7eee94f571005e3723e60cb3c74dea5ef2d7da800fa78c2ed2",
+        "driver-park.jpg": "8ad460ce4ab048f23bc7ae84c21a3ab7dc9f9c2cfdf8101a9c0c592c800386f1",
+        "driver-peak.jpg": "a4a6e6fd3a2321b53dbe142895567f9a9c489696f8719c5aa10546ee34bb4617",
+        "front-down.jpg": "f99971746019b9335f9f57db29449723a9b7ae9a6b965c0d8cda8f594a5610a1",
+        "front-mid.jpg": "f99971746019b9335f9f57db29449723a9b7ae9a6b965c0d8cda8f594a5610a1",
+        "front-owner.jpg": "90ffadad7c63190c8c8dd6b56e82f7770fd484f48816497a77427d26bd38ace1",
+        "front-park.jpg": "f73b84a380e512c1adfc6672d185e4cbc4178763074808c4fce66476aed3a485",
+        "front-peak.jpg": "7ab59513b2704d104c51f5dabd1691a3c5af1392e1e1ea1e410051b8d66ea31d",
+        "front-stop.jpg": "f73b84a380e512c1adfc6672d185e4cbc4178763074808c4fce66476aed3a485",
+        "inner-mid.jpg": "5b0fb788e999cce90fd3d3e0d60c16ab9f64ad3ce167d31fcefa2cd7f433201f",
+        "inner-owner.jpg": "264b95806359efbab9a74c57a7d2be88ef6842fd9e6195d71f4cc21ff1800f5a",
+        "inner-park.jpg": "edb7307565efab12ea10d3cdab068964af0e38f1dcc1e7bc66df038c4edfc8d3",
+        "inner-peak.jpg": "5ac0e639c11c63d8a10ce995346085386c2593f58d14d2b4f03916770bb9c361",
+        "left-mid.jpg": "b9a0b5a1782f8226b9e17f4e57dbd6aeb01501288815249e24156c6f0d131284",
+        "left-owner.jpg": "69122efc71d447c7c7dab1767218e9f6ff809599616ad163e54643f7936a18dc",
+        "left-park.jpg": "78061754c314df7250e57471e1645d3e96ecf8f206ba9911582a890dcb7799d7",
+        "left-peak.jpg": "e063e56d9ad962cda8994f413a29c6f2c71a6b025f06b451e73a1829c4794b17",
+        "low-mid.jpg": "7c8e5e214f34a9d67653ea761c06fd93f82085d885311e5808aa21eb27c2bf8f",
+        "low-owner.jpg": "51887c7ff34a6ab57f46b1c5e619882e7b8a3f5c3bbc34c0d93b92ef20d0c37f",
+        "low-park.jpg": "0a3f62fafb6e3493eda22d8afb308d71c298d819da30e7e9e91069a19c466e2a",
+        "low-peak.jpg": "5e706036109d6f9a2aec7a2a18cdf8ab2ff88a68f1012a65ed7336866eaf2f3a",
+        "nose-mid.jpg": "0b58374a454a555eb66932c0cb2d834ad78d6571f25bb3518e433a02310f2b62",
+        "nose-owner.jpg": "c8a326d879c7a42f58a2ea365f25fe8d186fc0672742648706c8bbf10d0e8f91",
+        "nose-park.jpg": "52948c1685339fee637fb61d13429bb8a31a5e767fc330cc76cfe4466c0f5c09",
+        "nose-peak.jpg": "0057e267710fb2faca0ea504c2091bc7c33a8079a3f2f8d24dffdf9535f4da24",
+        "overhead-mid.jpg": "0cf1b7355d1d29d15c02b82fd698bfb15bbe275efbdd25ce8ec81227f2341c47",
+        "overhead-owner.jpg": "ff3c0c3b0ec1dfb86da2f82e57c718bbd2cf3f08a026d27b7fb56f194ed4c8b4",
+        "overhead-park.jpg": "2be2391a7c2ca8d33650e489f0e183c0dbced9d28f2e8914da577d725938e2a0",
+        "overhead-peak.jpg": "b4e8d72780fa4425d7a32b39043d42a8c6c440be452a7995fe1930468c551a09",
+        "owner-mid.jpg": "a7a6b6e0d5c2e065c3437a80b8a2c9ffa14aecf594981271405b25792ddb59e3",
+        "owner-owner.jpg": "900b73bc044301339d5e992b663e18748a3e9d73f49b43f6e1c7b02be2b052f6",
+        "owner-park.jpg": "8790587ea71cc2cc340a4dbd8c8e4bc99249805b0e77c8a248b6ba6901352d16",
+        "owner-peak.jpg": "8c4bada5a224f6ca71e69a2413ef8ed203c2bf14e009b77dd05d1f5e4ba8ab98",
+        "pilot-mid.jpg": "753f448e237ef5bc9675456068d5598c3df92e4acb5e9fc8dccdd4058532b722",
+        "pilot-owner.jpg": "6c30aaffcd57b891d4b01e94ce48c229a61d728b2d06c0bc1404b03b592dc83d",
+        "pilot-park.jpg": "8fb3665a654ed7f49e20764d727a986184a7c826aae58ae9ff518126f1698760",
+        "pilot-peak.jpg": "e90d7825c456da0f3e7a2742e81379090119608080995f91da071b3679a2c4a8",
+        "raised-down.jpg": "ae127a733b9086ab222f85e03c5efb4b690e3970549eb7af4528113d3dda86e2",
+        "raised-mid.jpg": "ae127a733b9086ab222f85e03c5efb4b690e3970549eb7af4528113d3dda86e2",
+        "raised-owner.jpg": "d714bddb16771e38c58d6b933814f2ceca0715481f03dfa57a9d90e4d5cf0642",
+        "raised-park.jpg": "9c0b4637961e137f7635e7b752f98ce892fae95b1e14daa3548bd6a3b180a4c2",
+        "raised-peak.jpg": "3e49230ae9ca424742db2c455c1e1c7a53e007b9e2979377c62e17a52be61cbc",
+        "raised-stop.jpg": "9c0b4637961e137f7635e7b752f98ce892fae95b1e14daa3548bd6a3b180a4c2",
+        "right-mid.jpg": "ca5b1c5403ab567a31de873be58c1c0072302cd5fea484163d9606650335db9e",
+        "right-owner.jpg": "f238e82e947e8973cb6c7d8110dedf600ff696eba52ce46153249303218cee06",
+        "right-park.jpg": "848736f4bc1a498c7b2fe166b3bae50b91d383ec8cbdf889e4d3f411231c2f0c",
+        "right-peak.jpg": "3d1be08365bdb3f61ba85f996e895d8590b4d9c530ec58871c2228447aa78586"
+      }
+    },
+    {
+      "id": "sill",
+      "asset": "a747da75dc3873877a6d482b4c8f37de49766025edecf3c5f45aa569674e3e0e",
+      "inputs": {
+        "check_opening.py": "16d95c4ceda7c89a234efe6ef861e57ead50ea2d7fb1a9590d582eca9a1b01da",
+        "coachwork.py": "a7e3487f67751e5a53b6a92900ceca67bd45bad545e95811c1cd765b9000bdb5",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+      },
+      "images": {
+        "base-mid.jpg": "591939fb83335022e220f6c26ffd847855b293c868a9f5f65098779320c06b38",
+        "base-owner.jpg": "6d11c4d1497efffe9e8e9051a14852a9e18b03258c0f8b31a9b96a2b18d0cb81",
+        "base-park.jpg": "1807407b20fd0bb3bda1c0b3ca1fd1ffefdb96a8d514d79031fe3f9b5a6a3bbc",
+        "base-peak.jpg": "ccb751c533ac82042784536a4a9d2b5f770d4263bf4b7ca9cbf0d19740e88875",
+        "default.jpg": "dcd6b3941941181ed50283f186ac6b475e7f0996beff08f0e29867f04fc587a1",
+        "driver-mid.jpg": "6909fc0e16d993d9fead2274a0a2624a3de9da78a539cbe3b4da23a262d5e192",
+        "driver-owner.jpg": "498a9be609c67fa158d4234e5b4cdbd5bab53e71d07f9be2329dd89a72443785",
+        "driver-park.jpg": "e382ba0b17ce6896be367b8524e364749ee02e9339b26446484c5f0d3018f630",
+        "driver-peak.jpg": "9b0f66f6e6156625d7a1c12be7ee95637b21bd099b06f5a33c28200168a76fb6",
+        "front-down.jpg": "1828f0196329028ebfd6bd19ed459059dcefb4a4a6c188ebb17165a4b1445f3c",
+        "front-mid.jpg": "1828f0196329028ebfd6bd19ed459059dcefb4a4a6c188ebb17165a4b1445f3c",
+        "front-owner.jpg": "8eb82fcc34d933ae456730f9472f57051affc950b5163575de954d036b492e65",
+        "front-park.jpg": "b329ef3ad0f104bbaf8aa47cce61e7c4204e872055dff07ef9b2773f2fcf862f",
+        "front-peak.jpg": "aea1d8d2a07d324b1259f5709d3e73a15a5475ff86d8e3cb21dd5656ed892133",
+        "front-stop.jpg": "b329ef3ad0f104bbaf8aa47cce61e7c4204e872055dff07ef9b2773f2fcf862f",
+        "inner-mid.jpg": "a52bdde0092e1c78bd8d69871cfc5d4a63233c8e884ac7cc1eb1656c2274f527",
+        "inner-owner.jpg": "c8f677a22e85cce6cfdb0a5870f7d59281e78ea1ec16e1e77e1045f86c3e43ad",
+        "inner-park.jpg": "84c205c0025e4adc7618c0733a7967decee71f298825c33524a10d794d52ab40",
+        "inner-peak.jpg": "3fe4f124023b31be3367866d2fefa3f0f1ae9c76b67831174fef2b239102e3e2",
+        "left-mid.jpg": "dcba1fad45037ede9fbd74d457284c577e548deb54f7bc9fc9bbe2025a131777",
+        "left-owner.jpg": "365763955efe3b07a7174fbec4e6014ac450f6217edd34c92530648f2c64bfdd",
+        "left-park.jpg": "53093919fa062bb0c5ecf420d8a9ad6a95160e57184c682c370327c94d7bdfba",
+        "left-peak.jpg": "0571f1a06e8708183f0b23f1046fe5de1bd0b39a2222e6e6b87429b31daca6c8",
+        "low-mid.jpg": "da731b7fc0142ff093d71299e93434f35a7fed9f9672d7c0fc62bb8992c145ae",
+        "low-owner.jpg": "adeb143fff782c106877889d8beeb6101712ddb4e5bf336f53eafe4a0083a6e1",
+        "low-park.jpg": "74c186a29f8e4716a1a75f1347cebc789dbd0f8c23057b40102c1eddc86b59ce",
+        "low-peak.jpg": "16d15053a763aca4e69d9b6e227643c53822d06da68826d8fcfbb84f4f1559e3",
+        "nose-mid.jpg": "f208ca663131c2da5f425b60b317a22c288b4e6212396059a0d59406de6c8787",
+        "nose-owner.jpg": "dd365931451f6e8a2e70e60970844bbb2a1ad0e0b53e866b5cb75674eeeadeca",
+        "nose-park.jpg": "9efa57df55023c8b0c965eb24cb552159dac2187f108eb033206fbd9d4832e4c",
+        "nose-peak.jpg": "1fda7a6b61a6df69203ee604877763391e23849220bcf8df150e0947302a4d1f",
+        "overhead-mid.jpg": "8554f6706f87f561469fbe2d2aa6ca9d6456135244373d4eb19ce9a0010c85ae",
+        "overhead-owner.jpg": "34c6a85af8136aa32196496f594015b19e272ee26e45b00a0ffd32d05288931c",
+        "overhead-park.jpg": "919158fcbb52c5e63f0e94ae9f2ec37d8ec656194e37a3633582e1e7d3151104",
+        "overhead-peak.jpg": "d043b50202a49b7763e0390152e262dcb560297123ca0116103295b62e31d637",
+        "owner-mid.jpg": "ea75c08e2aaec935cfafdc16de2f956335fed595e645384ecc13dc481eb9b7c2",
+        "owner-owner.jpg": "059abfc73ae5ef47d8def1f4eaaccafb880d9856da4738339580b37d84fdbcc8",
+        "owner-park.jpg": "82131e96dacc8f2bc64d66878d462d0f73e769ad3fe271cefe05aa9838e8545e",
+        "owner-peak.jpg": "c1be45f13d3c7687a2afdb1239a666acfc23e098cc72b410a7da503947d8f4ae",
+        "pilot-mid.jpg": "6090f915650aecae9267ac718a14bc04bba39b73babb8c9d4754b349cb67b995",
+        "pilot-owner.jpg": "0b2bca8053c63eaf564374ab3974418718b17188a87c66dc586babaf520878a1",
+        "pilot-park.jpg": "9639a0d8a1f5917a2577d51eeeb6a57edf9f5a8ce496b49b6a20c88b8c28e116",
+        "pilot-peak.jpg": "237d261429d444eae08dcf5342e74437431cd8049129224fb581947157837b93",
+        "raised-down.jpg": "83dee50915ca916c607d45db78025e77d24672c7d088b88ba8121f84f83b01f2",
+        "raised-mid.jpg": "83dee50915ca916c607d45db78025e77d24672c7d088b88ba8121f84f83b01f2",
+        "raised-owner.jpg": "0fb7741fcd662323c168c78f85c7740f190bc265ae6812dbef24cc91e32fa196",
+        "raised-park.jpg": "4871ef1e7659205263f82493d43244a07e63073d9e0ef40550753c08475377a6",
+        "raised-peak.jpg": "05dea3a858109320c701e70ab685a1bbc935b73a6d65be3f149b83dc9ff3c127",
+        "raised-stop.jpg": "4871ef1e7659205263f82493d43244a07e63073d9e0ef40550753c08475377a6",
+        "right-mid.jpg": "8e959c49497d14f23db145fd858400509cb52e87782140b4688211abbcb49f0c",
+        "right-owner.jpg": "771b457535f724a8fa490dc758f43ac0837c4afc0b368e7e9d8545452192ecb0",
+        "right-park.jpg": "ea08c69e6c047177065e7e70a567e34d5875386a1fc731b3857e998196fe98a9",
+        "right-peak.jpg": "efa532af9c4c8ca3930a4aa874ee50bf6664981421baab35eec29bc6d8fc91d6"
+      }
+    },
+    {
+      "id": "arc",
+      "asset": "6f503971315f146d20053c000c53f234122e0c5538c93986badc9fd3287f6c72",
+      "inputs": {
+        "check_opening.py": "16d95c4ceda7c89a234efe6ef861e57ead50ea2d7fb1a9590d582eca9a1b01da",
+        "coachwork.py": "7b03d563d4658a8d38b9b02c7c85ca1b18e18a68f6747c597d4d31e696d47a45",
+        "opening.py": "50e089627f873c86e2a324b2a320bb59693bb32c41a9764bd189e6ab6e31adaa",
+        "sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+        "weather.ts": "d9d6a1322dec583d7e4c7dc4eab6d101bff4893aa4823c38d0d927cf02b32bf1",
+        "wipers.ts": "e7070a1852d0f41433490a491cf5b6970bb2d0aa47341ba9a46b7337f44f976a"
+      },
+      "images": {
+        "base-mid.jpg": "591939fb83335022e220f6c26ffd847855b293c868a9f5f65098779320c06b38",
+        "base-owner.jpg": "6d11c4d1497efffe9e8e9051a14852a9e18b03258c0f8b31a9b96a2b18d0cb81",
+        "base-park.jpg": "1807407b20fd0bb3bda1c0b3ca1fd1ffefdb96a8d514d79031fe3f9b5a6a3bbc",
+        "base-peak.jpg": "ccb751c533ac82042784536a4a9d2b5f770d4263bf4b7ca9cbf0d19740e88875",
+        "default.jpg": "6cccc1c7fa07c981256e1f0c87378a5805fd1dc0a51179ccc9e818e12f991d16",
+        "driver-mid.jpg": "be141dcd0fc6e993829a1bd21f6f43b99e9ce1b7715e621558af91a8e43bb8c5",
+        "driver-owner.jpg": "e9bcefba58227c2d9bf4762450c6f2257d3928ebcb31e63fed0be7e0b0c9db01",
+        "driver-park.jpg": "8b7280709edf7f210f8d835e2a0fe6e862fa45183e6c7f2e0b455b2aae413c55",
+        "driver-peak.jpg": "c1087aaf723707bdc9583931e918497a2ebe898a521c2dfa853eba3dd0dc5679",
+        "front-down.jpg": "eee92f4255fea00c914f4fe1b45020f8e6cab0f6a39333b35ec4bec7baacaedf",
+        "front-mid.jpg": "eee92f4255fea00c914f4fe1b45020f8e6cab0f6a39333b35ec4bec7baacaedf",
+        "front-owner.jpg": "3ecd132a37634ebcaee9eff634b132a80a2b8821985f0c560834b00b6b55e03b",
+        "front-park.jpg": "072dca694a3c004ff65efcf2be3e7acdce438896bd5833f0f2f3252fa962aeb4",
+        "front-peak.jpg": "7f61a47724059e6e0363b91603df803b338bd7becb065a0acc0681e32f26a2a4",
+        "front-stop.jpg": "072dca694a3c004ff65efcf2be3e7acdce438896bd5833f0f2f3252fa962aeb4",
+        "inner-mid.jpg": "6403c7d9ef74d152f04ddc61ab6d7bbae97ff56a05cd81c899f5bf74fb662658",
+        "inner-owner.jpg": "c170aa625125f1a65c636610d62c361ed884e2a370f95bf5093df5896f6f8c40",
+        "inner-park.jpg": "ab0b0e84aba75c1cb6a12cffbed65c5c00794bc3daff373acec2e4aa0da2ef9f",
+        "inner-peak.jpg": "da2cf5359d28e055a6cebd36586b5314f82cb27fce05f421d693242f22f50d58",
+        "left-mid.jpg": "8c895ac0a27fc8a56fbf6c1670c47afda608da3fe580590dc46c5b33a859c5f4",
+        "left-owner.jpg": "0458968a6302b328a975cfa1b352e62b1c237f91e6d71afe3e41cb63dae07578",
+        "left-park.jpg": "bd3713b9e095ec14d4c256516d70446d72eb076fe07032a58d50c96260fe3da4",
+        "left-peak.jpg": "61f1385b024e00f0aaacbc838e6f369995cd731f8038e940baa0aa4a14f5ae8e",
+        "low-mid.jpg": "232a3d964136575e2034bca25e652e9df8686f67a4808cca4121527df45c9061",
+        "low-owner.jpg": "4b36a45aec9d494532146c085dbd44ae92a10e5f6934e06d234dd2b4ce11702f",
+        "low-park.jpg": "d89d338dfd8957a9b36d958dc9f0751089c48b6ec64464060f8a7cb61ec29e54",
+        "low-peak.jpg": "0d2e39d54eb67d35eb999afed250bf6674e5d6697a7ff0c2d37c42972868e1fe",
+        "nose-mid.jpg": "829589e99f6c32102d1b92f34241d0c7fbcf6e161017f1e98519ed178d7bd1fb",
+        "nose-owner.jpg": "0a1db581e91518a0344ebc2baa9aa75f6187b8e3d23119e14fb01baa7f5d6a64",
+        "nose-park.jpg": "de7cbed258cb1969c360c8b7b0cb83bfdf72fe5dc7ac7b0b76d42426c7f09c93",
+        "nose-peak.jpg": "18d7fa5ed9007d65a1cfe0dc487209dbb4a4ec489d3ba067e2759b7fa1c83a41",
+        "overhead-mid.jpg": "c2727dd94440d09b732a429ff7a7f7777e2dd814b3074134fc71828e8f9ac173",
+        "overhead-owner.jpg": "9a89631272ced06d2a5b0b3ee5f72bb1a0a6dec5e30d7d768aa0320588044903",
+        "overhead-park.jpg": "12cbd993ac52cfaa3c6f7b00ff0690fa2651179369bb3d8e083fbaf4bc8f06b0",
+        "overhead-peak.jpg": "bd6b8bed76f7326dc930466319fb80371a5309cd73e7ab2c52d5c91f703c8d37",
+        "owner-mid.jpg": "9eaf219257dc0d654282412c587e5a3ab9325993333dcf8c7a397837a88bea58",
+        "owner-owner.jpg": "f8ce6deff7db4ba599e881c668790e80a9005a9f45728e6b15b0e925ee763be0",
+        "owner-park.jpg": "94ab68fa06756f28be55e52f4d4e09a19d6a4ec515ccb83adc2bd5f29cf3fe97",
+        "owner-peak.jpg": "b7133ce4668253541722e70482b58bb44cfeb3a0a0af9b3dc7483e2957e55737",
+        "pilot-mid.jpg": "ae9fd0d7ce422c6bc889b018fbefdd888074538cbd9988e056811fc2b3ec6ec8",
+        "pilot-owner.jpg": "499e6d1f1f48d916bdac4c58b27762263452b239d771e11b8256e2243a0ceb82",
+        "pilot-park.jpg": "0a2620fdbed1d02542a017e8e3b56cc5e66d154e9d73229c675958f5fccf6d75",
+        "pilot-peak.jpg": "726a3fe4aff52a2324b4e493548f60fa2530c8c3bbe7b6d72d266590eb208b91",
+        "raised-down.jpg": "35fe5d888e954b14230241fa239929a662b4773141b4742317b3219be2b257fc",
+        "raised-mid.jpg": "35fe5d888e954b14230241fa239929a662b4773141b4742317b3219be2b257fc",
+        "raised-owner.jpg": "5c4b7dea1b5f1cb19186f42941d63885c199084821bc2cc1c687d13544c3f67d",
+        "raised-park.jpg": "28058a7a128c05ec44ecc1853d84c1aac778bb1ce4178b7b3ea2bc03218f619c",
+        "raised-peak.jpg": "badb96fc87f91541fda6ada407adf32f36e3d4811818d55995f777aafcd7f234",
+        "raised-stop.jpg": "28058a7a128c05ec44ecc1853d84c1aac778bb1ce4178b7b3ea2bc03218f619c",
+        "right-mid.jpg": "019c881946c1040f34cb83c68dc21d438cd27460c2e11693647970c56e30a986",
+        "right-owner.jpg": "5b5f7a5c0f7d602ee23f1cdfbe7b6ea5dc5d2cb5fad9b788cb4adb35c6681b6d",
+        "right-park.jpg": "15d20dd1b1c952dedd457e9d1c4a5ddf0a1a9a6c69c914e5823cdc39ef42fcea",
+        "right-peak.jpg": "6574b712ab53aff836bdb2ad3f45a2c0114f725b7e11bfdc5ca1a57b53ce0375"
+      }
+    }
+  ],
+  "sights": {
+    "columns": [
+      "yawDeg",
+      "pitchDeg",
+      "nearestProjectedBladeMm",
+      "bladeIndex"
+    ],
+    "samples": 1201,
+    "old": [
+      [
+        -8,
+        4,
+        172.27,
+        0
+      ],
+      [
+        -8,
+        2,
+        154.08,
+        0
+      ],
+      [
+        -8,
+        0,
+        134.03,
+        0
+      ],
+      [
+        -8,
+        -3,
+        99.63,
+        0
+      ],
+      [
+        -8,
+        -6,
+        58.94,
+        0
+      ],
+      [
+        -8,
+        -9,
+        10.32,
+        0
+      ],
+      [
+        -4,
+        4,
+        153.34,
+        0
+      ],
+      [
+        -4,
+        2,
+        132.52,
+        0
+      ],
+      [
+        -4,
+        0,
+        111.31,
+        0
+      ],
+      [
+        -4,
+        -3,
+        75.2,
+        0
+      ],
+      [
+        -4,
+        -6,
+        32.6,
+        0
+      ],
+      [
+        -4,
+        -9,
+        0.04,
+        0
+      ],
+      [
+        0,
+        4,
+        139.01,
+        0
+      ],
+      [
+        0,
+        2,
+        114.69,
+        0
+      ],
+      [
+        0,
+        0,
+        89.25,
+        0
+      ],
+      [
+        0,
+        -3,
+        50.64,
+        0
+      ],
+      [
+        0,
+        -6,
+        6.04,
+        0
+      ],
+      [
+        0,
+        -9,
+        0.04,
+        0
+      ],
+      [
+        4,
+        4,
+        130.63,
+        0
+      ],
+      [
+        4,
+        2,
+        104.25,
+        0
+      ],
+      [
+        4,
+        0,
+        75.27,
+        0
+      ],
+      [
+        4,
+        -3,
+        26.74,
+        0
+      ],
+      [
+        4,
+        -6,
+        0.07,
+        0
+      ],
+      [
+        4,
+        -9,
+        0.08,
+        0
+      ],
+      [
+        8,
+        4,
+        129.19,
+        0
+      ],
+      [
+        8,
+        2,
+        103.67,
+        0
+      ],
+      [
+        8,
+        0,
+        75.92,
+        0
+      ],
+      [
+        8,
+        -3,
+        34.44,
+        0
+      ],
+      [
+        8,
+        -6,
+        0,
+        0
+      ],
+      [
+        8,
+        -9,
+        0.1,
+        0
+      ]
+    ],
+    "arc": [
+      [
+        -8,
+        4,
+        0.27,
+        0
+      ],
+      [
+        -8,
+        2,
+        0.2,
+        0
+      ],
+      [
+        -8,
+        0,
+        0.23,
+        0
+      ],
+      [
+        -8,
+        -3,
+        0.13,
+        0
+      ],
+      [
+        -8,
+        -6,
+        0.21,
+        0
+      ],
+      [
+        -8,
+        -9,
+        0.16,
+        0
+      ],
+      [
+        -4,
+        4,
+        0.23,
+        0
+      ],
+      [
+        -4,
+        2,
+        0.02,
+        0
+      ],
+      [
+        -4,
+        0,
+        0.08,
+        0
+      ],
+      [
+        -4,
+        -3,
+        0.29,
+        0
+      ],
+      [
+        -4,
+        -6,
+        0.07,
+        0
+      ],
+      [
+        -4,
+        -9,
+        0.14,
+        0
+      ],
+      [
+        0,
+        4,
+        0.2,
+        0
+      ],
+      [
+        0,
+        2,
+        0.31,
+        0
+      ],
+      [
+        0,
+        0,
+        0.06,
+        0
+      ],
+      [
+        0,
+        -3,
+        0.26,
+        0
+      ],
+      [
+        0,
+        -6,
+        0.09,
+        0
+      ],
+      [
+        0,
+        -9,
+        0.2,
+        0
+      ],
+      [
+        4,
+        4,
+        0.03,
+        0
+      ],
+      [
+        4,
+        2,
+        0.06,
+        0
+      ],
+      [
+        4,
+        0,
+        0.38,
+        0
+      ],
+      [
+        4,
+        -3,
+        0.2,
+        0
+      ],
+      [
+        4,
+        -6,
+        0.26,
+        0
+      ],
+      [
+        4,
+        -9,
+        0.12,
+        0
+      ],
+      [
+        8,
+        4,
+        0.38,
+        0
+      ],
+      [
+        8,
+        2,
+        0.34,
+        0
+      ],
+      [
+        8,
+        0,
+        0.4,
+        0
+      ],
+      [
+        8,
+        -3,
+        0.12,
+        0
+      ],
+      [
+        8,
+        -6,
+        0.3,
+        0
+      ],
+      [
+        8,
+        -9,
+        0.08,
+        0
+      ]
+    ]
+  },
+  "hero": {
+    "view": [
+      3.7,
+      1.38,
+      5.8,
+      0,
+      0.63,
+      0.16,
+      22
+    ],
+    "resolution": [
+      1000,
+      580
+    ],
+    "hash": "92bc3db3dd8c1fb1433dd2b652e8278844e233fd80d073ab2379ebb3690e79a3"
+  },
+  "rain": {
+    "camera": [
+      0,
+      2.07,
+      1.99,
+      0,
+      1.015,
+      0.63,
+      30
+    ],
+    "sequences": "2.4 s rain then .6 s running. 5.4 s dry then .2 s wash and 1.4 s more. Random droplets.",
+    "images": {
+      "clear.jpg": "28058a7a128c05ec44ecc1853d84c1aac778bb1ce4178b7b3ea2bc03218f619c",
+      "default.jpg": "6cccc1c7fa07c981256e1f0c87378a5805fd1dc0a51179ccc9e818e12f991d16",
+      "dry.jpg": "28058a7a128c05ec44ecc1853d84c1aac778bb1ce4178b7b3ea2bc03218f619c",
+      "rain.jpg": "d7836f7a8fb89576af5d236b08548df36611f472032a212ad495430a41a3bec6",
+      "wash.jpg": "f077850aba5fd87951e1701a848bb9b2a824fae44c83ee8801513a0b5684be8f",
+      "washed.jpg": "c846d1af628b1229fbb2cae573f0e841a776099ce0eb51e764db8109eb923ab3",
+      "wipe.jpg": "3ae308a19b1ff34af11fbc6086ed884646e195b5d37d6a8a555145175b20898c"
+    }
+  },
+  "desktop": {
+    "browser": "Chromium 160.0.8195.19",
+    "viewport": [
+      1440,
+      900
+    ],
+    "images": {
+      "body.jpg": "7b5a40e3da6b097aed648059310aee69d431ac3bab08e9b7e76259a23713be87",
+      "brake.jpg": "73713ae22e0b226525a2a0cd782541cf1acea08f25df1672372f14d8043f41c9",
+      "cabin.jpg": "8c0ca0ccf9a8b241406fd5af3f39d63b4565b7195380c6761d0d3964895bc185",
+      "cabin2.jpg": "88022435f60d674aff6ea42548404cc18cff24bfe51cc39b246df02e46f1e2ae",
+      "clean.jpg": "f10e0b2cf1312360986c1f4381e878bbf20e50bdb3287b23711f330a68b3a8ed",
+      "gas.jpg": "ae3c76ac86df874471e2865a6034ff36b321e34fd1133e68e868fc94300d943c",
+      "jets.jpg": "19b6cc998aec50479ca02181c90cf40fa5148a1cdfc3c96a0383e4241e8ab488",
+      "open.jpg": "315c21bf24d55571f59046c0a0ad2e617ae148bef904089477b39fda7eeee6bf",
+      "park.jpg": "841ad3329c200dce21f7e88654cc0ab8a9be2638ac1f2be67c19f65d64e7bde6",
+      "rain.jpg": "cbcfd2f0c5e77971ffc28c4b2468db95f892624d6415a7b2c602153e9fcb9dc0",
+      "reverse.jpg": "7b5ea00a00f64cf75d9f3ca02198ac27d296a2c89f55402175c00141c079b60a",
+      "side.jpg": "37c53467da8f5d43a7a922541f37580510a42358036caa5fbeb42c6785e81adc",
+      "sweep.jpg": "bfd008e03ba9e35f2b4fc1f336aa1e85624a14845bee26e413200fc3b29007f8",
+      "wash.jpg": "335b99a5876c56893ceee7919105226f586e766048967831808f493b7661b24f",
+      "welcome.jpg": "9e6566507a4f01daca3183c3165b09018c4fd3ae6368c5dc8bd7a9f8502d0b02",
+      "wet.jpg": "2f762d0da24b0328cc3099c13d8e7c308fbacec44a005506cd8289fe3069f212",
+      "wiping.jpg": "cd36ccb9432adfa3e1ff2f86f82485a406428ece501a0180d6b7999abda28982"
+    }
+  },
+  "touch": {
+    "browser": "WebKit 27.2",
+    "viewport": [
+      390,
+      844
+    ],
+    "images": {
+      "body.jpg": "db7f4e28d3824d4e294bce5895d34f05e2503cdf37b85def5a4a79b2671253ec",
+      "brake.jpg": "6d150b0d9374dc12460fb6f4b810fe458c589845ccb3e409e642c4f4e2c09c2a",
+      "cabin.jpg": "18e16eab32e6999ff44cc611e66c8a193132be95f09311ce4823b84cee8a71cc",
+      "cabin2.jpg": "0e89dfc27cc9600dcfb2b616d12201c95505a3cc3faab315f3a97e569bd346b3",
+      "clean.jpg": "912e37d40b9ffa3580529eb917f5d640a12c0410d8011607442d6089d01832c8",
+      "gas.jpg": "d9068d409bed32c4d7126d8e3d87bb51e206d29248dd7316e2f0b7838253a2af",
+      "jets.jpg": "ee753b11c16ae34e0756e09c80249b01c35df06ad8318c36c0f232ed894d5364",
+      "open.jpg": "584d0caae17acb032ce635c3f0f637e2d792fcdd1486ee0b135b9faec194c848",
+      "park.jpg": "287db6a71a2dfb9840a2d8f11c06fd3227e638074592bd63b4255474c8ec414b",
+      "rain.jpg": "7ee6d276cc295c5d5b3378c46e302bf6156bc7e34bb5d8dde0b93eee9d597a37",
+      "reverse.jpg": "853bb1143fa6832d6182f13236c123a194243edbe3cc4418ac43b4f4b491a0bf",
+      "side.jpg": "2fd490febe967e197b8bf63601a8c7a1f17fc37076499e6dadbbc3da0ffffae6",
+      "sweep.jpg": "330fa8b0957342f76049e9a39d8bd31c56b22e9381413a3d30b4a9aadf538317",
+      "wash.jpg": "bc6996d97d74eee39af920f7895a0f59ee25ec1138604b163966a033b7288a3e",
+      "welcome.jpg": "92f5d1e20f82dd70a8eb6730ace4edb4cfcad56644a62fe00e037ec67efb8ad2",
+      "wet.jpg": "e209c8264f3d9559517a5d6130de2e92259843102aaf177acca33893622c0677",
+      "wiping.jpg": "a9909349b1ecd37a5193d28835cc36e2866d45c8d2b60ba8f726a1ac8dadab36"
+    }
+  },
+  "sheets": {
+    "park.jpg": "346b749ae17a755dd668617d8319d4853a39c24e16b72c37015e6a3c8c858be4",
+    "rework.jpg": "a2b3a6bae8041c08e7779afcba8999ab9424f0ff509242b0f378f4d49e38b9fb",
+    "sweep.jpg": "982e46d64d01171abe07c94a78cc3e1099cd46778f44ee529f487feef08146a4",
+    "touch.jpg": "502b65ebd0d01b3439d3b3a725958990e599597878306860c7cbf0cd56155ab2",
+    "water.jpg": "7a1c18c6df08b35bbaafcb17c55915440c9d30c5ee81fcca06ec56af1b5795a1"
+  }
+}

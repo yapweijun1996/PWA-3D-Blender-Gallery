@@ -1013,21 +1013,28 @@ def scuttle():
     bpy.context.view_layer.update()
 
     def arm(name, path, width, thickness, mat):
+        # Taper the loaded end of the spring strip into the narrower blade clip.
         vertices, faces = [], [(0, 3, 2, 1)]
         for i, (x, y, z) in enumerate(path):
+            w = width[i] if isinstance(width, tuple) else width
+            h = thickness[i] if isinstance(thickness, tuple) else thickness
             for a, b in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
-                vertices.append((x, y + a * width / 2, z + b * thickness / 2))
+                # The rubber lip narrows towards the pane.
+                scale = 0.48 if name == "Wiper blade" and b < 0 else 1
+                vertices.append((x, y + a * w * scale / 2, z + b * h / 2))
             if i:
                 for j in range(4):
                     a, b = 4 * i + j, 4 * i + (j + 1) % 4
                     faces.append((a - 4, b - 4, b, a))
         faces.append(tuple(range(len(vertices) - 4, len(vertices))))
-        mesh(name, vertices, faces, mat, 0.001)
+        mesh(name, vertices, faces, mat, 0.0008)
 
-    for pivot, center in [(-0.536, -0.298), (0.014, 0.272)]:
-        base = crown(pivot) + 0.006
-        for r, z, h, mat in [(0.019, base, 0.015, rubber), (0.0115, base + 0.015, 0.020, steel)]:
-            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=h, location=(pivot, -0.868, z))
+    # Right-hand drive tandem pair. Leave enough radial reach for the driver's
+    # sight line while keeping both inboard tips apart when parked.
+    for pivot, center, span in [(-0.483, -0.143, 0.480), (-0.019, 0.352, 0.456)]:
+        base = crown(pivot)
+        for r, z, h, mat in [(0.016, base + 0.007, 0.008, rubber), (0.011, base + 0.015, 0.014, steel)]:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r, depth=h, location=(pivot, -0.868, z))
             obj = bpy.context.object
             obj.data.uv_layers.remove(obj.data.uv_layers.active)
             obj.name = "Wiper pivot"
@@ -1037,60 +1044,68 @@ def scuttle():
             bevel.segments = 3
             bevel.harden_normals = True
 
-        # Use the exported pane profile instead of a flat approximation.
-        def blade(x, lift, screen=glass_obj):
-            y = -0.771 + 0.204 * x * x
+        def blade(x, lift, screen=glass_obj, passenger=center > 0):
+            # Each strip follows one continuous bow above the lower gasket.
+            y = -0.795 + 0.247 * x * x if passenger else -0.791 - 0.012 * x + 0.20 * x * x
             hit, point, _, _ = screen.ray_cast((x, y, 1.4), (0, 0, -1))
             assert hit, (x, y)
             return (x, y, point.z + lift)
 
         arm(
             "Wiper blade",
-            [blade(x, 0.005) for x in np.linspace(center - 0.23, center + 0.23, 21)],
-            0.010,
+            [blade(x, 0.005) for x in np.linspace(center - span / 2, center + span / 2, 21)],
+            0.009,
             0.009,
             rubber,
         )
         for side in [-1, 1]:
-            start = center + side * 0.126
+            start = center + side * span * 0.275
             arm(
                 "Blade yoke",
-                [blade(start + d, z) for d, z in [(-0.085, 0.008), (0, 0.021), (0.085, 0.008)]],
-                0.007,
-                0.0045,
+                [
+                    blade(start + d * span, z)
+                    for d, z in [
+                        (-0.19, 0.008), (-0.17, 0.011), (-0.07, 0.0165), (0, 0.0175),
+                        (0.07, 0.0165), (0.17, 0.011), (0.19, 0.008),
+                    ]
+                ],
+                0.006,
+                0.004,
                 steel,
             )
         arm(
             "Blade bridge",
             [
-                blade(center + d, z)
-                for d, z in [(-0.13, 0.020), (-0.035, 0.030), (0.035, 0.030), (0.13, 0.020)]
+                blade(center + d * span, z)
+                for d, z in [
+                    (-0.28, 0.017), (-0.24, 0.020), (-0.10, 0.026), (-0.04, 0.027),
+                    (0.04, 0.027), (0.10, 0.026), (0.24, 0.020), (0.28, 0.017),
+                ]
             ],
-            0.008,
-            0.005,
+            0.007,
+            0.004,
             steel,
         )
+        x, y, z = blade(center, 0.031)
         arm(
             "Wiper arm",
             [
-                (pivot - 0.009, -0.868, base + 0.019),
-                (pivot + 0.026, -0.862, base + 0.023),
-                (pivot + 0.061, -0.850, base + 0.031),
-                (center - 0.069, -0.819, blade(center, 0.019)[2]),
-                (center - 0.048, -0.811, blade(center, 0.029)[2]),
-                (center - 0.035, -0.803, blade(center, 0.033)[2]),
-                (center - 0.025, -0.793, blade(center, 0.035)[2]),
-                (center - 0.016, -0.780, blade(center, 0.036)[2]),
-                (center - 0.008, blade(center, 0)[1] - 0.010, blade(center, 0.036)[2]),
-                blade(center, 0.036),
+                (pivot - 0.003, -0.868, base + 0.0215),
+                (pivot + 0.018, -0.864, base + 0.023),
+                (pivot + 0.060, -0.855, base + 0.035),
+                (pivot + 0.070, -0.853, base + 0.038),
+                (center - 0.085, y - 0.032, z - 0.012),
+                (center - 0.055, y - 0.024, z - 0.005),
+                (center - 0.030, y - 0.014, z + 0.001),
+                (center - 0.012, y - 0.004, z + 0.003),
+                (center, y, z + 0.003),
             ],
-            0.010,
-            0.007,
+            (0.016, 0.016, 0.013, 0.010, 0.009, 0.009, 0.008, 0.008, 0.008),
+            (0.008, 0.008, 0.008, 0.005, 0.005, 0.005, 0.005, 0.005, 0.005),
             steel,
         )
-        x, y, z = blade(center, 0.034)
-        box("Wiper coupler", x, y, z, 0.029, 0.017, 0.016, rubber, 0.0045)
-        box("Coupler pin", x, y, z + 0.008, 0.007, 0.007, 0.004, steel, 0.001)
+        box("Wiper coupler", x, y, z, 0.026, 0.014, 0.013, rubber, 0.003)
+        box("Coupler pin", x, y, z + 0.006, 0.006, 0.006, 0.003, steel, 0.001)
 
 
 def trim():

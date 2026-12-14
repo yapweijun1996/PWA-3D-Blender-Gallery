@@ -524,8 +524,17 @@ screen = scene.objects["Windshield glass"]
 for blade in blades:
     xs = [v.co.x for v in blade.data.vertices]
     assert max(xs) - min(xs) > 0.45
+    # Recover the actual centreline of the 21 exported sections, independently
+    # of the builder's park curve. Sample just inside the bevels on both ends.
+    stations = np.linspace(min(xs), max(xs), 21)
+    centres = []
+    for station in stations:
+        ys = [v.co.y for v in blade.data.vertices if abs(v.co.x - station) < 0.003]
+        centres.append((min(ys) + max(ys)) / 2)
     for x in np.linspace(min(xs) + 0.005, max(xs) - 0.005, 21):
-        origin = (x, -0.771 + 0.204 * x * x, 1.4)
+        y = np.interp(x, stations, centres)
+        assert 0.772 < -y + 0.20 * x * x < 0.802, (blade.name, x, y, "park height")
+        origin = (x, y, 1.4)
         glass_hit, glass_pt, _, _ = screen.ray_cast(origin, (0, 0, -1))
         hit, pt, _, _ = blade.ray_cast(origin, (0, 0, -1))
         assert hit and glass_hit and 0.008 < pt.z - glass_pt.z < 0.011, (blade.name, x)

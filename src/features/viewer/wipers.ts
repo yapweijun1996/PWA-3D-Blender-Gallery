@@ -19,7 +19,7 @@ function linkage(root: Group, glass: Mesh, second: boolean) {
   ].map(name => root.getObjectByName(name)).filter((part): part is Mesh => part instanceof Mesh);
   if (!pivot || parts.length !== 7) return;
   const center = pivot.position.clone();
-  center.y += .005;
+  center.y += .004;
   const rotation = new Quaternion();
   const offset = new Vector3();
   const [rubber, arm] = parts;
@@ -53,8 +53,8 @@ function linkage(root: Group, glass: Mesh, second: boolean) {
   const parked = samples.map(depth);
   if (boxes.some(box => box.isEmpty()) || parked.some(d => !Number.isFinite(d))) return;
   const lift = new Float32Array(samples.length);
-  // The outer blade reaches the A-pillar sooner than the inboard blade.
-  const limit = MathUtils.degToRad(second ? 74 : 41);
+  // Linked sweep with a small difference in travel at the two end stops.
+  const limit = MathUtils.degToRad(second ? 76 : 78);
   // Cache the glass profile at fixed angles so repeated cycles need no raycasts.
   const profiles: Float32Array[] = [new Float32Array(samples.length)];
   function orient(sweep: number) {

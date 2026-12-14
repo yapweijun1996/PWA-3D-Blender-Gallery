@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Group, Mesh, Raycaster, Vector3 } from 'three';
+import { Group, Line3, MathUtils, Mesh, Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { describe, expect, it, vi } from 'vitest';
 import { Drive } from '../src/features/viewer/drive';
@@ -54,8 +54,52 @@ describe('Saga wipers', () => {
       });
       expect(spans[0].max).toBeLessThan(spans[1].min);
     }
-    expect(blades[0].quaternion.angleTo(blades[1].quaternion)).toBeGreaterThan(.5);
+    // Both arms must travel through a near-upright, coordinated stroke.
+    for (const blade of blades) {
+      expect(2 * Math.acos(blade.quaternion.w)).toBeGreaterThan(MathUtils.degToRad(75));
+    }
+    expect(blades[0].quaternion.angleTo(blades[1].quaternion)).toBeLessThan(MathUtils.degToRad(3));
     expect(rig.sweep).toBeCloseTo(1);
+  });
+
+  it('clears the driver\'s forward sight lines in the wet-glass projection', async () => {
+    const car = await saga();
+    expect.hasAssertions();
+    const eye = new Vector3(-.303, 1.14, -.03); // Cabin camera in drive-scene
+    const rig = bindWipers(car, (_root, pane, normal, [driver]) => {
+      const points = [];
+      for (const yaw of [-8, -4, 0, 4, 8]) {
+        for (const pitch of [-9, -6, -3, 0, 2, 4]) {
+          const direction = new Vector3(
+            Math.tan(MathUtils.degToRad(yaw)), Math.tan(MathUtils.degToRad(pitch)), 1,
+          ).normalize();
+          const hit = new Raycaster(eye, direction).intersectObject(pane, false)[0];
+          expect(hit).toBeDefined();
+          points.push({ yaw, pitch, target: hit.point.projectOnPlane(normal), gap: Infinity });
+        }
+      }
+      const path = driver.samples.map(() => new Vector3());
+      const segment = new Line3();
+      const nearest = new Vector3();
+      for (let step = 0; step <= 240; step++) {
+        driver.trace(step / 240, path);
+        for (const p of path) p.projectOnPlane(normal);
+        for (let i = 1; i < path.length; i++) {
+          segment.set(path[i - 1], path[i]);
+          for (const sample of points) {
+            segment.closestPointToPoint(sample.target, true, nearest);
+            sample.gap = Math.min(sample.gap, nearest.distanceTo(sample.target));
+          }
+        }
+      }
+      // The wet film erases a five-pixel stroke across a 1.36 m / 768 px projection.
+      for (const { gap, yaw, pitch } of points) {
+        expect(gap, `yaw ${yaw}, pitch ${pitch}`).toBeLessThan(2.5 * 1.36 / 768);
+      }
+      return { update: () => false };
+    })!;
+    rig.rain = true;
+    rig.step(0);
   });
 
   it('shares the cycle across modes, completes the return and releases the render loop', async () => {

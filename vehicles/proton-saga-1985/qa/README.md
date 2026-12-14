@@ -1,4 +1,10 @@
-# 1985 Proton Saga · MDL-0815 · v23
+# 1985 Proton Saga · MDL-0815 · v24
+
+See the [current wiper comparison, motion checks and rebuild notes](v24/README.md).
+
+## Archived v23 review
+
+The following images, commands and results refer to the v23 export at `f45e917`.
 
 The first row reconstructs the owner's high front view, the second
 reflects the camera across the car. The published v22 is on the left
