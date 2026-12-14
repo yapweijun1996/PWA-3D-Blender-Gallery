@@ -1207,6 +1207,8 @@ def build(api):
             row[column] = (sign * x, y, z)
         rows[bend] = api["round_stations"](rows[bend], front_seam)
 
+    channel = material("Recessed door weatherstrip", (0.003, 0.004, 0.005), 0.86)
+    channel.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.045
     soft = material("Upholstery inserts", (0.142, 0.15, 0.16), 0.92)
     for s, side in [(1, "Left"), (-1, "Right")]:
         # Door seal, glass, handle and mirror travel with their respective leaf.
@@ -1247,7 +1249,7 @@ def build(api):
                 "Rear jamb backing" if rear else "Jamb backing",
                 jamb,
                 quads if s > 0 else [f[::-1] for f in quads],
-                rubber,
+                rubber if rear else channel,
             )
             if rear:
                 backing.data.materials.append(paint)
@@ -1278,10 +1280,12 @@ def build(api):
             obj = grouped(leaf, mesh, key, points, [f if s > 0 else f[::-1] for f in faces], paint)
             # The inner flange rolls into the upholstered door card.
             obj.data.materials.append(vinyl)
+            obj.data.materials.append(channel)
             for f in obj.data.polygons:
-                if (f.index == len(faces) - 1 or (f.index % 4 == 3 and f.index < n - 4)
-                        or (f.index % 4 == 1 and rear)):
+                if f.index == len(faces) - 1 or (f.index % 4 == 3 and f.index < n - 4):
                     f.material_index = 1
+                elif rear and f.index % 4 == 1:
+                    f.material_index = 2 if f.index < n - 4 else 1
                 if f.index % 4 == 0 and f.index < len(faces) - 2:
                     f.use_smooth = True
             for e in obj.data.edges:
@@ -1364,7 +1368,8 @@ def build(api):
             seal = objects[window + "seal"]
             if rear:
                 attach(objects["Quarter light " + side], leaf)
-            attach(objects[window + "seal frame"], leaf)
+            frame = attach(objects[window + "seal frame"], leaf)
+            frame.data.materials[1] = channel
             attach(seal, leaf)
             attach(objects[window + "glass"], leaf)
             objects.remove(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], do_unlink=True)
@@ -1523,8 +1528,23 @@ def build(api):
                          for offset, depth in [(-0.011, 0.019), (0.002, 0.017), (0.007, 0.022),
                                                (0.013, 0.049), (0.014, 0.066), (0.013, 0.074),
                                                (0.010, 0.081), (0.004, 0.093), (-0.009, 0.107)]])
+        # Roll the outer lip inboard just before it meets the roof seam.
+        for i in (1, 2):
+            for j in (0, 1):
+                x, y, z = rows[i][j]
+                rows[i][j] = (x - s * 0.005, y, z)
         join_front_seam(rows, s, start=3, column=0)
-        pressing(mesh, "Cant rail", rows, vinyl, s > 0)
+        # The outer fold belongs to the seal channel. Upholstery starts
+        # behind the turn where it faces into the cabin.
+        for row in rows:
+            for j in (0, 1, 2):
+                x, y, z = row[j]
+                row[j] = (x, y, z - 0.016 * np.clip((y + 0.371) / 0.05, 0, 1)
+                          * np.clip((-y - 0.207) / 0.037, 0, 1))
+        rail = pressing(mesh, "Cant rail", rows, vinyl, s > 0)
+        rail.data.materials.append(channel)
+        for face in rail.data.polygons:
+            face.material_index = int(face.index % 8 < 2)
         # Tuck the inner edge of the headlining into the channel above
         # the door. Keep the front corner behind the glass.
         rows = []
@@ -1623,22 +1643,54 @@ def build(api):
         for f in pillar.data.polygons:
             f.material_index = int(f.index % 5 < 2 or f.index % 5 == 4)
             f.use_smooth = not f.material_index
-        # Turn the fixed lining around the foot of the A post. The
-        # rounded outer edge follows the back face of the moving shoe.
+        # Roll the fixed jamb into the cant rail. Its outer face follows
+        # the moving frame, with a continuous recessed land behind the gap.
+        rows = []
+        for z in [0.891, 0.894, 0.901, 0.914, 0.932, 0.948, 0.959, 0.964, 0.976,
+                  0.989, 1.005, 1.044, 1.1, 1.16, 1.19, 1.201, 1.21, 1.22, 1.232, 1.244, 1.255, 1.263, 1.270]:
+            y = -0.663 + (z - 0.924) * 0.386 / 0.324
+            turn = np.clip((z - 1.179) / 0.037, 0, 1)
+            gap = 0.0084
+            rows.append([api["side_point"](s, y + dy, z - turn * min(0.024, d * 2.0),
+                                           gap + d + turn * min(d, 0.012))
+                         for dy, d in [
+                (0.049, 0.034), (0.033, 0.004), (0.024, 0.0004),
+                (0.011, 0), (0.005, 0.0005), (0.001, 0.003),
+                (-0.004, 0.008), (-0.009, 0.016), (-0.012, 0.027),
+            ]])
+        # At the bend the outer edge continues to follow the moving
+        # frame. Roll the inside of the pressing under the roof flange.
+        for row in rows:
+            for j, (x, y, z) in enumerate(row):
+                if j >= 3:
+                    roll = np.clip((y + 0.298) / 0.065, 0, 1)
+                    z -= 0.013 * roll ** 2
+                    x -= s * 0.0027 * np.clip((y + 0.266) / 0.026, 0, 1)
+                row[j] = (x, y, z)
+        jamb = pressing(mesh, "Front pillar rebate", rows, paint, s < 0)
+        jamb.data.materials.append(channel)
+        for face in jamb.data.polygons:
+            face.material_index = int(face.index % 8 < 3 and face.center.z > 0.899)
+        # A painted gusset continues the fixed pillar to the scuttle.
+        # A single black pad remains on the moving door under the mirror.
         rows = []
         for z, start, end in [
-            (0.891, -0.683, -0.581), (0.893, -0.691, -0.568),
-            (0.895, -0.695, -0.566), (0.901, -0.693, -0.566),
-            (0.915, -0.678, -0.566), (0.940, -0.645, -0.566),
-            (0.958, -0.622, -0.568), (0.967, -0.608, -0.573),
-            (0.970, -0.596, -0.580),
+            (0.8905, -0.728, -0.581), (0.896, -0.728, -0.566),
+            (0.906, -0.722, -0.566), (0.924, -0.686, -0.566),
+            (0.945, -0.659, -0.566), (0.958, -0.635, -0.568),
+            (0.972, -0.614, -0.562), (0.990, -0.587, -0.565),
         ]:
             rows.append([api["side_point"](s, y, z, inset) for y, inset in [
-                (end, 0.071), (end, 0.021), (start + 0.011, 0.019),
-                (start + 0.005, 0.020), (start + 0.001, 0.023), (start, 0.028),
-                (start, 0.063), (start + 0.003, 0.070), (end, 0.071),
+                (end, 0.071), (end, 0.025), (start + 0.028, 0.017),
+                (start + 0.019, 0.016), (start + 0.013, 0.017),
+                (start + 0.008, 0.020), (start + 0.002, 0.028),
+                (start, 0.042), (start, 0.063), (end, 0.071),
             ]])
-        pressing(mesh, "Mirror plinth lining", rows, rubber, s < 0)
+        plinth = pressing(mesh, "Mirror plinth lining", rows, paint, s < 0)
+        plinth.data.materials.append(channel)
+        for face in plinth.data.polygons:
+            face.material_index = int(face.index % 9 in (0, 8))
+        mesh("Pillar foot", rows[0][:-1], [tuple(range(8))[::s]], paint)
         # Sweep the upholstered edge under the screen. The narrow lower
         # section overlaps the dashboard and the upper end enters the header.
         rows = []
@@ -1744,8 +1796,46 @@ def build(api):
     objects["tripo_part_13"].scale.x = 0.935
     roof_trim(api, tube, vinyl, front_seam, join_front_seam, crown_normal, roof_normal, front_corner_normal)
     cabin(api, tube, vinyl, cloth, soft, alloy)
+    fair_front_joints()
     contact_shadow(api)
     return hinges
+
+
+def fair_front_joints():
+    """Match the visible crown across the meeting edges of the separate stampings."""
+    for part in bpy.context.scene.objects:
+        if part.type != "MESH" or not part.name.startswith(("FrontLeft", "FrontRight", "Shell", "Wing shoulder", "Wing top return", "Scuttle return",
+                                     "Front pillar return", "Front pillar rebate", "Mirror plinth lining", "Pillar foot")):
+            continue
+        data = part.data
+        normals = [n.vector[:] for n in data.corner_normals]
+        for i, loop in enumerate(data.loops):
+            x, y, z = data.vertices[loop.vertex_index].co
+            if part.name in ("FrontRight", "FrontLeft") and z < 0.83:
+                continue
+            if part.name.startswith("Front pillar rebate"):
+                target = Vector((math.copysign(1, x), -0.27, 0.64)).normalized()
+                upper = Vector((math.copysign(1.75, x), -0.60, 1)).normalized()
+                normals[i] = target.lerp(upper, np.clip((z - 1.155) / 0.06, 0, 1)).normalized()[:]
+            if not (0.625 < abs(x) < 0.81 and -1.079 < y < -0.54 and 0.767 < z < 1.029):
+                continue
+            weight = min(1, (abs(x) - 0.625) / 0.040, (y + 1.079) / 0.141,
+                         (z - 0.767) / 0.049, (-0.54 - y) / 0.108, (1.029 - z) / 0.068)
+            roll = np.interp(abs(x), [0.632, 0.677, 0.713, 0.732, 0.762, 0.79, 0.80],
+                             [0.08, 0.23, 0.425, 0.79, 1.03, 1.92, 5.6])
+            climb = np.clip((z - 0.895) / 0.066, 0, 1)
+            lateral = roll + (1.54 - roll) * climb
+            target = Vector((math.copysign(lateral, x), -0.17 - 0.22 * climb, 1)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if part.name == "Shell":
+            # Keep the folded underside of the scuttle facing down.
+            # The viewer reverses normals on the back of a two-sided face.
+            for face in data.polygons:
+                x, y, z = face.center
+                if 0.69 < abs(x) < 0.73 and -0.75 < y < -0.70 and 0.895 < z < 0.92 and face.normal.z < -0.5:
+                    for i in face.loop_indices:
+                        normals[i] = (-Vector(normals[i]))[:]
+        data.normals_split_custom_set(normals)
 
 
 def roof_trim(api, tube, vinyl, front_seam, join_front_seam, crown_normal, roof_normal, front_corner_normal):
@@ -1914,7 +2004,8 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
                 vinyl,
             )
     box("Carpet", 0, 0.076, 0.371, 1.126, 1.52, 0.033, rubber, 0.009)
-    box("Firewall lining", 0, -0.75, 0.603, 1.247, 0.07, 0.55, black, 0.014)
+    # Stop below the rounded dashboard corners at the base of the screen.
+    box("Firewall lining", 0, -0.75, 0.594, 1.247, 0.07, 0.532, black, 0.014)
     box("Padded dashboard", 0, -0.623, 0.805, 1.181, 0.348, 0.148, vinyl, 0.031)
     box("Lower fascia", 0, -0.597, 0.685, 1.132, 0.268, 0.171, rubber, 0.021)
     box("Glove compartment", 0.341, -0.452, 0.681, 0.416, 0.034, 0.127, vinyl, 0.01)

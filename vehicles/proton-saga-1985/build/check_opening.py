@@ -228,6 +228,29 @@ for sign in (-1, 1):
         assert material.name == "Refinished bonnet enamel", (sign, y, z, material.name)
 print("Passed closed perimeter, glazing registration, windscreen and belt contact checks.")
 
+# Reconstruct the owner's high oblique view and its reflection. Follow the
+# painted frame inwards. A hole here exposes the seat or lower door trim.
+for sign, side in ((-1, "Right"), (1, "Left")):
+    eye = np.array((sign * 0.5653, -1.5386, 2.237))
+    forward = np.array((0.0, 0.0, 0.7)) - eye
+    forward /= np.linalg.norm(forward)
+    across = np.cross(forward, (0, 0, 1))
+    across /= np.linalg.norm(across)
+    up = np.cross(across, forward)
+    step = np.tan(radians(20.4456 / 2)) / 290
+    frame = side + " front door window seal frame"
+    for row in range(125, 660, 3):
+        start = int(np.interp(row, [125, 170, 290, 650], [278, 280, 275, 259]))
+        direction = forward + (265 - row) * step * up
+        for col in range(start, start + 22):
+            ray = direction + (753 - col) * sign * step * across
+            hit, p, _, _, obj, _ = scene.ray_cast(deps, eye, ray)
+            assert hit and obj.name.startswith((
+                frame, "Front pillar rebate", "Roof edge", "Shell", "Mirror shoe",
+                "Mirror plinth lining", "Front pillar return", "Cant rail",
+            )), (side, row, col, obj.name if hit else "open A post")
+print("Passed both oblique door channel sweeps.")
+
 # Cross the shut line in plan at 1 mm intervals. The fixed roof and
 # moving door should be separated by one unbroken dark band. A return
 # through the lining shows up as a second painted interval or a reversal.
