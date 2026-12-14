@@ -619,6 +619,12 @@ def build(api):
         regions["Old post " + side] = np.array(
             [[s, 0, 0, -0.43], [0, 1, 0, -0.053], [0, -1, 0, 0.369], [0, 0, 1, -0.899], [0, 0, -1, 1.252]]
         )
+        # Cut the duplicate inner A post back to the same line as the
+        # headlining. Its lower edge used to end in mid-air at the B cut.
+        regions["Old lining " + side] = np.array([
+            [s, 0, 0, -0.41], [0, 1, -1.18, 1.715], [0, -1, 0, 0.053],
+            [0, 0, 1, -0.899], [0, 0, -1, 1.252],
+        ])
         # Replace the fixed divider embedded in the donor with a moving quarter-light bar.
         regions["Divider" + side] = np.array(
             [[s, 0, 0, -0.49], [0, 1, 0, -0.74], [0, -1, 0, 0.847], [0, 0, 1, -0.899], [0, 0, -1, 1.215]]
@@ -643,6 +649,8 @@ def build(api):
         "Old bumper",
         "Old rearview",
         "Old sill",
+        "Old lining Left",
+        "Old lining Right",
         "Old post Left",
         "Old post Right",
         "ShelfLeft",
@@ -826,6 +834,22 @@ def build(api):
             face.material_index = len(shell.materials) - 1
         if -0.276 < y < -0.135 and 1.215 < z < 1.275 and abs(x) < 0.475:
             face.material_index = len(shell.materials) - 1
+        # The return faces the cabin even where the rolled paint outside
+        # and the folded jamb inside came from a single scanned surface.
+        depth = 0.742 - 0.437 * (z - 0.88) - abs(x)
+        if -0.716 < y < 1.02 and 0.897 < z < 1.284 and (
+            (z > 1.241 and depth > 0.054 and face.normal.z < 0.3)
+            or (-0.682 < y < 0.08 and z < 1.249 and y > 1.18 * z - 1.733 and depth > 0.038 and face.normal.x * x < 0.10)
+        ):
+            face.material_index = len(shell.materials) - 1
+        if -0.72 < y < -0.22 and 0.90 < z < 1.246 and 0.435 < abs(x) and depth > 0.065:
+            face.material_index = len(shell.materials) - 1
+        if -0.285 < y < 1.02 and 1.233 < z < 1.302 and abs(x) > 0.398 and face.normal.z > 0.31:
+            face.material_index = len(shell.materials) - 2
+        if -0.255 < y < -0.18 and z > 1.279:
+            face.material_index = len(shell.materials) - 2
+        if -0.21 < y < 0.73 and 1.23 < z < 1.268 and abs(x) < 0.551:
+            face.material_index = len(shell.materials) - 1
     wheel_openings(api, shell)
     fit_shoulders(shell)
 
@@ -839,6 +863,21 @@ def build(api):
         slope = np.interp(z, [1.26, 1.284, 1.296, 1.312, 1.328], [0.415, 0.56, 0.90, 2.50, 5.5])
         rake = np.interp(y, [-0.29, -0.08, 0.75, 0.99], [-0.65, -0.04, 0.03, 0.49])
         return Vector((sign, rake * slope, slope)).normalized()
+
+    def front_corner_normal(x, y, z, base):
+        # The two overlapping skins have different depths at the shoulder.
+        # Match their reflections in plan as the A post turns into the roof.
+        if -0.39 < y < -0.12 and 1.155 < z < 1.338 and 0.413 < abs(x) < 0.645:
+            weight = min(1, (y + 0.39) / 0.066, (-0.12 - y) / 0.067,
+                         (z - 1.155) / 0.046, (1.338 - z) / 0.037,
+                         (abs(x) - 0.413) / 0.062, (0.645 - abs(x)) / 0.057)
+            lateral = np.interp(abs(x), [0.41, 0.47, 0.505, 0.53, 0.55, 0.57, 0.60],
+                                [0.14, 0.215, 0.355, 0.67, 1.16, 1.6, 1.78])
+            rake = np.interp(y, [-0.35, -0.29, -0.263, -0.233, -0.196, -0.12],
+                             [-0.58, -0.66, -0.59, -0.41, -0.19, -0.10])
+            target = Vector((math.copysign(lateral, x), rake, 1)).normalized()
+            return base.lerp(target, weight).normalized()
+        return base
 
     normals = [n.vector[:] for n in shell.corner_normals]
     for i, loop in enumerate(shell.loops):
@@ -993,6 +1032,7 @@ def build(api):
                     (0.658 - z) / 0.021, (abs(x) - 0.685) / 0.036)
             target = quarter_normal(x, y, z)
             normals[i] = Vector(normals[i]).lerp(target, t).normalized()[:]
+        normals[i] = front_corner_normal(x, y, z, Vector(normals[i]))[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -1199,9 +1239,22 @@ def build(api):
                     ]
                 )
             n = len(points)
-            faces.extend([(0, 1, 3, 2), (n - 4, n - 2, n - 1, n - 3)])
+            faces.append((0, 1, 3, 2))
+            if rear:
+                faces.append((n - 4, n - 2, n - 1, n - 3))
+            else:
+                # Stop the vinyl under the mirror shoe. The forward
+                # part of the folded door top is visible exterior paint.
+                points.extend([(s * x, -0.589, z), (s * (x - 0.046), -0.589, z)])
+                faces[-5] = (*faces[-5][:3], n, n - 4)
+                faces[-2] = (*faces[-2][:2], n + 1, n - 1, n - 5)
+                faces.extend([(n - 4, n, n + 1, n - 3), (n, n - 2, n - 1, n + 1)])
             obj = grouped(leaf, mesh, key, points, [f if s > 0 else f[::-1] for f in faces], paint)
+            # The inner flange rolls into the upholstered door card.
+            obj.data.materials.append(vinyl)
             for f in obj.data.polygons:
+                if f.index == len(faces) - 1 or (f.index % 4 == 3 and f.center.z > 0.79):
+                    f.material_index = 1
                 if f.index % 4 == 0 and f.index < len(faces) - 2:
                     f.use_smooth = True
             for e in obj.data.edges:
@@ -1274,6 +1327,12 @@ def build(api):
                 if f.index < len(quads) - 2 and f.index % n == 5:
                     f.material_index = 1
                 f.use_smooth = f.index < len(quads) - 2 and 1 <= f.index % n <= 7
+            # Rounded cap between the glass scraper and the cabin.
+            section = [(0.731, 0.886), (0.726, 0.889), (0.721, 0.890), (0.694, 0.890),
+                       (0.687, 0.888), (0.681, 0.884), (0.678, 0.875), (0.677, 0.846)]
+            stops = (0.163, 1.019) if rear else (-0.592, 0.133)
+            rows = [[(s * x, y, z) for x, z in section] for y in stops]
+            attach(pressing(mesh, "Inner sill " + key, rows, vinyl, s < 0), leaf)
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
             if rear:
@@ -1387,19 +1446,39 @@ def build(api):
                 grouped(leaf, mesh, "Door hem", points, [(0, 1, 3, 2)], paint)
         # Recess solid pillar linings behind the movable glass. Each has an
         # inner return to the shell, including the base of the quarter light.
-        for name, outline in [
-            ("B pillar trim", [(0.122, 0.891), (0.196, 0.891), (0.272, 1.264), (0.197, 1.264)]),
-            ("Front pillar trim", [(-0.576, 0.963), (-0.540, 0.963), (-0.185, 1.251), (-0.229, 1.250)]),
-        ]:
-            api["side_panel"](name, s, outline, 0.012, 0.069, rubber)
         api["side_panel"](
-            "Cant rail",
-            s,
-            [(-0.207, 1.253), (0.787, 1.253), (0.781, 1.264), (-0.191, 1.264)],
-            0.014,
-            0.067,
-            rubber,
+            "B pillar trim", s,
+            [(0.122, 0.891), (0.196, 0.891), (0.272, 1.264), (0.197, 1.264)],
+            0.012, 0.069, rubber,
         )
+        # A single rolled lining runs from behind the mirror plinth up
+        # the windscreen rake and around the bend into the headlining.
+        path = [
+            (-0.61, 0.95), (-0.579, 0.972),
+            (-0.365, 1.15), (-0.289, 1.215), (-0.275, 1.227), (-0.252, 1.243),
+            (-0.233, 1.253), (-0.204, 1.261), (-0.169, 1.265),
+            (-0.105, 1.266), (0.18, 1.266), (0.74, 1.266), (0.774, 1.263),
+        ]
+        rows = []
+        for i, (y, z) in enumerate(path):
+            dy, dz = np.subtract(path[min(i + 1, len(path) - 1)], path[max(0, i - 1)])
+            length = math.hypot(dy, dz)
+            dy, dz = dy / length, dz / length
+            rows.append([api["side_point"](s, y + dz * offset, z - dy * offset, depth)
+                         for offset, depth in [(-0.011, 0.019), (0.002, 0.017), (0.007, 0.022),
+                                               (0.013, 0.049), (0.014, 0.066), (0.013, 0.074),
+                                               (0.010, 0.081), (0.004, 0.093), (-0.009, 0.107)]])
+        pressing(mesh, "Cant rail", rows, vinyl, s > 0)
+        # Tuck the inner edge of the headlining into the channel above
+        # the door. Keep the front corner behind the glass.
+        rows = []
+        for y, lift in [(-0.241, -0.013), (-0.221, -0.005), (-0.202, 0),
+                        (-0.155, -0.004), (0.19, 0.004), (0.72, 0.003), (0.795, -0.001)]:
+            rows.append([(s * x, y, z + lift) for x, z in [
+                (0.551, 1.254), (0.522, 1.247), (0.489, 1.243), (0.461, 1.244),
+                (0.433, 1.245), (0.398, 1.241), (0.365, 1.243), (0.311, 1.257), (0.265, 1.272),
+            ]])
+        pressing(mesh, "Header lining", rows, vinyl, s > 0)
         api["side_panel"](
             "Quarter return",
             s,
@@ -1505,6 +1584,29 @@ def build(api):
             0.082,
             rubber,
         )
+        # Sweep the upholstered edge under the screen. The narrow lower
+        # section overlaps the dashboard and the upper end enters the header.
+        rows = []
+        for z, x, y in [
+            (0.868, 0.576, -0.677), (0.889, 0.581, -0.673),
+            (0.916, 0.595, -0.653), (0.944, 0.599, -0.629),
+            (0.991, 0.579, -0.568), (1.112, 0.529, -0.418),
+            (1.189, 0.496, -0.316), (1.219, 0.481, -0.274),
+            (1.238, 0.469, -0.243), (1.255, 0.457, -0.218),
+        ]:
+            rows.append([(s * (x + dx), y + dy, z) for dx, dy in [
+                (0.027, -0.056), (0.011, -0.052), (-0.002, -0.038),
+                (-0.004, -0.018), (0, 0.006), (0.008, 0.023),
+                (0.024, 0.036), (0.046, 0.041),
+            ]])
+        pressing(mesh, "Screen post lining", rows, vinyl, s > 0)
+        # Bridge the gap between the dashboard end and the mirror base.
+        rows = []
+        for y, height in [(-0.73, 0.878), (-0.686, 0.911), (-0.622, 0.915), (-0.578, 0.9), (-0.54, 0.88)]:
+            rows.append([(s * x, y, height - fall) for x, fall in [
+                (0.573, 0.046), (0.598, 0.024), (0.611, 0.01), (0.628, 0.001), (0.647, 0),
+            ]])
+        pressing(mesh, "Dash end lining", rows, vinyl, s > 0)
         # The fixed quarter face starts across a narrow reveal from the rear
         # frame. Roll it into the pillar instead of showing the trim end-on.
         rail = [
@@ -1546,7 +1648,9 @@ def build(api):
                 # Retreat behind the weatherstrip along the raked pillar.
                 if dy < 0:
                     dy *= np.interp(z, [0.912, 0.933], [1, 0])
-                points.append(api["side_point"](s, y + dy, z, d + tuck))
+                # Roll into the upper channel before the seal turns down.
+                shift = np.interp(z, [1.235, 1.257, 1.267, 1.279, 1.29], [0, 0.002, 0.004, 0.001, 0])
+                points.append(api["side_point"](s, y + dy - shift, z, d + tuck - shift * 0.6))
                 normal = roof_normal(s, y + dy, z) if z > 1.25 else Vector((s, 0, slope)).normalized()
                 if z > 1.25:
                     x = points[-1][0]
@@ -1583,47 +1687,56 @@ def build(api):
         floor.materials[0] = rubber
         floor.uv_layers.remove(floor.uv_layers.active)
     objects["tripo_part_13"].scale.x = 0.935
-    roof_trim(api, tube, vinyl)
+    roof_trim(api, tube, vinyl, crown_normal, roof_normal, front_corner_normal)
     cabin(api, tube, vinyl, cloth, soft, alloy)
     contact_shadow(api)
     return hinges
 
 
-def roof_trim(api, tube, vinyl):
+def roof_trim(api, tube, vinyl, crown_normal, roof_normal, front_corner_normal):
     mesh, paint, rubber, box = [api[k] for k in ("mesh", "red", "rubber", "box")]
     # The rail turns down behind the moving door tops. Its dark outer
     # fold is separate from the seals and stays with the body.
     edging = api["material"]("Graphite window channel", (0.009, 0.010, 0.012), 0.78)
     for part in bpy.context.scene.objects:
-        if part.name.startswith(("Cant rail", "Sail trim")):
+        if part.name.startswith("Sail trim"):
             part.data.materials[0] = edging
     for sign in (-1, 1):
         rows = []
-        for y, height in [(-0.282, 1.226), (-0.262, 1.247), (-0.244, 1.264), (-0.215, 1.277), (-0.191, 1.285),
+        for y, height in [(-0.282, 1.222), (-0.267, 1.241), (-0.256, 1.258), (-0.239, 1.27), (-0.215, 1.277), (-0.191, 1.285),
                           (-0.153, 1.291), (-0.09, 1.294), (0.16, 1.296), (0.50, 1.296),
                           (0.705, 1.295), (0.741, 1.294), (0.762, 1.292), (0.779, 1.288),
                           (0.790, 1.284), (0.799, 1.279), (0.806, 1.271), (0.813, 1.257)]:
             x = api["side_point"](1, y, height)[0]
             # Tuck the channel under the curved quarter return as the seal turns down.
-            x -= np.interp(y, [-0.282, -0.262, -0.244, 0.762, 0.790, 0.799, 0.806, 0.813],
-                           [0.034, 0.014, 0, 0, 0.002, 0.005, 0.011, 0.023])
-            drop = np.interp(y, [0.747, 0.772, 0.795, 0.813], [0, 0.001, 0.004, 0.005])
+            x -= np.interp(y, [-0.292, -0.273, -0.239, 0.762, 0.790, 0.799, 0.806, 0.813],
+                           [0.032, 0.014, 0, 0, 0, 0.001, 0.005, 0.016])
+            # Continue the painted land through the bend before turning
+            # the dark return below the fixed quarter.
+            drop = np.interp(y, [0.747, 0.772, 0.795, 0.813], [0, 0, -0.001, 0.003])
             # Narrow the underside at the A post so it stays behind the headlining.
-            return_width = np.interp(y, [-0.282, -0.262, -0.244], [0.028, 0.044, 0.063])
-            rows.append([(sign * (x - inset), y, height + rise - drop) for inset, rise in [
-                (0.069, 0.006), (0.040, 0.008), (0.022, 0.005), (0.014, 0.001),
-                (0.012, -0.004), (0.011, -0.023), (0.013, -0.045), (return_width, -0.040)
+            return_width = np.interp(y, [-0.292, -0.262, -0.23], [0.032, 0.039, 0.063])
+            # Let the two ends disappear into the fixed pillar skins.
+            drop += np.interp(y, [-0.292, -0.267, -0.242, -0.18, 0.699, 0.764, 0.813],
+                              [0.017, 0.008, 0.003, 0, 0, 0.002, 0.007])
+            # Reduce the depth of the return as the pressing merges
+            # with the raked front post above the cabin lining.
+            depth = np.interp(y, [-0.278, -0.252, -0.215, -0.17], [0.08, 0.28, 0.72, 1])
+            rows.append([(sign * (x - inset), y, height + rise * depth - drop) for inset, rise in [
+                (min(0.069, return_width), -0.003), (min(0.040, return_width - 0.009), 0.001), (0.018, 0.003), (0.008, 0.001),
+                (0.007, -0.004 - 0.005 * np.clip((y - 0.748) / 0.047, 0, 1)), (0.009, -0.020), (0.013, -0.036), (return_width, -0.035)
             ]])
         rail = pressing(mesh, "Roof edge", rows, paint, sign > 0)
         rail.data.materials.append(edging)
         for f in rail.data.polygons:
-            f.material_index = int(f.index % 7 == 6 or (f.index >= 14 and f.index % 7 >= 3))
+            f.material_index = int(f.index % 7 >= 4)
         # Blend the painted lip into the curved quarter at the rear corner.
         normals = []
         for v in rail.data.vertices:
-            y = v.co.y
-            weight = np.clip((y - 0.744) / 0.053, 0, 1) if v.index % 8 < 4 else 0
-            normals.append(v.normal.lerp(Vector((sign * 1.55, 0.12, 1)).normalized(), weight).normalized())
+            x, y, z = v.co
+            blend = np.clip((0.585 - abs(x)) / 0.044, 0, 1)
+            normal = roof_normal(sign, y, z).lerp(crown_normal(x, y), blend)
+            normals.append(front_corner_normal(x, y, z, normal.normalized()))
         rail.data.normals_split_custom_set_from_vertices(normals)
 
     # Gently rounded black housing, inset rear-facing glass and dipping tab.

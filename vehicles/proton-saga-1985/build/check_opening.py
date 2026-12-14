@@ -130,6 +130,45 @@ for sign, side in ((1, "Left"), (-1, "Right")):
                 y,
                 obj.name if hit else "gap",
             )
+# Follow the view through each front pane to the inside of its own A post.
+# A through-view to the far door is normal. A red return on this side is not.
+glass = scene.objects["Windshield glass"]
+glass_tree = tree([glass])
+for prefix in ("Cant rail", "Header lining", "Screen post lining", "Dash end lining"):
+    pair = [part for part in meshes if part.name.startswith(prefix)]
+    assert len(pair) == 2, prefix
+    for part in pair:
+        assert not tree([part]).overlap(glass_tree), (part.name, "through windscreen")
+for sign, side in [(1, "Left"), (-1, "Right")]:
+    # The exposed door top in front of the mirror mount stays painted.
+    for y in np.linspace(-0.733, -0.707, 14):
+        door = scene.objects["Front" + side]
+        hit, _, _, i = door.ray_cast((sign * 0.721, y, 0.95), (0, 0, -1))
+        assert hit and door.data.materials[door.data.polygons[i].material_index].name == (
+            "Refinished bonnet enamel"
+        ), (side, y, "exposed door top")
+    for z in (0.959, 1.017, 1.097, 1.187, 1.234, 1.244, 1.248, 1.251):
+        rays = 0
+        for y in np.linspace(-0.655, 0.119, 259):
+            direction = (-sign, 0, 0)
+            hit, p, _, _, obj, _ = scene.ray_cast(deps, (sign, y, z), direction)
+            if not hit or obj.name != side + " front door window glass":
+                continue
+            rays += 1
+            start = (p.x - 0.002 * sign, p.y, p.z)
+            hit, p, _, i, obj, _ = scene.ray_cast(deps, start, direction)
+            if hit and p.x * sign > 0.40:
+                mat = obj.data.materials[obj.data.polygons[i].material_index]
+                assert mat.name != "Refinished bonnet enamel", (side, y, z, obj.name)
+        assert rays, (side, z, "no glass")
+    for row in ("Front", "Rear"):
+        key = row + side
+        sill = scene.objects["Inner sill " + key]
+        assert sill.parent == scene.objects[key + "Hinge"]
+        for neighbor in (scene.objects[key], scene.objects["Window scraper " + key]):
+            assert tree([sill]).overlap(tree([neighbor])), (key, neighbor.name, "detached cap")
+print("Passed cabin lining, sill and side sight checks.")
+
 # Follow the lower outside corners of the windscreen. The glass or its
 # seal must be visible above the old folded lip on both sides.
 for sign in (-1, 1):

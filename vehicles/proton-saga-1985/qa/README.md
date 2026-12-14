@@ -1,8 +1,8 @@
-# 1985 Proton Saga · MDL-0815 · v17
+# 1985 Proton Saga · MDL-0815 · v18
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v16 on the left and v17 on the right.
+The [matched comparison](comparison.jpg) shows the published v17 on the left and v18 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
@@ -10,15 +10,16 @@ The [capture manifest](captures.json) records camera settings, source, GLB and i
 The [turnaround](turnaround.jpg) samples 24 azimuths in 15° steps, starting
 at the front. The [closer views](zoom.jpg) use the same angles at 71.5% of the
 camera distance. The [review comparison](review.jpg) pairs each intermediate
-export on the left with the final model on the right. Each group of seven rows
-shows the rear bumper corner, headlamp, front wing, bonnet, mirror and both lamp corners.
-The final GLB has SHA-256 `86a218148b2e2299e03bf25ca214e351f9bccdccf63d3756527ed5c53d856a16`.
+export on the left with the final model on the right. Each group of nine rows
+shows the windscreen, right and left door glass, inner sill, rear channel,
+front roof corner, inside A post, mirror base and opposite rear roof channel.
+The final GLB has SHA-256 `0820a709361e9afa6a5a86167d0f13015f714fc484b29ef84ba0eebac731a7ab`.
 
 ## Reference and scope
 
 - The first four rows of the matched comparison approximate the four supplied
-  screenshots in order. They show the rear corner from below, the headlamp,
-  the opposite wing and the view above the roof towards the bonnet. Original
+  screenshots in order. They show the front roof corners from above,
+  both side windows and the rear corner of the channel above the door. Original
   camera settings are unknown. Both model versions use identical cameras.
   The manifest records the screenshot hashes. Private screenshots are excluded.
 
@@ -62,17 +63,17 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v17.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v17.glb
-cmp /tmp/saga-v17.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v18.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v18.glb
+cmp /tmp/saga-v18.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
 
 ## Geometry and interaction checks
 
-- Technical review passed. The exported GLB has 178,028 triangles including instances and
-  occupies 7,116,720 bytes. Khronos glTF Validator reported zero errors and warnings.
+- Technical review passed. The exported GLB has 177,213 triangles including instances and
+  occupies 7,074,472 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 108 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. Wheel geometry and driving physics are unchanged.
@@ -91,6 +92,12 @@ npm run build
   corners for exposed sheet metal or holes. A further 82 oblique rays check the
   paint beside the windscreen at the angle used for the mirror close-ups.
   The shoulder test returned 21,222 surface hits across both sides.
+- The four vinyl caps must move with their respective doors and contact both the
+  painted door and the scraper. Four pairs of imported cabin trim pieces must
+  clear the windscreen. Fourteen samples on each door top in front of the
+  mirror check for exposed paint. Eight rows of 259 samples on each side follow rays
+  through the visible front glass and check that no near-side painted inner
+  return is visible there. The angled ends are also reviewed in the Gallery.
 - Across both sides, 588 probes check the rear bumper strip, 784 check the
   adjacent red panel and 1,470 check the front wing enamel above the arches.
   Two oblique sight lines check the lamp backing through the outer lenses.
@@ -142,36 +149,45 @@ npm run build
 
 ## Visual acceptance
 
-The old rear strip had an abrupt change in section and the panel above it
-looked pinched. A single swept strip follows both corners. The new panel
-turns under the body to cover the exposed floor. Shortening the inner arch
-return cleared the rear doors. The wings now share the same enamel, with
-a continuous highlight over each arch. A silver backing shields the bonnet
-gutter behind each lens while clearing the opening bonnet.
+The red band behind the front door glass was part of the old body shell.
+The cut at the middle pillar left its end visible through the glass. The
+new aperture follows the front pillar rake into the headlining. The body
+retains the upper trim while the lower vinyl caps travel with each door.
+The exterior roof channels share the painted roof and quarter normal fields.
 
-The first independent review found breaks in the shut line above the lamps
-and a short dark mark above one corner. The bonnet and the fixed nose now
-share a curved leading edge with a recessed seal. The ribs end further back
-to clear the seal during opening. A folded wing return closes the slit above
-the corner lens.
+The first pass exposed parts of the lining from above and the sill caps
+touched fixed trim. Shortening the front return and rolling the caps down
+cleared the mirror pivots and posts. A subsequent return extended through
+the upper glass corner. The new tests check the imported lining against the
+glass and verify attachment of the caps. The windscreen now has a separate
+material so the side and rear windows retain their original finish.
 
-An intermediate paint pass lost detail around the roof channel. With softer highlights,
-the share of pixels with all RGB channels at least 250 in rearUser fell from
-1.49% to 0.20% at the same camera and lighting. The glass has a deeper tint
-and the outside mirrors use curved shading with simulated reflections.
-Wipers remain static. Owner acceptance is unrecorded.
+The first independent review found an uneven highlight at the front roof
+joint, a point at the rear channel bend and exposed grey vinyl by each
+mirror. A common normal field now controls the transition between the A
+post and the roof. The paint follows the channel bend without pushing
+the quarter fold into the moving door. The front cap starts beneath the
+mirror mount. The supporting flange keeps its width.
 
-The independent visual review covered the final export using 221 Gallery
-captures, including 24 full and 24 close views. The findings apply to the
-sampled views and poses.
+The roofView greyscale crop (172,336), 584 × 178 pixels, includes the
+seats and the dashboard behind the screen. At the same camera and lighting
+the 99th percentile fell from 157 to 138 on the 0–255 scale. This is an
+image comparison. The simulated reflection is not a measured glass property.
 
-| Feature | Evidence and verdict |
+## Visual acceptance
+
+Independent visual review by exterior_review covered all 251 Gallery captures,
+including 24 full and 24 close turntable views of this export. Owner review is
+pending. At extreme zoom the front channel joint remains slightly angular in
+foreOpp. Mirror reflections are simulated and the wipers remain parked.
+
+| Feature | Independent verdict and evidence |
 | --- | --- |
-| Rear quarters | PASS. TailLow and rearJoin on both sides show a smooth transition below the lamp. |
-| Rear moulding | PASS. RearJoin, rearJoinOpp and wrap show a continuous rib around both corners. |
-| Front wings | PASS. WingSide, wingLow and the opposite views show even red paint above the arches. |
-| Front lamps | PASS. LampLow, hoodCorner and nose show a continuous seam and clear reflectors. |
-| Bonnet | PASS. HoodTop, overRoof and frontCap show both jets seated and continuous bonnet creases. |
-| Doors and rubber | PASS. Window, doorLock, topSplit, halfB and openB show seated seals and aligned frames. |
-| Paint and glass | PASS. RearUser, shot, mirrorClose and fromSeat retain the roof contour and readable cabin. |
-| Overall shape | PASS. Spin0–23, zoom0–23, hero, back and open retain the early grille, lamps and custom stance. |
+| Front roof corners | Pass. The paint flows into the A posts without the red points in roofView, fore and foreOpp. |
+| Windscreen | Pass. Reduced glare keeps the dashboard legible in glassSky, wind and visorOpp. |
+| Front window lining | Pass. Both sides have continuous lining without the red strip in pane, plain and sideView. |
+| Dashboard ends | Pass. No hanging red blocks or new gaps in inner, innerOpp and inside. |
+| Sills and door seams | Pass. Paint remains visible beneath both mirror mounts in aBase, aBaseOpp and screenFoot. The dark trim and door gaps are distinct in ledge and bJoint. |
+| Rear roof channels | Pass. The black channel follows the bend on both sides in cEnd, rail and rearTrack. |
+| Rear pillars | Pass. Both rearView angles show continuous highlights across the C posts. |
+| Overall shape | Pass. Default, spin, zoom and door poses retain the silhouette, wheels, lamp surrounds and bumper corner repairs. |

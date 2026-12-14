@@ -71,6 +71,8 @@ pearlescent = material("Silver enamel", (0.76, 0.78, 0.74), 0.31, 0.25)
 blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.24)
 gold = material("Saga crest enamel", (0.96, 0.58, 0.035), 0.24, 0.15)
 glass = material("Smoky blue glazing", (0.021, 0.056, 0.068), 0.105, 0.065, 0.62, 0.435)
+windshield = material("Laminated windscreen", (0.021, 0.056, 0.068), 0.42, 0.0, 0.0, 0.44)
+windshield.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.14
 white = material("Clear corner reflector", (0.26, 0.29, 0.32), 0.41, 0.33, 0.18)
 stop = material("Ruby lens", (0.35, 0.002, 0.004), 0.24, 0.25, 0.54)
 amber = material("Tangerine lens", (0.69, 0.122, 0.003), 0.27, 0.22, 0.42)
@@ -846,7 +848,7 @@ def glazing():
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],
             [(i, (i + 1) % n, n) for i in range(n)],
-            glass,
+            windshield if name.startswith("Windshield") else glass,
         )
         pane.data.shade_smooth()
         if name.startswith("Rear window"):
