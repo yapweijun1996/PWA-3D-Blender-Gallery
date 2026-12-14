@@ -294,58 +294,192 @@ def nose():
                 0.001,
             )
     emblem()
-    bumper = objects["Front bumper fascia"]
-    bumper.data.materials[0] = red
-    bumper.data.materials[1] = rubber
-    # Darker amber ribs catch light separately from the lens face.
-    bumper.data.materials[3] = material("Indicator optic", (0.45, 0.078, 0.004), 0.24, 0.22, 0.38)
-    bumper.data.materials[4] = material("Indicator prism", (0.32, 0.043, 0.002), 0.19, 0.32, 0.48)
-    # Separate the left and right bumper circuits, including the lens ribs.
-    for idx in (3, 4):
-        for side in ("Left", "Right"):
-            lens = bumper.data.materials[idx].copy()
-            lens.name = side + " indicator " + str(idx)
-            bumper.data.materials.append(lens)
-            for f in bumper.data.polygons:
-                if f.material_index == idx and (f.center.x > 0) == (side == "Left"):
-                    f.material_index = len(bumper.data.materials) - 1
-    # Round the formerly vertical lower edge back toward the valance.
-    for v in bumper.data.vertices:
-        x, _, z = v.co
-        if z < 0.39 and abs(x) > 0.67:
-            v.co.y += (0.39 - z) * 0.65
-    # Seat the outboard ends of the indicator lenses against the curved fascia.
-    lens_vertices = {i for f in bumper.data.polygons if f.material_index >= 2 for i in f.vertices}
-    for i in lens_vertices:
-        v = bumper.data.vertices[i]
-        v.co.y += 0.17 * (abs(v.co.x) - 0.515)
-    impact_strip(-1, 0.518, 0.050, 2.139, 0.061)
-    box("Lower air intake", 0, -2.079, 0.339, 0.818, 0.022, 0.067, black, 0.006)
-    for z in (0.322, 0.344, 0.366):
-        box("Valance slat", 0, -2.093, z, 0.813, 0.010, 0.008, rubber, 0.002)
-    box("Plate surround", 0, -2.127, 0.386, 0.51, 0.02, 0.154, rubber, 0.008)
-    box("Front display plate", 0, -2.139, 0.386, 0.487, 0.006, 0.132, plate, 0.002)
-    label("Display name", "SAGA", 0, -2.144, 0.410, 0.073, pearlescent).data.shear = 0.21
-    label("Display year", "1985", 0, -2.144, 0.357, 0.054, pearlescent)
+    front_fascia()
     for s in (-1, 1):
-        box("Fog surround", s * 0.315, -2.102, 0.351, 0.153, 0.037, 0.064, rubber, 0.009)
-        box("Fog lamp", s * 0.315, -2.123, 0.351, 0.128, 0.009, 0.044, white, 0.004)
-        box("Wing moulding", s * 0.804, -0.866, 0.545, 0.032, 0.208, 0.047, rubber, 0.004)
+        box(
+            "Wing moulding",
+            s * 0.804,
+            -0.866,
+            0.545,
+            0.032,
+            0.208,
+            0.047,
+            rubber,
+            0.004,
+        )
         box("Side repeater", s * 0.811, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
-        for x in (0.464, 0.636):
-            box(
-                "Indicator screw",
-                s * x,
-                -2.115 + 0.17 * (x - 0.515),
-                0.408,
-                0.008,
-                0.005,
-                0.008,
-                chrome,
-                0.002,
-            )
-
         front_corner(s)
+
+
+def front_fascia():
+    # Sweep a continuous painted section under the impact strip. The second
+    # step turns back into the intake, then rolls forward into the chin.
+    objects.remove(objects["Front bumper fascia"], do_unlink=True)
+    objects.remove(objects["tripo_part_5"], do_unlink=True)
+    section = [
+        (0.506, 0.008),
+        (0.494, 0.005),
+        (0.486, 0.006),
+        (0.477, 0.010),
+        (0.466, 0.014),
+        (0.387, 0.014),
+        (0.375, 0.010),
+        (0.367, 0),
+        (0.363, -0.016),
+        (0.356, -0.025),
+        (0.319, -0.042),
+        (0.308, -0.043),
+        (0.283, -0.037),
+        (0.267, -0.038),
+        (0.261, -0.045),
+        (0.260, -0.064),
+        (0.283, -0.079),
+        (0.447, -0.079),
+        (0.506, -0.045),
+    ]
+    # For the narrow inside bend, keep the radius positive on every row.
+    path = [(x, -2.113 + 0.103 * x * x, 0, -1) for x in np.linspace(0, 0.702, 21)]
+    for a in np.linspace(0, math.pi / 2, 15)[1:]:
+        path.append(
+            (
+                0.702 + 0.091 * math.sin(a),
+                -1.97124 - 0.091 * math.cos(a),
+                math.sin(a),
+                -math.cos(a),
+            )
+        )
+    path.extend([(0.794, -1.826, 1, 0), (0.794, -1.684, 1, 0)])
+    path = [(-x, y, -nx, ny) for x, y, nx, ny in path[:0:-1]] + path
+    verts, faces = [], []
+    n = len(section)
+    for i, (x, y, nx, ny) in enumerate(path):
+        for j, (z, d) in enumerate(section):
+            # The lower lip sits behind the black centre insert.
+            throat = min(1, max(0, (0.495 - abs(x)) / 0.075)) * min(1, max(0, (0.367 - z) / 0.011))
+            verts.append((x + nx * d, y + ny * d + 0.024 * throat, z))
+            if i:
+                a, b = i * n + j, i * n + (j + 1) % n
+                faces.append((a - n, a, b, b - n))
+    faces.extend([tuple(range(n)), tuple(reversed(range(len(verts) - n, len(verts))))])
+    fascia = mesh("Front bumper fascia", verts, [f[::-1] for f in faces], red)
+    fascia.data.shade_smooth()
+    fascia.data.materials.append(rubber)
+    for f in list(fascia.data.polygons)[-2:]:
+        f.material_index = 1
+        f.use_smooth = False
+    # Keep trim seams sharp without faceting the upper rollover.
+    for e in fascia.data.edges:
+        a, b = e.vertices
+        if a % n == b % n and a % n in (0, 8, 14, 15, 16, 17, 18):
+            e.use_edge_sharp = True
+    impact_strip(-1, 0.518, 0.050, 2.139, 0.061)
+    slot = [(-0.470, 0.316), (0.470, 0.316), (0.424, 0.364), (-0.424, 0.364)]
+    panel("Lower air intake", slot, -2.063, 0.035, black, 0.004)
+    for z, w in [(0.320, 0.923), (0.339, 0.894), (0.358, 0.850)]:
+        box("Valance slat", 0, -2.082, z, w, 0.009, 0.004, rubber, 0.001)
+    for s in (-1, 1):
+        box("Fog surround", s * 0.320, -2.093, 0.344, 0.126, 0.030, 0.048, rubber, 0.004)
+        box("Fog lamp", s * 0.320, -2.108, 0.344, 0.110, 0.007, 0.034, white, 0.003)
+        for x in np.linspace(0.275, 0.365, 11):
+            box(
+                "Fog lamp prism",
+                s * x,
+                -2.112,
+                0.344,
+                0.002,
+                0.002,
+                0.030,
+                white,
+                0.0006,
+            )
+        indicator(s)
+    display_plate()
+
+
+def indicator(s):
+    side = "Left" if s > 0 else "Right"
+    lens = material(side + " indicator 3", (0.45, 0.078, 0.004), 0.24, 0.22, 0.38)
+    prism = material(side + " indicator 4", (0.32, 0.043, 0.002), 0.19, 0.32, 0.48)
+
+    # Follow the local tangent to the curved bumper so the gasket sits flush.
+    def depth(x):
+        return -2.127 + 0.103 * (1.12 * abs(x) - 0.560**2)
+
+    def inset(name, u, w, h, d, t, mat, r, z=0.418):
+        outline = [(s * (u + i * w / 2), z + j * h / 2) for i, j in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+        return panel(name, outline, lambda x, _: depth(x) - d, t, mat, r)
+
+    inset("Signal gasket", 0.56, 0.212, 0.071, 0.000, 0.009, rubber, 0.004)
+    inset("Signal lens", 0.56, 0.201, 0.061, 0.005, 0.006, prism, 0.002)
+    inset("Signal reflector", 0.56, 0.139, 0.050, 0.008, 0.003, lens, 0.001)
+    for x in np.linspace(0.494, 0.626, 25):
+        inset("Signal flute", x, 0.0024, 0.048, 0.0097, 0.0018, prism, 0.0005)
+    for z in [0.403, 0.411, 0.419, 0.427, 0.435]:
+        inset("Signal rib", 0.56, 0.135, 0.0014, 0.0106, 0.0009, lens, 0, z)
+    for x in (0.473, 0.647):
+        for r, d, mat in [(0.009, 0.008, rubber), (0.006, 0.010, chrome)]:
+            panel(
+                "Indicator fastener",
+                [(s * x + r * math.cos(a), 0.418 + r * math.sin(a)) for a in np.arange(16) * math.pi / 8],
+                depth(x) - d,
+                0.003,
+                mat,
+                0.0005,
+            )
+        inset("Fastener slot", x, 0.007, 0.0014, 0.0115, 0.001, black, 0)
+
+
+def display_plate():
+    box("Plate surround", 0, -2.133, 0.377, 0.510, 0.028, 0.151, rubber, 0.009)
+    box("Front display plate", 0, -2.147, 0.377, 0.484, 0.005, 0.127, plate, 0.002)
+    # Angular strokes on the museum display plate. Both A's have open legs.
+    glyphs = {
+        "S": [
+            (1, 1),
+            (0.09, 1),
+            (0, 0.87),
+            (0, 0.57),
+            (0.12, 0.43),
+            (0.72, 0.33),
+            (0.72, 0.24),
+            (0, 0.24),
+            (0.09, 0),
+            (0.91, 0),
+            (1, 0.12),
+            (1, 0.45),
+            (0.89, 0.56),
+            (0.28, 0.67),
+            (0.28, 0.76),
+            (0.94, 0.76),
+        ],
+        "A": [(0, 0), (0.38, 1), (0.62, 1), (1, 0), (0.72, 0), (0.5, 0.64), (0.28, 0)],
+        "G": [
+            (1, 1),
+            (0.11, 1),
+            (0, 0.86),
+            (0, 0.40),
+            (0.40, 0),
+            (1, 0),
+            (1, 0.59),
+            (0.42, 0.59),
+            (0.54, 0.37),
+            (0.74, 0.37),
+            (0.74, 0.23),
+            (0.51, 0.23),
+            (0.26, 0.49),
+            (0.26, 0.76),
+            (0.92, 0.76),
+        ],
+    }
+    for i, ch in enumerate("SAGA"):
+        panel(
+            "Display name",
+            [((i - 2 + u * 0.96) * 0.041, 0.382 + v * 0.039) for u, v in glyphs[ch]],
+            -2.150,
+            0.002,
+            pearlescent,
+        )
+    label("Display year", "1985", 0, -2.150, 0.351, 0.051, pearlescent)
 
 
 def front_corner(sign):
@@ -716,9 +850,6 @@ def trim():
             f.material_index = 1
         elif y < -1.795 and abs(x) > 0.649 and 0.527 < z < 0.708:
             f.material_index = 2
-    apron = objects["tripo_part_5"].data
-    apron.materials[0] = red
-    apron.uv_layers.remove(apron.uv_layers.active)
     mirror = material("Silvered mirror glass", (0.42, 0.54, 0.59), 0.12, 0.55, 0.55)
     for sign, side in [(1, "L"), (-1, "R")]:
         objects.remove(objects["Door mirror " + side], do_unlink=True)
@@ -943,6 +1074,149 @@ def tail():
             mesh(name, points, faces if s > 0 else [f[::-1] for f in faces], mat, 0.001)
 
 
+def lower_trim():
+    # The rear wheel liners include rough stubs of the original mudflaps.
+    # Tuck the stubs inside the new rubber and retain the upper arch lining.
+    for name in ("tripo_part_20", "tripo_part_21"):
+        liner = objects[name].data
+        liner.materials[0] = rubber
+        for v in liner.vertices:
+            x, y, z = v.co
+            if y > 1.33 and z < 0.395:
+                v.co.x = math.copysign(min(abs(x), 0.760 + max(0, z - 0.32) * 0.81), x)
+                v.co.y = min(y, 1.391 + (0.395 - z) * 0.10)
+    for name in ("tripo_part_31", "tripo_part_34"):
+        objects.remove(objects[name], do_unlink=True)
+    for s in (-1, 1):
+        for rear in (False, True):
+            # A wider lower tongue follows the tread. The top sits inside
+            # the wheelhouse, swept back at the sill as on the saloon.
+            y0 = 1.397 if rear else -0.994
+            x0 = 0.798 if rear else 0.802
+            z0 = 0.140 if rear else 0.171
+            outline = [
+                (0.582, z0 + 0.019),
+                (0.600, z0),
+                (x0 - 0.012, z0),
+                (x0, z0 + 0.012),
+                (x0, 0.294),
+                (x0 - 0.010, 0.349),
+                (0.745, 0.379),
+                (0.618, 0.341),
+            ]
+
+            def rake(x, z, origin=y0, slope=0.29 if rear else 0.12):
+                return origin + slope * (0.36 - z)
+
+            if not rear:
+                # Return the upper edge into the wheel well behind the rubber.
+                # The uneven stamped sill needs a deeper mount than the rear.
+                # Moulded return tapers down the outside of the rocker.
+                edge = [
+                    (-0.985, 0.257),
+                    (-0.955, 0.262),
+                    (-0.919, 0.344),
+                    (-0.918, 0.374),
+                    (-0.936, 0.385),
+                    (-0.995, 0.385),
+                ]
+                vertices = [(s * x, y, z) for x in (0.803, 0.631) for y, z in edge]
+                n = len(edge)
+                faces = [tuple(range(n)), tuple(reversed(range(n, 2 * n)))]
+                faces.extend((i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n))
+                mesh(
+                    "Front flap mount",
+                    vertices,
+                    faces if s > 0 else [f[::-1] for f in faces],
+                    rubber,
+                    0.006,
+                )
+
+            panel(
+                "Rear mudflap" if rear else "Front mudflap",
+                [(s * x, z) for x, z in outline],
+                rake,
+                0.012,
+                rubber,
+                0.003,
+            )
+            for x in (0.655, 0.752):
+                panel(
+                    "Flap fixing",
+                    [
+                        (s * x + 0.005 * math.cos(a), 0.283 + 0.005 * math.sin(a))
+                        for a in np.arange(12) * math.pi / 6
+                    ],
+                    rake(0, 0.283) + 0.006,
+                    0.003,
+                    black,
+                    0.0005,
+                )
+            if rear:
+                marking = label(
+                    "Mudflap script",
+                    "PROTON",
+                    s * 0.696,
+                    rake(0, z0 + 0.041) + 0.007,
+                    z0 + 0.041,
+                    0.021,
+                    white,
+                    True,
+                )
+                marking.rotation_euler.x -= math.atan(0.29)
+
+    # One understated steel outlet on the right, with a rolled edge and
+    # a blackened bore. The far end is seated inside the back box.
+    steel = material("Exhaust steel", (0.055, 0.054, 0.050), 0.54, 0.54)
+    iron = material("Silencer casing", (0.018, 0.018, 0.017), 0.67, 0.31)
+    box("Rear silencer", -0.430, 1.721, 0.315, 0.164, 0.406, 0.110, iron, 0.036)
+    profile = [
+        (1.899, 0.304, 0.024),
+        (1.96, 0.289, 0.024),
+        (2.023, 0.283, 0.024),
+        (2.105, 0.275, 0.024),
+        (2.111, 0.275, 0.026),
+        (2.113, 0.275, 0.025),
+        (2.113, 0.275, 0.021),
+        (2.109, 0.275, 0.020),
+        (2.016, 0.283, 0.020),
+    ]
+    n = 32
+    pts = [
+        (-0.430 + r * math.cos(a), y, z + r * math.sin(a))
+        for y, z, r in profile
+        for a in np.arange(n) * math.tau / n
+    ]
+    faces = []
+    for k in range(len(profile) - 1):
+        for i in range(n):
+            a = k * n + i
+            b = k * n + (i + 1) % n
+            faces.append((a, a + n, b + n, b))
+    faces.append(tuple(reversed(range(len(pts) - n, len(pts)))))
+    pipe = mesh("Tailpipe", pts, faces, steel)
+    pipe.data.materials.append(black)
+    for f in pipe.data.polygons:
+        f.material_index = int(f.index >= 7 * n)
+        f.use_smooth = f.index < 5 * n
+
+
+def combine_lamp_parts():
+    # Batch the fine optical ribs by circuit. The viewer infers the side
+    # from each mesh's bounds, so never join left and right together.
+    for s in (-1, 1):
+        for key, parts in [
+            ("Fog lamp", ("Fog lamp",)),
+            ("Signal lens", ("Signal lens", "Signal reflector", "Signal flute", "Signal rib")),
+        ]:
+            group = [o for o in objects if o.name.startswith(parts) and s * o.data.vertices[0].co.x > 0]
+            bpy.ops.object.select_all(action="DESELECT")
+            for o in group:
+                o.select_set(True)
+            bpy.context.view_layer.objects.active = next(o for o in group if o.name.split(".")[0] == key)
+            bpy.ops.object.join()
+
+
 def optimize():
     # Keep the v3 albedo and optical maps. Matte cabin trim needs no metal maps.
     for m in bpy.data.materials:
@@ -966,7 +1240,6 @@ def optimize():
             continue
         if obj.name.startswith("tripo_part_") and obj.name not in [
             "tripo_part_0",
-            "tripo_part_5",
             "tripo_part_17",
         ]:
             ratio = 0.38
@@ -981,6 +1254,7 @@ bonnet()
 glazing()
 scuttle()
 trim()
+lower_trim()
 tail()
 sys.path.insert(0, str(Path(__file__).parent))
 import opening
@@ -993,6 +1267,7 @@ optimize()
 bpy.ops.object.select_all(action="SELECT")
 bpy.context.view_layer.objects.active = objects["Shell"]
 bpy.ops.object.convert(target="MESH")
+combine_lamp_parts()
 # Set the backs of the raised letters into the actual curved boot surface.
 deck = objects["Deck"]
 for name in ("Manufacturer", "Model"):

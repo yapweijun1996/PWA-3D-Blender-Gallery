@@ -176,12 +176,48 @@ for blade in blades:
 # The viewer routes lights by lens name and material. Verify that the
 # exposed face at each sample belongs to the right circuit.
 deps = bpy.context.evaluated_depsgraph_get()
+
+
+# A visually plausible fit from above can still leave daylight between a
+# mudflap and the liner. Check contact on both sides of the imported car.
+def parts(prefix):
+    return [o for o in meshes if o.name.startswith(prefix)]
+
+
+liners = tree([scene.objects["tripo_part_" + i] for i in ("1", "20", "21")] + [shell])
+for axle in ("Front", "Rear"):
+    flaps = parts(axle + " mudflap")
+    assert len(flaps) == 2
+    for flap in flaps:
+        if axle == "Front":
+            mounts = [o for o in parts("Front flap mount") if tree([o]).overlap(tree([flap]))]
+            assert len(mounts) == 1 and tree(mounts).overlap(liners), flap.name
+        else:
+            assert tree([flap]).overlap(liners), flap.name
+
+silencer = tree(parts("Rear silencer"))
+assert silencer.overlap(liners) and silencer.overlap(tree(parts("Tailpipe")))
+assert tree(parts("Front bumper fascia")).overlap(tree(parts("Impact strip")))
 for side in (-1, 1):
     # Both bumper corners must stay behind the continuous black strip.
     for x in np.linspace(0.08, 0.78, 71):
         for z in (0.499, 0.504, 0.510, 0.518, 0.533):
             hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))
             assert hit and obj.name.startswith("Impact strip"), (side, x, z, obj.name)
+    direction = "Left" if side > 0 else "Right"
+    for x, z, name in [
+        (0.32, 0.344, "Fog lamp"),
+        (0.409, 0.339, "Valance slat"),
+        (0.56, 0.418, "Signal lens"),
+        (0.56, 0.400, "Signal lens"),
+        (0.473, 0.421, "Indicator fastener"),
+        (0.647, 0.421, "Indicator fastener"),
+    ]:
+        hit, _, _, index, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))
+        assert hit and obj.name.startswith(name), (side, x, z, obj.name if hit else "gap")
+        if name == "Signal lens":
+            mat = obj.data.materials[obj.data.polygons[index].material_index]
+            assert mat.name.startswith(direction + " indicator"), mat.name
     for x, prefix in [(0.53, "headlamp and indicator lens"), (0.694, "Fluted corner lens")]:
         for z in np.linspace(0.57, 0.665, 20):
             hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))
