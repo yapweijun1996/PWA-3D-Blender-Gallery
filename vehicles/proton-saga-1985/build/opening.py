@@ -114,6 +114,14 @@ def wheel_openings(api, shell):
                 e.use_edge_sharp = a % n == b % n and a % n in (3, 11)
 
             if not front:
+                # A shallow inner return closes the scanned seam between
+                # the crown of the wheel arch and the door jamb.
+                rows = []
+                for y in np.linspace(1.085, 1.32, 25):
+                    rows.append([(s * x, y, z) for x, z in [
+                        (0.761, 0.603), (0.785, 0.668), (0.787, 0.714), (0.771, 0.758)
+                    ]])
+                pressing(mesh, "Arch return " + side, rows, paint, s < 0)
                 # Enclose the wheel well between the seat bolster and the
                 # inner tyre wall. Follow the existing lip out to its seam.
                 tub = []
@@ -288,6 +296,76 @@ def pressing(mesh, name, rows, material, reverse=False):
     part = mesh(name, points, [q[::-1] for q in faces] if reverse else faces, material)
     part.data.shade_smooth()
     return part
+
+
+def rear_valance(mesh, paint):
+    """Sweep the bumper and its turned lower edge around both rear corners."""
+    # Profile stations give height, half width and distance to the back face.
+    profile = [
+        (0.346, 0.653, 1.824), (0.348, 0.688, 1.852),
+        (0.360, 0.718, 1.882), (0.376, 0.748, 1.978), (0.389, 0.759, 2.034),
+        (0.397, 0.765, 2.051), (0.408, 0.771, 2.060), (0.442, 0.788, 2.077),
+        (0.458, 0.796, 2.086), (0.468, 0.799, 2.097), (0.476, 0.801, 2.108),
+        (0.487, 0.803, 2.116), (0.525, 0.806, 2.128), (0.570, 0.807, 2.140),
+        (0.591, 0.806, 2.144), (0.601, 0.804, 2.144), (0.608, 0.802, 2.141),
+        (0.613, 0.799, 2.134), (0.616, 0.795, 2.120), (0.617, 0.792, 2.086),
+        (0.619, 0.789, 2.074), (0.624, 0.787, 2.071), (0.636, 0.786, 2.070),
+        (0.643, 0.785, 2.068), (0.651, 0.770, 2.045),
+    ]
+    rows = []
+    for z, width, y in profile:
+        radius = 0.052
+        cx, cy = width - radius, y - 0.026 - radius
+        half = [(cx * t, y - 0.026 * t * t) for t in np.linspace(0, 1, 22)]
+        for a in np.linspace(0, math.pi / 2, 17)[1:]:
+            half.append((cx + radius * math.sin(a), cy + radius * math.cos(a)))
+        # Fade the step beneath the tail lamps into the quarter before the arch.
+        for yy in np.linspace(cy, 1.51, 28)[1:]:
+            target = quarter_section(z)
+            if z < 0.36:
+                target -= 0.035 if z < 0.347 else 0.009
+            t = np.clip((yy - 1.55) / 0.33, 0, 1)
+            x = target + t * t * (3 - 2 * t) * (width - target)
+            half.append((x - max(0, 1.56 - yy) ** 2 * 3.5, yy))
+        path = [(-px, py) for px, py in half[:0:-1]] + half
+        # The sill descends towards the flap. Turn its bottom edge in to
+        # meet the wheelhouse instead of exposing the floor from below.
+        row = []
+        for x, yy in path:
+            drop = np.clip((1.93 - yy) / 0.32, 0, 1) * np.clip((0.404 - z) / 0.058, 0, 1)
+            row.append((x, yy, z - 0.025 * drop))
+        rows.append(row)
+    panel = pressing(mesh, "Rear valance", rows, paint)
+    normals = []
+    for v in panel.data.vertices:
+        x, y, z = v.co
+        t = min(1, max(0, (1.91 - y) / 0.215))
+        target = quarter_normal(x, y, z)
+        normal = v.normal
+        if abs(x) > 0.71 and y > 1.89 and z > 0.49:
+            # Use the same section through the corner. The outer bend of
+            # the shelf turns through 90 degrees in a much shorter run.
+            theta = np.clip((v.index % len(rows[0]) - len(rows[0]) // 2), -37, 37)
+            theta = math.copysign(max(0, abs(theta) - 21) * math.pi / 32, theta)
+            lift = np.interp(z, [0.49, 0.558, 0.591, 0.601, 0.608, 0.613, 0.616, 0.617, 0.619, 0.624, 0.636],
+                             [-0.29, -0.17, -0.038, 0.08, 0.38, 0.94, 1.72, 2.0, 1.5, 0.22, 0])
+            radial = Vector((math.sin(theta), math.cos(theta), lift)).normalized()
+            w = min(1, (abs(x) - 0.71) / 0.049, (z - 0.49) / 0.032, (y - 1.89) / 0.069)
+            normal = normal.lerp(radial, w)
+        normals.append(normal.lerp(target, t).normalized())
+    panel.data.normals_split_custom_set_from_vertices(normals)
+
+
+def quarter_normal(x, y, z):
+    # Match the reflection across the join between the bumper and quarter.
+    slope = np.interp(z, [0.34, 0.418, 0.455, 0.49, 0.55, 0.59, 0.625, 0.65],
+                      [-0.71, -0.56, -0.36, -0.12, 0, 0.05, 0.085, 0.07])
+    return Vector((math.copysign(1, x), 0.044 * (y - 1.65), slope)).normalized()
+
+
+def quarter_section(z):
+    return np.interp(z, [0.35, 0.41, 0.455, 0.49, 0.53, 0.57, 0.595, 0.625, 0.65],
+                     [0.735, 0.771, 0.793, 0.801, 0.803, 0.804, 0.803, 0.799, 0.794])
 
 
 def boot_skin(mesh, paint):
@@ -473,7 +551,7 @@ def build(api):
     # edge follows the rear wheel well, leaving it on the chassis.
     regions = {
         "Bonnet": np.array(
-            [[1, 0, 0, 0.613], [-1, 0, 0, 0.613], [0, 1, 0, 1.931], [0, -1, 0, -0.947], [0, 0, 1, -0.703]]
+            [[1, 0, 0, 0.613], [-1, 0, 0, 0.613], [0, 1, 0, 1.95], [0, -1, 0, -0.947], [0, 0, 1, -0.7115]]
         )
     }
     profile = [
@@ -550,6 +628,7 @@ def build(api):
         regions["Shelf" + side] = np.array(
             [[s, 0, 0, -0.60], [0, 1, 0, -0.79], [0, -1, 0, 1.06], [0, 0, 1, -0.899], [0, 0, -1, 0.934]]
         )
+    regions["Old bumper"] = np.array([[0, 1, 0, -1.595], [0, 0, -1, 0.638]])
     regions["Old quarters"] = np.array([[0, 1, 0, -1.425], [0, 0, 1, -0.817]])
     regions["Old sill"] = np.array([[0, 1, 0, -1.96], [0, 0, 1, -0.801], [1, 0, 0, 0.636], [-1, 0, 0, 0.636]])
     # The old glass, housing and stalk were all fused to the headliner.
@@ -561,6 +640,7 @@ def build(api):
     for name in [
         *rear_cuts,
         "Old quarters",
+        "Old bumper",
         "Old rearview",
         "Old sill",
         "Old post Left",
@@ -573,6 +653,37 @@ def build(api):
         "tripo_part_37",
     ]:
         objects.remove(objects[name], do_unlink=True)
+
+    # The donor folds back on itself just above both headlamps. Give the
+    # fixed panel and the rising bonnet a shared leading edge above the fold.
+    def leading_edge(x):
+        return -1.931 + 0.107 * x * x
+
+    for panel in ("Bonnet", "Shell"):
+        for v in panels[panel].data.vertices:
+            x, y, z = v.co
+            if abs(x) < 0.721 and 0.693 < z < 0.749 and y < -1.81:
+                edge = leading_edge(x)
+                weight = min(1, (z - 0.693) / 0.017, (0.749 - z) / 0.032,
+                             (0.721 - abs(x)) / 0.106, max(0, (edge + 0.046 - y) / 0.022))
+                v.co.y += weight * (edge + (z - 0.7115) * 0.87 - y)
+
+    rows = []
+    for x in np.linspace(-0.613, 0.613, 125):
+        y = leading_edge(x)
+        rows.append([(x, y - 0.0018, 0.710), (x, y - 0.0003, 0.7123), (x, y + 0.008, 0.7123)])
+    pressing(mesh, "Bonnet leading seal", rows, rubber)
+
+    # Fold the wing back behind the outer lens where the scan is open.
+    for side in [-1, 1]:
+        rows = []
+        for x in np.linspace(0.635, 0.699, 9):
+            y = -1.881 + 0.32 * (x - 0.666)
+            rows.append([(side * x, y, 0.694), (side * x, y + 0.003, 0.711)])
+        wing = pressing(mesh, "Wing return", rows, paint, side < 0)
+        wing.data.normals_split_custom_set_from_vertices(
+            [Vector((side, -1.32, 3.3)).normalized()] * len(wing.data.vertices)
+        )
 
     # Remove the painted-in seam left by the scan and restore the raised side strips separately.
     shell = panels["Shell"].data
@@ -610,6 +721,16 @@ def build(api):
             target = np.interp(z, heights, widths)
             if abs(x) > target - 0.053:
                 v.co.x = math.copysign(abs(x) + blend * (target - abs(x)), x)
+    rear_valance(mesh, paint)
+    # Press the sides of the rear bumper into one continuous curved land.
+    # Match the leading edge of the bumper to the retained lower quarter.
+    for v in shell.vertices:
+        x, y, z = v.co
+        if 1.47 < y < 1.596 and 0.351 < z < 0.655 and abs(x) > 0.695:
+            t = min(1, (y - 1.47) / 0.08, (z - 0.351) / 0.056,
+                    (0.655 - z) / 0.026, (abs(x) - 0.695) / 0.047)
+            width = quarter_section(z) - 0.007 * max(0, (y - 1.548) / 0.047)
+            v.co.x = math.copysign(abs(x) + t * (width - abs(x)), x)
     shell.update()
     shell.materials.append(paint)
     for f in shell.polygons:
@@ -621,7 +742,8 @@ def build(api):
                 and -0.94 < y < 1.5
                 and (0.61 < y < 0.88 or not 0.50 < z < 0.585)
             )
-            or (-1.30 < y < -0.753 and 0.650 < z < 0.90 and abs(x) > 0.70)
+            or (-1.963 < y < -0.753 and 0.30 < z < 0.90 and abs(x) > 0.68)
+            or (1.36 < y < 2.12 and 0.314 < z < 0.824 and abs(x) > 0.665)
             or (-0.984 < y < -0.75 and 0.457 < z < 0.611 and abs(x) > 0.78)
             or (1.22 < y < 1.842 and 0.458 < z < 0.630 and abs(x) > 0.72)
             or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
@@ -849,6 +971,28 @@ def build(api):
             weight = min(1, (z - 0.975) / 0.054, (1.218 - z) / 0.057, (y + 0.64) / 0.07, (-0.3 - y) / 0.07)
             target = Vector((math.copysign(1, x), -0.27, 0.64)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if abs(x) <= 0.625 and y < -1.87 and 0.698 < z < 0.712:
+            normals[i] = Vector((0.17 * x, -0.86, 1)).normalized()[:]
+        # The wing shoulder follows the curved bonnet line, with a
+        # progressively tighter roll as it approaches the headlamp.
+        if -1.933 < y < -0.825 and 0.548 < z < 0.885 and abs(x) > 0.603:
+            crown = np.interp(y, [-1.93, -1.85, -1.75, -1.65, -1.46, -1.30, -1.10, -0.96, -0.81],
+                              [0.698, 0.728, 0.755, 0.776, 0.811, 0.833, 0.864, 0.879, 0.896])
+            delta = crown - z
+            shoulder = np.interp(delta, [-0.005, 0.004, 0.018, 0.039, 0.068, 0.115, 0.190],
+                                 [4.9, 3.2, 1.4, 0.72, 0.42, 0.19, 0.10])
+            roll = np.interp(abs(x), [0.61, 0.687, 0.729, 0.76, 0.79], [12, 3.1, 1.2, 0.48, 0.06])
+            slope = min(shoulder * 1.35, max(roll, shoulder * 0.8))
+            rake = np.interp(y, [-1.93, -1.79, -1.43, -1.1], [0.38, 0.265, 0.155, 0.124])
+            target = Vector((math.copysign(1, x), -rake * (slope + 0.32), slope)).normalized()
+            w = min(1, (y + 1.933) / 0.033, (-0.825 - y) / 0.205, (z - 0.548) / 0.08,
+                    (abs(x) - 0.603) / 0.018)
+            normals[i] = Vector(normals[i]).lerp(target, w).normalized()[:]
+        if 1.415 < y < 2.09 and 0.315 < z < 0.658 and abs(x) > 0.685:
+            t = min(1, (y - 1.415) / 0.08, (2.09 - y) / 0.062, (z - 0.315) / 0.048,
+                    (0.658 - z) / 0.021, (abs(x) - 0.685) / 0.036)
+            target = quarter_normal(x, y, z)
+            normals[i] = Vector(normals[i]).lerp(target, t).normalized()[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -910,10 +1054,17 @@ def build(api):
     paint_normals = [n.vector[:] for n in skin.data.corner_normals]
     for i, loop in enumerate(skin.data.loops):
         x, y, z = skin.data.vertices[loop.vertex_index].co
-        if abs(abs(x) - 0.316) < 0.045 and -1.083 < y < -0.966 and z > 0.864:
-            paint_normals[i] = Vector((math.copysign(0.036, x), -0.092, 1)).normalized()[:]
+
+        if y < -0.946 and z > 0.70:
+            slope = np.interp(y, [-1.931, -1.895, -1.81, -1.67, -1.4, -1.1, -0.945],
+                              [0.74, 0.45, 0.30, 0.21, 0.14, 0.11, 0.10])
+            roll = np.interp(abs(x), [0, 0.33, 0.462, 0.6], [0, 0.037, 0.061, 0.028])
+            paint_normals[i] = Vector((math.copysign(roll, x), -slope, 1)).normalized()[:]
     skin.data.normals_split_custom_set(paint_normals)
     for obj in list(objects):
+        if obj.name.startswith("Washer jet"):
+            # Both nozzle feet seat on the refinished pressing.
+            obj.location.z += 0.006
         if obj.name.startswith(("Bonnet swage", "Washer jet")):
             attach(obj, hood)
         if obj.name in ("Manufacturer", "Model", "Boot latch", "Boot key slot") or obj.name.startswith(
@@ -924,6 +1075,7 @@ def build(api):
     for name, y, z, w in [("Radiator support", -1.79, 0.613, 1.16), ("Firewall", -0.98, 0.727, 1.24)]:
         box(name, 0, y, z, w, 0.062, 0.095, rubber, 0.012)
     for s in [-1, 1]:
+        box("Headlamp backing", s * 0.624, -1.873, 0.664, 0.093, 0.012, 0.044, api["pearlescent"], 0.003)
         box("Bonnet gutter", s * 0.616, -1.419, 0.668, 0.049, 0.895, 0.044, paint, 0.008)
         box("Inner wing", s * 0.456, -1.398, 0.487, 0.053, 0.838, 0.266, rubber, 0.014)
         box("Luggage side", s * 0.597, 1.688, 0.647, 0.073, 0.59, 0.52, rubber, 0.018)
@@ -1117,7 +1269,10 @@ def build(api):
                 quads if s < 0 else [q[::-1] for q in quads],
                 rubber,
             )
+            scraper.data.materials.append(api["chrome"])
             for f in scraper.data.polygons:
+                if f.index < len(quads) - 2 and f.index % n == 5:
+                    f.material_index = 1
                 f.use_smooth = f.index < len(quads) - 2 and 1 <= f.index % n <= 7
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
@@ -1132,7 +1287,8 @@ def build(api):
             grouped(leaf, box, "Handle pocket", s * 0.797, y, 0.776, 0.016, 0.150, 0.060, black, 0.005)
             grouped(leaf, box, "Lift handle", s * 0.808, y, 0.789, 0.018, 0.139, 0.026, rubber, 0.004)
             grouped(leaf, box, "Handle lip", s * 0.814, y, 0.778, 0.006, 0.131, 0.006, alloy, 0.001)
-            grouped(leaf, box, "Handle lower edge", s * 0.805, y, 0.749, 0.006, 0.144, 0.005, rubber, 0.001)
+            grouped(leaf, box, "Handle lower edge", s * 0.805, y, 0.749, 0.006, 0.144, 0.005, paint, 0.001)
+            grouped(leaf, box, "Handle recess", s * 0.805, y, 0.761, 0.005, 0.134, 0.019, rubber, 0.0018)
             if not rear:
                 for radius, x, mat in [(0.016, 0.800, rubber), (0.013, 0.804, api["chrome"])]:
                     bpy.ops.mesh.primitive_cylinder_add(

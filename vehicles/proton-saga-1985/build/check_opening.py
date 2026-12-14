@@ -350,6 +350,43 @@ def parts(prefix):
     return [o for o in meshes if o.name.startswith(prefix)]
 
 
+# Check the oblique views below the rear lamps and above the front arches.
+# Every shot must hit enamel, including triangles that used to retain the
+# donor's baked lighting. The waist rib and the face above it are separate.
+for sign in (-1, 1):
+    for y in np.linspace(1.55, 2.035, 98):
+        for z in (0.528, 0.545, 0.562):
+            hit, p, _, _, obj, _ = scene.ray_cast(deps, (sign, y, z), (-sign, 0, 0))
+            assert hit and obj.name.startswith("Impact strip") and abs(p.x) > 0.815, (sign, y, z)
+        for z in (0.49, 0.584, 0.60, 0.625):
+            hit, p, _, index, obj, _ = scene.ray_cast(deps, (sign, y, z), (-sign, 0, 0))
+            assert hit and abs(p.x) > 0.755 and obj.data.materials[obj.data.polygons[index].material_index].name == (
+                "Refinished bonnet enamel"
+            ), (sign, y, z, obj.name if hit else "gap")
+    for y in np.linspace(-1.797, -0.965, 105):
+        for z in np.linspace(0.685, 0.715, 7):
+            hit, p, _, index, obj, _ = scene.ray_cast(deps, (sign, y, z), (-sign, 0, 0))
+            assert hit and abs(p.x) > 0.693 and obj.data.materials[obj.data.polygons[index].material_index].name == (
+                "Refinished bonnet enamel"
+            ), (sign, y, z, obj.name if hit else "gap")
+
+    # Look past each clear main lens towards the gutter at the outer corner.
+    eye = np.array((sign * 1.32, -2.96, 0.764))
+    direction = np.array((sign * 0.606, -1.879, 0.6653)) - eye
+    hit, p, _, _, obj, _ = scene.ray_cast(deps, eye, direction)
+    assert hit and "indicator lens" in obj.name, (sign, obj.name)
+    hit, _, _, _, obj, _ = scene.ray_cast(deps, np.array(p) + direction * 0.002, direction)
+    assert hit and obj.name.startswith("Headlamp backing"), (sign, obj.name)
+# A missing section of the shut line exposes the radiator or the bonnet gutter.
+for x in np.linspace(-0.612, 0.612, 613):
+    hit, _, _, _, obj, _ = scene.ray_cast(deps, (x, -2.1, 0.7116), (0, 1, 0))
+    assert hit and obj.name == "Bonnet leading seal", (x, obj.name if hit else "gap")
+jets = parts("Washer jet")
+assert len(jets) == 2
+for jet in jets:
+    assert jet.parent == scene.objects["BonnetHinge"] and tree([jet]).overlap(tree([bonnet])), jet.name
+print("Passed rear strip, valance, wing paint, lamp backing and washer jet checks.")
+
 liners = tree([scene.objects["tripo_part_" + i] for i in ("1", "20", "21")] + [shell])
 for axle in ("Front", "Rear"):
     flaps = parts(axle + " mudflap")

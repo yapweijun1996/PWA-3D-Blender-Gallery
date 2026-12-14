@@ -60,8 +60,9 @@ def material(name, rgb, roughness, metal=0.0, coat=0.0, alpha=1.0):
 red = bpy.data.materials["Refinished bonnet enamel"]
 # Keep the clear coat readable on the rounded roof and rear shoulders.
 enamel = red.node_tree.nodes.get("Principled BSDF").inputs
-enamel["Roughness"].default_value = 0.49
-enamel["Coat Roughness"].default_value = 0.46
+enamel["Base Color"].default_value = (0.405, 0.0058, 0.010, 1)
+enamel["Roughness"].default_value = 0.48
+enamel["Coat Roughness"].default_value = 0.45
 enamel["Coat Weight"].default_value = 0.34
 rubber = material("Black impact moulding", (0.006, 0.007, 0.009), 0.49)
 black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
@@ -69,7 +70,7 @@ chrome = material("Bright metal", (0.63, 0.65, 0.67), 0.26, 0.76)
 pearlescent = material("Silver enamel", (0.76, 0.78, 0.74), 0.31, 0.25)
 blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.24)
 gold = material("Saga crest enamel", (0.96, 0.58, 0.035), 0.24, 0.15)
-glass = material("Smoky blue glazing", (0.038, 0.092, 0.14), 0.17, 0.13, 0.45, 0.33)
+glass = material("Smoky blue glazing", (0.021, 0.056, 0.068), 0.105, 0.065, 0.62, 0.435)
 white = material("Clear corner reflector", (0.26, 0.29, 0.32), 0.41, 0.33, 0.18)
 stop = material("Ruby lens", (0.35, 0.002, 0.004), 0.24, 0.25, 0.54)
 amber = material("Tangerine lens", (0.69, 0.122, 0.003), 0.27, 0.22, 0.42)
@@ -193,7 +194,7 @@ def impact_strip(sign, z, height, extent, bow):
     edge = 0.810 if front else 0.820
     x0 = edge - radius
     y0 = extent - bow
-    end = 1.680 if front else 1.838
+    end = 1.680 if front else 1.418
     stations = []
     for x in np.linspace(0, x0, 13):
         stations.append((x, extent - bow * (x / x0) ** 2, 0, 1))
@@ -201,6 +202,8 @@ def impact_strip(sign, z, height, extent, bow):
         stations.append(
             (x0 + radius * math.sin(a), y0 - radius * (1 - math.cos(a)), math.sin(a), math.cos(a))
         )
+    if not front:
+        stations.extend([(edge, 1.89, 1, 0), (edge, 1.53, 1, 0)])
     stations.append((edge, end, 1, 0))
     stations = [(-x, y, -nx, ny) for x, y, nx, ny in stations[:0:-1]] + stations
     half = height / 2
@@ -220,7 +223,9 @@ def impact_strip(sign, z, height, extent, bow):
     verts, faces = [], []
     for i, (x, y, nx, ny) in enumerate(stations):
         for j, (h, depth) in enumerate(section):
-            verts.append((x + nx * depth, sign * (y + ny * depth), z + h))
+            # Continue the same section all the way to the wheel arch.
+            cut = 0.82 * h if not front and y == end and abs(x) == edge else 0
+            verts.append((x + nx * depth, sign * (y + ny * depth - cut), z + h))
             if i:
                 a, b = n * i + j, n * i + (j + 1) % n
                 faces.append((a - n, b - n, b, a))
@@ -229,6 +234,11 @@ def impact_strip(sign, z, height, extent, bow):
     strip.data.materials.append(black)
     for f in list(strip.data.polygons)[:-2]:
         f.material_index = int(f.index % n == 4)
+    for face in list(strip.data.polygons)[:-2]:
+        face.use_smooth = True
+    for crease in strip.data.edges:
+        a, b = crease.vertices
+        crease.use_edge_sharp = a % n == b % n
     # Solid top of the front bumper below the lamp recesses.
     if front:
         pts = []
@@ -304,11 +314,11 @@ def nose():
         box(
             "Wing moulding",
             s * 0.804,
-            -0.866,
+            -0.859,
             0.545,
             0.032,
-            0.208,
-            0.047,
+            0.193,
+            0.046,
             rubber,
             0.004,
         )
@@ -559,6 +569,26 @@ def front_corner(sign):
                     quads.append((a, a + 3, a + 4, a + 1))
         mesh("Corner lens seal", rim, quads if sign * (z - 0.62) > 0 else [q[::-1] for q in quads], rubber)
 
+    # Cap the upper return with one continuous dark lip over the junction
+    # of the straight upper reveal and the raked corner gasket.
+    # Each row runs from the outside of the seal to its folded inner end.
+    rows = [
+        (0.654, -1.933, 0.654, -1.899), (0.671, -1.935, 0.668, -1.896),
+        (0.689, -1.925, 0.682, -1.891), (0.709, -1.915, 0.697, -1.885),
+        (0.722, -1.908, 0.708, -1.881), (0.731, -1.903, 0.714, -1.878),
+        (0.736, -1.898, 0.718, -1.875), (0.740, -1.891, 0.721, -1.871),
+        (0.742, -1.883, 0.723, -1.866), (0.742, -1.872, 0.725, -1.858),
+        (0.741, -1.855, 0.728, -1.846), (0.739, -1.837, 0.730, -1.835),
+        (0.736, -1.827, 0.730, -1.826),
+    ]
+    points = []
+    for x, y, u, v in rows:
+        for t, h in [(0, 0.692), (0, 0.6975), (0.07, 0.699), (0.88, 0.699), (1, 0.698), (1, 0.693)]:
+            points.append((sign * (x + t * (u - x)), y + t * (v - y), h))
+    faces = [(i, i + 6, i + 7, i + 1)[::sign] for i in range(len(points) - 6) if i % 6 != 5]
+    lip = mesh("Corner lens lip", points, faces, rubber)
+    for f in lip.data.polygons:
+        f.use_smooth = f.index % 5 != 2
     # A shallow reflector shield sits just ahead of the bulb inside the lens.
     contour = [
         (sign * 0.526 + 0.014 * math.cos(t), 0.617 + 0.012 * math.sin(t))
@@ -574,7 +604,7 @@ def bonnet():
         points, faces = [], []
         for i, t in enumerate(np.linspace(0, 1, 38)):
             x = side * (0.366 + 0.077 * t)
-            y = -1.918 + 0.955 * t
+            y = -1.899 + 0.936 * t
             rise = 0.0055 * min(1, t * 13, (1 - t) * 10)
             for dx, dz in [(-0.014, -0.002), (-0.002, rise), (0.002, rise), (0.017, -0.002)]:
                 hit, pos, _, _ = body.ray_cast((x + dx, y, 1.12), (0, 0, -1))
@@ -696,6 +726,7 @@ def glazing():
     windows.extend(
         f"{side} {row} door window seal" for side in ("Left", "Right") for row in ("front", "rear")
     )
+    gasket = material("Window weatherseal", (0.0038, 0.0044, 0.005), 0.64)
     for name in windows:
         obj = objects[name]
         side = "door" in name
@@ -774,7 +805,10 @@ def glazing():
             (-lip, -depth),
             (-lip, 0.0005),
             (0, 0.0028),
-            (0.002, 0.0031),
+            (0.0015, 0.0033),
+            (0.003, 0.0031),
+            (0.004, 0.0019),
+            (0.005, 0.0026),
             (width - 0.003, 0.0028),
             (width, 0),
             (width, -depth),
@@ -805,9 +839,9 @@ def glazing():
                 k = i * count + j
                 m = i * count + (j + 1) % count
                 faces.append((k, (k + count) % (n * count), (m + count) % (n * count), m))
-        seal = mesh(name, points, faces, rubber)
+        seal = mesh(name, points, faces, gasket)
         for f in seal.data.polygons:
-            f.use_smooth = 1 <= f.index % count <= 4
+            f.use_smooth = 1 <= f.index % count <= count - 3
         pane = mesh(
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],
@@ -989,6 +1023,12 @@ def trim():
             limit = 0.757 - 0.14 * (z - 0.551)
             blend = min(1, (z - 0.543) / 0.01, (0.697 - z) / 0.009, (-1.796 - y) / 0.031)
             v.co.x = math.copysign(abs(x) - blend * max(0, abs(x) - limit), x)
+        # Seat the return on top of the actual corner seal.
+        if 0.635 < abs(x) < 0.75 and -1.95 < y < -1.82 and 0.685 < z < 0.712:
+            limit = np.interp(abs(x), [0.635, 0.662, 0.705, 0.718, 0.73, 0.738],
+                              [-1.9, -1.893, -1.879, -1.869, -1.846, -1.818])
+            w = min(1, (z - 0.685) / 0.008, (0.712 - z) / 0.009, (abs(x) - 0.635) / 0.023)
+            v.co.y += w * max(0, limit - y)
     body.update()
     for f in body.polygons:
         x, y, z = f.center
@@ -996,7 +1036,7 @@ def trim():
             f.material_index = 1
         elif y < -1.795 and abs(x) > 0.649 and 0.527 < z < 0.708:
             f.material_index = 2
-    mirror = material("Silvered mirror glass", (0.42, 0.54, 0.59), 0.12, 0.55, 0.55)
+    mirror = material("Silvered mirror glass", (0.64, 0.735, 0.765), 0.085, 0.84, 0.32)
     for sign, side in [(1, "L"), (-1, "R")]:
         objects.remove(objects["Door mirror " + side], do_unlink=True)
         door_mirror(sign, side, mirror)
@@ -1044,6 +1084,13 @@ def door_mirror(sign, side, mirror):
             "Mirror " + name + " " + side, points, faces if sign > 0 else [f[::-1] for f in faces], mat
         )
         obj.data.shade_smooth()
+        if back:
+            # A single convex normal field across the cap and the rings
+            # prevents the central polygon from reflecting as a flat disc.
+            obj.data.normals_split_custom_set_from_vertices([
+                Vector((-sign * (0.32 - 1.9 * (sign * v.co.x - 0.834)), 1,
+                        2.6 * (v.co.z - 0.934))).normalized() for v in obj.data.vertices
+            ])
         if front:
             # A shallow compound crown avoids diagonal reflections from
             # the triangulated end cap of the rounded rectangle.
@@ -1092,7 +1139,7 @@ def door_mirror(sign, side, mirror):
 
 
 def tail():
-    impact_strip(1, 0.546, 0.043, 2.156, 0.027)
+    impact_strip(1, 0.545, 0.046, 2.156, 0.027)
     box("Rear plate recess", 0, 2.069, 0.73, 0.626, 0.033, 0.164, rubber, 0.004)
     box("Rear exhibition plate", 0, 2.088, 0.73, 0.57, 0.009, 0.139, plate, 0.003)
     for sign in (-1, 1):
@@ -1127,11 +1174,6 @@ def tail():
     reflector = material("Amber reflector", (0.42, 0.045, 0.001), 0.2, 0.21, 0.38)
     box("Boot key slot", 0, 2.068, 0.864, 0.003, 0.002, 0.015, black)
     for s in (-1, 1):
-        strip = box("Rear moulding", s * 0.806, 1.685, 0.545, 0.030, 0.332, 0.047, rubber, 0.004)
-        for v in strip.data.vertices:
-            if v.co.y < 1.6:
-                v.co.y -= 0.101 + (v.co.z - 0.545) * 0.82
-
         # The three optics share one raked perimeter. Stations progress from
         # the number plate to the curved return along the rear wing.
         reverse = [(0.316, 2.089), (0.379, 2.089)]
