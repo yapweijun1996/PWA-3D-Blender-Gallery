@@ -77,16 +77,30 @@ export function driveControls(
     switches.append(compact);
     lightButtons.push([light, compact]);
   }
-  const wiperButtons: HTMLButtonElement[] = [];
+  const weatherKeys = { rain: 'N', wipers: 'V', fast: 'B', wash: 'J' } as const;
+  type WeatherAction = keyof typeof weatherKeys;
+  const weatherActions = Object.keys(weatherKeys) as WeatherAction[];
+  const weatherButtons: [WeatherAction, HTMLButtonElement][] = [];
+  function weather(action: WeatherAction) {
+    if (action === 'wipers') drive.toggleWipers();
+    else drive.weather(action);
+  }
   if (drive.wipers) {
-    const makeSwitch = () => button(t('drive.wipers'), () => drive.toggleWipers(), 'drive-wipers');
-    const showroom = makeSwitch();
-    const road = makeSwitch();
-    road.title = t('drive.wipers') + ' (V)';
-    road.setAttribute('aria-keyshortcuts', 'V');
-    tools.insertBefore(showroom, start);
-    switches.append(road);
-    wiperButtons.push(showroom, road);
+    for (const parent of [tools, switches]) {
+      const row = h('div', { class: 'drive-weather' });
+      for (const key of weatherActions) {
+        const label = t(`drive.${key}`);
+        const b = button(label, () => weather(key), 'drive-' + key);
+        if (key === 'fast') b.setAttribute('aria-label', t('drive.fastWipers'));
+        if (parent === switches) {
+          b.title = (b.getAttribute('aria-label') ?? label) + ' (' + weatherKeys[key] + ')';
+          b.setAttribute('aria-keyshortcuts', weatherKeys[key]);
+        }
+        weatherButtons.push([key, b]);
+        row.append(b);
+      }
+      parent.append(row);
+    }
   }
   lamps.append(
     button(t('drive.off'), () => {
@@ -148,7 +162,9 @@ export function driveControls(
       if (!e.repeat) press(k, KEYS[k]);
     } else if (!e.repeat) {
       if (SHORTCUTS[k]) drive.toggle(SHORTCUTS[k]);
-      if (k === 'KeyV') drive.toggleWipers();
+      for (const action of weatherActions) {
+        if (k === 'Key' + weatherKeys[action]) weather(action);
+      }
       if (k === 'KeyC') cycle();
       if (k === 'KeyF' && document.fullscreenEnabled) {
         const action = document.fullscreenElement
@@ -190,7 +206,14 @@ export function driveControls(
   }
 
   drive.onChange = () => {
-    for (const b of wiperButtons) b.setAttribute('aria-pressed', String(drive.wipers?.enabled));
+    const rig = drive.wipers;
+    if (rig) {
+      for (const [key, b] of weatherButtons) {
+        const active = key === 'wipers' ? rig.enabled || rig.washing : key === 'wash' ? rig.washing : rig[key];
+        b.setAttribute('aria-pressed', String(active));
+        if (key === 'fast') b.textContent = t(rig.fast ? 'drive.fast' : 'drive.slow');
+      }
+    }
     for (const [light, b] of lightButtons) b.setAttribute('aria-pressed', String(drive.lights.has(light)));
     for (const [key, b] of buttons) b.setAttribute('aria-pressed', String(drive.held.has(key)));
     speed.textContent = String(drive.kmh);

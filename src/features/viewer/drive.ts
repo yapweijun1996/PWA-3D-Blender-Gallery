@@ -31,7 +31,14 @@ export class Drive {
 
   toggleWipers() {
     if (!this.wipers) return;
-    this.wipers.enabled = !this.wipers.enabled;
+    this.wipers.toggle();
+    this.change();
+  }
+
+  weather(action: 'rain' | 'fast' | 'wash') {
+    if (!this.wipers) return;
+    if (action === 'wash') this.wipers.wash();
+    else this.wipers[action] = !this.wipers[action];
     this.change();
   }
 
@@ -70,7 +77,9 @@ export class Drive {
   }
 
   step(dt: number) {
-    const wiping = this.wipers?.step(dt) ?? false;
+    const washing = this.wipers?.washing;
+    const wiping = this.wipers?.step(dt, this.car.speed) ?? false;
+    if (washing !== this.wipers?.washing) this.onChange?.();
     if (this.signal) this.flash = (this.flash + dt) % 0.9;
     if (!this.active) return wiping || this.signal;
     const prev = this.kmh;

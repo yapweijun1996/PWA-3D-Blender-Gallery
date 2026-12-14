@@ -228,3 +228,18 @@ clearance against the pane, separation and return to rest. For a manual check,
 turn on **Wipers**, enter **Test drive**, switch to the cabin and press V or tap
 **Wipers** mid-stroke. Both blades should finish the cycle and stay parked.
 Return to the showroom and verify that the switch is off.
+
+## Rain and washer checks
+
+![Front view of rain, a partial sweep, the washer jets and the return stroke](weather.jpg)
+
+The top row shows rain with the blades parked and during a sweep. Water should
+remain beyond the blade paths. The bottom row shows the washer spray and
+return stroke in dry weather. The droplet positions vary on each run.
+
+In the showroom, start **Rain** and switch on **Wipers**. Change **Slow**
+to **Fast** mid-sweep. Watch for continuity, then enter the cabin on the
+circuit. Turn off the wipers and rain. Use **Wash** from rest and check
+that the blades park after two full cycles. Repeat with continuous wiping
+enabled and check that wiping continues. Return to the showroom and verify
+that both control rows reflect the same settings.

@@ -92,4 +92,73 @@ describe('Saga wipers', () => {
       expect(m.geometry.getAttribute('position').array).toEqual(initial[i]);
     });
   });
+
+  it('changes speed without a jump and keeps continuous wiping after a wash', async () => {
+    const rig = bindWipers(await saga())!;
+    const drive = new Drive(() => {}, rig);
+    drive.toggleWipers();
+    drive.step(.375);
+    expect(rig.sweep).toBeCloseTo(.5);
+    drive.weather('fast');
+    drive.step(0);
+    expect(rig.sweep).toBeCloseTo(.5);
+    drive.step(.85 / 4);
+    expect(rig.sweep).toBeCloseTo(1);
+    drive.weather('wash');
+    drive.step(.25);
+    expect(rig.spraying).toBe(true);
+    drive.step(2);
+    expect(rig.washing).toBe(false);
+    expect(rig.fast && rig.enabled).toBe(true);
+    expect(drive.step(0)).toBe(true);
+    drive.toggleWipers();
+    expect(drive.step(.85)).toBe(false);
+    expect(rig.sweep).toBe(0);
+  });
+
+  it('sprays first, then wipes twice, and allows interruption and replay', async () => {
+    const rig = bindWipers(await saga())!;
+    const drive = new Drive(() => {}, rig);
+    drive.weather('wash');
+    expect(drive.step(.2)).toBe(true);
+    expect(rig.spraying).toBe(true);
+    expect(rig.sweep).toBe(0);
+    drive.step(.79);
+    expect(rig.spraying).toBe(false);
+    expect(rig.sweep).toBeCloseTo(1);
+    expect(drive.step(1.5)).toBe(true);
+    expect(rig.sweep).toBeCloseTo(1);
+    expect(drive.step(.76)).toBe(false);
+    expect(rig.washing).toBe(false);
+    expect(rig.sweep).toBe(0);
+    drive.weather('wash');
+    drive.step(.4);
+    drive.toggleWipers();
+    expect(rig.washing || rig.spraying).toBe(false);
+    expect(drive.step(1.5)).toBe(false);
+    expect(rig.sweep).toBe(0);
+  });
+
+  it('lazily creates one wet surface and traces both blades through a wrap in phase', async () => {
+    const update = vi.fn(() => false);
+    const create = vi.fn(() => ({ update }));
+    const rig = bindWipers(await saga(), create)!;
+    const drive = new Drive(() => {}, rig);
+    drive.toggleWipers();
+    drive.step(1.35);
+    expect(create).not.toHaveBeenCalled();
+    drive.weather('rain');
+    expect(drive.step(.3)).toBe(true);
+    expect(create).toHaveBeenCalledOnce();
+    expect(update).toHaveBeenLastCalledWith(.3, 0, true, 0, expect.closeTo(.9), expect.closeTo(1.1));
+    drive.weather('rain');
+    drive.toggleWipers();
+    update.mockReturnValueOnce(true);
+    expect(drive.step(1.5)).toBe(true);
+    expect(drive.step(.1)).toBe(false);
+    drive.weather('wash');
+    drive.step(.2);
+    expect(create).toHaveBeenCalledOnce();
+    expect(update).toHaveBeenLastCalledWith(.2, 0, false, .2, 0, 0);
+  });
 });

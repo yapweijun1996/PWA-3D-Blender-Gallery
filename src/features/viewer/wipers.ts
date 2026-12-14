@@ -1,10 +1,14 @@
+import type { createWeather } from './weather';
 import { Box3, MathUtils, Mesh, Quaternion, Raycaster, Vector3, type Group } from 'three';
 
 // Saga coachwork uses car-local coordinates, in metres, for the moving parts.
 const normal = new Vector3(0, .83, .55).normalize();
 const sections = 20;
 const poses = 24;
-const cycle = 1.5;
+const sprayDuration = .68;
+const sprayLead = .24;
+
+export const sweepAt = (phase: number) => .5 - .5 * Math.cos(2 * Math.PI * phase);
 
 function linkage(root: Group, glass: Mesh, second: boolean) {
   const suffix = second ? '001' : '';
@@ -68,7 +72,12 @@ function linkage(root: Group, glass: Mesh, second: boolean) {
     profiles[index] = result;
     return result;
   }
-  return (sweep: number) => {
+  // The lift is parallel to the pane normal, so it does not affect the wipe footprint.
+  function trace(sweep: number, points: Vector3[]) {
+    orient(sweep);
+    samples.forEach((sample, i) => points[i].copy(sample).applyQuaternion(rotation).add(offset));
+  }
+  function pose(sweep: number) {
     const u = sweep * poses;
     const low = Math.floor(u);
     const a = profile(low);
@@ -88,28 +97,63 @@ function linkage(root: Group, glass: Mesh, second: boolean) {
       }
       attr.needsUpdate = true;
     }
-  };
+  }
+  return { pose, trace, samples };
 }
 
-export function bindWipers(root: Group) {
+export function bindWipers(root: Group, weather?: typeof createWeather) {
   const pane = root.getObjectByName('Windshield_glass');
   if (!(pane instanceof Mesh)) return;
   const glass = new Mesh(pane.geometry, pane.material);
   const outer = linkage(root, glass, false);
   const inner = linkage(root, glass, true);
   if (!outer || !inner) return;
-  let elapsed = 0;
+  let phase = 0;
+  let sprayTime = 0;
+  let washCycles = 0;
+  let surface: ReturnType<typeof createWeather> | undefined;
   return {
     enabled: false,
+    fast: false,
+    rain: false,
     sweep: 0,
-    step(seconds: number) {
-      if (!this.enabled && !elapsed) return false;
-      elapsed += seconds;
-      if (elapsed >= cycle) elapsed = this.enabled ? elapsed % cycle : 0;
-      this.sweep = .5 - .5 * Math.cos(2 * Math.PI * elapsed / cycle);
-      outer(this.sweep);
-      inner(this.sweep);
-      return this.enabled || elapsed > 0;
+    get washing() { return washCycles > 0; },
+    get spraying() { return sprayTime > 0; },
+    wash() {
+      sprayTime = sprayDuration;
+      // Finish any partial sweep before counting the two full wash cycles.
+      washCycles = phase > 0 ? 3 : 2;
+    },
+    toggle() {
+      this.enabled = !(this.enabled || this.washing);
+      washCycles = sprayTime = 0;
+    },
+    step(seconds: number, speed = 0) {
+      if (!surface && weather && (this.rain || this.spraying)) {
+        surface = weather(root, pane, normal, [outer, inner]);
+      }
+      const moving = this.enabled || this.washing || phase > 0;
+      if (!moving && !surface && !this.rain) return false;
+      const dt = Math.max(0, seconds);
+      const spray = Math.min(dt, sprayTime);
+      // Let the jets reach the glass before starting from rest.
+      const delay = !phase && !this.enabled ? Math.max(0, sprayTime - (sprayDuration - sprayLead)) : 0;
+      sprayTime = Math.max(0, sprayTime - dt);
+      const advance = moving ? Math.max(0, dt - delay) / (this.fast ? .85 : 1.5) : 0;
+      const end = phase + advance;
+      const cycles = Math.floor(end);
+      // Keep the unwrapped phase for the wet surface, even on the frame crossing park.
+      const stop = this.enabled ? end : Math.min(end, washCycles || 1);
+      washCycles = Math.max(0, washCycles - cycles);
+      const running = this.enabled || this.washing;
+      const wet = surface?.update(dt, speed, this.rain, spray, phase, stop);
+      phase = running ? end % 1 : cycles ? 0 : end;
+      if (advance) {
+        this.sweep = sweepAt(phase);
+        outer.pose(this.sweep);
+        inner.pose(this.sweep);
+      }
+      return !!(running || phase || this.rain || wet);
     },
   };
 }

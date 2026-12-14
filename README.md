@@ -14,7 +14,16 @@ installable PWA with offline shell and a user-triggered update flow.
 
 [1985 Proton Saga](https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/#/model/MDL-0815) (`MDL-0815`) includes independent controls for four doors, the bonnet and the boot, plus a cabin view. The viewer discovers clips named `OpenFrontLeft`, `OpenFrontRight`, `OpenRearLeft`, `OpenRearRight`, `OpenBonnet` and `OpenBoot` and an optional perspective camera named `Cabin`. Each clip must drive its own hinge, starting closed. Reduced motion jumps to the requested pose. See [rebuild instructions and visual checks](vehicles/proton-saga-1985/qa/README.md).
 
-Select **View in 3D**, then **Lights**, **Wipers** or **Test drive**. Toggle **Wipers** in either view or press V on the circuit. Switching them off finishes the current sweep and parks both blades. On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. The circuit, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.
+Select **View in 3D** to use the controls in the showroom or choose **Test drive**. Weather settings carry across both views. Keyboard shortcuts apply on the circuit.
+
+| Control | Key | Action |
+| --- | --- | --- |
+| Rain | N | Toggle falling rain and windscreen droplets. The glass dries after rain stops. |
+| Wipers | V | Start continuous wiping or finish the current sweep and park. |
+| Slow / Fast | B | Toggle the selected speed between 1.5 and 0.85 seconds per cycle. |
+| Wash | J | Spray from both bonnet jets and run two full cycles. Continuous wiping stays on if previously enabled. |
+
+On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. The circuit, weather, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.
 
 [1985 Proton Saga | Showroom Red](https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/#/model/MDL-0820) (`MDL-0820`) is a separate interactive saloon. Choose **View in 3D** to orbit, open the doors, bonnet and boot, spin the wheels or switch to the right-hand cabin. Its optional `mobileAsset` loads on a coarse pointer or at widths up to 700 CSS pixels. Both previews use byte and SHA-256 validation. The details and download policy refer to the primary file. Licensing is unreviewed.
 

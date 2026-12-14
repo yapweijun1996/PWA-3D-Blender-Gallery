@@ -1,5 +1,7 @@
 .drive-tools { display: grid; gap: var(--sp-3); grid-template-columns: 1fr 1fr 1.2fr; margin-top: var(--sp-3); }
-.drive-tools:has(.drive-wipers) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); }
+.drive-weather { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); grid-column: 1 / -1; }
+.drive-switches .drive-weather { display: flex; gap: inherit; margin-left: 8px; }
+.drive-switches:has(.drive-weather) { flex-wrap: wrap; }
 .drive-tools .btn, .drive-tools .btn[aria-pressed=true] { padding: 4px; min-height: 44px; white-space: normal; line-height: 1.2; }
 .drive-tools + .vehicle-controls .btn-primary { background: var(--c-surface); color: var(--c-primary); }
 .drive-modal {
@@ -33,7 +35,7 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 }
 .drive-modal .btn:hover { background: #27405a; }
 .drive-modal .btn[aria-pressed=true], .drive-modal .btn:active { color: #0b2630; background: #76f4da; }
-.drive-switches .btn:nth-child(n+3):not(.drive-wipers) { font-size: 23px; }
+.drive-switches > .btn:nth-child(n+3) { font-size: 23px; }
 .drive-modal .drive-bottom .btn { height: 72px; min-width: 80px; font-size: 16px; }
 .drive-modal .drive-move .btn { font-size: 22px; }
 .drive-modal .btn.drive-gas { background: #006e60; }
@@ -52,9 +54,18 @@ body:has(.drive-modal[open]) { overflow: hidden; }
   .drive-modal .drive-move .btn { font-size: 18px; }
   .drive-bottom { bottom: max(12px, env(safe-area-inset-bottom)); }
 }
-@media (max-width: 420px) {
-  .drive-switches:has(.drive-wipers) { flex-wrap: wrap; }
-  .drive-tools:has(.drive-wipers) { grid-template-columns: 1fr 1fr; }
+@media (max-width: 960px) and (min-height: 481px), (max-width: 640px) {
+  .drive-switches .drive-weather { flex-basis: 100%; margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .drive-tools .drive-weather { gap: 5px; }
+  .drive-weather .btn, .drive-weather .btn[aria-pressed] { font-size: 12px; padding: 3px; }
+}
+@media (max-width: 400px) {
+  .drive-switches:has(.drive-weather) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(3, 44px);
+  }
+  .drive-switches > .btn:nth-child(-n+2) { padding: 3px; overflow-wrap: anywhere; }
 }
 .drive-modal .btn { transition: none; }
 .drive-indicator span { font-size: 12px; }

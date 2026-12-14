@@ -175,6 +175,8 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   const target = new Vector3();
   let course: ReturnType<typeof circuit> | undefined;
   const fog = new Fog(0xd4e6eb, 50, 224);
+  const overcast = new Color(0x8299ab);
+  const rainFog = new Fog(0xa9bac8, 16, 90);
   const studio = new Color(0x202937);
   return {
     render(aspect: number) {
@@ -195,15 +197,13 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
           course.group.removeFromParent();
           scene.fog = null;
         }
-        scene.background = drive.lights.size ? studio : null;
+        scene.background = drive.wipers?.rain || drive.lights.size ? studio : null;
         return;
       }
       if (!course) course = circuit();
-      if (!course.group.parent) {
-        scene.add(course.group);
-        scene.background = course.sky;
-        scene.fog = fog;
-      }
+      if (!course.group.parent) scene.add(course.group);
+      scene.background = drive.wipers?.rain ? overcast : course.sky;
+      scene.fog = drive.wipers?.rain ? rainFog : fog;
       const view = drive.camera === 'cabin' ? driver : camera;
       if (view !== driver) {
         const side = drive.camera === 'side';
