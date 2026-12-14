@@ -1,8 +1,8 @@
-# 1985 Proton Saga · MDL-0815 · v15
+# 1985 Proton Saga · MDL-0815 · v16
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v14 on the left and v15 on the right.
+The [matched comparison](comparison.jpg) shows the published v15 on the left and v16 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
@@ -10,28 +10,28 @@ The [capture manifest](captures.json) records camera settings, source, GLB and i
 The [turnaround](turnaround.jpg) samples 24 azimuths in 15° steps, starting
 at the front. The [review comparison](review.jpg) pairs intermediate
 exports on the left with the final model on the right. Each group of five rows
-shows the rear left, shoulder, opposite lid edge, C pillar and rear door foot.
-The final GLB has SHA-256 `9a6b5275fbfd34ee1bc06cec2f82f66e7cc5820f320e2d0cade1418185e661e3`.
+shows the rear door channel, its upper corner, the front three-quarter view,
+the windscreen header and the rearview housing.
+The final GLB has SHA-256 `401e2ce8282db31b2ebdda14b060f7d0bd41471d118c373956a94c927b040c2a`.
 
 ## Reference and scope
 
-- The supplied rear-left screenshot is the primary defect reference for v15.
-  The shot and shotR views approximate its perspective and use the same camera
-  settings for each model revision. The original projection is unknown.
-  The manifest records the reference hash. The private screenshot is excluded.
-  V14 reproduced the jagged upper border, uneven shut lines, dented corners
-  and broken highlights. The paired reference for the turnaround is v14.
+- Two supplied screenshots show the rear roof corner and the front windscreen.
+  The rearUser and frontUser views approximate their perspectives. The original
+  camera settings are unknown. The manifest records the screenshot hashes.
+  The private screenshots are excluded. The left column shows v15 under the
+  same cameras as v16. The first rows match the supplied rear and front views.
 
 - The [1985 Kuala Lumpur car](https://commons.wikimedia.org/wiki/File:%2785_Proton_Saga_in_Kuala_Lumpur.jpg)
   and the [1987 saloon](https://commons.wikimedia.org/wiki/File:1987_Proton_Saga_1.5_GLX_Saloon_(6819389105).jpg)
   show the window frames, quarter lights, handles, key barrels, rubbing strips and wheel arches.
-  For this review the reference capture IDs are `ref1` and `ref2` respectively.
-  The 1989 rear is `ref3`. Reference cameras are unknown.
+  In the v16 manifest real0 is the 1985 car and real1 is the adjacent-year
+  1989 rear view linked below. Reference cameras are unknown.
   Matched views compare revisions. Real-car comparisons are qualitative.
 
 - The [first-generation side view](https://commons.wikimedia.org/wiki/File:First_generation_Proton_Saga,_Kuala_Lumpur.jpg)
-  (ref4) and the rear view (ref3) guide the body-coloured window frames and the
-  position of the centre seam. Ref1 takes priority for the windscreen and mirror
+  and the rear view guide the body-coloured window frames and the
+  position of the centre seam. The 1985 car takes priority for the windscreen and mirror
   area. The project styling images are synthetic and secondary. The exact frame
   profile, rubber widths and paint colour are interpretations for this custom car.
   See the [dimension notes](../blueprint.json).
@@ -62,17 +62,17 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v15.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v15.glb
-cmp /tmp/saga-v15.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v16.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v16.glb
+cmp /tmp/saga-v16.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
 
 ## Geometry and interaction checks
 
-- Technical review passed. The exported GLB has 167,441 triangles including instances and
-  occupies 6,983,820 bytes. Khronos glTF Validator reported zero errors and warnings.
+- Technical review passed. The exported GLB has 168,801 triangles including instances and
+  occupies 7,033,528 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 108 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. Wheel geometry and driving physics are unchanged.
@@ -107,6 +107,11 @@ npm run build
   adjacent surface heights. Another 619 rays cover the sill above the lamps
   and plate, and 2,408 check for painted metal along the upper screen border.
   The tolerances apply to this model. Factory tolerances are unknown.
+- The roof check samples 7,191 positions around the aerial and 166 on the
+  two channels. The windscreen check follows 62 sight lines through the glass
+  to detect painted pillar returns. Another 4,032 rays sample both ends of
+  the scuttle. The checker verifies surface contact along the rearview
+  assembly from the roof to the pane and along the aerial to the mast.
 - The imported mirrors are checked for hinge ownership, contact at the mounting
   joints and clearance from the glass. The boot hardware follows the boot hinge.
   Probes verify the slot openings and crossbars, plus 710 samples across the black
@@ -124,43 +129,36 @@ npm run build
   Checks covered panel opening and closing, light switches, welcome projections, acceleration,
   steering, braking, reverse, reset, camera changes and exit. The mobile viewport used
   simulated touch for buttons and pointer input for held pedals. No physical phone was tested.
-- WebKit material sampling verified the crest, headlights, fog lamps, brake lights,
-  independent left and right signals and hazards at both ends. Chromium used Metal.
+- Chromium used Metal. The lamp checks cover switch states and the welcome
+  view. WebKit material samples verified the lit crest, both headlamps, fog
+  lamps, brake lenses, left and right indicators and both phases of the hazards.
 - The comparison views use a fixed perspective camera and fixed panel positions in the Gallery.
   Browser interaction tests use normal controls.
 
 ## Visual acceptance
 
-The first export removed the dents but left a visible joint under both C posts
-and the bottom of the gutter touched the lid return. The next export matched
-the quarter edges to the retained shell, tucked the gutter outside the moving
-edge and softened the clear coat on the red enamel.
-Oblique rays revealed slivers of the interior at the lower screen corners
-and the right shoulder. The third export extended the folded edges and apron,
-removed an obsolete seal block and formed a continuous channel. The fourth export
-carried the enamel across the roof and seated the rear glass with its rubber
-at the upper corners. The final pass softened the specular peak with adjusted
-paint and clear coat roughness. Lighting and camera positions are unchanged.
-In the matched 1,000 × 580 shot images, pixels with all three decoded RGB
-channels at or above 250 fell from 9,319 to 171. This counts near-white
-pixels in the full image, including trim and glass.
-The oblique check uses 7,298 rays across the quarter
-joins and 1,144 under the glass. These sample the suspected cracks on both
-sides from the rear three-quarter camera. Results apply to sampled areas.
+In the first export, deleting the old aerial also removed part of the roof.
+Restricting the cut to the mast and reshaping the foot restored the surface.
+The next pass left a red patch through the interior mirror bracket. A deeper
+pad and a dark headlining return closed it. Independent review then found a
+pointed end and a hairline on the rear channel in topRear. The final revisions
+tuck the channel into the C post, limit the lining material to the interior
+and refine the front mirror plinth. The cabin side of the front channel tapers
+inside the lining to prevent a small red triangle showing through the opposite
+upper windscreen corner. The review sheet shows intermediate
+exports in build order. Lighting and camera settings are unchanged.
 
-Independent visual review by `exterior_review` covered the following criteria
-on the final export. There are 159 Gallery captures including the default page.
-Owner review is unrecorded. The mirrors use simulated reflections and the
-wipers remain static.
+The independent review used a set of 179 Gallery captures including the default page.
+Owner review is unrecorded. The glass of both mirror types uses simulated
+reflections. Wipers remain static. The checks cover the views and poses listed.
 
 | Feature | Evidence and verdict |
 | --- | --- |
-| Upper rubber | PASS. Rim, lip and shot show a continuous curved band without the dark teeth in v14. |
-| C posts | PASS. CPost, cPostR and rearEdge show a continuous roll into the quarter panels. |
-| Lower corners | PASS. Shot, shotR, rearGlass and deck show the bottom rubber meeting the apron. |
-| Rear wings | PASS. Shoulder, cornerR and both lid views show rounded surfaces over the lamps without the old pinched corners. |
-| Lid reveal | PASS. Shot, shotR and deck show the same narrow reveal turning down both sides of the lid. |
-| Lower edge | PASS. Latch and rearPanel show an uninterrupted sill above the plate and both lights. |
-| Rear door trim | PASS. GlassFoot, sail, rear handles and rearSeal show the window strip ending at the return. |
-| Reflections | PASS. RearGlass, sail, rim and the paired rear views show continuous highlights over the repaired joins. |
-| Body and motion | PASS. Spin0–23, rearOpen, rearHalf, open, mid and cargo retain the stance, emblems, lights, wheels and panel movement. |
+| Roof channels | PASS. TopRear, rearTrack and its opposite show the channel ending at the quarter without the jagged pale strip. |
+| Roof and C posts | PASS. RearTurn, rearGlass, rim and lip retain the seal and heater lines with a smoother roof highlight. |
+| Front corners | PASS. FrontUser, aBase and opposite views show clear glass without the red wedges. |
+| Header and aerial | PASS. Header, headerOpp and wind show an uninterrupted painted edge above the seal and a seated aerial. |
+| Scuttle | PASS. FrontCap and frontOpen on both sides show the tray joining the wings without the detached end caps. |
+| Interior mirror | PASS. InnerMirror and fromSeat show a supported housing and recessed glass facing the cabin. |
+| Open panels | PASS. UpperOpen, frontOpen, halfB and open retain the fixed channels and moving door frames. |
+| Whole car | PASS. Spin0–23, hero, back and shot preserve the custom wheels, lamps, red body and v15 boot fit. |

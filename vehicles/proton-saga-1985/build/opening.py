@@ -552,10 +552,16 @@ def build(api):
         )
     regions["Old quarters"] = np.array([[0, 1, 0, -1.425], [0, 0, 1, -0.817]])
     regions["Old sill"] = np.array([[0, 1, 0, -1.96], [0, 0, 1, -0.801], [1, 0, 0, 0.636], [-1, 0, 0, 0.636]])
+    # The old glass, housing and stalk were all fused to the headliner.
+    regions["Old rearview"] = np.array([
+        [1, 0, 0, 0.15], [-1, 0, 0, 0.15], [0, 1, 0, 0.355], [0, -1, 0, -0.209],
+        [0, 0, 1, -1.12], [0, 0, -1, 1.251],
+    ])
     panels = split_shell(objects["tripo_part_0"], regions)
     for name in [
         *rear_cuts,
         "Old quarters",
+        "Old rearview",
         "Old sill",
         "Old post Left",
         "Old post Right",
@@ -622,11 +628,11 @@ def build(api):
             or (y < -0.92 and z > 0.69)
             # The whole roof needs the same finish. A texture boundary on
             # the crown breaks the reflection into visible triangles.
-            or (-0.23 < y < 1.22 and 1.264 < z < 1.368)
+            or (-0.29 < y < 1.22 and 1.252 < z < 1.368)
             or (1.07 < y < 1.43 and z > 0.845 and abs(x) > 0.49)
             or (1.36 < y < 1.94 and z > 0.596 and abs(x) > 0.70)
             # Remove the remnants of the scan's painted-in window surround.
-            or (-0.846 < y < -0.65 and 0.886 < z < 0.975 and abs(x) > 0.588)
+            or (-0.951 < y < -0.65 and 0.865 < z < 0.975 and abs(x) > 0.588)
             or (-0.32 < y < -0.173 and 1.236 < z < 1.321 and abs(x) > 0.36)
             or (
                 0.897 < z < 1.34
@@ -641,6 +647,13 @@ def build(api):
 
     bm = bmesh.new()
     bm.from_mesh(shell)
+    # Replace the bent aerial above its mounting foot.
+    old_mast = [v for v in bm.verts if 0.24 < v.co.x < 0.30 and -0.16 < v.co.y < 0.07 and v.co.z > 1.346]
+    bmesh.ops.delete(bm, geom=old_mast, context="VERTS")
+    for v in bm.verts:
+        x, y, z = v.co
+        if 0.23 < x < 0.30 and -0.17 < y < -0.10 and z > 1.32:
+            v.co.z = min(z, 1.322 + (y + 0.15) * 0.105)
     pillars = [v for v in bm.verts if abs(v.co.x) > 0.48 and 0.905 < v.co.z < 1.31 and not v.is_boundary]
     for _ in range(6):
         bmesh.ops.smooth_vert(
@@ -683,12 +696,22 @@ def build(api):
     shell.materials.append(rubber)
     for face in shell.polygons:
         x, y, z = face.center
-        if -0.85 < y < -0.245 and 0.895 < z < 1.30:
+        if -0.85 < y < -0.245 and 0.895 < z < 1.281:
             hit, point, _, _ = screen.ray_cast((x, y, 1.5), (0, 0, -1))
             if hit and abs(z - point.z) < 0.051:
                 face.material_index = len(shell.materials) - 1
+        if -0.24 < y < 1.017 and 1.225 < z < 1.32 and abs(x) < 0.49 and face.normal.z < -0.36:
+            face.material_index = len(shell.materials) - 1
+        if -0.276 < y < -0.135 and 1.215 < z < 1.275 and abs(x) < 0.475:
+            face.material_index = len(shell.materials) - 1
     wheel_openings(api, shell)
     fit_shoulders(shell)
+
+    def crown_normal(x, y):
+        lateral = np.interp(abs(x), [0, 0.37, 0.46, 0.5, 0.53, 0.56], [0, 0.12, 0.19, 0.32, 0.64, 1.65])
+        rake = np.interp(y, [-0.28, -0.235, -0.2, -0.08, 0.75, 0.98, 1.025, 1.062],
+                         [-0.95, -0.46, -0.19, -0.08, 0.06, 0.15, 0.32, 0.83])
+        return Vector((math.copysign(lateral, x), rake, 1)).normalized()
 
     def roof_normal(sign, y, z):
         slope = np.interp(z, [1.26, 1.284, 1.296, 1.312, 1.328], [0.415, 0.56, 0.90, 2.50, 5.5])
@@ -815,6 +838,17 @@ def build(api):
                 (abs(x) - 0.574) / 0.044,
             )
             normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
+        # Match the cross-car crown and the front and rear rolled edges
+        # with one continuous field across the scanned triangle splits.
+        if -0.32 < y < 1.12 and 1.235 < z < 1.37 and abs(x) < 0.585:
+            weight = min(1, (z - 1.235) / 0.038, (0.585 - abs(x)) / 0.044,
+                         (y + 0.32) / 0.041, (1.12 - y) / 0.065)
+            target = crown_normal(x, y)
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if -0.64 < y < -0.30 and 0.975 < z < 1.218 and abs(x) > 0.5:
+            weight = min(1, (z - 0.975) / 0.054, (1.218 - z) / 0.057, (y + 0.64) / 0.07, (-0.3 - y) / 0.07)
+            target = Vector((math.copysign(1, x), -0.27, 0.64)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -1287,15 +1321,15 @@ def build(api):
                 (0.026, 0.041),
                 (0, 0.036),
                 (-0.018, 0.041),
-                (-0.045, 0.067),
-                (-0.068, 0.111),
+                (-0.044, 0.064),
+                (-0.050, 0.072),
             ]:
                 points.append(api["side_point"](s, y + dy, z, inset))
         faces = [(i, i + 6, i + 7, i + 1) for i in range(len(points) - 6) if i % 6 != 5]
         pillar = mesh("Front pillar return", points, faces if s > 0 else [q[::-1] for q in faces], paint)
         pillar.data.materials.append(rubber)
         for f in pillar.data.polygons:
-            f.material_index = int(f.index % 5 < 2)
+            f.material_index = int(f.index % 5 < 2 or f.index % 5 == 4)
             f.use_smooth = not f.material_index
         # The narrow forward end of the lining disappears below the
         # pillar. Its flat land closes the gap behind the hinge shoe.
@@ -1306,11 +1340,12 @@ def build(api):
                 (-0.708, 0.891),
                 (-0.566, 0.891),
                 (-0.566, 0.960),
-                (-0.574, 0.963),
-                (-0.602, 0.963),
+                (-0.573, 0.967),
+                (-0.586, 0.969),
+                (-0.611, 0.967),
                 (-0.678, 0.923),
             ],
-            0.031,
+            0.024,
             0.082,
             rubber,
         )
@@ -1357,6 +1392,10 @@ def build(api):
                     dy *= np.interp(z, [0.912, 0.933], [1, 0])
                 points.append(api["side_point"](s, y + dy, z, d + tuck))
                 normal = roof_normal(s, y + dy, z) if z > 1.25 else Vector((s, 0, slope)).normalized()
+                if z > 1.25:
+                    x = points[-1][0]
+                    blend = min(1, (z - 1.25) / 0.023, max(0, (0.585 - abs(x)) / 0.044))
+                    normal = normal.lerp(crown_normal(x, y + dy), blend).normalized()
                 normals.append(normal)
         n = len(section)
         faces = [(i, i + 1, i + n + 1, i + n) for i in range(len(points) - n) if i % n != n - 1]
@@ -1388,9 +1427,67 @@ def build(api):
         floor.materials[0] = rubber
         floor.uv_layers.remove(floor.uv_layers.active)
     objects["tripo_part_13"].scale.x = 0.935
+    roof_trim(api, tube, vinyl)
     cabin(api, tube, vinyl, cloth, soft, alloy)
     contact_shadow(api)
     return hinges
+
+
+def roof_trim(api, tube, vinyl):
+    mesh, paint, rubber, box = [api[k] for k in ("mesh", "red", "rubber", "box")]
+    # The rail turns down behind the moving door tops. Its dark outer
+    # fold is separate from the seals and stays with the body.
+    edging = api["material"]("Graphite window channel", (0.009, 0.010, 0.012), 0.78)
+    for part in bpy.context.scene.objects:
+        if part.name.startswith(("Cant rail", "Sail trim")):
+            part.data.materials[0] = edging
+    for sign in (-1, 1):
+        rows = []
+        for y, height in [(-0.282, 1.226), (-0.262, 1.247), (-0.244, 1.264), (-0.215, 1.277), (-0.191, 1.285),
+                          (-0.153, 1.291), (-0.09, 1.294), (0.16, 1.296), (0.50, 1.296),
+                          (0.705, 1.295), (0.741, 1.294), (0.762, 1.292), (0.779, 1.288),
+                          (0.790, 1.284), (0.799, 1.279), (0.806, 1.271), (0.813, 1.257)]:
+            x = api["side_point"](1, y, height)[0]
+            # Tuck the channel under the curved quarter return as the seal turns down.
+            x -= np.interp(y, [-0.282, -0.262, -0.244, 0.762, 0.790, 0.799, 0.806, 0.813],
+                           [0.034, 0.014, 0, 0, 0.002, 0.005, 0.011, 0.023])
+            drop = np.interp(y, [0.747, 0.772, 0.795, 0.813], [0, 0.001, 0.004, 0.005])
+            # Narrow the underside at the A post so it stays behind the headlining.
+            return_width = np.interp(y, [-0.282, -0.262, -0.244], [0.028, 0.044, 0.063])
+            rows.append([(sign * (x - inset), y, height + rise - drop) for inset, rise in [
+                (0.069, 0.006), (0.040, 0.008), (0.022, 0.005), (0.014, 0.001),
+                (0.012, -0.004), (0.011, -0.023), (0.013, -0.045), (return_width, -0.040)
+            ]])
+        rail = pressing(mesh, "Roof edge", rows, paint, sign > 0)
+        rail.data.materials.append(edging)
+        for f in rail.data.polygons:
+            f.material_index = int(f.index % 7 == 6 or (f.index >= 14 and f.index % 7 >= 3))
+        # Blend the painted lip into the curved quarter at the rear corner.
+        normals = []
+        for v in rail.data.vertices:
+            y = v.co.y
+            weight = np.clip((y - 0.744) / 0.053, 0, 1) if v.index % 8 < 4 else 0
+            normals.append(v.normal.lerp(Vector((sign * 1.55, 0.12, 1)).normalized(), weight).normalized())
+        rail.data.normals_split_custom_set_from_vertices(normals)
+
+    # Gently rounded black housing, inset rear-facing glass and dipping tab.
+    glass = api["material"]("Interior silvered glass", (0.30, 0.38, 0.42), 0.16, 0.52, 0.35)
+    for name, y, width, depth, height, radius, mat in [
+        ("Rearview housing", -0.286, 0.226, 0.031, 0.069, 0.013, rubber),
+        ("Rearview rim", -0.271, 0.222, 0.008, 0.066, 0.003, edging),
+        ("Rearview glass", -0.266, 0.209, 0.004, 0.054, 0.0016, glass),
+    ]:
+        obj = box(name, 0, y, 1.198, width, depth, height, mat, radius)
+        obj.modifiers[0].segments = 5
+    box("Rearview dip tab", 0, -0.275, 1.160, 0.034, 0.018, 0.008, vinyl, 0.003)
+    box("Rearview mounting pad", 0, -0.249, 1.259, 0.057, 0.057, 0.028, rubber, 0.007)
+    tube("Rearview stalk", [(0, -0.242, 1.256), (0, -0.256, 1.241), (0, -0.285, 1.222)], 0.009, rubber)
+    box("Aerial plinth", 0.264, -0.135, 1.328, 0.048, 0.067, 0.029, rubber, 0.009)
+    ferrule = tube("Aerial ferrule", [(0.264, -0.135, 1.339), (0.265, -0.121, 1.366)], 0.009, rubber)
+    mast = tube("Aerial mast", [(0.265, -0.121, 1.36), (0.273, 0.048, 1.544)], 0.0025, vinyl)
+    for part in (ferrule, mast):
+        part.data.use_fill_caps = True
+        part.data.bevel_resolution = 2
 
 
 def cabin(api, tube, vinyl, cloth, soft, alloy):

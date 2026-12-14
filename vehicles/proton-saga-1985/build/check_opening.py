@@ -2,7 +2,7 @@
 
 import sys
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, pairwise, product
 from math import radians
 
 import bpy
@@ -147,6 +147,42 @@ for sign in (-1, 1):
         material = obj.data.materials[obj.data.polygons[index].material_index]
         assert material.name == "Refinished bonnet enamel", (sign, y, z, material.name)
 print("Passed closed perimeter, glazing registration, windscreen and belt contact checks.")
+
+# Inspect the roof over and around the aerial. A deleted triangle here
+# can expose the headlining even though the perimeter is still intact.
+for x in np.linspace(0.19, 0.34, 51):
+    for y in np.linspace(-0.18, 0.24, 141):
+        hit, p, _, _, obj, _ = scene.ray_cast(deps, (x, y, 1.6), (0, 0, -1))
+        assert hit and p.z > 1.30 and (obj.name == "Shell" or obj.name.startswith("Aerial")), (x, y, p.z)
+
+for sign in (-1, 1):
+    # Sight through the glass from both front three-quarter cameras.
+    eye = np.array((sign * 1.58, -1.94, 1.45))
+    for x, y, z in np.linspace((0.564, -0.530, 1.077), (0.584, -0.609, 1.018), 31):
+        direction = np.array((sign * x, y, z)) - eye
+        hit, p, _, _, obj, _ = scene.ray_cast(deps, eye, direction)
+        assert hit and obj.name == "Windshield glass", (sign, y, obj.name)
+        hit, _, _, index, obj, _ = scene.ray_cast(deps, np.array(p) + 0.002 * direction, direction)
+        assert hit and obj.data.materials[obj.data.polygons[index].material_index].name != "Refinished bonnet enamel", (
+            sign, y, obj.name
+        )
+    for x in np.linspace(0.635, 0.676, 42):
+        for y in np.linspace(-0.860, -0.813, 48):
+            hit, p, _, _, obj, _ = scene.ray_cast(deps, (sign * x, y, 1.25), (0, 0, -1))
+            assert hit and p.z > 0.874 and obj.name.startswith("Scuttle"), (sign, x, y, obj.name)
+    for y in np.linspace(-0.1, 0.72, 83):
+        hit, p, _, _, obj, _ = scene.ray_cast(deps, (sign * 0.544, y, 1.45), (0, 0, -1))
+        assert hit and p.z > 1.29 and obj.name.startswith("Roof edge"), (sign, y, obj.name)
+
+for prefix, chain in [
+    ("Rearview ", ["mounting pad", "stalk", "housing", "rim", "glass"]),
+    ("Aerial ", ["plinth", "ferrule", "mast"]),
+]:
+    parts = [scene.objects["Shell"]] + [scene.objects[prefix + name] for name in chain]
+    surfaces = [tree([part]) for part in parts]
+    for i, (a, b) in enumerate(pairwise(surfaces)):
+        assert a.overlap(b), (parts[i].name, parts[i + 1].name)
+print("Passed roof, aerial, pillar return, scuttle and rearview checks.")
 
 # The pivot must carry the case without entering the visible face of the
 # glass. Verify each junction on the imported mesh as well as its parent.

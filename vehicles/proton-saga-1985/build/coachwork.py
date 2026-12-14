@@ -876,14 +876,26 @@ def scuttle():
     for face in plenum.data.polygons:
         face.material_index = int(face.index % 6 >= 4)
 
+    # The plenum folds into each wing. Share its last section so the
+    # opening is closed even when viewed under the lip with the lid up.
     for side in (-1, 1):
-        box("Scuttle end cap", side * 0.637, -0.839, 0.886, 0.029, 0.162, 0.019, red, 0.007)
-        # Fold the plenum end into the foot of the windscreen pillar.
-        end = [(side * x, y, z) for x, y, z in [
-            (0.617, -0.839, 0.885), (0.650, -0.839, 0.888),
-            (0.665, -0.757, 0.911), (0.613, -0.752, 0.913),
+        edge = [(abs(x), y, z) for x, y, z in points[-7:]]
+        rows = [edge, [
+            (0.650, -0.939, 0.858), (0.650, -0.939, 0.879), (0.650, -0.922, 0.882),
+            (0.650, -0.864, 0.887), (0.650, -0.771, 0.908), (0.650, -0.755, 0.911),
+            (0.650, -0.755, 0.864),
+        ], [
+            (0.690, -0.939, 0.852), (0.690, -0.939, 0.872), (0.694, -0.922, 0.876),
+            (0.702, -0.864, 0.880), (0.711, -0.781, 0.890), (0.713, -0.758, 0.891),
+            (0.713, -0.758, 0.862),
         ]]
-        mesh("Scuttle return", end, [(0, 1, 2, 3)[::side]], red)
+        vertices = [(side * x, y, z) for row in rows for x, y, z in row]
+        quads = [(i, i + 7, i + 8, i + 1)[::side] for i in range(14) if i % 7 != 6]
+        end = mesh("Scuttle return", vertices, quads, red)
+        end.data.shade_smooth()
+        end.data.normals_split_custom_set_from_vertices([
+            Vector((side * 0.08, -0.18, 1)).normalized() for _ in vertices
+        ])
 
     slots, faces = [], []
     for sign in (-1, 1):
@@ -996,8 +1008,8 @@ def door_mirror(sign, side, mirror):
     side_panel(
         "Mirror shoe " + side,
         sign,
-        [(-0.687, 0.879), (-0.572, 0.879), (-0.572, 0.957),
-         (-0.575, 0.962), (-0.589, 0.962), (-0.660, 0.911)],
+        [(-0.702, 0.879), (-0.572, 0.879), (-0.572, 0.957),
+         (-0.575, 0.962), (-0.593, 0.962), (-0.684, 0.913)],
         -0.013,
         0.005,
         rubber,
