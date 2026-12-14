@@ -1,3 +1,5 @@
+import type { bindWipers } from './wipers';
+
 /** Metres and radians, Three.js Y-up. At the start the nose points along +Z, left is +X. */
 export const TRACK_RADIUS = 35;
 export const STRAIGHT = 52;
@@ -25,7 +27,13 @@ export class Drive {
   flash = 0;
   onChange?: () => void;
 
-  constructor(private wake: () => void) {}
+  constructor(private wake: () => void, readonly wipers?: ReturnType<typeof bindWipers>) {}
+
+  toggleWipers() {
+    if (!this.wipers) return;
+    this.wipers.enabled = !this.wipers.enabled;
+    this.change();
+  }
 
   get signal() {
     return this.lights.has('left') || this.lights.has('right') || this.lights.has('hazard');
@@ -62,8 +70,9 @@ export class Drive {
   }
 
   step(dt: number) {
+    const wiping = this.wipers?.step(dt) ?? false;
     if (this.signal) this.flash = (this.flash + dt) % 0.9;
-    if (!this.active) return this.signal;
+    if (!this.active) return wiping || this.signal;
     const prev = this.kmh;
     const gear = Math.sign(this.car.speed);
     const car = this.car;
@@ -94,6 +103,6 @@ export class Drive {
       car.roll = (car.roll + distance / TYRE_RADIUS) % (2 * Math.PI);
     }
     if (this.kmh !== prev || gear !== Math.sign(car.speed)) this.onChange?.();
-    return !!(this.signal || car.speed || car.steer || this.held.size);
+    return !!(wiping || this.signal || car.speed || car.steer || this.held.size);
   }
 }

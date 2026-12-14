@@ -6,6 +6,7 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { bindWipers } from './wipers';
 import { Drive } from './drive';
 import { driveScene } from './drive-scene';
 import { vehicleMotion } from './vehicle';
@@ -249,6 +250,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
     hooks.render_game_to_text = () => JSON.stringify({
       mode: state.active ? state.camera : 'showroom', axes: '+Z forward at start, +X left, metres',
       ...state.car, kmh: state.kmh, lights: [...state.lights], braking: state.braking,
+      wipers: state.wipers?.enabled, sweep: state.wipers?.sweep,
       pedals: [...state.held], blink: state.flash < .45 && state.signal,
     });
     hooks.advanceTime = ms => renderNow(ms / 1000);
@@ -274,7 +276,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
         const view = root.getObjectByName('Cabin');
         if (view instanceof PerspectiveCamera) cabin = view;
         if (cabin && root.getObjectByName('Sport_wheel_front_left')) {
-          drive = new Drive(requestRender);
+          drive = new Drive(requestRender, bindWipers(root));
           road = driveScene(root, scene, drive, cabin);
           if (import.meta.env.DEV) installTestHooks(drive);
         }

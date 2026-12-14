@@ -1,4 +1,5 @@
 .drive-tools { display: grid; gap: var(--sp-3); grid-template-columns: 1fr 1fr 1.2fr; margin-top: var(--sp-3); }
+.drive-tools:has(.drive-wipers) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); }
 .drive-tools .btn, .drive-tools .btn[aria-pressed=true] { padding: 4px; min-height: 44px; white-space: normal; line-height: 1.2; }
 .drive-tools + .vehicle-controls .btn-primary { background: var(--c-surface); color: var(--c-primary); }
 .drive-modal {
@@ -32,7 +33,7 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 }
 .drive-modal .btn:hover { background: #27405a; }
 .drive-modal .btn[aria-pressed=true], .drive-modal .btn:active { color: #0b2630; background: #76f4da; }
-.drive-switches .btn:nth-child(n+3) { font-size: 23px; }
+.drive-switches .btn:nth-child(n+3):not(.drive-wipers) { font-size: 23px; }
 .drive-modal .drive-bottom .btn { height: 72px; min-width: 80px; font-size: 16px; }
 .drive-modal .drive-move .btn { font-size: 22px; }
 .drive-modal .btn.drive-gas { background: #006e60; }
@@ -50,6 +51,10 @@ body:has(.drive-modal[open]) { overflow: hidden; }
   .drive-modal .drive-bottom .btn { font-size: 13px; min-width: clamp(50px, 16vw, 78px); height: 60px; padding: 2px; }
   .drive-modal .drive-move .btn { font-size: 18px; }
   .drive-bottom { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) {
+  .drive-switches:has(.drive-wipers) { flex-wrap: wrap; }
+  .drive-tools:has(.drive-wipers) { grid-template-columns: 1fr 1fr; }
 }
 .drive-modal .btn { transition: none; }
 .drive-indicator span { font-size: 12px; }

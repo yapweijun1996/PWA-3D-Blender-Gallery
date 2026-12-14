@@ -192,7 +192,7 @@ the header.
 - The instrument hood overlaps the dash and gauge cluster. Three height
   checks verify its rise. Both mirror pads meet their moving frames.
   The checker tests pivot, arm, coupler, bridge, yoke and blade contact
-  and the parked blade profile. The wipers have no sweep animation.
+  and the parked blade profile. The GLB stores the parked wipers. The gallery animates them at runtime.
 
 ## Visual acceptance
 
@@ -214,3 +214,17 @@ Technical and independent visual checks passed. Owner review of v23 is
 unrecorded. The checks cover the sampled poses and lighting only.
 The Blender exporter retains its existing shared texture sampler warning.
 The exported file passed the separate Khronos validator.
+
+## Gallery wiper check
+
+The v23 captures above predate the gallery wiper switch. The model file is unchanged.
+These front views show the parked position, rising stroke, maximum travel and return
+to park in reading order. The first and last WebKit captures matched byte for byte.
+
+![Saga wiper cycle viewed from the front](wipers.jpg)
+
+Run `npm test -- tests/wipers.test.ts` to check the exported mesh names, blade
+clearance against the pane, separation and return to rest. For a manual check,
+turn on **Wipers**, enter **Test drive**, switch to the cabin and press V or tap
+**Wipers** mid-stroke. Both blades should finish the cycle and stay parked.
+Return to the showroom and verify that the switch is off.

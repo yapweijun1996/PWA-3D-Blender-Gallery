@@ -77,6 +77,17 @@ export function driveControls(
     switches.append(compact);
     lightButtons.push([light, compact]);
   }
+  const wiperButtons: HTMLButtonElement[] = [];
+  if (drive.wipers) {
+    const makeSwitch = () => button(t('drive.wipers'), () => drive.toggleWipers(), 'drive-wipers');
+    const showroom = makeSwitch();
+    const road = makeSwitch();
+    road.title = t('drive.wipers') + ' (V)';
+    road.setAttribute('aria-keyshortcuts', 'V');
+    tools.insertBefore(showroom, start);
+    switches.append(road);
+    wiperButtons.push(showroom, road);
+  }
   lamps.append(
     button(t('drive.off'), () => {
       if (drive.lights.has('welcome')) welcome(false);
@@ -137,6 +148,7 @@ export function driveControls(
       if (!e.repeat) press(k, KEYS[k]);
     } else if (!e.repeat) {
       if (SHORTCUTS[k]) drive.toggle(SHORTCUTS[k]);
+      if (k === 'KeyV') drive.toggleWipers();
       if (k === 'KeyC') cycle();
       if (k === 'KeyF' && document.fullscreenEnabled) {
         const action = document.fullscreenElement
@@ -178,6 +190,7 @@ export function driveControls(
   }
 
   drive.onChange = () => {
+    for (const b of wiperButtons) b.setAttribute('aria-pressed', String(drive.wipers?.enabled));
     for (const [light, b] of lightButtons) b.setAttribute('aria-pressed', String(drive.lights.has(light)));
     for (const [key, b] of buttons) b.setAttribute('aria-pressed', String(drive.held.has(key)));
     speed.textContent = String(drive.kmh);
