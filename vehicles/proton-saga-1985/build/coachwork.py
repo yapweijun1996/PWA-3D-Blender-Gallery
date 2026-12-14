@@ -58,21 +58,28 @@ def material(name, rgb, roughness, metal=0.0, coat=0.0, alpha=1.0):
 
 
 red = bpy.data.materials["Refinished bonnet enamel"]
-# Keep the clear coat readable on the rounded roof and rear shoulders.
+# Keep the pigmented base broad under a tighter clear highlight.
 enamel = red.node_tree.nodes.get("Principled BSDF").inputs
-enamel["Base Color"].default_value = (0.405, 0.0058, 0.010, 1)
-enamel["Roughness"].default_value = 0.48
-enamel["Coat Roughness"].default_value = 0.45
-enamel["Coat Weight"].default_value = 0.34
+enamel["Base Color"].default_value = (0.337, 0.0036, 0.0065, 1)
+enamel["Metallic"].default_value = 0.04
+enamel["Roughness"].default_value = 0.42
+enamel["Specular IOR Level"].default_value = 0.17
+enamel["Coat Roughness"].default_value = 0.355
+enamel["Coat Weight"].default_value = 0.20
 rubber = material("Black impact moulding", (0.006, 0.007, 0.009), 0.49)
 black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
-chrome = material("Bright metal", (0.63, 0.65, 0.67), 0.26, 0.76)
+chrome = material("Bright metal", (0.48, 0.505, 0.54), 0.165, 0.96)
 pearlescent = material("Silver enamel", (0.76, 0.78, 0.74), 0.31, 0.25)
-blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.24)
-gold = material("Saga crest enamel", (0.96, 0.58, 0.035), 0.24, 0.15)
-glass = material("Smoky blue glazing", (0.021, 0.056, 0.068), 0.105, 0.065, 0.62, 0.435)
-windshield = material("Laminated windscreen", (0.021, 0.056, 0.068), 0.42, 0.0, 0.0, 0.44)
-windshield.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.14
+blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.33)
+blue.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.18
+gold = material("Saga crest enamel", (0.84, 0.465, 0.028), 0.29, 0.42)
+# Both panes use a dielectric tint. Limit the windscreen reflection to
+# keep the gauges visible in the high front view and from the driver seat.
+tint = (0.006, 0.025, 0.030)
+glass = material("Smoky blue glazing", tint, 0.17, alpha=0.39)
+windshield = material("Laminated windscreen", tint, 0.25, alpha=0.36)
+glass.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.28
+windshield.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.115
 white = material("Clear corner reflector", (0.26, 0.29, 0.32), 0.41, 0.33, 0.18)
 stop = material("Ruby lens", (0.35, 0.002, 0.004), 0.24, 0.25, 0.54)
 amber = material("Tangerine lens", (0.69, 0.122, 0.003), 0.27, 0.22, 0.42)
@@ -259,7 +266,7 @@ def nose():
 
     # Build a single pressed surround with four actual openings. Shared
     # edges between bars are internal and must not form bevel seams.
-    grille_red = material("Radiator enamel", (0.442, 0.006, 0.012), 0.38, 0.09, 0.14)
+    grille_red = material("Radiator enamel", (0.337, 0.004, 0.007), 0.40, 0.035, 0.10)
     rows = [0.541, 0.555, 0.578, 0.588, 0.611, 0.697]
     points, faces = [], []
     for z in rows:

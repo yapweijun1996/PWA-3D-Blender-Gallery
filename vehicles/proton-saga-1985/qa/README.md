@@ -1,34 +1,35 @@
-# 1985 Proton Saga · MDL-0815 · v19
+# 1985 Proton Saga · MDL-0815 · v20
 
-The front roof channels are shown below at the same scale. The left column
-is v18 and the right is v19. The rows are crops from joint and jointOpp,
-400 × 245 pixels each, starting at (289, 158) and (311, 158) respectively.
+The left column shows v19. The right column shows v20 under the same
+Gallery lighting. The rows compare the rear shoulder, side glass, front
+badge and alloy wheel.
 
-![Front roof channel close-ups on both sides](corners.jpg)
+![Paint, glazing and metal finishes](finishes.jpg)
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v18 on the left and v19 on the right.
+The [matched comparison](comparison.jpg) shows the published v19 on the left and v20 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
 
 The [turnaround](turnaround.jpg) samples 24 azimuths in 15° steps, starting
 at the front. The [closer views](zoom.jpg) use the same angles at 71.5% of the
-camera distance. The [review comparison](review.jpg) pairs each intermediate
-export on the left with the final model on the right. Each group of twelve rows
-covers both close corners, the top and raking views, the original two
-channel views, a door-open view, a side profile and four views across the windscreen.
-The final GLB has SHA-256 `4b3a43b1315a289e0502de2515e44c579607d136261271992450e33905b28653`.
+camera distance. The [review comparison](review.jpg) pairs the first material
+trial on the left with the final export on the right. The views are hero,
+back, zoom12, rearGlass, sideView, frontWheel, crest and wind. The
+[previous roof detail](corners.jpg) is the historical v18 to v19 comparison.
+The final GLB has SHA-256 `ddc820371a468e4050f057ed36741956de409e4f39435d133f43b2f703cfc1bf`.
 
 ## Reference and scope
 
-- The reference is the v18 roof joint visible in fore and foreOpp at
-  commit `200d204`. The first six rows compare joint, steep and fore from
-  both sides. They are followed by oblique and side profiles, then the
-  fully open and half-open positions. Both exports use identical views.
-  The goal is to remove the pointed notch while preserving the surrounding
-  body, trim and moving door. Historical styling references follow.
+- The reference for the finish pass is the published v19 car at
+  `a8723ed`. Both versions use identical cameras, lighting, renderer
+  settings and frame poses. The target is a richer red with readable
+  reflections, a clearer view into the cabin and distinct metal finishes.
+  These are visual interpretations for this custom car. No factory paint
+  code, measured gloss, optical transmission or physical mirror simulation
+  is implied. Historical styling references follow.
 
 - The [1985 Kuala Lumpur car](https://commons.wikimedia.org/wiki/File:%2785_Proton_Saga_in_Kuala_Lumpur.jpg)
   and the [1987 saloon](https://commons.wikimedia.org/wiki/File:1987_Proton_Saga_1.5_GLX_Saloon_(6819389105).jpg)
@@ -70,9 +71,9 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v19.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v19.glb
-cmp /tmp/saga-v19.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v20.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v20.glb
+cmp /tmp/saga-v20.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
@@ -80,7 +81,7 @@ npm run build
 ## Geometry and interaction checks
 
 - Technical review passed. The exported GLB has 177,869 triangles including instances and
-  occupies 7,083,320 bytes. Khronos glTF Validator reported zero errors and warnings.
+  occupies 7,086,532 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 108 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. Wheel geometry and driving physics are unchanged.
@@ -105,7 +106,7 @@ npm run build
   mirror check for exposed paint. Eight rows of 259 samples on each side follow rays
   through the visible front glass and check that no near-side painted inner
   return is visible there. The angled ends are also reviewed in the Gallery.
-- The new plan-view test scans the front bend at 106 sections per side,
+- The plan-view test scans the front bend at 106 sections per side,
   spaced 1 mm apart. A ray every 0.25 mm across each section locates the
   dark strip between the roof and the painted moving frame. It must stay
   continuous and its inner edge must follow the widening body without
@@ -159,32 +160,40 @@ npm run build
 - The comparison views use a fixed perspective camera and fixed panel positions in the Gallery.
   Browser interaction tests use normal controls.
 
-## Repair history
+## Material review
 
-On v18 the painted roof edge descended through the inner lining at
-the front door bend. The first trial extended the roof lip along the
-A post. The notch moved towards the windscreen and remained visible in
-the steep view. The second trial gave the roof lip and lining one shared
-edge. The third pass rounds both parts along that same path and smooths
-the black return on the front door frames. The crease at the paint
-boundary stays sharp. The front door hinges and seal positions are unchanged.
+The first export reduced the pale reflection on the side window and
+separated the wheel finishes. Its strong clear coat washed out the boot
+and roof under the studio lights. Six temporary parameter previews helped
+select the second export. Both paint layers were adjusted in Blender.
+The Gallery lighting, exposure and environment stayed fixed.
 
-Independent review caught a thin black line beside the windscreen in
-roofView, roofViewOpp, visor and visorOpp on the third export. An
-oblique ray hit the graphite underside between the roof shell and the
-new lip. Extending only the painted flange covers the underside without
-moving the seam. A further 819 oblique rays per side check the overlap.
-This check fails on the third export at y = −253 mm.
+In the fixed 1000 × 580 rear view (zoom12), the number of near-white
+pixels with all three decoded JPEG channels above 248 was 7,283 in v19,
+26,351 in the first trial and zero in the final v20. In sideView the
+99th percentile of rounded 0.299R + 0.587G + 0.114B fell from 181 to 145
+across x = 400–574 and y = 129–401. The roofView windscreen crop at
+(172, 336), 584 × 178 pixels, went from 137 to 133 on the same scale.
+These comparisons describe the captured images only. They do not measure
+physical reflectance or rule out a bright highlight at every angle.
+
+The v19 and v20 exports have matching triangle positions and winding for
+all 580 meshes after sorting triangles across material groups. All 589 node
+records, the camera and the six animation clips including their keyframe
+data match. The machined lip, hub surround and fasteners now use a
+different material from the satin spokes, darker barrel and brake disc.
+There are seven material groups per wheel, up from five.
 
 ## Visual acceptance
 
-Independent reviewer exterior_review inspected all 263 Gallery captures
-of the final GLB against v18. The third export failed the paint check.
-All four items passed on the final export. Owner review is unrecorded.
+Independent reviewer exterior_review inspected the 263 final Gallery
+captures against v19 and the first trial. All four items passed. Owner
+review is unrecorded. The grille in zoom0 and the boot in zoom12 still
+show pale pink highlights facing the light, with detail retained.
 
 | Feature | Independent verdict and evidence |
 | --- | --- |
-| Front channels | Pass. Both sides turn continuously without the v18 point in fore, joint, steep, profile and high. |
-| Surrounding paint | Pass. Both roofView, visor and glassSky angles and wind show continuous paint without the isolated dark line. |
-| Door frames and seals | Pass. Both jointMid, jointOpen, ajarSide and ajarTop views show separation from the fixed roof with no new holes or hanging trim. |
-| Overall body and cabin | Pass. Default, all 24 spin and 24 zoom frames, cEnd, rearTrack, inner and inside retain the previous silhouette, rear channels, lining and glazing. |
+| Red finish | Pass. Default, hero, hoodTop and back show deeper red and clear panel edges. The large white patches in the first trial are contained in rearGlass and spin12. |
+| Glass | Pass. Wind, roofView, glassSky, both sideView angles and rearGlass retain cabin visibility with a light blue-grey tint and angle-dependent reflections. |
+| Metals | Pass. FrontWheel and frontL separate the polished lip, satin spokes and red centre. Crest, litCrest and bootLetters retain relief and readable lettering. |
+| Body and cabin | Pass. Joint, jointOpp, foreOpp, roofViewOpp, rearJoin, litNose, panel poses, cabin and all 48 turntable frames retain the previous styling and seams. |

@@ -15,9 +15,11 @@ def fit_wheels(material):
 
     rubber = material("Graphite sidewall", (0.012, 0.014, 0.017), 0.71)
     tread = material("Tread blocks", (0.021, 0.024, 0.027), 0.79)
-    alloy = material("Satin silver", (0.49, 0.54, 0.61), 0.28, 0.72)
-    barrel = material("Gunmetal", (0.046, 0.053, 0.069), 0.4, 0.66)
+    alloy = material("Satin silver", (0.41, 0.445, 0.49), 0.315, 0.84)
+    barrel = material("Gunmetal", (0.045, 0.052, 0.064), 0.36, 0.78)
     red = material("Hub enamel", (0.46, 0.004, 0.01), 0.3, 0.23)
+    polished = material("Machined alloy", (0.52, 0.55, 0.59), 0.195, 0.94)
+    disc = material("Brake disc steel", (0.19, 0.195, 0.20), 0.44, 0.84)
     for obj in list(bpy.data.objects):
         if obj.name.startswith("Steel wheel"):
             bpy.data.objects.remove(obj, do_unlink=True)
@@ -80,12 +82,12 @@ def fit_wheels(material):
                     face([base[j - 1], base[j], top[j], top[j - 1]], 1)
         lathe([(-0.088, 0.192), (0.08, 0.192), (0.086, 0.181), (-0.088, 0.181)], 3)
         lathe(
-            [(0.073, 0.191), (0.092, 0.2), (0.099, 0.199), (0.1, 0.188), (0.092, 0.184), (0.078, 0.181)], 2
+            [(0.073, 0.191), (0.092, 0.2), (0.099, 0.199), (0.1, 0.188), (0.092, 0.184), (0.078, 0.181)], 5
         )
         lathe([(-0.04, 0.181), (0.025, 0.178), (0.025, 0.005)], 3)
-        lathe([(0.025, 0.151), (0.03, 0.146), (0.03, 0.088)], 2, 36)
+        lathe([(0.025, 0.151), (0.03, 0.146), (0.03, 0.088)], 6, 36)
         lathe([(0.021, 0.067), (0.08, 0.069), (0.088, 0.062), (0.088, 0.001)], 3, 32)
-        lathe([(0.087, 0.034), (0.097, 0.032), (0.097, 0.025)], 2, 28)
+        lathe([(0.087, 0.034), (0.097, 0.032), (0.097, 0.025)], 5, 28)
         lathe([(0.095, 0.026), (0.099, 0.024), (0.099, 0.001)], 4, 24)
         for i in range(6):
             angle = tau * i / 6
@@ -122,11 +124,11 @@ def fit_wheels(material):
                 for x in (0.087, 0.095)
             ]
             for j in range(6):
-                face([rings[0][j - 1], rings[0][j], rings[1][j], rings[1][j - 1]], 2)
-            face(rings[1], 2)
+                face([rings[0][j - 1], rings[0][j], rings[1][j], rings[1][j - 1]], 5)
+            face(rings[1], 5)
         data = bpy.data.meshes.new("Sport wheel " + side)
         data.from_pydata(vertices, [], faces)
-        for mat in (rubber, tread, alloy, barrel, red):
+        for mat in (rubber, tread, alloy, barrel, red, polished, disc):
             data.materials.append(mat)
         for f, idx, rounded in zip(data.polygons, indices, smooth):
             f.material_index = idx
