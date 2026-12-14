@@ -104,6 +104,47 @@ for prefix in (
         if row == "rear":
             bar = scene.objects["Quarter light " + side]
             assert bar.parent == seal.parent and tree([bar]).overlap(tree([seal])), key
+# Test the moving liner as an assembly after export. Each perimeter
+# must be closed and seated, including around the rear wheel arch.
+for side in ("Left", "Right"):
+    for row in ("Front", "Rear"):
+        key = row + side
+        door = scene.objects[key]
+        lining, seal, plate, throat = [
+            scene.objects[prefix + key]
+            for prefix in ("Inner door ", "Door perimeter ", "Latch plate ", "Latch throat ")
+        ]
+        assert all(obj.parent == door.parent for obj in (lining, seal, plate, throat)), key
+        for obj in (lining, seal):
+            vertices = vertex_keys(obj)
+            edges = Counter(
+                tuple(sorted((vertices[a], vertices[b])))
+                for face in obj.data.polygons for a, b in face.edge_keys
+            )
+            assert set(edges.values()) == {2}, (obj.name, "open edge")
+        skin = tree([lining])
+        for neighbor in (door, seal, plate):
+            assert skin.overlap(tree([neighbor])), (key, "detached", neighbor.name)
+        assert tree([plate]).overlap(tree([throat])), key
+        screws = [o for o in door.parent.children if o.name.startswith("Latch screw")]
+        assert len(screws) == 2 and all(tree([plate]).overlap(tree([o])) for o in screws), key
+
+for pane, prefixes in [
+    ("Windshield glass", ("Roof lining", "Wiper coupler")),
+    ("Rear window glass", ("Roof lining", "Quarter lining", "Parcel shelf")),
+]:
+    pane_tree = tree([scene.objects[pane]])
+    for prefix in prefixes:
+        parts = [o for o in meshes if o.name.startswith(prefix)]
+        assert len(parts) == (2 if prefix in ("Quarter lining", "Wiper coupler") else 1), prefix
+        for part in parts:
+            assert not pane_tree.overlap(tree([part])), (pane, part.name)
+for joint in [o for o in meshes if o.name.startswith("Wiper coupler")]:
+    for prefix in ("Blade bridge", "Wiper arm", "Coupler pin"):
+        contacts = [o for o in meshes if o.name.startswith(prefix) and tree([joint]).overlap(tree([o]))]
+        assert len(contacts) == 1, (joint.name, prefix)
+print("Passed door lining, seal, latch, screen clearance and wiper joint checks.")
+
 # Follow the centre shut line from the door shoulder to the roof.
 # At every height the two edges must be painted, with a recessed
 # stationary post between the moving leaves.

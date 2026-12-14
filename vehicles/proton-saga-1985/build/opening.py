@@ -816,12 +816,24 @@ def build(api):
     # Recess the folded edge of the scan behind the actual windscreen.
     # Only vertices in the aperture should be adjusted, never the glass.
     screen = objects["Windshield glass"]
+    # A vertical ray misses the rolled edge immediately outside the
+    # pane. Recess that last strip under the gasket too, so triangles
+    # spanning the boundary cannot poke through the rubber or the glass.
+    header = sorted(tuple(v.co) for v in screen.data.vertices if v.co.z > 1.214)
+    across, fore, height = zip(*header)
     for vertex in shell.vertices:
         x, y, z = vertex.co
         if -0.88 < y < -0.22 and 0.89 < z < 1.325:
             hit, point, _, _ = screen.ray_cast((x, y, 1.5), (0, 0, -1))
             if hit and point.z - 0.009 < z < point.z + 0.03:
                 vertex.co.z = point.z - 0.009
+            if abs(x) < 0.515 and z > 1.220:
+                run = y - np.interp(x, across, fore)
+                if -0.045 < run < 0.024:
+                    rise = max(0, run - 0.007)
+                    limit = np.interp(x, across, height) - 0.009 + min(0, run * 0.68) + 1.6 * rise
+                    # Keep the folded sheet's two surfaces distinct.
+                    vertex.co.z -= 0.81 * max(0, vertex.co.z - limit)
     shell.update()
     shell.materials.append(rubber)
     for face in shell.polygons:
@@ -978,14 +990,15 @@ def build(api):
             normals[i] = Vector(normals[i]).lerp(target, falloff).normalized()[:]
         # Follow the rake of the screen on the inboard side of the C post
         # and roll into the pressed shoulder on its outer face.
-        if 0.97 < y < 1.43 and 0.795 < z < 1.292 and abs(x) > 0.45:
+        if 0.885 < y < 1.43 and 0.795 < z < 1.316 and abs(x) > 0.45:
             roll = np.clip((abs(x) - (0.64 - 0.45 * (z - 1))) / 0.085, 0, 1)
             slope = np.interp(
                 z, [0.80, 0.84, 0.90, 0.96, 1.05, 1.23, 1.29], [0.25, 0.38, 0.62, 0.69, 0.51, 0.43, 0.68]
             )
             ramp = max(0, min(1, (y + z - 2.165) / 0.113))
             reach = max(ramp, (y - 1.135) / 0.065)
-            weight = min(1, (1.292 - z) / 0.05, (z - 0.795) / 0.062, reach)
+            reach = max(reach, min((y - 0.885) / 0.106, (z - 1.050) / 0.107))
+            weight = min(1, (1.316 - z) / 0.069, (z - 0.795) / 0.062, reach)
             rear = np.clip((y + z - 2.235) / 0.125, 0, 1) * (1 - roll)
             target = Vector((math.copysign(1 - 0.8 * rear, x), rear * 0.84, slope + 0.41 * rear)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
@@ -1239,7 +1252,7 @@ def build(api):
             if rear:
                 backing.data.materials.append(paint)
                 for f in backing.data.polygons:
-                    f.material_index = f.index % 2
+                    f.material_index = int(f.index % 2 and f.center.z < 0.826)
                     f.use_smooth = True
             faces = []
             for i in range(0, len(points) - 4, 4):
@@ -1266,7 +1279,8 @@ def build(api):
             # The inner flange rolls into the upholstered door card.
             obj.data.materials.append(vinyl)
             for f in obj.data.polygons:
-                if f.index == len(faces) - 1 or (f.index % 4 == 3 and f.center.z > 0.79):
+                if (f.index == len(faces) - 1 or (f.index % 4 == 3 and f.index < n - 4)
+                        or (f.index % 4 == 1 and rear)):
                     f.material_index = 1
                 if f.index % 4 == 0 and f.index < len(faces) - 2:
                     f.use_smooth = True
@@ -1377,17 +1391,6 @@ def build(api):
                     attach(lock, leaf)
                 grouped(leaf, box, "Key slot", s * 0.807, y + 0.051, 0.708, 0.002, 0.0025, 0.015, black)
             if not rear:
-                grouped(
-                    leaf,
-                    api["side_panel"],
-                    "Mirror plinth",
-                    s,
-                    [(-0.686, 0.878), (-0.568, 0.878), (-0.568, 0.960),
-                     (-0.575, 0.968), (-0.588, 0.968), (-0.655, 0.913)],
-                    -0.004,
-                    0.007,
-                    rubber,
-                )
                 for obj in list(objects):
                     if (
                         obj.name.startswith("Mirror ")
@@ -1396,19 +1399,69 @@ def build(api):
                         and obj.data.vertices[0].co.x * s > 0
                     ):
                         attach(obj, leaf)
-            edge = [(y0 + 0.027, 0.364), (0.518 if rear else y1 - 0.045, 0.364)]
-            if rear:
-                edge.extend([(0.594, 0.637), (0.905, 0.828)])
-            edge.extend([(y1 - (0.115 if rear else 0.053), 0.85), (y0 + 0.04, 0.85)])
 
             def card(name, x, depth, outline, mat, s=s, leaf=leaf):
+                # Tangent corners on the cloth insert, with straight edges retained.
+                padded = np.asarray([outline[-1], *outline, outline[0]])
+                outline = api["round_stations"](padded, padded)[1:-1]
                 n = len(outline)
                 points = [(s * (x + d), y, z) for d in [0, depth] for y, z in outline]
                 faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
                 faces.extend((i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n))
-                return grouped(leaf, mesh, name, points, [f if s == 1 else f[::-1] for f in faces], mat)
+                panel = grouped(leaf, mesh, name, points, [f if s == 1 else f[::-1] for f in faces], mat)
+                # Resolve the concave caps before the exporter computes cloth tangents.
+                panel.modifiers.new("Insert caps", "TRIANGULATE").min_vertices = 5
+                return panel
 
-            card("Inner door", 0.654, 0.070, edge, vinyl)
+            # Roll the door lining back onto the pressing at each height.
+            # The arch, inner panel and closing seal share the same cut line.
+            rows, seal_path = [], []
+            levels = {0.343, 0.351, 0.363, 0.840, 0.853, 0.861}
+            levels.update(h for h, _ in profile if 0.363 < h < 0.840)
+            for z in sorted(levels):
+                roll = max(0.363 - z, z - 0.840, 0)
+                leading = y0 + 0.022 + roll
+                trailing = (trailing_edge(z) - 0.044 if rear else 0.116) - roll
+                depth = np.interp(z, heights, widths) - 0.044
+                run = [
+                    (0.654, leading + 0.012), (0.654, trailing - 0.012),
+                    (0.655, trailing - 0.005), (0.659, trailing),
+                    (0.668, trailing + 0.004), (0.679, trailing + 0.005),
+                    (0.694, trailing + 0.008), (depth, trailing + 0.013),
+                    (depth, leading - 0.009), (0.680, leading - 0.007),
+                    (0.665, leading - 0.005), (0.657, leading),
+                    (0.655, leading + 0.005),
+                ]
+                rows.append([(s * (x + max(roll - 0.010, 0) * 0.8), y, z) for x, y in run])
+                # Tuck the bulb into the rolled edge for clearance as
+                # the rear door swings past the wheelhouse.
+                seal_path.append([(s * 0.667, leading - 0.005, z),
+                                  (s * 0.660, trailing - 0.001, z)])
+            count = len(rows[0])
+            points = [p for row in rows for p in row]
+            faces = [(j, j + count, k + count, k)
+                     for i in range(0, len(points) - count, count)
+                     for j in range(i, i + count) for k in [i + (j - i + 1) % count]]
+            faces.extend([tuple(range(count)), tuple(reversed(range(len(points) - count, len(points))))])
+            lining = grouped(leaf, mesh, "Inner door " + key, points,
+                             faces if s > 0 else [q[::-1] for q in faces], vinyl)
+            for poly in lining.data.polygons:
+                poly.use_smooth = poly.index < len(faces) - 2 and poly.index % count not in (0, 7)
+            loop = [p[0] for p in seal_path] + [p[1] for p in reversed(seal_path)]
+            seal = tube("Door perimeter " + key, loop, 0.0045, rubber, leaf, True)
+            seal.data.bevel_resolution = 2
+
+            # A recessed keeper and two retaining screws on the trailing land.
+            z = 0.777 if rear else 0.704
+            land = trailing_edge(z) - 0.033 if rear else 0.127
+            grouped(leaf, box, "Latch plate " + key, s * 0.717, land, z,
+                    0.052, 0.013, 0.075, rubber, 0.005)
+            grouped(leaf, box, "Latch throat " + key, s * 0.710, land + 0.006, z,
+                    0.039, 0.005, 0.023, black, 0.002)
+            for offset in (-0.024, 0.024):
+                grouped(leaf, box, "Latch screw", s * 0.724, land + 0.006, z + offset,
+                        0.008, 0.004, 0.008, alloy, 0.0015)
+
 
             mid = (y0 + y1) / 2
             card(
@@ -1417,8 +1470,9 @@ def build(api):
                 0.016,
                 [
                     (y0 + 0.069, 0.535),
-                    (y1 - (0.514 if rear else 0.074), 0.535),
-                    (y1 - (0.23 if rear else 0.078), 0.795),
+                    (y1 - (0.520 if rear else 0.074), 0.535),
+                    *([(0.648, 0.626), (0.756, 0.705), (0.946, 0.778)] if rear else []),
+                    (y1 - (0.132 if rear else 0.078), 0.795),
                     (y0 + 0.072, 0.795),
                 ],
                 cloth,
@@ -1430,33 +1484,21 @@ def build(api):
                 leaf, box, "Release trim", s * 0.63, mid - 0.115, 0.736, 0.029, 0.117, 0.054, black, 0.006
             )
             grouped(leaf, box, "Release", s * 0.614, mid - 0.11, 0.736, 0.013, 0.076, 0.017, alloy, 0.004)
-            tube(
-                "Window crank",
-                [
-                    (s * 0.646, mid - 0.16, 0.652),
-                    (s * 0.582, mid - 0.16, 0.652),
-                    (s * 0.582, mid - 0.102, 0.615),
-                    (s * 0.55, mid - 0.102, 0.615),
-                ],
-                0.012,
-                rubber,
-                leaf,
-            )
+            crank_y = mid if rear else mid + 0.027
+            for name, path, radius in [
+                ("Crank boss", [(0.645, 0.206, 0.659), (0.626, 0.206, 0.659)], 0.024),
+                ("Window crank", [(0.635, 0.206, 0.659), (0.610, 0.206, 0.659),
+                                  (0.603, 0.202, 0.653), (0.600, 0.178, 0.601),
+                                  (0.597, 0.177, 0.597), (0.577, 0.177, 0.597)], 0.010),
+                ("Crank grip", [(0.588, 0.177, 0.597), (0.567, 0.177, 0.597)], 0.015),
+            ]:
+                stem = tube(name, [(s * x, crank_y - d, z) for x, d, z in path], radius, rubber, leaf)
+                stem.data.bevel_resolution = 3
+                stem.data.use_fill_caps = True
             for z in [0.441, 0.739]:
                 grouped(
                     leaf, box, "Hinge barrel", s * 0.704, y0 + 0.053, z, 0.051, 0.039, 0.066, paint, 0.005
                 )
-            # The return bridges the upholstered panel to the tapered pressed outer edge.
-            contour = [(y0 + 0.009, 0.333), (0.563 if rear else y1 - 0.032, 0.333)]
-            if rear:
-                contour.extend([(0.695, 0.623), (1.022, 0.828)])
-            contour.extend([(y1 - 0.027, 0.855), (y0 + 0.01, 0.855)])
-            for i, (a, b) in enumerate(zip(edge, edge[1:] + edge[:1])):
-                if a[1] >= 0.85 and b[1] >= 0.85:
-                    continue
-                c, d = contour[i], contour[(i + 1) % len(edge)]
-                points = [(s * x, y, z) for x, yz in [(0.666, (a, b)), (0.742, (c, d))] for y, z in yz]
-                grouped(leaf, mesh, "Door hem", points, [(0, 1, 3, 2)], paint)
         # Recess solid pillar linings behind the movable glass. Each has an
         # inner return to the shell, including the base of the quarter light.
         api["side_panel"](
@@ -1507,7 +1549,8 @@ def build(api):
             0.018,
             vinyl,
         )
-        box("B pillar post", s * 0.661, 0.143, 0.616, 0.044, 0.016, 0.572, rubber, 0.006)
+        box("B pillar post", s * 0.652, 0.143, 0.616, 0.068, 0.016, 0.572, rubber, 0.006)
+        box("B pillar lower trim", s * 0.626, 0.143, 0.618, 0.030, 0.068, 0.563, vinyl, 0.010)
         # Recess the front shut line so the pressed edge has a dark return.
         points = [
             (s * (x - d), y, z)
@@ -1580,24 +1623,22 @@ def build(api):
         for f in pillar.data.polygons:
             f.material_index = int(f.index % 5 < 2 or f.index % 5 == 4)
             f.use_smooth = not f.material_index
-        # The narrow forward end of the lining disappears below the
-        # pillar. Its flat land closes the gap behind the hinge shoe.
-        api["side_panel"](
-            "Mirror plinth lining",
-            s,
-            [
-                (-0.708, 0.891),
-                (-0.566, 0.891),
-                (-0.566, 0.960),
-                (-0.573, 0.967),
-                (-0.586, 0.969),
-                (-0.611, 0.967),
-                (-0.678, 0.923),
-            ],
-            0.024,
-            0.082,
-            rubber,
-        )
+        # Turn the fixed lining around the foot of the A post. The
+        # rounded outer edge follows the back face of the moving shoe.
+        rows = []
+        for z, start, end in [
+            (0.891, -0.683, -0.581), (0.893, -0.691, -0.568),
+            (0.895, -0.695, -0.566), (0.901, -0.693, -0.566),
+            (0.915, -0.678, -0.566), (0.940, -0.645, -0.566),
+            (0.958, -0.622, -0.568), (0.967, -0.608, -0.573),
+            (0.970, -0.596, -0.580),
+        ]:
+            rows.append([api["side_point"](s, y, z, inset) for y, inset in [
+                (end, 0.071), (end, 0.021), (start + 0.011, 0.019),
+                (start + 0.005, 0.020), (start + 0.001, 0.023), (start, 0.028),
+                (start, 0.063), (start + 0.003, 0.070), (end, 0.071),
+            ]])
+        pressing(mesh, "Mirror plinth lining", rows, rubber, s < 0)
         # Sweep the upholstered edge under the screen. The narrow lower
         # section overlaps the dashboard and the upper end enters the header.
         rows = []
@@ -1787,7 +1828,46 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     orange = material("Needle", (0.93, 0.146, 0.021), 0.39)
     # The rectangular padded dash, paired air outlets and low twin spokes
     # follow the early right-hand-drive car. Negative X is the driver side.
-    box("Parcel shelf", 0, 1.18, 0.89, 1.157, 0.438, 0.069, vinyl, 0.019)
+    # Support the edges of the screen from inside, with a shelf that
+    # rises to the glazing pocket rather than ending below the rear apron.
+    rows = []
+    for x in np.linspace(-0.608, 0.608, 49):
+        inset = 0.025 * (abs(x) / 0.608) ** 4
+        rows.append([(x, y - inset * t, z) for y, z, t in [
+            (1.037, 0.898, 0), (1.048, 0.925, 0), (1.068, 0.941, 0),
+            (1.113, 0.947, 0), (1.267, 0.959, 0.4), (1.318, 0.987, 0.8),
+            (1.339, 0.996, 1), (1.366, 0.996, 1), (1.374, 0.992, 1),
+        ]])
+    pressing(api["mesh"], "Parcel shelf", rows, vinyl)
+    for sign in (-1, 1):
+        rows = []
+        for z, edge, end in [
+            (0.857, 0.633, 1.323), (0.930, 0.611, 1.334),
+            (0.991, 0.580, 1.359), (1.013, 0.574, 1.338), (1.031, 0.564, 1.318),
+            (1.079, 0.559, 1.258), (1.142, 0.532, 1.191),
+            (1.203, 0.501, 1.129), (1.237, 0.478, 1.093),
+            (1.251, 0.457, 1.071), (1.260, 0.428, 1.046),
+        ]:
+            start = 1.084 - 0.72 * (z - 0.89)
+            front = 0.742 - 0.437 * (z - 0.88) - 0.096
+            rows.append([(sign * x, start + t * (end - start), z) for x, t in [
+                (front + 0.024, 0), (front, 0.045), (front - 0.014, 0.12),
+                ((front + edge) / 2 - 0.017, 0.52), (edge - 0.011, 0.91),
+                (edge - 0.007, 0.98), (edge, 1), (edge + 0.032, 1.014),
+            ]])
+        pressing(api["mesh"], "Quarter lining", rows, vinyl, sign < 0)
+    # Roll the front header under the cabin side of the aperture.
+    rows = []
+    for x in np.linspace(-0.488, 0.488, 53):
+        drop = 0.018 * (x / 0.488) ** 2
+        rows.append([(x, y, z - drop) for y, z in [
+            (-0.247, 1.285), (-0.239, 1.268), (-0.234, 1.256),
+            (-0.223, 1.248), (-0.210, 1.246), (-0.181, 1.246),
+            (-0.152, 1.248), (-0.117, 1.253), (-0.051, 1.261),
+            (0.075, 1.266), (0.219, 1.270), (0.739, 1.274), (0.986, 1.252),
+            (1.022, 1.256), (1.045, 1.274),
+        ]])
+    pressing(api["mesh"], "Roof lining", rows, vinyl, True)
     box("Rear cushion", 0, 0.645, 0.475, 1.126, 0.435, 0.164, cloth, 0.045)
     rear = box("Seat back", 0, 0.923, 0.727, 1.13, 0.174, 0.59, cloth, 0.052)
     tilt(rear, "X", -0.22)

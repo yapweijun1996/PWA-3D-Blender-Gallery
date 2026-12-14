@@ -1,35 +1,42 @@
-# 1985 Proton Saga · MDL-0815 · v20
+# 1985 Proton Saga · MDL-0815 · v21
 
-The left column shows v19. The right column shows v20 under the same
-Gallery lighting. The rows compare the rear shoulder, side glass, front
-badge and alloy wheel.
+The left column shows v20 and the right column shows v21 with the same
+camera and light. Rows cover the windscreen, rear screen, open doors,
+lower B post, quarter lining and mirror foot.
 
-![Paint, glazing and metal finishes](finishes.jpg)
+![Cabin and door detail](trim.jpg)
 
 ![Custom Saga, exterior views, opening panels and cabin](overview.jpg)
 
-The [matched comparison](comparison.jpg) shows the published v19 on the left and v20 on the right.
+The [matched comparison](comparison.jpg) shows the published v20 on the left and v21 on the right.
 [Close-ups](details.jpg) and [overhead views](overhead.jpg) cover the actual export.
 [Desktop](viewer.jpg) and [touch](touch.jpg) show the Gallery running the same model.
 The [capture manifest](captures.json) records camera settings, source, GLB and image hashes.
 
 The [turnaround](turnaround.jpg) samples 24 azimuths in 15° steps, starting
 at the front. The [closer views](zoom.jpg) use the same angles at 71.5% of the
-camera distance. The [review comparison](review.jpg) pairs the first material
-trial on the left with the final export on the right. The views are hero,
-back, zoom12, rearGlass, sideView, frontWheel, crest and wind. The
-[previous roof detail](corners.jpg) is the historical v18 to v19 comparison.
-The final GLB has SHA-256 `ddc820371a468e4050f057ed36741956de409e4f39435d133f43b2f703cfc1bf`.
+camera distance. The [review comparison](review.jpg) pairs each trial export beside the final
+export in manifest order, two pairs per row. Each pair starts with a trial. Each block shows
+owner1 through owner6, deckTop, rearTrimIn, hem, aBase, topIn and inner. The [finish
+comparison](finishes.jpg) is historical and covers v19 to v20.
+The final GLB has SHA-256 `ece5a394500b34ac46b89275655d087a47152d1c2bc1952dc074d8c9225ece55`.
 
 ## Reference and scope
 
-- The reference for the finish pass is the published v19 car at
-  `a8723ed`. Both versions use identical cameras, lighting, renderer
-  settings and frame poses. The target is a richer red with readable
-  reflections, a clearer view into the cabin and distinct metal finishes.
-  These are visual interpretations for this custom car. No factory paint
-  code, measured gloss, optical transmission or physical mirror simulation
-  is implied. Historical styling references follow.
+- The baseline is the published v20 GLB from `4f8b413`. Six owner screenshots
+  from 14 December 2026, 19:28:36 through 19:29:54 Singapore time, guide
+  the repair. The originals are private. The six owner views approximate
+  their framing because the original camera settings were unavailable.
+  Both versions use the same cameras and scene for the 295 Gallery captures
+  per export. The comparison starts with the six reconstructed views.
+  For views listed under `doorsOnly`, only the two doors on the named side
+  open fully. This takes priority over other pose lists. Poses, view and
+  image keys are recorded in the manifest.
+- Scope covers the windscreen header, middle and rear pillar linings,
+  rear shelf, parked wipers, mirror mounts, glazing and all four moving
+  door panels. The latch details, trim shapes and glass tint are visual
+  interpretations for this custom car. The latches and wiper joints
+  have no independent animation. Historical styling references follow.
 
 - The [1985 Kuala Lumpur car](https://commons.wikimedia.org/wiki/File:%2785_Proton_Saga_in_Kuala_Lumpur.jpg)
   and the [1987 saloon](https://commons.wikimedia.org/wiki/File:1987_Proton_Saga_1.5_GLX_Saloon_(6819389105).jpg)
@@ -71,17 +78,17 @@ The builder verifies the donor GLB hash before importing it. Use a single thread
 repeatable tangents. The check reads the exported clips back into a fresh scene.
 
 ```sh
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v20.glb
-blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v20.glb
-cmp /tmp/saga-v20.glb public/models/proton-saga-1985-coachwork.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/coachwork.py -- /tmp/saga-v21.glb
+blender -b -t 1 --factory-startup --python-exit-code 1 -P vehicles/proton-saga-1985/build/check_opening.py -- /tmp/saga-v21.glb
+cmp /tmp/saga-v21.glb public/models/proton-saga-1985-coachwork.glb
 npm test
 npm run build
 ```
 
 ## Geometry and interaction checks
 
-- Technical review passed. The exported GLB has 177,869 triangles including instances and
-  occupies 7,086,532 bytes. Khronos glTF Validator reported zero errors and warnings.
+- Technical review passed. The exported GLB has 191,665 triangles including instances and
+  occupies 7,469,748 bytes. Khronos glTF Validator reported zero errors and warnings.
   A fresh Blender 5.1.2 rebuild matched byte for byte. All 108 project tests and the production build passed.
 - Wheelbase is 2.380 m, tracks are 1.390 m front and 1.340 m rear and rolling radius
   is 0.289 m. These are model measurements. Wheel geometry and driving physics are unchanged.
@@ -160,40 +167,55 @@ npm run build
 - The comparison views use a fixed perspective camera and fixed panel positions in the Gallery.
   Browser interaction tests use normal controls.
 
-## Material review
+## Cabin and door review
 
-The first export reduced the pale reflection on the side window and
-separated the wheel finishes. Its strong clear coat washed out the boot
-and roof under the studio lights. Six temporary parameter previews helped
-select the second export. Both paint layers were adjusted in Blender.
-The Gallery lighting, exposure and environment stayed fixed.
+The first trial closed the pillar and door returns. It left colour in
+the rear screen corner and produced degenerate faces on the wiper pin.
+The second rounded the return and changed the fastener bevels. A pivot
+intersected the mirror pane and a crank contacted the lower fascia.
+The third corrected both joints and raised the shelf. The rear perimeter
+then contacted the jamb and shell between frames 6 and 8. The fourth
+seated the bulb farther inside the door and passed the motion checks,
+but a wider top seal exposed red across the windscreen in oblique views.
+The fifth recessed the folded shell across the upper aperture but flattened
+a shell face. The sixth preserved sheet thickness. Its mirror foot lining
+touched the moving sill. The seventh cleared the sill and tucked the
+headliner behind the seal. The final export trimmed back the projecting
+window frame at the mirror, tapered the inside of the windscreen seal
+at the A posts and lowered the headliner locally to cover the bright
+underside of the original roof.
 
-In the fixed 1000 × 580 rear view (zoom12), the number of near-white
-pixels with all three decoded JPEG channels above 248 was 7,283 in v19,
-26,351 in the first trial and zero in the final v20. In sideView the
-99th percentile of rounded 0.299R + 0.587G + 0.114B fell from 181 to 145
-across x = 400–574 and y = 129–401. The roofView windscreen crop at
-(172, 336), 584 × 178 pixels, went from 137 to 133 on the same scale.
-These comparisons describe the captured images only. They do not measure
-physical reflectance or rule out a bright highlight at every angle.
-
-The v19 and v20 exports have matching triangle positions and winding for
-all 580 meshes after sorting triangles across material groups. All 589 node
-records, the camera and the six animation clips including their keyframe
-data match. The machined lip, hub surround and fasteners now use a
-different material from the satin spokes, darker barrel and brake disc.
-There are seven material groups per wheel, up from five.
+The door liner and seal now follow the same cut used to build the rear
+door and jamb. The exposed edge stays painted. On all four moving leaves
+the checker welds vertices by position and verifies two adjacent faces
+per edge on each liner and perimeter seal. It checks contact with the
+door, latch plate, recess and two screws. Both wiper couplers must meet
+the bridge, arm and pin. Both screens must clear the headliner and the
+rear glass must clear both quarter linings and the parcel shelf.
 
 ## Visual acceptance
 
-Independent reviewer exterior_review inspected the 263 final Gallery
-captures against v19 and the first trial. All four items passed. Owner
-review is unrecorded. The grille in zoom0 and the boot in zoom12 still
-show pale pink highlights facing the light, with detail retained.
+Independent reviewer exterior_review checked all 295 final Gallery captures
+against the six owner images, the baseline and the intermediate views.
+The earlier review of the sixth trial flagged the projecting grey corners
+under the mirrors and triangular returns inside both A posts. The final
+review passed all six areas.
 
-| Feature | Independent verdict and evidence |
-| --- | --- |
-| Red finish | Pass. Default, hero, hoodTop and back show deeper red and clear panel edges. The large white patches in the first trial are contained in rearGlass and spin12. |
-| Glass | Pass. Wind, roofView, glassSky, both sideView angles and rearGlass retain cabin visibility with a light blue-grey tint and angle-dependent reflections. |
-| Metals | Pass. FrontWheel and frontL separate the polished lip, satin spokes and red centre. Crest, litCrest and bootLetters retain relief and readable lettering. |
-| Body and cabin | Pass. Joint, jointOpp, foreOpp, roofViewOpp, rearJoin, litNose, panel poses, cabin and all 48 turntable frames retain the previous styling and seams. |
+- The front seal, windshield header and side glass remain legible in
+  owner1, owner2 and owner4. The triangular projections and bright strip
+  are absent in inner, topIn, topInOpp and fromSeat.
+- The lower B posts cover the red streaks in both postTrim views.
+- The wiper joints are visible in blade and wipers. The protruding grey
+  tabs are gone in both aBase views, screenFoot and mirrorFront. At high
+  magnification a small attached point remains on the dark A post trim.
+- The quarter linings and shelf cover the wedges and red line in owner3,
+  owner5, deckTop and rearTrimIn. The heating traces are visible.
+- Both sides in owner6, cardFront and hem show the door trim, arch
+  returns and hardware with a narrow painted margin.
+- All 48 rotation views, open and litNose retain the custom silhouette,
+  wheels, cabin and lamp appearance.
+
+Technical and independent visual checks passed. Owner review of v21 is
+unrecorded. The checks cover the sampled poses and lighting only.
+The Blender exporter retains its existing shared texture sampler warning.
+The exported file passed the separate Khronos validator.

@@ -77,6 +77,8 @@ gold = material("Saga crest enamel", (0.84, 0.465, 0.028), 0.29, 0.42)
 # keep the gauges visible in the high front view and from the driver seat.
 tint = (0.006, 0.025, 0.030)
 glass = material("Smoky blue glazing", tint, 0.17, alpha=0.39)
+side_glass = material("Side glazing", (0.044, 0.079, 0.094), 0.21, alpha=0.39)
+side_glass.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.29
 windshield = material("Laminated windscreen", tint, 0.25, alpha=0.36)
 glass.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.28
 windshield.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.115
@@ -634,12 +636,12 @@ def side_point(sign, y, z, inset=0):
     return (sign * (0.742 - 0.437 * (z - 0.88) - inset), y, z)
 
 
-def side_panel(name, sign, outline, outside, inside, mat):
+def side_panel(name, sign, outline, outside, inside, mat, bevel=0):
     vertices = [side_point(sign, y, z, depth) for depth in (outside, inside) for y, z in outline]
     n = len(outline)
     faces = [tuple(range(n)), tuple(reversed(range(n, 2 * n)))]
     faces.extend((i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n))
-    return mesh(name, vertices, faces if sign > 0 else [f[::-1] for f in faces], mat)
+    return mesh(name, vertices, faces if sign > 0 else [f[::-1] for f in faces], mat, bevel)
 
 
 def round_stations(rows, guide):
@@ -680,7 +682,7 @@ def door_frame(name, sign, inner, rear):
         ]
     else:
         outer = [
-            (-0.697, 0.877),
+            (-0.679, 0.877),
             (-0.663, 0.924),
             (-0.277, 1.248),
             (-0.248, 1.269),
@@ -826,12 +828,10 @@ def glazing():
             (0.005, 0.0026),
             (width - 0.003, 0.0028),
             (width, 0),
-            (width, -depth),
         ]
-        if not side:
-            # Recessed inner flap hides the old bright edge of the aperture.
-            profile[-1:] = [(width + 0.008, -0.002), (width + 0.008, -depth)]
-        count = len(profile)
+        seat = len(profile) - 1
+        if side:
+            profile.append((width, -depth))
         n = len(rim)
         for i, pt in enumerate(rim):
             a, b = pt - rim[i - 1], rim[(i + 1) % n] - pt
@@ -840,14 +840,31 @@ def glazing():
             normal = np.cross(pt - center, a + b)
             normal /= np.linalg.norm(normal)
             inward = np.cross(normal, a + b) / (1 + a @ b)
-            rows.append([pt + inward * offset + normal * height for offset, height in profile])
+            section = [pt + inward * offset + normal * height for offset, height in profile]
+            if not side:
+                # Keep the hidden lip parallel to the bowed pane. At the
+                # rear corners it turns down onto the raised parcel shelf.
+                edge = section[seat]
+                corner = np.clip((1.075 - edge[2]) / 0.060, 0, 1) if name.startswith("Rear") else 0
+                reach = 0.025 + 0.030 * corner
+                taper = 1
+                if name.startswith("Windshield"):
+                    # The cant rail takes over at the top of each A post.
+                    post = np.clip((abs(edge[0]) - 0.414) / 0.093, 0, 1)
+                    taper -= 0.46 * post
+                    reach = (reach + 0.026 * np.clip((edge[2] - 1.18) / 0.065, 0, 1)) * taper
+                for fraction, drop in [
+                    (0.68, 0.00035), (1, 0.0008), (1.04, 0.003), (1.12, 0.021), (1.16, 0.040)
+                ]:
+                    section.append(edge + (center - edge) * (reach * fraction) - normal * (drop * taper))
+            rows.append(section)
         # Round the already offset sections together. Offsetting a tight
         # bend after subdivision can turn the inner rubber lip inside out.
         if side:
             rows = round_stations(rows, rim[:, 1:])
         n = len(rows)
         points = np.asarray(rows).reshape(-1, 3)
-        seat = profile.index((width, 0))
+        count = len(rows[0])
         inner = [row[seat] for row in rows]
         for i in range(n):
             for j in range(count):
@@ -861,7 +878,7 @@ def glazing():
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],
             [(i, (i + 1) % n, n) for i in range(n)],
-            windshield if name.startswith("Windshield") else glass,
+            side_glass if side else windshield if name.startswith("Windshield") else glass,
         )
         pane.data.shade_smooth()
         if name.startswith("Rear window"):
@@ -1017,14 +1034,21 @@ def scuttle():
             "Wiper arm",
             [
                 (pivot - 0.009, -0.868, base + 0.019),
-                (pivot + 0.05, -0.845, base + 0.028),
-                (center - 0.036, -0.801, blade(center, 0.031)[2]),
-                blade(center, 0.034),
+                (pivot + 0.026, -0.862, base + 0.023),
+                (pivot + 0.061, -0.850, base + 0.031),
+                (center - 0.055, -0.813, blade(center, 0.024)[2]),
+                (center - 0.035, -0.805, blade(center, 0.032)[2]),
+                (center - 0.022, -0.795, blade(center, 0.036)[2]),
+                (center - 0.010, -0.776, blade(center, 0.038)[2]),
+                blade(center, 0.037),
             ],
-            0.017,
-            0.012,
+            0.015,
+            0.010,
             steel,
         )
+        x, y, z = blade(center, 0.034)
+        box("Wiper coupler", x, y, z, 0.041, 0.024, 0.020, rubber, 0.006)
+        box("Coupler pin", x, y, z + 0.010, 0.008, 0.008, 0.004, steel, 0.0015)
 
 
 def trim():
@@ -1063,13 +1087,28 @@ def door_mirror(sign, side, mirror):
     side_panel(
         "Mirror shoe " + side,
         sign,
-        [(-0.702, 0.879), (-0.572, 0.879), (-0.572, 0.957),
-         (-0.575, 0.962), (-0.593, 0.962), (-0.684, 0.913)],
-        -0.013,
-        0.005,
+        [(-0.688, 0.883), (-0.578, 0.886), (-0.570, 0.894),
+         (-0.568, 0.902), (-0.568, 0.955), (-0.571, 0.962),
+         (-0.58, 0.966), (-0.596, 0.963), (-0.672, 0.923),
+         (-0.694, 0.896), (-0.693, 0.888)],
+        -0.011,
+        0.011,
         rubber,
+        bevel=0.003,
     )
-    box("Mirror pivot " + side, sign * 0.742, -0.650, 0.921, 0.066, 0.051, 0.061, rubber, 0.012)
+    # Loft a waisted mounting boss from the triangular shoe into the cap.
+    rings = []
+    for x, radius in [(0.727, 0.025), (0.737, 0.026), (0.743, 0.025),
+                      (0.750, 0.021), (0.758, 0.021), (0.767, 0.025), (0.776, 0.026)]:
+        rings.append([(sign * x, -0.654 + radius * 0.98 * math.cos(a),
+                       0.920 + radius * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 25)[:-1]])
+    points = [p for ring in rings for p in ring]
+    faces = [(j, k, k + 24, j + 24) for i in range(0, len(points) - 24, 24)
+             for j in range(i, i + 24) for k in [i + (j - i + 1) % 24]]
+    faces.extend([tuple(reversed(range(24))), tuple(range(len(points) - 24, len(points)))])
+    boss = mesh("Mirror pivot " + side, points, faces if sign > 0 else [q[::-1] for q in faces], rubber)
+    for face in boss.data.polygons:
+        face.use_smooth = face.index < len(faces) - 2
     # Loft the convex painted cap into a turned lip. Each row specifies
     # scale and setback from the edge of the glass.
     outline = []
