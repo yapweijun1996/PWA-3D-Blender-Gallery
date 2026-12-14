@@ -189,6 +189,64 @@ for sign in (-1, 1):
             assert hit and sign * point.x > 0.674, (sign, y, z, "open quarter")
 print("Passed 21222 quarter panel probes.")
 
+
+# Both sides of the boot use a 5 mm reveal. Follow the lid, the recessed
+# channel and the fixed shoulder across the crown and down the rear face.
+def deck_gap(sign, y, z, direction):
+    depths = []
+    for x, name in [(0.626, "Deck"), (0.6305, "Boot gutter"), (0.634, "Rear shoulder")]:
+        hit, point, _, _, obj, _ = scene.ray_cast(deps, (sign * x, y, z), direction)
+        assert hit and obj.name.startswith(name), (sign, x, y, z, obj.name if hit else "gap")
+        depths.append(point.z if direction[2] else point.y)
+    lid, channel, wing = depths
+    assert abs(lid - wing) < 0.002, (sign, y, z, "stepped edge", depths)
+    assert 0.006 < lid - channel < 0.016, (sign, y, z, "exposed channel", depths)
+
+
+for sign in (-1, 1):
+    for y in np.linspace(1.44, 2.002, 282):
+        deck_gap(sign, y, 1.2, (0, 0, -1))
+    for z in np.linspace(0.83, 0.911, 82):
+        deck_gap(sign, 2.2, z, (0, -1, 0))
+
+    # Look for a break or sudden step where each pressing meets the C post.
+    for x in np.linspace(0.642, 0.757, 116):
+        last = None
+        for y in np.linspace(1.412, 1.44, 29):
+            hit, point, _, _, obj, _ = scene.ray_cast(deps, (sign * x, y, 1.25), (0, 0, -1))
+            assert hit and point.z > 0.84, (sign, x, y, "open shoulder")
+            if last is not None:
+                assert abs(point.z - last) < 0.002, (sign, x, y, last, point.z, "shoulder step")
+            last = point.z
+
+    # Use the rear three-quarter camera. A narrow crack at the cut can be
+    # invisible from directly above but show the jamb through the paint.
+    eye = np.array([sign * 1.32, 3.18, 1.15])
+    for x in np.linspace(0.765, 0.787, 89):
+        for z in np.linspace(0.810, 0.85, 41):
+            direction = np.array((sign * x, 1.425, z)) - eye
+            hit, point, _, _, obj, _ = scene.ray_cast(deps, eye, direction)
+            assert hit and abs(point.x) > 0.745, (sign, x, z, "quarter opening", obj.name if hit else None)
+    for x in np.linspace(0.595, 0.638, 44):
+        for z in np.linspace(0.974, 0.986, 13):
+            direction = np.array((sign * x, 1.365, z)) - eye
+            hit, point, _, _, obj, _ = scene.ray_cast(deps, eye, direction)
+            assert hit and point.y > 1.31, (sign, x, z, "screen opening", obj.name if hit else None)
+
+for x in np.linspace(-0.618, 0.618, 619):
+    hit, point, _, _, obj, _ = scene.ray_cast(deps, (x, 2.2, 0.8165), (0, -1, 0))
+    assert hit and point.y > 2.02, (x, "open sill")
+print("Passed boot channel, sill and shoulder continuity checks.")
+
+# The top border of the backlight must not retain the donor's painted-in
+# rubber texture on the roof sheet above the actual extruded seal.
+for x in np.linspace(-0.45, 0.45, 301):
+    for y in np.linspace(1.018, 1.039, 8):
+        hit, point, _, index, obj, _ = scene.ray_cast(deps, (x, y, 1.5), (0, 0, -1))
+        assert hit and obj.name == "Shell", (x, y, "roof edge")
+        material = obj.data.materials[obj.data.polygons[index].material_index]
+        assert material.name == "Refinished bonnet enamel", (x, y, material.name)
+
 # Sample the repaired boot face and both washer recesses at 2 x 1 mm.
 deck = scene.objects["Deck"]
 bonnet = scene.objects["Bonnet"]

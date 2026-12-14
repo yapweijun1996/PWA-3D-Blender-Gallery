@@ -58,6 +58,11 @@ def material(name, rgb, roughness, metal=0.0, coat=0.0, alpha=1.0):
 
 
 red = bpy.data.materials["Refinished bonnet enamel"]
+# Keep the clear coat readable on the rounded roof and rear shoulders.
+enamel = red.node_tree.nodes.get("Principled BSDF").inputs
+enamel["Roughness"].default_value = 0.49
+enamel["Coat Roughness"].default_value = 0.46
+enamel["Coat Weight"].default_value = 0.34
 rubber = material("Black impact moulding", (0.006, 0.007, 0.009), 0.49)
 black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
 chrome = material("Bright metal", (0.63, 0.65, 0.67), 0.26, 0.76)
@@ -666,7 +671,9 @@ def door_frame(name, sign, inner, rear):
     points = []
     for (y, z), (u, v) in rows:
         for t, d in section:
-            points.append(side_point(sign, y + t * (u - y), z + t * (v - z), d))
+            height = z + t * (v - z)
+            tuck = 0.009 * max(0, (0.898 - height) / 0.021) ** 2 if rear and y > 1 else 0
+            points.append(side_point(sign, y + t * (u - y), height, d + tuck))
     faces = []
     for i in range(len(rows) - 1):
         for j in range(n):
@@ -745,6 +752,13 @@ def glazing():
                 step = (np.roll(rim, -1, 0) - rim) * 0.18
                 rim = np.stack((rim + step, np.roll(rim, -1, 0) - step), axis=1).reshape(-1, 3)
             rim = rim.mean(0) + (rim - rim.mean(0)) * 1.019
+            if name.startswith("Rear window"):
+                # Seat the upper corners clear of the scanned return. Move
+                # the glass and gasket together and keep the base fixed.
+                lift = np.clip((np.abs(rim[:, 0]) - 0.42) / 0.07, 0, 1)
+                lift *= np.clip((rim[:, 2] - 1.13) / 0.075, 0, 1)
+                rim[:, 1] += 0.006 * lift
+                rim[:, 2] += 0.003 * lift
         center = rim.mean(axis=0)
         normal = np.cross(rim[1] - center, rim[2] - center)
         if normal @ (center - [0, 0.3, 0.78]) < 0:

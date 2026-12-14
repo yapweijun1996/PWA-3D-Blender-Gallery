@@ -258,45 +258,176 @@ def tilt(obj, axis, angle):
     )
 
 
-def boot_skin(mesh, paint):
-    # The deck falls gently to a tighter radius above the lettering. Roll
-    # that edge through a quadratic arc tangent to the top and rear faces.
-    vertices, faces = [], []
-    for i, x in enumerate(np.linspace(-0.628, 0.628, 49)):
-        crown = x * x
-        y0 = 2.008 - 0.047 * crown
-        z0 = 0.948 - 0.026 * crown
-        path = [(1.429, 0.976 - 0.026 * crown)]
-        for t in np.linspace(0, 1, 12)[1:]:
-            path.append((1.429 + t * (y0 - 1.429), z0 + 0.024 * (1 - t) + 0.004 * (1 - t**5)))
+def deck_section(x):
+    """Longitudinal section common to the lid and the fixed gutter."""
+    crown = x * x
+    y0 = 2.008 - 0.047 * crown
+    z0 = 0.948 - 0.026 * crown
 
-        def rear(z, crown=crown):
-            return 2.057 - 0.062 * crown - 0.17 * (z - 0.864)
+    def rear(z):
+        return 2.057 - 0.062 * crown - 0.17 * (z - 0.864)
 
-        z1 = z0 - 0.035
-        dy = (rear(z0) - y0) / (1 - 0.17 * 0.076)
-        for t in np.linspace(0, 1, 11)[1:]:
-            path.append(
-                (
-                    y0 + 2 * t * (1 - t) * dy + t * t * (rear(z1) - y0),
-                    z0 - 2 * t * (1 - t) * dy * 0.076 + t * t * (z1 - z0),
-                )
-            )
-        path.extend([(rear(z), z) for z in (0.896, 0.854, 0.830)])
-        path.extend(
-            [(rear(0.83) - 0.002, 0.826), (rear(0.83) - 0.006, 0.824), (2.011 - 0.03 * crown, 0.824)]
+    # A tangent arc keeps the rear roll continuous across the shut line.
+    for t in np.linspace(0, 1, 21):
+        yield 1.429 + t * (y0 - 1.429), z0 + 0.024 * (1 - t) + 0.004 * (1 - t**5)
+    z1 = z0 - 0.035
+    dy = (rear(z0) - y0) / (1 - 0.17 * 0.076)
+    for t in np.linspace(0, 1, 17)[1:]:
+        yield (
+            y0 + 2 * t * (1 - t) * dy + t * t * (rear(z1) - y0),
+            z0 - 2 * t * (1 - t) * dy * 0.076 + t * t * (z1 - z0),
         )
-        n = len(path)
-        for j, (y, z) in enumerate(path):
-            a = len(vertices)
-            vertices.append((x, y, z))
-            if i and j:
-                faces.append((a - n - 1, a - 1, a, a - n))
-    lid = mesh("Deck", vertices, faces, paint)
-    lid.data.shade_smooth()
+    for z in (0.896, 0.854, 0.830):
+        yield rear(z), z
+
+
+def pressing(mesh, name, rows, material, reverse=False):
+    n = len(rows[0])
+    points = [pt for row in rows for pt in row]
+    faces = [(i, i + n, i + n + 1, i + 1) for i in range(len(points) - n) if (i + 1) % n]
+    part = mesh(name, points, [q[::-1] for q in faces] if reverse else faces, material)
+    part.data.shade_smooth()
+    return part
+
+
+def boot_skin(mesh, paint):
+    rows = []
+    for x in np.linspace(-0.628, 0.628, 65):
+        path = list(deck_section(x))
+        y, _ = path[-1]
+        path.extend(
+            [
+                (y - 0.0003, 0.827),
+                (y - 0.0015, 0.825),
+                (y - 0.004, 0.824),
+                (y - 0.010, 0.824),
+                (2.011 - 0.03 * x * x, 0.824),
+            ]
+        )
+        rows.append([(x, y, z) for y, z in path])
+    lid = pressing(mesh, "Deck", rows, paint)
     hem = lid.modifiers.new("Folded rim", "SOLIDIFY")
     hem.thickness = 0.003
     return lid
+
+
+def wing_width(t):
+    return 0.145 - 0.012 * t - 0.004 * t**9
+
+
+def wing_fall(u):
+    return 0.035 * u + 0.965 * u**2.8
+
+
+def wing_normal(x, y):
+    t = min(1, max(0, (y - 1.429) / 0.608))
+    u = min(1, max(0, (abs(x) - 0.633) / wing_width(t)))
+    slope = (0.150 - 0.027 * t) * (0.035 + 2.702 * u**1.8) / wing_width(t)
+    return Vector((math.copysign(slope, x), 0.043 * (1 - wing_fall(u)) + 0.02 * slope * u, 1)).normalized()
+
+
+def fit_shoulders(shell):
+    # Match both cut edges to the new skin. Blend the adjustment into the
+    # retained C post and lower quarter so neither lip sits above the other.
+    for v in shell.vertices:
+        x, y, z = v.co
+        if 1.349 < y < 1.426 and 0.816 <= z < 0.998 and abs(x) > 0.63:
+            u = min(1, max(0, (abs(x) - 0.633) / wing_width(0)))
+            target = 0.966 - 0.15 * wing_fall(u)
+            weight = min(1, (y - 1.349) / 0.076, (0.998 - z) / 0.020)
+            v.co.z += (target - z) * weight**2
+        if 1.425 <= y < 1.964 and 0.753 < z < 0.818 and abs(x) > 0.75:
+            t = (y - 1.429) / 0.608
+            t += 0.042 * t**4 / 0.608
+            target = 0.633 + wing_width(t) + (0.816 - z) * 0.345
+            weight = min(1, (z - 0.753) / 0.060, (1.964 - y) / 0.046)
+            v.co.x += (math.copysign(target, x) - x) * weight**2
+    shell.update()
+
+
+def rear_pressings(mesh, paint, rubber):
+    # Sweep the fixed shoulder from the same section as the boot. The
+    # outboard edge turns in to follow the lamp instead of ending square.
+    inner = 0.633
+    path = list(deck_section(inner))
+    path.append((path[-1][0] + 0.002, 0.817))
+    for sign in (-1, 1):
+        rows = []
+        for u in np.linspace(0, 1, 33):
+            row = []
+            fall = wing_fall(u)
+            for y, z in path:
+                t = (y - 1.429) / 0.608
+                width = wing_width(t)
+                x = inner + width * u
+                h = z - (z - 0.816) * fall
+                row.append((sign * x, y - 0.042 * t**4 * u**6, h))
+            rows.append(row)
+        # Fold under the adjoining metal to close both cut edges.
+        for row in rows:
+            x, _, z = row[0]
+            row[:0] = [
+                (x - sign * 0.006, 1.396, z - 0.012),
+                (x + sign * 0.0006, 1.419, z + 0.0007),
+                (x, 1.425, z + 0.0002),
+            ]
+            x, y, z = row[-1]
+            row.append((x, y - 0.002, 0.806))
+        rows.append([(x + sign * 0.002, y, z - 0.008) for x, y, z in rows[-1]])
+        shoulder = pressing(mesh, "Rear shoulder", rows, paint, sign < 0).data
+        normals = [n.vector[:] for n in shoulder.corner_normals]
+        for i, loop in enumerate(shoulder.loops):
+            x, y, z = shoulder.vertices[loop.vertex_index].co
+            weight = min(1, max(0, (1.967 - y) / 0.052))
+            normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
+        shoulder.normals_split_custom_set(normals)
+        channel = []
+        for x, depth in [(0.6285, 0.001), (0.629, 0.011), (0.638, 0.011)]:
+            row = []
+            for y, z in path:
+                # Drop the lip behind the lid, then turn down behind its face.
+                tilt = np.clip((y - 1.981) / 0.043, 0, 1)
+                row.append((sign * x, y - 1.18 * depth * tilt, z - depth * (1 - tilt)))
+            channel.append(row)
+        pressing(mesh, "Boot gutter", channel, rubber, sign < 0)
+
+    # Full-width sill above the light housings and registration plate.
+    rows = []
+    for x in np.linspace(-0.636, 0.636, 49):
+        y = 2.061 - 0.06 * x * x
+        rows.append(
+            [
+                (x, y - 0.065, 0.812),
+                (x, y - 0.017, 0.818),
+                (x, y, 0.818),
+                (x, y + 0.003, 0.815),
+                (x, y + 0.003, 0.803),
+            ]
+        )
+    pressing(mesh, "Boot sill", rows, rubber)
+    rows = []
+    for x in np.linspace(-0.649, 0.649, 61):
+        z = 0.976 - 0.026 * x * x
+        # Rise into the outboard corners of the seal as it curves forward.
+        lift = 0.016 * min(1, max(0, (abs(x) - 0.475) / 0.12)) ** 2
+        rows.append(
+            [
+                (x, 1.325, z - 0.009),
+                (x, 1.351, z + 0.009 + lift),
+                (x, 1.367, z + 0.009 + 0.70 * lift),
+                (x, 1.392, z + 0.004 + 0.27 * lift),
+                (x, 1.418, z + 0.0005),
+                (x, 1.424, z),
+                (x, 1.425, z - 0.012),
+            ]
+        )
+    apron = pressing(mesh, "Rear screen apron", rows, paint).data
+    normals = [n.vector[:] for n in apron.corner_normals]
+    for i, loop in enumerate(apron.loops):
+        x, y, _ = apron.vertices[loop.vertex_index].co
+        weight = min(1, max(0, (abs(x) - 0.53) / 0.089))
+        normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
+    apron.normals_split_custom_set(normals)
 
 
 def build(api):
@@ -419,9 +550,13 @@ def build(api):
         regions["Shelf" + side] = np.array(
             [[s, 0, 0, -0.60], [0, 1, 0, -0.79], [0, -1, 0, 1.06], [0, 0, 1, -0.899], [0, 0, -1, 0.934]]
         )
+    regions["Old quarters"] = np.array([[0, 1, 0, -1.425], [0, 0, 1, -0.817]])
+    regions["Old sill"] = np.array([[0, 1, 0, -1.96], [0, 0, 1, -0.801], [1, 0, 0, 0.636], [-1, 0, 0, 0.636]])
     panels = split_shell(objects["tripo_part_0"], regions)
     for name in [
         *rear_cuts,
+        "Old quarters",
+        "Old sill",
         "Old post Left",
         "Old post Right",
         "ShelfLeft",
@@ -485,6 +620,11 @@ def build(api):
             or (1.22 < y < 1.842 and 0.458 < z < 0.630 and abs(x) > 0.72)
             or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
             or (y < -0.92 and z > 0.69)
+            # The whole roof needs the same finish. A texture boundary on
+            # the crown breaks the reflection into visible triangles.
+            or (-0.23 < y < 1.22 and 1.264 < z < 1.368)
+            or (1.07 < y < 1.43 and z > 0.845 and abs(x) > 0.49)
+            or (1.36 < y < 1.94 and z > 0.596 and abs(x) > 0.70)
             # Remove the remnants of the scan's painted-in window surround.
             or (-0.846 < y < -0.65 and 0.886 < z < 0.975 and abs(x) > 0.588)
             or (-0.32 < y < -0.173 and 1.236 < z < 1.321 and abs(x) > 0.36)
@@ -548,6 +688,8 @@ def build(api):
             if hit and abs(z - point.z) < 0.051:
                 face.material_index = len(shell.materials) - 1
     wheel_openings(api, shell)
+    fit_shoulders(shell)
+
     def roof_normal(sign, y, z):
         slope = np.interp(z, [1.26, 1.284, 1.296, 1.312, 1.328], [0.415, 0.56, 0.90, 2.50, 5.5])
         rake = np.interp(y, [-0.29, -0.08, 0.75, 0.99], [-0.65, -0.04, 0.03, 0.49])
@@ -650,6 +792,29 @@ def build(api):
             slope = np.interp(z, [0.89, 0.914, 0.946, 1.04], [2.3, 1.45, 0.78, 0.51])
             target = Vector((math.copysign(1, x), -0.33, slope)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, falloff).normalized()[:]
+        # Follow the rake of the screen on the inboard side of the C post
+        # and roll into the pressed shoulder on its outer face.
+        if 0.97 < y < 1.43 and 0.795 < z < 1.292 and abs(x) > 0.45:
+            roll = np.clip((abs(x) - (0.64 - 0.45 * (z - 1))) / 0.085, 0, 1)
+            slope = np.interp(
+                z, [0.80, 0.84, 0.90, 0.96, 1.05, 1.23, 1.29], [0.25, 0.38, 0.62, 0.69, 0.51, 0.43, 0.68]
+            )
+            ramp = max(0, min(1, (y + z - 2.165) / 0.113))
+            reach = max(ramp, (y - 1.135) / 0.065)
+            weight = min(1, (1.292 - z) / 0.05, (z - 0.795) / 0.062, reach)
+            rear = np.clip((y + z - 2.235) / 0.125, 0, 1) * (1 - roll)
+            target = Vector((math.copysign(1 - 0.8 * rear, x), rear * 0.84, slope + 0.41 * rear)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if 1.28 < y < 1.945 and 0.74 < z < 1.05 and abs(x) > 0.574:
+            weight = min(
+                1,
+                (y - 1.28) / 0.066,
+                (z - 0.74) / 0.071,
+                (1.05 - z) / 0.058,
+                (1.945 - y) / 0.045,
+                (abs(x) - 0.574) / 0.044,
+            )
+            normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -692,12 +857,8 @@ def build(api):
     attach(skin, hood)
     for m in panels["Bonnet"].data.materials:
         m.use_backface_culling = False
-    for m in objects["tripo_part_17"].data.materials:
-        m.use_backface_culling = False
-    deck = split_shell(objects["tripo_part_17"], {"Deck": np.array([[0, 1, 0, -1.425]])})
-    # Keep the scanned parcel shelf. Replace the rippled lid and its folded
-    # lettering with a pressed skin shaped to the measured opening.
-    objects.remove(deck["Deck"], do_unlink=True)
+    objects.remove(objects["tripo_part_17"], do_unlink=True)
+    rear_pressings(mesh, paint, rubber)
     attach(boot_skin(mesh, paint), boot)
 
     # Remove the inverted layer in the two washer recesses.
@@ -732,8 +893,6 @@ def build(api):
         box("Bonnet gutter", s * 0.616, -1.419, 0.668, 0.049, 0.895, 0.044, paint, 0.008)
         box("Inner wing", s * 0.456, -1.398, 0.487, 0.053, 0.838, 0.266, rubber, 0.014)
         box("Luggage side", s * 0.597, 1.688, 0.647, 0.073, 0.59, 0.52, rubber, 0.018)
-        # The shut line should reveal the dark channel behind the wing.
-        box("Boot seal return", s * 0.627, 1.975, 0.873, 0.025, 0.015, 0.112, rubber, 0.003)
         box("Deck lip", s * 0.626, 1.71, 0.899, 0.044, 0.54, 0.025, paint, 0.008)
     box("Luggage carpet", 0, 1.674, 0.445, 1.19, 0.628, 0.042, rubber, 0.008)
     box("Luggage bulkhead", 0, 1.392, 0.674, 1.22, 0.045, 0.51, rubber)
@@ -882,7 +1041,7 @@ def build(api):
             )
             # Cap the painted belt at the base of each pane and continue
             # it across the foot of the pillar, stopping at the shut line.
-            start, end = (0.161, 1.048) if rear else (-0.591, 0.150)
+            start, end = (0.161, 1.040) if rear else (-0.591, 0.150)
             # Rounded outer edge on the waist strip, with a thin wiping
             # lip at the glass and a buried flange in the door top.
             section = [
@@ -1190,7 +1349,7 @@ def build(api):
                 [0.853, 0.867, 0.875, 0.882, 0.8905, 0.912, 1.263, 1.282, 1.291],
                 [-0.009, -0.017, -0.015, -0.010, -0.005, 0, 0, 0.012, 0.043],
             )
-            slope = np.interp(z, [0.882, 0.89, 0.93, 1.291], [0.94, 0.83, 0.44, 0.415])
+            slope = np.interp(z, [0.831, 0.855, 0.89, 0.93, 1.291], [0.52, 1.02, 0.83, 0.44, 0.415])
             for dy, d in section:
                 # The lip stops just inside the door cut at the shoulder.
                 # Retreat behind the weatherstrip along the raked pillar.
