@@ -598,6 +598,21 @@ def side_panel(name, sign, outline, outside, inside, mat):
     return mesh(name, vertices, faces if sign > 0 else [f[::-1] for f in faces], mat)
 
 
+def round_stations(rows, guide):
+    """Round the bends of an open strip without shortening its straight runs."""
+    rows = np.asarray(rows)
+    result = [rows[0]]
+    steps = np.linalg.norm(np.diff(guide, axis=0), axis=1)
+    weights = np.minimum(0.46, 0.026 / steps)
+    for i, b in enumerate(rows[1:-1], start=1):
+        start = b + weights[i - 1] * (rows[i - 1] - b)
+        end = b + weights[i] * (rows[i + 1] - b)
+        for t in np.linspace(0, 1, 6):
+            result.append((1 - t) ** 2 * start + 2 * t * (1 - t) * b + t**2 * end)
+    result.append(rows[-1])
+    return np.asarray(result)
+
+
 def door_frame(name, sign, inner, rear):
     """Loft a pressed, painted surround from the glass channel to the door cut."""
     # Matching stations keep the upper division in line with the lower shut line.
@@ -646,12 +661,14 @@ def door_frame(name, sign, inner, rear):
         (1, 0.007),
     ]
     n = len(section)
+    # Round all the channels at the same stations as the glass seal.
+    rows = round_stations(list(zip(inner, outer, strict=True)), inner)
     points = []
-    for (y, z), (u, v) in zip(inner, outer, strict=True):
+    for (y, z), (u, v) in rows:
         for t, d in section:
             points.append(side_point(sign, y + t * (u - y), z + t * (v - z), d))
     faces = []
-    for i in range(len(inner) - 1):
+    for i in range(len(rows) - 1):
         for j in range(n):
             a = i * n + j
             b = i * n + (j + 1) % n
@@ -663,7 +680,6 @@ def door_frame(name, sign, inner, rear):
         if f.index < len(faces) - 2:
             f.material_index = int(f.index % n >= 6)
             f.use_smooth = 1 <= f.index % n <= 5
-    return frame
 
 
 def glazing():
@@ -736,16 +752,16 @@ def glazing():
         # Offset parallel to both neighbouring edges, preserving the width
         # around acute corners. The reveal has depth and shares its inner
         # contour with the pane, even when viewed through an open door.
-        inner, points, faces = [], [], []
+        rows, faces = [], []
         # The fixed seals return into the body aperture. The door seals
         # sit in their shallow pressed channels, proud of the recessed glass.
         width, depth, lip = (0.013, 0.008, 0.003) if side else (0.015, 0.023, 0.004)
         profile = [
             (-lip, -depth),
             (-lip, 0.0005),
-            (0, 0.003),
-            (0.003, 0.004),
-            (width - 0.003, 0.003),
+            (0, 0.0028),
+            (0.002, 0.0031),
+            (width - 0.003, 0.0028),
             (width, 0),
             (width, -depth),
         ]
@@ -761,9 +777,17 @@ def glazing():
             normal = np.cross(pt - center, a + b)
             normal /= np.linalg.norm(normal)
             inward = np.cross(normal, a + b) / (1 + a @ b)
-            inner.append(pt + inward * width)
-            for j, (offset, height) in enumerate(profile):
-                points.append(pt + inward * offset + normal * height)
+            rows.append([pt + inward * offset + normal * height for offset, height in profile])
+        # Round the already offset sections together. Offsetting a tight
+        # bend after subdivision can turn the inner rubber lip inside out.
+        if side:
+            rows = round_stations(rows, rim[:, 1:])
+        n = len(rows)
+        points = np.asarray(rows).reshape(-1, 3)
+        seat = profile.index((width, 0))
+        inner = [row[seat] for row in rows]
+        for i in range(n):
+            for j in range(count):
                 k = i * count + j
                 m = i * count + (j + 1) % count
                 faces.append((k, (k + count) % (n * count), (m + count) % (n * count), m))
@@ -840,6 +864,12 @@ def scuttle():
 
     for side in (-1, 1):
         box("Scuttle end cap", side * 0.637, -0.839, 0.886, 0.029, 0.162, 0.019, red, 0.007)
+        # Fold the plenum end into the foot of the windscreen pillar.
+        end = [(side * x, y, z) for x, y, z in [
+            (0.617, -0.839, 0.885), (0.650, -0.839, 0.888),
+            (0.665, -0.757, 0.911), (0.613, -0.752, 0.913),
+        ]]
+        mesh("Scuttle return", end, [(0, 1, 2, 3)[::side]], red)
 
     slots, faces = [], []
     for sign in (-1, 1):
@@ -952,7 +982,8 @@ def door_mirror(sign, side, mirror):
     side_panel(
         "Mirror shoe " + side,
         sign,
-        [(-0.682, 0.881), (-0.576, 0.881), (-0.576, 0.959), (-0.604, 0.959)],
+        [(-0.687, 0.879), (-0.572, 0.879), (-0.572, 0.957),
+         (-0.575, 0.962), (-0.589, 0.962), (-0.660, 0.911)],
         -0.013,
         0.005,
         rubber,

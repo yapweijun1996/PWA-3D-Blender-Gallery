@@ -371,9 +371,14 @@ def build(api):
         (0.63, 0.818),
         (0.66, 0.879),
         (0.685, 0.948),
-        (0.705, 1.038),
-        (0.715, 1.066),
-        (0.735, 1.076),
+        (0.697, 0.991),
+        (0.705, 1.035),
+        (0.708, 1.048),
+        (0.712, 1.058),
+        (0.717, 1.066),
+        (0.723, 1.071),
+        (0.730, 1.074),
+        (0.739, 1.076),
         (0.899, 1.089),
     ]
     stations, offsets = zip(*rear_edge)
@@ -480,6 +485,9 @@ def build(api):
             or (1.22 < y < 1.842 and 0.458 < z < 0.630 and abs(x) > 0.72)
             or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
             or (y < -0.92 and z > 0.69)
+            # Remove the remnants of the scan's painted-in window surround.
+            or (-0.846 < y < -0.65 and 0.886 < z < 0.975 and abs(x) > 0.588)
+            or (-0.32 < y < -0.173 and 1.236 < z < 1.321 and abs(x) > 0.36)
             or (
                 0.897 < z < 1.34
                 and abs(x) > 0.48
@@ -522,7 +530,29 @@ def build(api):
     bmesh.ops.delete(bm, geom=folded, context="FACES")
     bm.to_mesh(shell)
     bm.free()
+    # Recess the folded edge of the scan behind the actual windscreen.
+    # Only vertices in the aperture should be adjusted, never the glass.
+    screen = objects["Windshield glass"]
+    for vertex in shell.vertices:
+        x, y, z = vertex.co
+        if -0.88 < y < -0.22 and 0.89 < z < 1.325:
+            hit, point, _, _ = screen.ray_cast((x, y, 1.5), (0, 0, -1))
+            if hit and point.z - 0.009 < z < point.z + 0.03:
+                vertex.co.z = point.z - 0.009
+    shell.update()
+    shell.materials.append(rubber)
+    for face in shell.polygons:
+        x, y, z = face.center
+        if -0.85 < y < -0.245 and 0.895 < z < 1.30:
+            hit, point, _, _ = screen.ray_cast((x, y, 1.5), (0, 0, -1))
+            if hit and abs(z - point.z) < 0.051:
+                face.material_index = len(shell.materials) - 1
     wheel_openings(api, shell)
+    def roof_normal(sign, y, z):
+        slope = np.interp(z, [1.26, 1.284, 1.296, 1.312, 1.328], [0.415, 0.56, 0.90, 2.50, 5.5])
+        rake = np.interp(y, [-0.29, -0.08, 0.75, 0.99], [-0.65, -0.04, 0.03, 0.49])
+        return Vector((sign, rake * slope, slope)).normalized()
+
     normals = [n.vector[:] for n in shell.corner_normals]
     for i, loop in enumerate(shell.loops):
         v = shell.vertices[loop.vertex_index]
@@ -594,6 +624,32 @@ def build(api):
                 rake = -0.17 * max(0, slope) + 0.085 * (y - y0) if front else 0.052 * (y - y0)
                 target = Vector((math.copysign(1, x), rake, slope)).normalized()
                 normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        # Fair the rippled highlights between the cant rail and roof crown.
+        if 1.24 < z < 1.345 and abs(x) > 0.38 and -0.295 < y < 1.01:
+            weight = min(
+                1,
+                (abs(x) - 0.38) / 0.08,
+                (z - 1.24) / 0.032,
+                (1.345 - z) / 0.017,
+                (y + 0.295) / 0.10,
+                (1.01 - y) / 0.095,
+            )
+            target = roof_normal(math.copysign(1, x), y, z)
+            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if 0.877 < z < 1.047 and 0.60 < abs(x) < 0.728 and -0.82 < y < -0.533:
+            # Blend the cowl into the raked pillar without the scanned crease.
+            falloff = min(
+                1,
+                (z - 0.877) / 0.018,
+                (1.047 - z) / 0.062,
+                (abs(x) - 0.60) / 0.025,
+                (0.728 - abs(x)) / 0.033,
+                (y + 0.82) / 0.038,
+                (-0.533 - y) / 0.05,
+            )
+            slope = np.interp(z, [0.89, 0.914, 0.946, 1.04], [2.3, 1.45, 0.78, 0.51])
+            target = Vector((math.copysign(1, x), -0.33, slope)).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, falloff).normalized()[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -830,19 +886,36 @@ def build(api):
             # Rounded outer edge on the waist strip, with a thin wiping
             # lip at the glass and a buried flange in the door top.
             section = [
-                (0.875, 0.009),
-                (0.875, -0.004),
-                (0.877, -0.007),
-                (0.881, -0.008),
-                (0.890, -0.007),
-                (0.894, -0.004),
-                (0.895, 0.001),
+                (0.878, 0.009),
+                (0.878, -0.005),
+                (0.879, -0.007),
+                (0.881, -0.0075),
+                (0.889, -0.0075),
+                (0.8905, -0.0065),
+                (0.891, -0.004),
+                (0.893, -0.0025),
+                (0.894, 0.0005),
                 (0.889, 0.008),
             ]
             n = len(section)
-            pts = [api["side_point"](s, y, z, d) for y in (start, end) for z, d in section]
-            quads = [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
-            quads.extend([tuple(reversed(range(n))), tuple(range(n, n * 2))])
+            # Turn each end back into the door instead of a square cut.
+            pts = []
+            stops = [
+                (start, 0.003),
+                (start + 0.001, 0.001),
+                (start + 0.003, 0),
+                (end - 0.003, 0),
+                (end - 0.001, 0.001),
+                (end, 0.003),
+            ]
+            for y, tuck in stops:
+                for z, d in section:
+                    pts.append(api["side_point"](s, y, z, d + tuck))
+            quads = []
+            for i in range(len(pts) - n):
+                j = i + 1 if i % n != n - 1 else i + 1 - n
+                quads.append((i, j, j + n, i + n))
+            quads.extend([tuple(reversed(range(n))), tuple(range(len(pts) - n, len(pts)))])
             scraper = grouped(
                 leaf,
                 mesh,
@@ -852,7 +925,7 @@ def build(api):
                 rubber,
             )
             for f in scraper.data.polygons:
-                f.use_smooth = 1 <= f.index <= 5
+                f.use_smooth = f.index < len(quads) - 2 and 1 <= f.index % n <= 7
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
             if rear:
@@ -888,7 +961,8 @@ def build(api):
                     api["side_panel"],
                     "Mirror plinth",
                     s,
-                    [(-0.687, 0.878), (-0.568, 0.878), (-0.568, 0.964), (-0.595, 0.964)],
+                    [(-0.686, 0.878), (-0.568, 0.878), (-0.568, 0.960),
+                     (-0.575, 0.968), (-0.588, 0.968), (-0.655, 0.913)],
                     -0.004,
                     0.007,
                     rubber,
@@ -966,13 +1040,13 @@ def build(api):
         # inner return to the shell, including the base of the quarter light.
         for name, outline in [
             ("B pillar trim", [(0.122, 0.891), (0.196, 0.891), (0.272, 1.264), (0.197, 1.264)]),
-            ("Front pillar trim", [(-0.604, 0.961), (-0.522, 0.961), (-0.18, 1.265), (-0.252, 1.257)]),
+            ("Front pillar trim", [(-0.576, 0.963), (-0.540, 0.963), (-0.185, 1.251), (-0.229, 1.250)]),
         ]:
             api["side_panel"](name, s, outline, 0.012, 0.069, rubber)
         api["side_panel"](
             "Cant rail",
             s,
-            [(-0.212, 1.245), (0.805, 1.245), (0.824, 1.264), (-0.235, 1.264)],
+            [(-0.207, 1.253), (0.787, 1.253), (0.781, 1.264), (-0.191, 1.264)],
             0.014,
             0.067,
             rubber,
@@ -980,7 +1054,7 @@ def build(api):
         api["side_panel"](
             "Quarter return",
             s,
-            [(1.062, 0.891), (1.119, 0.896), (0.862, 1.27), (0.78, 1.27)],
+            [(1.062, 0.891), (1.119, 0.896), (0.862, 1.253), (0.793, 1.253)],
             0.044,
             0.122,
             vinyl,
@@ -1045,12 +1119,40 @@ def build(api):
             ],
             rubber,
         )
+        # Wrap the pillar continuously behind the mirror shoe. The
+        # plinth and mirror pivot move with the door in front of this fold.
+        points = []
+        for z, y in [(0.891, -0.697), (0.913, -0.678), (0.964, -0.613), (1.020, -0.548), (1.082, -0.475)]:
+            for dy, inset in [
+                (0.052, 0.081),
+                (0.026, 0.041),
+                (0, 0.036),
+                (-0.018, 0.041),
+                (-0.045, 0.067),
+                (-0.068, 0.111),
+            ]:
+                points.append(api["side_point"](s, y + dy, z, inset))
+        faces = [(i, i + 6, i + 7, i + 1) for i in range(len(points) - 6) if i % 6 != 5]
+        pillar = mesh("Front pillar return", points, faces if s > 0 else [q[::-1] for q in faces], paint)
+        pillar.data.materials.append(rubber)
+        for f in pillar.data.polygons:
+            f.material_index = int(f.index % 5 < 2)
+            f.use_smooth = not f.material_index
+        # The narrow forward end of the lining disappears below the
+        # pillar. Its flat land closes the gap behind the hinge shoe.
         api["side_panel"](
-            "Mirror gusset",
+            "Mirror plinth lining",
             s,
-            [(-0.682, 0.892), (-0.527, 0.892), (-0.527, 0.963), (-0.60, 0.963)],
-            0.046,
-            0.108,
+            [
+                (-0.708, 0.891),
+                (-0.566, 0.891),
+                (-0.566, 0.960),
+                (-0.574, 0.963),
+                (-0.602, 0.963),
+                (-0.678, 0.923),
+            ],
+            0.031,
+            0.082,
             rubber,
         )
         # The fixed quarter face starts across a narrow reveal from the rear
@@ -1060,8 +1162,11 @@ def build(api):
             (1.090, 0.912),
             (1.087, 0.933),
             (1.076, 0.954),
-            (0.826, 1.263),
-            (0.802, 1.282),
+            (0.841, 1.241),
+            (0.825, 1.257),
+            (0.813, 1.268),
+            (0.800, 1.276),
+            (0.781, 1.284),
         ]
         section = [
             (-0.003, 0.020),
@@ -1079,7 +1184,7 @@ def build(api):
         # Continue the return below the belt to cover both cut ends of
         # the shell and the jamb at different heights.
         lower = [(trailing_edge(z), z) for z in (0.853, 0.867, 0.875, 0.882)]
-        for y, z in [*lower, *rail, (0.792, 1.291)]:
+        for y, z in [*lower, *rail, (0.772, 1.291)]:
             tuck = np.interp(
                 z,
                 [0.853, 0.867, 0.875, 0.882, 0.8905, 0.912, 1.263, 1.282, 1.291],
@@ -1092,7 +1197,8 @@ def build(api):
                 if dy < 0:
                     dy *= np.interp(z, [0.912, 0.933], [1, 0])
                 points.append(api["side_point"](s, y + dy, z, d + tuck))
-                normals.append(Vector((s, 0, slope)).normalized())
+                normal = roof_normal(s, y + dy, z) if z > 1.25 else Vector((s, 0, slope)).normalized()
+                normals.append(normal)
         n = len(section)
         faces = [(i, i + 1, i + n + 1, i + n) for i in range(len(points) - n) if i % n != n - 1]
         fold = mesh("Quarter fold", points, faces if s > 0 else [q[::-1] for q in faces], paint)
@@ -1107,8 +1213,10 @@ def build(api):
             [
                 (1.014, 0.8905),
                 (1.084, 0.8905),
-                *rail[1:],
-                (0.755, 1.262),
+                *rail[1:4],
+                (0.842, 1.232),
+                (0.812, 1.249),
+                (0.768, 1.249),
             ],
             0.010,
             0.069,

@@ -82,6 +82,14 @@ for prefix in (
         assert seal.parent == scene.objects[key + "Hinge"], key
         frame = scene.objects[prefix + " seal frame"]
         assert frame.parent == seal.parent, (key, "window frame hinge")
+        # The bevelled channel and folded ends must stay watertight through
+        # glTF normal splits, including where the material changes.
+        for trim in (frame, scene.objects["Window scraper " + key]):
+            keys = vertex_keys(trim)
+            counts = Counter(
+                tuple(sorted((keys[a], keys[b]))) for face in trim.data.polygons for a, b in face.edge_keys
+            )
+            assert set(counts.values()) == {2}, (key, trim.name, "open trim")
         for neighbor in (seal, scene.objects[key]):
             assert tree([frame]).overlap(tree([neighbor])), (key, "loose frame", neighbor.name)
         scraper = scene.objects["Window scraper " + key]
@@ -122,7 +130,23 @@ for sign, side in ((1, "Left"), (-1, "Right")):
                 y,
                 obj.name if hit else "gap",
             )
-print("Passed closed perimeter, glazing registration and belt contact checks.")
+# Follow the lower outside corners of the windscreen. The glass or its
+# seal must be visible above the old folded lip on both sides.
+for sign in (-1, 1):
+    for y in np.linspace(-0.738, -0.70, 39):
+        for x in np.linspace(0.588, 0.625, 38):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (sign * x, y, 1.5), (0, 0, -1))
+            assert hit and obj.name.startswith("Windshield "), (sign, x, y, obj.name if hit else "gap")
+    # Inspect the painted land between the windscreen and the front door
+    # from the mirror close-up angle, where any exposed black faces show.
+    eye = np.array((sign * 1.214, -1.22, 1.04))
+    for x, y, z in np.linspace((0.615, -0.540, 1.063), (0.632, -0.590, 1.030), 41):
+        direction = np.array((sign * x, y, z)) - eye
+        hit, _, _, index, obj, _ = scene.ray_cast(deps, eye, direction)
+        assert hit and obj.name == "Shell", (sign, y, z, "pillar")
+        material = obj.data.materials[obj.data.polygons[index].material_index]
+        assert material.name == "Refinished bonnet enamel", (sign, y, z, material.name)
+print("Passed closed perimeter, glazing registration, windscreen and belt contact checks.")
 
 # The pivot must carry the case without entering the visible face of the
 # glass. Verify each junction on the imported mesh as well as its parent.
