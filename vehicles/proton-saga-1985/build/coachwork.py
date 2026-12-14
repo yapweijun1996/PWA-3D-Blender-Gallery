@@ -12,7 +12,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 ASSET = "public/models/proton-saga-1985-coachwork.glb"
@@ -63,7 +63,7 @@ black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
 chrome = material("Bright metal", (0.63, 0.65, 0.67), 0.26, 0.76)
 pearlescent = material("Silver enamel", (0.76, 0.78, 0.74), 0.31, 0.25)
 blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.24)
-gold = material("Golden yellow enamel", (1, 0.54, 0.008), 0.24, 0.15)
+gold = material("Saga crest enamel", (0.96, 0.58, 0.035), 0.24, 0.15)
 glass = material("Smoky blue glazing", (0.038, 0.092, 0.14), 0.17, 0.13, 0.45, 0.33)
 white = material("Clear corner reflector", (0.26, 0.29, 0.32), 0.41, 0.33, 0.18)
 stop = material("Ruby lens", (0.35, 0.002, 0.004), 0.24, 0.25, 0.54)
@@ -114,7 +114,7 @@ def label(name, text, x, y, z, height, mat, rear=False):
     curve.align_x = curve.align_y = "CENTER"
     curve.size = height
     curve.extrude = 0.0015
-    curve.resolution_u = 2
+    curve.resolution_u = 5
     curve.materials.append(mat)
     obj = objects.new(name, curve)
     bpy.context.collection.objects.link(obj)
@@ -124,66 +124,114 @@ def label(name, text, x, y, z, height, mat, rear=False):
 
 
 def emblem():
-    # Early kite-shaped emblem with a crescent and fourteen-point star.
-    shape = [(0, 0.692), (0.048, 0.653), (0, 0.551), (-0.048, 0.653)]
-
+    # Match the faceted lower shield and curved upper lozenge of the early badge.
     def rake(x, z):
-        return -2.036 + 0.31 * (z - 0.55)
+        return -2.023 + 0.31 * (z - 0.55)
 
-    panel("Shield rim", shape, rake, 0.012, chrome, 0.002)
+    outline = [(0, 0.693), (-0.043, 0.65), (0, 0.548), (0.043, 0.65)]
     panel(
-        "Shield enamel",
-        [(x * 0.89, 0.631 + (z - 0.631) * 0.91) for x, z in shape],
-        lambda x, z: rake(x, z) - 0.007,
-        0.003,
-        pearlescent,
+        "Shield plinth",
+        [(x * 0.91, 0.63 + (z - 0.63) * 0.91) for x, z in outline],
+        rake,
+        0.026,
+        rubber,
+        0.001,
     )
-
-    def arc(cx, cz, r, start, end, n):
-        return [(cx + r * math.cos(a), cz + r * math.sin(a)) for a in np.linspace(start, end, n)]
-
-    panel(
-        "Blue roundel",
-        arc(0, 0.651, 0.028, 0, math.tau, 33)[:-1],
-        lambda x, z: rake(x, z) - 0.010,
-        0.002,
-        blue,
+    panel("Shield rim", outline, lambda x, z: rake(x, z) - 0.014, 0.006, chrome, 0.001)
+    for s in [-1, 1]:
+        verts = [
+            (0, -2.045, 0.551),
+            (s * 0.041, rake(0, 0.65) - 0.0175, 0.65),
+            (0, rake(0, 0.69) - 0.025, 0.69),
+        ]
+        mesh("Shield facet", verts, [(0, 1, 2) if s > 0 else (2, 1, 0)], chrome)
+    # Each of the four sides bows slightly outwards from its chord.
+    surround = []
+    corners = [(0, 1), (-1, 0), (0, -1), (1, 0)]
+    for i, (x, z) in enumerate(corners):
+        u, v = corners[(i + 1) % 4]
+        for t in np.linspace(0, 1, 12, endpoint=False):
+            bulge = 0.46 * t * (1 - t)
+            surround.append((x * (1 - t + bulge) + u * (t + bulge), z * (1 - t + bulge) + v * (t + bulge)))
+    for radius, depth, mat in [(0.036, 0.026, chrome), (0.034, 0.028, blue)]:
+        panel(
+            "Crest inlay",
+            [(x * radius, 0.65 + z * radius) for x, z in surround],
+            lambda x, z, d=depth: rake(x, z) - d,
+            0.003,
+            mat,
+            0.0005,
+        )
+    # The two gold inserts use the same lighting circuit as the headlights.
+    moon = []
+    for t in np.linspace(-1, 1, 49):
+        x = 0.023 * t
+        outer = 0.654 - 0.029 * math.sqrt(1 - (0.978 * t) ** 2)
+        moon.append((x, outer))
+    moon.extend(
+        (0.023 * t, 0.654 - 0.021 * math.sqrt(1 - (0.966 * t) ** 2)) for t in np.linspace(0.98, -0.98, 49)
     )
-    moon = arc(-0.002, 0.651, 0.026, 0.78, math.tau - 0.78, 24)
-    moon += arc(0.005, 0.651, 0.021, -0.96, -math.tau + 0.96, 20)
-    panel("Crescent", moon, lambda x, z: rake(x, z) - 0.012, 0.001, gold)
+    panel("Crescent", moon, lambda x, z: rake(x, z) - 0.030, 0.0015, gold)
     star = [
-        (0.007 + r * math.sin(a), 0.651 + r * math.cos(a))
+        (r * math.sin(i * math.pi / 14), 0.657 + r * math.cos(i * math.pi / 14))
         for i in range(28)
-        for a, r in [(i * math.pi / 14, 0.016 if i % 2 == 0 else 0.007)]
+        for r in [0.017 if i % 2 == 0 else 0.010]
     ]
-    panel("Star", star, lambda x, z: rake(x, z) - 0.013, 0.001, gold)
-    # Align the lettering with the sloped face of the badge.
-    label("Shield wordmark", "PROTON", 0, -2.028, 0.608, 0.009, blue).rotation_euler.x -= 0.30
+    panel("Star", star, lambda x, z: rake(x, z) - 0.030, 0.0015, gold)
 
 
 def impact_strip(sign, z, height, extent, bow):
-    # Match the ends of the strip to the v3 bumper returns, including the
-    # slight crown across the front. A straight beam overhangs both corners.
-    for h, offset, depth, mat in [
-        (height, 0, 0.147 if sign < 0 else 0.064, rubber),
-        (0.007, 0.003, 0.005, black),
-    ]:
-        pts, faces = [], []
-        for i, x in enumerate(np.linspace(-0.798, 0.798, 13)):
-            y = sign * (extent + offset - bow * (x / 0.798) ** 2)
-            pts.extend(
-                [(x, y - sign * d, z + k * h / 2) for d, k in [(0, -1), (0, 1), (depth, 1), (depth, -1)]]
-            )
+    # Sweep a single ribbed profile around both corners into the rubbing
+    # strips. Reduce the section depth at the bend to avoid folding it.
+    front = sign < 0
+    radius = 0.050
+    edge = 0.810 if front else 0.820
+    x0 = edge - radius
+    y0 = extent - bow
+    end = 1.680 if front else 1.838
+    stations = []
+    for x in np.linspace(0, x0, 13):
+        stations.append((x, extent - bow * (x / x0) ** 2, 0, 1))
+    for a in np.linspace(0, math.pi / 2, 11)[1:]:
+        stations.append(
+            (x0 + radius * math.sin(a), y0 - radius * (1 - math.cos(a)), math.sin(a), math.cos(a))
+        )
+    stations.append((edge, end, 1, 0))
+    stations = [(-x, y, -nx, ny) for x, y, nx, ny in stations[:0:-1]] + stations
+    half = height / 2
+    section = [
+        (-half, -0.024),
+        (-half, -0.006),
+        (-half + 0.004, 0),
+        (-0.005, 0),
+        (-0.003, -0.002),
+        (0.003, -0.002),
+        (0.005, 0),
+        (half - 0.004, 0),
+        (half, -0.006),
+        (half, -0.024),
+    ]
+    n = len(section)
+    verts, faces = [], []
+    for i, (x, y, nx, ny) in enumerate(stations):
+        for j, (h, depth) in enumerate(section):
+            verts.append((x + nx * depth, sign * (y + ny * depth), z + h))
             if i:
-                for j in range(4):
-                    a = 4 * (i - 1) + j
-                    b = 4 * (i - 1) + (j + 1) % 4
-                    faces.append((a, b, b + 4, a + 4))
-        faces.extend([(3, 2, 1, 0), (48, 49, 50, 51)])
-        if sign < 0:
-            faces = [f[::-1] for f in faces]
-        mesh("Impact strip", pts, faces, mat, min(0.006, depth / 3))
+                a, b = n * i + j, n * i + (j + 1) % n
+                faces.append((a - n, b - n, b, a))
+    faces.extend([tuple(reversed(range(n))), tuple(range(len(verts) - n, len(verts)))])
+    strip = mesh("Impact strip", verts, faces if sign > 0 else [f[::-1] for f in faces], rubber)
+    strip.data.materials.append(black)
+    for f in list(strip.data.polygons)[:-2]:
+        f.material_index = int(f.index % n == 4)
+    # Solid top of the front bumper below the lamp recesses.
+    if front:
+        pts = []
+        for x in [-(edge - 0.013), *np.linspace(-x0, x0, 25), edge - 0.013]:
+            y = -extent + bow * (x / x0) ** 2
+            start = 0.032 if abs(x) > x0 else 0.014
+            pts.extend([(x, y + start, z + half - 0.001), (x, y + 0.181, z + half - 0.001)])
+        mesh("Bumper shelf", pts, [(i, i + 2, i + 3, i + 1) for i in range(0, len(pts) - 2, 2)], rubber)
 
 
 def nose():
@@ -192,38 +240,66 @@ def nose():
     def rake(x, z):
         return -1.995 + 0.31 * (z - 0.55)
 
-    grille_red = material("Radiator enamel", (0.442, 0.006, 0.012), 0.49, 0.09, 0.05)
-    panel(
-        "Painted radiator surround",
-        [(-0.385, 0.541), (0.385, 0.541), (0.375, 0.697), (-0.375, 0.697)],
-        rake,
-        0.038,
-        grille_red,
-        0.004,
-    )
+    # Build a single pressed surround with four actual openings. Shared
+    # edges between bars are internal and must not form bevel seams.
+    grille_red = material("Radiator enamel", (0.442, 0.006, 0.012), 0.38, 0.09, 0.14)
+    rows = [0.541, 0.555, 0.578, 0.588, 0.611, 0.697]
+    points, faces = [], []
+    for z in rows:
+        a = 0.010 + 0.45 * (z - 0.55)
+        b = 0.354 + 0.10 * (z - 0.55)
+        c = 0.385 - 0.065 * (z - 0.541)
+        for x in (-c, -b, -a, a, b, c):
+            points.append((x, rake(x, z) - 0.019, z))
+    for j in range(5):
+        for i in range(5):
+            if i in (1, 3) and j in (1, 3):
+                continue
+            a = j * 6 + i
+            faces.append((a, a + 1, a + 7, a + 6))
+    grille = mesh("Painted radiator surround", points, faces, grille_red)
+    body = grille.modifiers.new("Recess depth", "SOLIDIFY")
+    body.thickness = 0.022
+    edge = grille.modifiers.new("Pressed edges", "BEVEL")
+    edge.width = 0.0016
+    edge.segments = 2
+    edge.harden_normals = True
+    grille.modifiers.new("Face normals", "WEIGHTED_NORMAL")
+    box("Radiator shadow", 0, lambda x, z: rake(x, z) + 0.007, 0.585, 0.74, 0.008, 0.089, black)
     for s in (-1, 1):
-        for z in (0.557, 0.590):
-            slot = [(s * (0.018 + (h - 0.55) * 0.47), h) for h in (z, z + 0.023)]
-            slot += [(s * (0.354 + (h - 0.55) * 0.24), h) for h in (z + 0.023, z)]
-            panel("Grille aperture", slot, lambda x, h: rake(x, h) - 0.020, 0.005, black, 0.001)
-            lo, hi = sorted((slot[0][0], slot[3][0]))
-            box("Intake lower lip", (lo + hi) / 2, rake(0, z) - 0.023, z, hi - lo, 0.004, 0.003, rubber)
-            for x in (0.125, 0.234, 0.314):
-                box(
-                    "Slat brace",
-                    s * x,
-                    lambda x, h: rake(x, h) - 0.023,
-                    z + 0.012,
-                    0.004,
-                    0.003,
-                    0.021,
-                    rubber,
-                )
+        for x in (0.101, 0.195, 0.285):
+            box(
+                "Slat brace",
+                s * x,
+                lambda x, z: rake(x, z) - 0.002,
+                0.583,
+                0.005,
+                0.007,
+                0.068,
+                rubber,
+                0.001,
+            )
+        for z in (0.558, 0.591):
+            lo = 0.010 + 0.45 * (z - 0.55)
+            hi = 0.354 + 0.10 * (z - 0.55)
+            box(
+                "Intake lower lip",
+                s * (lo + hi) / 2,
+                rake(0, z) - 0.009,
+                z,
+                hi - lo,
+                0.015,
+                0.006,
+                rubber,
+                0.001,
+            )
     emblem()
     bumper = objects["Front bumper fascia"]
     bumper.data.materials[0] = red
     bumper.data.materials[1] = rubber
-    bumper.data.materials[3] = amber
+    # Darker amber ribs catch light separately from the lens face.
+    bumper.data.materials[3] = material("Indicator optic", (0.45, 0.078, 0.004), 0.24, 0.22, 0.38)
+    bumper.data.materials[4] = material("Indicator prism", (0.32, 0.043, 0.002), 0.19, 0.32, 0.48)
     # Separate the left and right bumper circuits, including the lens ribs.
     for idx in (3, 4):
         for side in ("Left", "Right"):
@@ -243,7 +319,7 @@ def nose():
     for i in lens_vertices:
         v = bumper.data.vertices[i]
         v.co.y += 0.17 * (abs(v.co.x) - 0.515)
-    impact_strip(-1, 0.518, 0.050, 2.139, 0.080)
+    impact_strip(-1, 0.518, 0.050, 2.139, 0.061)
     box("Lower air intake", 0, -2.079, 0.339, 0.818, 0.022, 0.067, black, 0.006)
     for z in (0.322, 0.344, 0.366):
         box("Valance slat", 0, -2.093, z, 0.813, 0.010, 0.008, rubber, 0.002)
@@ -255,8 +331,7 @@ def nose():
         box("Fog surround", s * 0.315, -2.102, 0.351, 0.153, 0.037, 0.064, rubber, 0.009)
         box("Fog lamp", s * 0.315, -2.123, 0.351, 0.128, 0.009, 0.044, white, 0.004)
         box("Wing moulding", s * 0.804, -0.866, 0.545, 0.032, 0.208, 0.047, rubber, 0.004)
-        box("Side rubbing strip", s * 0.787, -1.868, 0.516, 0.041, 0.390, 0.041, rubber, 0.009)
-        box("Side repeater", s * 0.808, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
+        box("Side repeater", s * 0.811, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
         for x in (0.464, 0.636):
             box(
                 "Indicator screw",
@@ -644,45 +719,117 @@ def trim():
     apron = objects["tripo_part_5"].data
     apron.materials[0] = red
     apron.uv_layers.remove(apron.uv_layers.active)
-    mirror = material("Silvered mirror glass", (0.38, 0.47, 0.53), 0.19, 0.83)
-    for s, side in [(1, "L"), (-1, "R")]:
+    mirror = material("Silvered mirror glass", (0.42, 0.54, 0.59), 0.12, 0.55, 0.55)
+    for sign, side in [(1, "L"), (-1, "R")]:
         objects.remove(objects["Door mirror " + side], do_unlink=True)
-        panel(
-            "Mirror mounting foot",
-            [(s * 0.696, 0.852), (s * 0.724, 0.854), (s * 0.720, 0.934), (s * 0.702, 0.95)],
-            -0.635,
-            0.063,
-            rubber,
-            0.012,
+        door_mirror(sign, side, mirror)
+
+
+def door_mirror(sign, side, mirror):
+    # The base is flush with the triangular door sail. A short folding
+    # knuckle supports the housing without carrying the paint onto the glass.
+    side_panel(
+        "Mirror shoe " + side,
+        sign,
+        [(-0.682, 0.881), (-0.576, 0.881), (-0.576, 0.959), (-0.604, 0.959)],
+        -0.013,
+        0.005,
+        rubber,
+    )
+    box("Mirror pivot " + side, sign * 0.742, -0.650, 0.921, 0.066, 0.051, 0.061, rubber, 0.012)
+    # Loft the convex painted cap into a turned lip. Each row specifies
+    # scale and setback from the edge of the glass.
+    outline = []
+    for i, (sx, sz) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+        r = 0.014 if sx > 0 else 0.009
+        for a in np.linspace(i * math.pi / 2, (i + 1) * math.pi / 2, 7):
+            u = sx * (0.091 - r) + r * math.cos(a)
+            h = sz * (0.053 - r) + r * math.sin(a)
+            outline.append((u + 0.056 * h, h * (1 - 0.72 * u) + 0.031 * u))
+    n = len(outline)
+
+    def shell(name, rings, mat, front=False, back=False):
+        points, faces = [], []
+        for i, (scale, depth) in enumerate(rings):
+            for j, (u, h) in enumerate(outline):
+                x = scale * u
+                points.append((sign * (0.834 + x), -0.587 + 0.32 * x + depth, 0.934 + h * scale))
+                if i:
+                    a = i * n + j
+                    b = i * n + (j + 1) % n
+                    faces.append((a - n, a, b, b - n))
+        if front:
+            faces.append(tuple(range(n)))
+        if back:
+            faces.append(tuple(reversed(range(len(points) - n, len(points)))))
+        obj = mesh(
+            "Mirror " + name + " " + side, points, faces if sign > 0 else [f[::-1] for f in faces], mat
         )
-        box("Mirror neck", s * 0.724, -0.658, 0.909, 0.057, 0.033, 0.065, rubber, 0.009)
+        obj.data.shade_smooth()
+        if front:
+            # A shallow compound crown avoids diagonal reflections from
+            # the triangulated end cap of the rounded rectangle.
+            normals = []
+            for v in obj.data.vertices:
+                x, y, z = v.co
+                u = x * sign - 0.834
+                depth = y + 0.587 - 0.32 * u
+                target = Vector((sign * (0.32 + 2.4 * u), -1, 6.1 * (z - 0.934))).normalized()
+                weight = np.interp(depth, [-0.081, -0.052], [1, 0])
+                normals.append(v.normal.lerp(target, weight).normalized())
+            obj.data.normals_split_custom_set_from_vertices(normals)
+        return obj
 
-        def sweep(x, z):
-            return -0.635 + 0.33 * (abs(x) - 0.79)
-
-        def mirror_layer(name, width, height, radius, offset, depth, mat, bevel, s=s, side=side):
-            contour = []
-            for i, (sx, sz) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
-                for a in np.linspace(i * math.pi / 2, (i + 1) * math.pi / 2, 6):
-                    x = s * 0.803 + sx * (width / 2 - radius) + radius * math.cos(a)
-                    z = 0.926 + sz * (height / 2 - radius) + radius * math.sin(a)
-                    contour.append((x, z))
-            panel(
-                "Mirror " + name + " " + side, contour, lambda x, z: sweep(x, z) + offset, depth, mat, bevel
-            )
-
-        mirror_layer("shell", 0.175, 0.106, 0.017, 0, 0.074, red, 0.006)
-        mirror_layer("bezel", 0.168, 0.099, 0.014, 0.037, 0.006, rubber, 0.001)
-        mirror_layer("pane", 0.16, 0.091, 0.010, 0.040, 0.002, mirror, 0)
+    shell(
+        "shell",
+        [
+            (0.12, -0.088),
+            (0.39, -0.087),
+            (0.71, -0.081),
+            (0.88, -0.069),
+            (0.95, -0.052),
+            (0.997, -0.021),
+            (1, -0.012),
+            (0.982, -0.008),
+            (0.949, -0.007),
+        ],
+        red,
+        front=True,
+    )
+    shell(
+        "bezel",
+        [
+            (0.949, -0.007),
+            (0.969, -0.006),
+            (0.974, -0.003),
+            (0.954, 0),
+            (0.881, 0),
+            (0.857, -0.003),
+            (0.857, -0.011),
+            (0.825, -0.013),
+        ],
+        rubber,
+    )
+    shell("pane", [(0.858, -0.009), (0.82, -0.008), (0.62, -0.006), (0.31, -0.004)], mirror, back=True)
 
 
 def tail():
     impact_strip(1, 0.546, 0.043, 2.156, 0.027)
     box("Rear plate recess", 0, 2.069, 0.73, 0.626, 0.033, 0.164, rubber, 0.004)
     box("Rear exhibition plate", 0, 2.088, 0.73, 0.57, 0.009, 0.139, plate, 0.003)
+    for sign in (-1, 1):
+        for h in (0.672, 0.788):
+            circle = [
+                (sign * 0.264 + 0.004 * math.cos(a), h + 0.004 * math.sin(a))
+                for a in np.linspace(0, math.tau, 16, endpoint=False)
+            ]
+            panel("Plate screw", circle, 2.094, 0.003, chrome, 0.0006)
     label("Rear display", "SAGA  1985", 0, 2.093, 0.729, 0.080, pearlescent, True)
     for name, text, x in [("Manufacturer", "PROTON", 0.468), ("Model", "SAGA", -0.502)]:
-        badge = label(name, text, x, 2.05, 0.864, 0.052, pearlescent, True)
+        badge = label(name, text, x, 2.05, 0.866, 0.046, chrome, True)
+        badge.data.bevel_depth = 0.00045
+        badge.data.bevel_resolution = 1
+        badge.data.offset = 0.0006
         badge.data.shear = 0.23
         badge.data.extrude = 0.0025
     lock = [
@@ -690,14 +837,22 @@ def tail():
         for a in np.linspace(0, math.tau, 24, endpoint=False)
     ]
     panel("Boot latch", lock, 2.056, 0.019, chrome, 0.002)
+    for radius, y, mat in [(0.76, 2.066, black), (0.68, 2.067, pearlescent)]:
+        panel(
+            "Lock barrel",
+            [(x * radius, 0.864 + (z - 0.864) * radius) for x, z in lock],
+            y,
+            0.0015,
+            mat,
+            0.0003,
+        )
     reflector = material("Amber reflector", (0.42, 0.045, 0.001), 0.2, 0.21, 0.38)
-    box("Boot key slot", 0, 2.066, 0.864, 0.003, 0.002, 0.015, black)
+    box("Boot key slot", 0, 2.068, 0.864, 0.003, 0.002, 0.015, black)
     for s in (-1, 1):
         strip = box("Rear moulding", s * 0.806, 1.685, 0.545, 0.030, 0.332, 0.047, rubber, 0.004)
         for v in strip.data.vertices:
             if v.co.y < 1.6:
                 v.co.y -= 0.101 + (v.co.z - 0.545) * 0.82
-        box("Rear return", s * 0.793, 1.976, 0.546, 0.049, 0.304, 0.043, rubber, 0.01)
 
         # The three optics share one raked perimeter. Stations progress from
         # the number plate to the curved return along the rear wing.
@@ -855,6 +1010,7 @@ bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-12], contex
 bm.to_mesh(underbody)
 bm.free()
 opening.animate(hinges)
+assert not objects["Shell"].data.validate()
 bpy.ops.export_scene.gltf(
     export_cameras=True,
     export_animation_mode="ACTIONS",

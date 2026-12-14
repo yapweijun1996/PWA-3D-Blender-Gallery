@@ -94,6 +94,38 @@ for prefix in (
             assert bar.parent == seal.parent and tree([bar]).overlap(tree([seal])), key
 print("Passed closed perimeter, glazing registration and belt contact checks.")
 
+# The pivot must carry the case without entering the visible face of the
+# glass. Verify each junction on the imported mesh as well as its parent.
+for side in ("Left", "Right"):
+    parts = {
+        k: scene.objects["Mirror " + k + " " + side[0]] for k in ("shell", "pane", "bezel", "shoe", "pivot")
+    }
+    assert all(o.parent == scene.objects["Front" + side + "Hinge"] for o in parts.values())
+    trees = {k: tree([v]) for k, v in parts.items()}
+    assert trees["pivot"].overlap(trees["shoe"]), side
+    assert trees["pivot"].overlap(trees["shell"]), side
+    assert trees["pane"].overlap(trees["bezel"]), side
+    assert not trees["pivot"].overlap(trees["pane"]), side
+    assert not trees["shell"].overlap(trees["pane"]), side
+
+for name in ("Manufacturer", "Model", "Boot latch", "Lock barrel", "Lock barrel.001", "Boot key slot"):
+    assert scene.objects[name].parent == scene.objects["BootHinge"], name
+
+star, moon = [scene.objects[k] for k in ("Star", "Crescent")]
+assert min(v.co.z for v in star.data.vertices) > max(
+    v.co.z for v in moon.data.vertices if abs(v.co.x) < 0.002
+)
+assert not tree([star]).overlap(tree([moon]))
+for insert in (star, moon):
+    assert insert.data.materials[0].name == "Saga crest enamel"
+grille = scene.objects["Painted radiator surround"]
+for side in (-1, 1):
+    for x in np.linspace(0.065, 0.340, 24):
+        for z in (0.566, 0.600):
+            assert not grille.ray_cast((side * x, -2.2, z), (0, 1, 0))[0], (side, x, z, "blocked slot")
+        assert grille.ray_cast((side * x, -2.2, 0.583), (0, 1, 0))[0], (side, x, "missing bar")
+print("Passed mirror joints, boot hardware, crest and grille checks.")
+
 # Probe both painted shoulders where folded donor faces were removed.
 shell = scene.objects["Shell"]
 for sign in (-1, 1):
@@ -145,6 +177,11 @@ for blade in blades:
 # exposed face at each sample belongs to the right circuit.
 deps = bpy.context.evaluated_depsgraph_get()
 for side in (-1, 1):
+    # Both bumper corners must stay behind the continuous black strip.
+    for x in np.linspace(0.08, 0.78, 71):
+        for z in (0.499, 0.504, 0.510, 0.518, 0.533):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))
+            assert hit and obj.name.startswith("Impact strip"), (side, x, z, obj.name)
     for x, prefix in [(0.53, "headlamp and indicator lens"), (0.694, "Fluted corner lens")]:
         for z in np.linspace(0.57, 0.665, 20):
             hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.35, z), (0, 1, 0))

@@ -26,7 +26,8 @@ function lamps(root: Group) {
     if (!(m instanceof Mesh) || !(m.material instanceof MeshStandardMaterial)) return;
     const mat = m.material.name;
     let key: Circuit;
-    if (/headlamp_and_indicator_lens/.test(m.name) || mat.startsWith('Lamp bulb glass')) key = 'head';
+    const crest = mat === 'Saga crest enamel';
+    if (crest || /headlamp_and_indicator_lens/.test(m.name) || mat.startsWith('Lamp bulb glass')) key = 'head';
     else if (m.name.startsWith('Fog_lamp')) key = 'fog';
     else if (mat === 'Ruby lens') key = 'stop';
     else if (mat === 'Clear corner reflector' && m.name.startsWith('Rear_lens')) key = 'reverse';
@@ -44,6 +45,8 @@ function lamps(root: Group) {
             ? 0xffca53
             : 0xfff5cf,
     );
+    // The early Saga badge shares the headlight switch and shines through gold enamel.
+    if (crest) material.emissive.copy(material.color);
     m.material = material;
     emitters.push({ key, material });
   });

@@ -69,6 +69,7 @@ def split_shell(body, regions):
     for name, polys in groups.items():
         pts, faces, splits, tex, materials = [], [], [], [], []
         lookup = {}
+        triangles = set()
         for poly, mat in polys:
             for j in range(1, len(poly) - 1):
                 tri = [poly[0], poly[j], poly[j + 1]]
@@ -82,6 +83,12 @@ def split_shell(body, regions):
                 a, b, c = (v[:3] for v in tri)
                 if len(set(ids)) < 3 or np.linalg.norm(np.cross(b - a, c - a)) < 2e-11:
                     continue
+                # Coincident donor faces remain coincident after clipping.
+                # Keep one winding before emitting normals and UVs.
+                key = tuple(sorted(ids))
+                if key in triangles:
+                    continue
+                triangles.add(key)
                 faces.append(ids)
                 materials.append(mat)
                 splits.extend(v[5:] for v in tri)
@@ -293,7 +300,16 @@ def build(api):
         if 0.65 < y < 0.83 and 0.505 < z < 0.60 and abs(x) > 0.79:
             v.co.x = math.copysign(min(0.807, abs(x)), x)
             x = v.co.x
-        if distance < 0.095:
+        if -1.20 < y < -0.755 and z > 0.58 and abs(x) > 0.69:
+            # Blend the wing into the front door across the full shoulder.
+            # A hard cutoff here folds the steep area below the mirror.
+            t = min(1, (y + 1.20) / 0.444)
+            weight = t * t * (3 - 2 * t) * min(1, (z - 0.58) / 0.065, (abs(x) - 0.69) / 0.032)
+            if abs(x) > 0.716 and y > -0.79:
+                weight = 1.0
+            target = np.interp(z, heights, widths)
+            v.co.x = math.copysign(abs(x) + weight * (target - abs(x)), x)
+        elif distance < 0.095:
             blend = (1 - distance / 0.095) ** 2
             target = np.interp(z, heights, widths)
             if abs(x) > target - 0.053:
@@ -309,6 +325,7 @@ def build(api):
                 and -0.94 < y < 1.5
                 and (0.61 < y < 0.88 or not 0.50 < z < 0.585)
             )
+            or (-1.30 < y < -0.753 and 0.650 < z < 0.90 and abs(x) > 0.70)
             or (-0.984 < y < -0.75 and 0.457 < z < 0.611 and abs(x) > 0.78)
             or (1.35 < y < 1.842 and 0.468 < z < 0.615 and abs(x) > 0.75)
             or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
@@ -371,6 +388,21 @@ def build(api):
             normals[i] = (math.copysign(1, x), 0, 0)
         if 1.391 < y < 1.847 and 0.48 < z < 0.612 and abs(x) > 0.768:
             normals[i] = Vector((math.copysign(1, x), 0.04, 0.02)).normalized()[:]
+        if -1.395 < y < -0.755 and 0.58 < z < 0.899 and abs(x) > 0.691:
+            slope = np.interp(
+                z, [0.58, 0.78, 0.815, 0.83, 0.846, 0.89], [0.04, 0.05, 0.11, 0.6, 1.02, 1.10]
+            )
+            # Preserve the rolled arch lip. The shoulder transitions from a
+            # rounder crown at the arch to the straighter pressed door.
+            arch = min(1, max(0, (-y - 0.936) / 0.208))
+            slope += arch * np.interp(z, [0.62, 0.71, 0.78, 0.825, 0.86], [0, 0.27, 0.47, 0.62, 0.4])
+            t = min(
+                1, (y + 1.395) / 0.142, max(0, (z - 0.58 - 0.062 * arch)) / 0.046, (abs(x) - 0.691) / 0.028
+            )
+            target = Vector(
+                (math.copysign(1, x), -0.15 * max(0, min(1, (-y - 0.76) / 0.15)) * (1 - 0.78 * arch), slope)
+            ).normalized()
+            normals[i] = Vector(normals[i]).lerp(target, t).normalized()[:]
         # Fair the dimple above the corner lens into the wing crown.
         if y < -1.79 and 0.63 < abs(x) < 0.76 and 0.68 < z < 0.77:
             weight = min(
@@ -463,7 +495,9 @@ def build(api):
     for obj in list(objects):
         if obj.name.startswith(("Bonnet swage", "Washer jet")):
             attach(obj, hood)
-        if obj.name in ("Manufacturer", "Model", "Boot latch", "Boot key slot"):
+        if obj.name in ("Manufacturer", "Model", "Boot latch", "Boot key slot") or obj.name.startswith(
+            "Lock barrel"
+        ):
             attach(obj, boot)
     grouped(boot, box, "Boot return", 0, 1.986, 0.875, 1.095, 0.038, 0.096, paint, 0.006)
     for name, y, z, w in [("Radiator support", -1.79, 0.613, 1.16), ("Firewall", -0.98, 0.727, 1.24)]:
@@ -642,9 +676,10 @@ def build(api):
             objects.remove(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], do_unlink=True)
             # The lever sits above a finger recess with a narrow bright sill.
             y = 0.908 if rear else 0.009
-            grouped(leaf, box, "Handle pocket", s * 0.797, y, 0.774, 0.016, 0.151, 0.065, black, 0.006)
-            grouped(leaf, box, "Lift handle", s * 0.808, y, 0.788, 0.021, 0.148, 0.035, rubber, 0.006)
-            grouped(leaf, box, "Handle lip", s * 0.806, y, 0.751, 0.006, 0.136, 0.011, alloy, 0.002)
+            grouped(leaf, box, "Handle pocket", s * 0.797, y, 0.776, 0.016, 0.150, 0.060, black, 0.005)
+            grouped(leaf, box, "Lift handle", s * 0.808, y, 0.789, 0.018, 0.139, 0.026, rubber, 0.004)
+            grouped(leaf, box, "Handle lip", s * 0.814, y, 0.778, 0.006, 0.131, 0.006, alloy, 0.001)
+            grouped(leaf, box, "Handle lower edge", s * 0.805, y, 0.749, 0.006, 0.144, 0.005, rubber, 0.001)
             if not rear:
                 for radius, x, mat in [(0.016, 0.800, rubber), (0.013, 0.804, api["chrome"])]:
                     bpy.ops.mesh.primitive_cylinder_add(
@@ -770,6 +805,41 @@ def build(api):
             vinyl,
         )
         box("B pillar post", s * 0.661, 0.143, 0.616, 0.044, 0.016, 0.572, rubber, 0.006)
+        # Recess the front shut line so the pressed edge has a dark return.
+        points = [
+            (s * (x - d), y, z)
+            for z, x in profile
+            for d, y in [(0.001, -0.757), (0.001, -0.753), (0.060, -0.753)]
+        ]
+        faces = [(i, i + 1, i + 4, i + 3) for i in range(len(points) - 3) if i % 3 != 2]
+        mesh("Front shut line", points, faces if s > 0 else [f[::-1] for f in faces], rubber)
+        # Roll the outer wing back to the donor above the wheel. The
+        # vertical return inside the gap must not double as exterior paint.
+        lip = []
+        for z, x in profile:
+            if z < 0.78:
+                continue
+            for t in np.linspace(0, 1, 9):
+                depth = (0.049 + max(0, z - 0.818) * 0.46) * t * t
+                lip.append((s * (x + 0.0006 - depth), -0.756 - 0.074 * t, z))
+        quads = [(a, a + 9, a + 10, a + 1) for a in range(len(lip) - 9) if a % 9 != 8]
+        wing = mesh("Wing shoulder", lip, quads if s > 0 else [q[::-1] for q in quads], paint)
+        wing.data.shade_smooth()
+        wing.data.normals_split_custom_set_from_vertices(
+            [
+                Vector(
+                    (
+                        s,
+                        -0.16 * min(1, (-y - 0.756) / 0.08),
+                        np.interp(z, [0.78, 0.819, 0.831, 0.846, 0.89], [0.05, 0.12, 0.6, 1.02, 1.1]),
+                    )
+                ).normalized()
+                for _, y, z in lip
+            ]
+        )
+        # Close the narrow ledge under the fixed A pillar above the shut line.
+        cap = lip[-9:] + [(s * 0.628, -0.830, 0.888), (s * 0.647, -0.756, 0.890)]
+        mesh("Wing top return", cap, [tuple(range(len(cap)))[::-s]], paint)
         box("Front jamb", s * 0.668, -0.783, 0.583, 0.105, 0.037, 0.507, paint, 0.006)
         box("Rocker step", s * 0.668, -0.031, 0.293, 0.126, 1.391, 0.044, vinyl, 0.007)
         # Seat the inner weatherstrip along the return all the way to the C pillar.
