@@ -714,6 +714,10 @@ def door_frame(name, sign, inner, rear):
         for t, d in section:
             height = z + t * (v - z)
             tuck = 0.009 * max(0, (0.898 - height) / 0.021) ** 2 if rear and y > 1 else 0
+            # Carry the exterior paint around the leading radius and leave
+            # only a narrow recessed line where the closed door meets the post.
+            if not rear and t == 1 and d < 0:
+                d += 0.0058 * np.clip((-u - 0.114) / 0.087, 0, 1)
             points.append(side_point(sign, y + t * (u - y), height, d + tuck))
     faces = []
     for i in range(len(rows) - 1):
@@ -726,7 +730,8 @@ def door_frame(name, sign, inner, rear):
     frame.data.materials.append(rubber)
     for f in frame.data.polygons:
         if f.index < len(faces) - 2:
-            f.material_index = int(f.index % n >= 6)
+            foot = not rear and f.center.y < -0.622 and f.center.z < 0.918
+            f.material_index = int(f.index % n >= 6 and not foot)
             f.use_smooth = 1 <= f.index % n <= 5 or (not rear and f.index % n == 6)
     if not rear:
         # Smooth along the black return without rounding the paint boundary.
@@ -829,6 +834,13 @@ def glazing():
             (width - 0.003, 0.0028),
             (width, 0),
         ]
+        if name.startswith("Windshield"):
+            # One continuous crown, without a groove through its centre.
+            profile = [
+                (-lip, -depth), (-lip, 0.0003), (-0.003, 0.0016),
+                (-0.001, 0.0025), (0.002, 0.0028), (0.005, 0.0027),
+                (0.007, 0.0022), (0.0084, 0.0013), (0.009, 0),
+            ]
         seat = len(profile) - 1
         if side:
             profile.append((width, -depth))
@@ -855,8 +867,12 @@ def glazing():
                     reach = (reach + 0.026 * np.clip((edge[2] - 1.18) / 0.065, 0, 1)) * taper
                     # A continuous inner flap along each side bridges the
                     # folded body lip behind the screen into the dash corners.
-                    rise = np.clip((1.225 - edge[2]) / 0.064, 0, 1)
-                    reach += post * rise * 0.043
+                    # Run the lining across the folded steel at full depth
+                    # until it turns under the headliner. A tapered midsection
+                    # would expose the lip as a sliver at oblique angles.
+                    header = np.clip((edge[2] - 1.175) / 0.073, 0, 1)
+                    reach += header * 0.018
+                    reach += post * max(0, 0.069 - reach)
                 for fraction, drop in [
                     (0.68, 0.00035), (1, 0.0008), (1.04, 0.003), (1.12, 0.021), (1.16, 0.040)
                 ]:
@@ -866,6 +882,13 @@ def glazing():
         # bend after subdivision can turn the inner rubber lip inside out.
         if side:
             rows = round_stations(rows, rim[:, 1:])
+        elif name.startswith("Windshield"):
+            # Round the bend of the entire section so the pane shares
+            # the finished seat even at the two tight lower corners.
+            rows = np.asarray(rows)
+            mid = (rows + np.roll(rows, -1, axis=0)) * 0.5
+            rows = np.stack(((np.roll(mid, 1, axis=0) + 6 * rows + mid) / 8,
+                             mid), axis=1).reshape(-1, rows.shape[1], 3)
         n = len(rows)
         points = np.asarray(rows).reshape(-1, 3)
         count = len(rows[0])
@@ -876,8 +899,17 @@ def glazing():
                 m = i * count + (j + 1) % count
                 faces.append((k, (k + count) % (n * count), (m + count) % (n * count), m))
         seal = mesh(name, points, faces, gasket)
+        front = name.startswith("Windshield")
+        if front:
+            # The liner turns under the pane into the dash and pillars.
+            # Its exposed edge is separate from the outer rubber bead.
+            liner = material("Windscreen inner trim", (0.031, 0.038, 0.046), 0.81)
+            seal.data.materials.append(liner)
         for f in seal.data.polygons:
-            f.use_smooth = 1 <= f.index % count <= count - 3
+            j = f.index % count
+            f.use_smooth = 1 <= j <= count - 3
+            if front and seat <= j < count - 1:
+                f.material_index = 1
         pane = mesh(
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],
@@ -914,7 +946,7 @@ def scuttle():
     for name in ["Wiper cowl leading edge", "tripo_part_27", "tripo_part_36"]:
         objects.remove(objects[name], do_unlink=True)
     for v in objects["tripo_part_13"].data.vertices:
-        if v.co.y < -0.665 and v.co.z > 0.866:
+        if v.co.y < -0.544 and v.co.z > 0.866:
             v.co.z = 0.866 + 0.08 * (v.co.z - 0.866)
 
     def crown(x):
@@ -994,12 +1026,16 @@ def scuttle():
 
     for pivot, center in [(-0.536, -0.298), (0.014, 0.272)]:
         base = crown(pivot) + 0.006
-        for r, z, h, mat in [(0.024, base, 0.017, rubber), (0.014, base + 0.015, 0.022, steel)]:
+        for r, z, h, mat in [(0.019, base, 0.015, rubber), (0.0115, base + 0.015, 0.020, steel)]:
             bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=h, location=(pivot, -0.868, z))
             obj = bpy.context.object
             obj.data.uv_layers.remove(obj.data.uv_layers.active)
             obj.name = "Wiper pivot"
             obj.data.materials.append(mat)
+            bevel = obj.modifiers.new("Rolled rim", "BEVEL")
+            bevel.width = 0.002
+            bevel.segments = 3
+            bevel.harden_normals = True
 
         # Use the exported pane profile instead of a flat approximation.
         def blade(x, lift, screen=glass_obj):
@@ -1020,8 +1056,8 @@ def scuttle():
             arm(
                 "Blade yoke",
                 [blade(start + d, z) for d, z in [(-0.085, 0.008), (0, 0.021), (0.085, 0.008)]],
-                0.009,
-                0.006,
+                0.007,
+                0.0045,
                 steel,
             )
         arm(
@@ -1030,8 +1066,8 @@ def scuttle():
                 blade(center + d, z)
                 for d, z in [(-0.13, 0.020), (-0.035, 0.030), (0.035, 0.030), (0.13, 0.020)]
             ],
-            0.012,
-            0.007,
+            0.008,
+            0.005,
             steel,
         )
         arm(
@@ -1040,19 +1076,21 @@ def scuttle():
                 (pivot - 0.009, -0.868, base + 0.019),
                 (pivot + 0.026, -0.862, base + 0.023),
                 (pivot + 0.061, -0.850, base + 0.031),
-                (center - 0.055, -0.813, blade(center, 0.024)[2]),
-                (center - 0.035, -0.805, blade(center, 0.032)[2]),
-                (center - 0.022, -0.795, blade(center, 0.036)[2]),
-                (center - 0.010, -0.776, blade(center, 0.038)[2]),
-                blade(center, 0.037),
+                (center - 0.069, -0.819, blade(center, 0.019)[2]),
+                (center - 0.048, -0.811, blade(center, 0.029)[2]),
+                (center - 0.035, -0.803, blade(center, 0.033)[2]),
+                (center - 0.025, -0.793, blade(center, 0.035)[2]),
+                (center - 0.016, -0.780, blade(center, 0.036)[2]),
+                (center - 0.008, blade(center, 0)[1] - 0.010, blade(center, 0.036)[2]),
+                blade(center, 0.036),
             ],
-            0.015,
             0.010,
+            0.007,
             steel,
         )
         x, y, z = blade(center, 0.034)
-        box("Wiper coupler", x, y, z, 0.041, 0.024, 0.020, rubber, 0.006)
-        box("Coupler pin", x, y, z + 0.010, 0.008, 0.008, 0.004, steel, 0.0015)
+        box("Wiper coupler", x, y, z, 0.029, 0.017, 0.016, rubber, 0.0045)
+        box("Coupler pin", x, y, z + 0.008, 0.007, 0.007, 0.004, steel, 0.001)
 
 
 def trim():
@@ -1091,10 +1129,11 @@ def door_mirror(sign, side, mirror):
     side_panel(
         "Mirror shoe " + side,
         sign,
-        [(-0.682, 0.884), (-0.581, 0.884), (-0.572, 0.891),
-         (-0.568, 0.899), (-0.568, 0.954), (-0.572, 0.962),
-         (-0.58, 0.966), (-0.592, 0.964), (-0.662, 0.927),
-         (-0.681, 0.913), (-0.689, 0.903), (-0.689, 0.89)],
+        [(-0.668, 0.899), (-0.658, 0.894), (-0.591, 0.889),
+         (-0.58, 0.891), (-0.573, 0.898), (-0.571, 0.909),
+         (-0.571, 0.953), (-0.575, 0.960), (-0.584, 0.963),
+         (-0.595, 0.960), (-0.661, 0.929), (-0.671, 0.920),
+         (-0.674, 0.912), (-0.673, 0.905)],
         -0.009,
         0.0075,
         rubber,

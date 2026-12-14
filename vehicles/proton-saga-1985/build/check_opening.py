@@ -172,6 +172,76 @@ for sign, side in ((1, "Left"), (-1, "Right")):
                 obj.name if hit else "gap",
             )
 # Follow the view through each front pane to the inside of its own A post.
+# The driver's binnacle blends into the padded dash at its toe and
+# encloses the gauges at its tall end.
+hood = scene.objects["Instrument hood"]
+for neighbor in ("Gauge cluster", "Padded dashboard"):
+    assert tree([hood]).overlap(tree([scene.objects[neighbor]])), neighbor
+for y, lo, hi in ((-0.69, 0.88, 0.9), (-0.6, 0.92, 0.94), (-0.47, 0.94, 0.96)):
+    hit, pt, _, _ = hood.ray_cast((-0.317, y, 1.1), (0, 0, -1))
+    assert hit and lo < pt.z < hi, (y, "instrument brow")
+
+# Follow the joints through each parked wiper, including the outboard
+# yokes. A narrower pressing must still sit on the pivot and blade.
+for prefix, mate, count, expected in (
+    ("Wiper arm", "Wiper pivot", 2, 1), ("Blade bridge", "Blade yoke", 2, 2),
+    ("Blade yoke", "Wiper blade", 4, 1), ("Mirror shoe", "front door window seal frame", 2, 1),
+):
+    parts = [obj for obj in meshes if obj.name.startswith(prefix)]
+    assert len(parts) == count, prefix
+    for part in parts:
+        joints = [obj.name for obj in meshes if mate in obj.name and tree([part]).overlap(tree([obj]))]
+        assert len(joints) == expected, (part.name, joints)
+print("Passed instrument brow, wiper linkage and mirror pad contact checks.")
+
+# Look from both seating positions into the base of the A post. The
+# wing and scuttle are behind this corner and must stay hidden.
+for sign in (-1, 1):
+    eye = np.array((sign * 0.27, 0.143, 1.121))
+    forward = np.array((sign * 0.314, -0.425, 0.893)) - eye
+    forward /= np.linalg.norm(forward)
+    across = np.cross(forward, (0, 0, 1))
+    across /= np.linalg.norm(across)
+    up = np.cross(across, forward)
+    step = np.tan(radians(57 / 2)) / 290
+    for row in range(230, 239):
+        for col in range(695, 706):
+            ray = forward + step * ((290 - row) * up - sign * (col - 500) * across)
+            hit, _, _, index, obj, _ = scene.ray_cast(deps, eye, ray)
+            assert hit and obj.data.materials[obj.data.polygons[index].material_index].name != (
+                "Refinished bonnet enamel"
+            ), (sign, row, col, obj.name if hit else "open end")
+print("Passed both cabin corner checks.")
+
+# Start both rays at the camera. Advancing past the glass by an
+# epsilon can skip the thin lining that sits against the pane.
+opaque = [o for o in meshes if o.name != "Windshield glass"]
+back = tree(opaque)
+names = [o.name for o in opaque for f in o.data.polygons]
+# Probe the folds directly behind the windscreen in the high frontal view.
+eye = np.array((0.0224, -1.4888, 2.2801))
+forward = np.array((0, 0, 0.7)) - eye
+forward /= np.linalg.norm(forward)
+across = np.cross(forward, (0, 0, 1))
+across /= np.linalg.norm(across)
+up = np.cross(across, forward)
+step = np.tan(radians(22.5104 / 2)) / 290
+for sign in (-1, 1):
+    samples = 0
+    for row in range(254, 590, 3):
+        for col in range(134, 322, 2):
+            ray = forward + step * ((361 - row) * up + sign * (756 - col) * across)
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, eye, ray)
+            if not hit or obj.name != "Windshield glass":
+                continue
+            p, _, index, _ = back.ray_cast(eye, ray)
+            if p is not None and p.z > 0.96:
+                samples += 1
+                assert names[index] != "Shell", (sign, row, col, "exposed front pillar lip")
+    assert samples > 500, (sign, samples)
+del opaque, back, names
+print("Passed front pillar sight lines through the windscreen.")
+
 # A through-view to the far door is normal. A red return on this side is not.
 glass = scene.objects["Windshield glass"]
 glass_tree = tree([glass])

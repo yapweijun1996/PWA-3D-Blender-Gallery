@@ -1664,13 +1664,13 @@ def build(api):
             for j, (x, y, z) in enumerate(row):
                 if j >= 3:
                     roll = np.clip((y + 0.298) / 0.065, 0, 1)
-                    z -= 0.013 * roll ** 2
-                    x -= s * 0.0027 * np.clip((y + 0.266) / 0.026, 0, 1)
+                    z -= 0.008 * roll ** 2
+                    x -= s * 0.0021 * np.clip((y + 0.259) / 0.019, 0, 1)
                 row[j] = (x, y, z)
         jamb = pressing(mesh, "Front pillar rebate", rows, paint, s < 0)
         jamb.data.materials.append(channel)
         for face in jamb.data.polygons:
-            face.material_index = int(face.index % 8 < 3 and face.center.z > 0.899)
+            face.material_index = int(face.index % 8 < 3 and face.center.z > 0.919)
         # A painted gusset continues the fixed pillar to the scuttle.
         # A single black pad remains on the moving door under the mirror.
         rows = []
@@ -1701,17 +1701,26 @@ def build(api):
             (1.189, 0.496, -0.316), (1.219, 0.481, -0.274),
             (1.238, 0.469, -0.243), (1.255, 0.457, -0.218),
         ]:
-            rows.append([(s * (x + dx), y + dy, z) for dx, dy in [
+            # Bring the inner lip ahead of the folded sheet under the glass.
+            lead = 0.004 * np.interp(z, [1.01, 1.102, 1.189, 1.225], [0, 1, 1, 0])
+            rows.append([(s * (x + dx), y + dy - lead, z) for dx, dy in [
                 (0.027, -0.056), (0.011, -0.052), (-0.002, -0.038),
                 (-0.004, -0.018), (0, 0.006), (0.008, 0.023),
                 (0.024, 0.036), (0.046, 0.041),
             ]])
+        # Ease the bottom of the post into the ends of the padded dash.
+        rows = api["round_stations"](rows, [row[3] for row in rows])
         pressing(mesh, "Screen post lining", rows, vinyl, s > 0)
         # Bridge the gap between the dashboard end and the mirror base.
         rows = []
-        for y, height in [(-0.73, 0.878), (-0.686, 0.911), (-0.622, 0.915), (-0.578, 0.9), (-0.54, 0.88)]:
-            rows.append([(s * x, y, height - fall) for x, fall in [
-                (0.573, 0.046), (0.598, 0.024), (0.611, 0.01), (0.628, 0.001), (0.647, 0),
+        for y, height in [(-0.763, 0.883), (-0.704, 0.884), (-0.625, 0.884),
+                          (-0.570, 0.881), (-0.516, 0.87), (-0.478, 0.852)]:
+            # Turn up beneath the sail trim to close the view from the seats.
+            lift = np.interp(y, [-0.755, -0.686, -0.622, -0.578, -0.54], [0, 0.025, 0.034, 0.026, 0])
+            rows.append([(s * x, y, height - fall + rise * lift) for x, fall, rise in [
+                (0.562, 0.012, 0), (0.574, 0.007, 0), (0.585, 0.005, 0.02),
+                (0.600, 0.003, 0.19), (0.611, 0.002, 0.54), (0.623, 0.001, 0.9),
+                (0.636, 0, 1), (0.647, 0.006, 1), (0.649, 0.033, 0.65),
             ]])
         pressing(mesh, "Dash end lining", rows, vinyl, s > 0)
         # The fixed quarter face starts across a narrow reveal from the rear
@@ -2010,7 +2019,33 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     box("Lower fascia", 0, -0.597, 0.685, 1.132, 0.268, 0.171, rubber, 0.021)
     box("Glove compartment", 0.341, -0.452, 0.681, 0.416, 0.034, 0.127, vinyl, 0.01)
     box("Glove latch", 0.361, -0.427, 0.714, 0.077, 0.018, 0.024, black, 0.004)
-    box("Instrument hood", -0.317, -0.561, 0.86, 0.445, 0.255, 0.172, rubber, 0.022)
+    # Sweep the instrument brow forward from the cluster. The narrow
+    # nose blends into the padded dash below the driver's sight line.
+    rows = []
+    for y, half, top, radius in [
+        (-0.733, 0.159, 0.867, 0.018), (-0.709, 0.182, 0.880, 0.018),
+        (-0.676, 0.198, 0.899, 0.023), (-0.636, 0.209, 0.919, 0.029),
+        (-0.594, 0.217, 0.933, 0.034), (-0.546, 0.223, 0.942, 0.036),
+        (-0.492, 0.225, 0.946, 0.036), (-0.447, 0.224, 0.947, 0.032),
+        (-0.435, 0.223, 0.946, 0.029), (-0.429, 0.220, 0.942, 0.026),
+        (-0.427, 0.216, 0.936, 0.022),
+    ]:
+        shoulder = [(half, 0.800), (half, top - radius - 0.017)]
+        shoulder.extend((half - radius + radius * math.cos(a), top - radius - 0.008 + radius * math.sin(a))
+                        for a in np.linspace(0, math.pi / 2, 8))
+        shoulder.extend([(0.72 * half, top - 0.003), (0.42 * half, top - 0.0007)])
+        section = [(-x, z) for x, z in shoulder] + [(0, top)] + shoulder[::-1]
+        rows.append([(x - 0.317, y, z) for x, z in section])
+    width = len(rows[0])
+    points = [p for row in rows for p in row]
+    faces = [(i, i + 1, i + 1 + width, i + width)
+             for i in range(len(points) - width) if (i + 1) % width]
+    for i in range(0, len(points) - width, width):
+        faces.append((i + width - 1, i, i + width, i + 2 * width - 1))
+    faces.extend([tuple(reversed(range(width))), tuple(range(len(points) - width, len(points)))])
+    hood = api["mesh"]("Instrument hood", points, faces, rubber)
+    for face in hood.data.polygons:
+        face.use_smooth = face.index < (len(rows) - 1) * (width - 1)
     box("Gauge cluster", -0.317, -0.426, 0.856, 0.41, 0.024, 0.131, black, 0.008)
     for x in [-0.408, -0.239]:
         for i in range(4):
