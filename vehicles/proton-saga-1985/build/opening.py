@@ -400,6 +400,11 @@ def build(api):
                     [0, -1, slope, y0 - z0 * slope],
                 ]
             )
+        # The scanned centre pillar has jagged, doubled edges visible
+        # through the glass. Keep the roof and the post below the belt.
+        regions["Old post " + side] = np.array(
+            [[s, 0, 0, -0.43], [0, 1, 0, -0.053], [0, -1, 0, 0.369], [0, 0, 1, -0.899], [0, 0, -1, 1.252]]
+        )
         # Replace the fixed divider embedded in the donor with a moving quarter-light bar.
         regions["Divider" + side] = np.array(
             [[s, 0, 0, -0.49], [0, 1, 0, -0.74], [0, -1, 0, 0.847], [0, 0, 1, -0.899], [0, 0, -1, 1.215]]
@@ -412,6 +417,8 @@ def build(api):
     panels = split_shell(objects["tripo_part_0"], regions)
     for name in [
         *rear_cuts,
+        "Old post Left",
+        "Old post Right",
         "ShelfLeft",
         "ShelfRight",
         "DividerLeft",
@@ -602,11 +609,6 @@ def build(api):
     mesh(
         "Fuel door reveal", ring, [(i, i + 1, (i + 3) % 96, (i + 2) % 96) for i in range(0, 96, 2)], rubber
     )
-    shell.materials.append(rubber)
-    for f in shell.polygons:
-        x, y, z = f.center
-        if 0.905 < z < 1.26 and abs(x) > 0.47 and 0.143 < y < 0.265:
-            f.material_index = len(shell.materials) - 1
     panels["Bonnet"].data.materials[0] = paint
     hood = pivot("BonnetHinge", (0, -0.947, 0.9), "X", -48)
     boot = pivot("BootHinge", (0, 1.425, 0.991), "X", 56)
@@ -824,21 +826,38 @@ def build(api):
             )
             # Cap the painted belt at the base of each pane and continue
             # it across the foot of the pillar, stopping at the shut line.
-            start, end = (0.161, 1.033) if rear else (-0.652, 0.149)
-            grouped(
+            start, end = (0.161, 1.048) if rear else (-0.591, 0.150)
+            # Rounded outer edge on the waist strip, with a thin wiping
+            # lip at the glass and a buried flange in the door top.
+            section = [
+                (0.875, 0.009),
+                (0.875, -0.004),
+                (0.877, -0.007),
+                (0.881, -0.008),
+                (0.890, -0.007),
+                (0.894, -0.004),
+                (0.895, 0.001),
+                (0.889, 0.008),
+            ]
+            n = len(section)
+            pts = [api["side_point"](s, y, z, d) for y in (start, end) for z, d in section]
+            quads = [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
+            quads.extend([tuple(reversed(range(n))), tuple(range(n, n * 2))])
+            scraper = grouped(
                 leaf,
-                api["side_panel"],
+                mesh,
                 "Window scraper " + key,
-                s,
-                [(start, 0.878), (end, 0.878), (end, 0.898), (start, 0.898)],
-                -0.005,
-                0.008,
+                pts,
+                quads if s < 0 else [q[::-1] for q in quads],
                 rubber,
             )
+            for f in scraper.data.polygons:
+                f.use_smooth = 1 <= f.index <= 5
             window = side + (" rear" if rear else " front") + " door window "
             seal = objects[window + "seal"]
             if rear:
                 attach(objects["Quarter light " + side], leaf)
+            attach(objects[window + "seal frame"], leaf)
             attach(seal, leaf)
             attach(objects[window + "glass"], leaf)
             objects.remove(objects["Door handle " + str((1 if s == 1 else 3) + int(rear))], do_unlink=True)
@@ -946,7 +965,7 @@ def build(api):
         # Recess solid pillar linings behind the movable glass. Each has an
         # inner return to the shell, including the base of the quarter light.
         for name, outline in [
-            ("B pillar trim", [(0.125, 0.892), (0.266, 0.892), (0.342, 1.268), (0.198, 1.268)]),
+            ("B pillar trim", [(0.122, 0.891), (0.196, 0.891), (0.272, 1.264), (0.197, 1.264)]),
             ("Front pillar trim", [(-0.604, 0.961), (-0.522, 0.961), (-0.18, 1.265), (-0.252, 1.257)]),
         ]:
             api["side_panel"](name, s, outline, 0.012, 0.069, rubber)
@@ -1034,18 +1053,61 @@ def build(api):
             0.108,
             rubber,
         )
-        # Keep the sail and its foot continuous, just behind the moving seal.
+        # The fixed quarter face starts across a narrow reveal from the rear
+        # frame. Roll it into the pillar instead of showing the trim end-on.
+        rail = [
+            (1.088, 0.8905),
+            (1.090, 0.912),
+            (1.087, 0.933),
+            (1.076, 0.954),
+            (0.826, 1.263),
+            (0.802, 1.282),
+        ]
+        section = [
+            (-0.003, 0.020),
+            (-0.003, 0.011),
+            (0, 0.009),
+            (0.003, 0.007),
+            (0.012, 0.007),
+            (0.030, 0.009),
+            (0.052, 0.019),
+            (0.068, 0.049),
+        ]
+        # Sink both ends into the fixed skin. Match its normals across the
+        # overlap to avoid a second highlight parallel to the door edge.
+        points, normals = [], []
+        # Continue the return below the belt to cover both cut ends of
+        # the shell and the jamb at different heights.
+        lower = [(trailing_edge(z), z) for z in (0.853, 0.867, 0.875, 0.882)]
+        for y, z in [*lower, *rail, (0.792, 1.291)]:
+            tuck = np.interp(
+                z,
+                [0.853, 0.867, 0.875, 0.882, 0.8905, 0.912, 1.263, 1.282, 1.291],
+                [-0.009, -0.017, -0.015, -0.010, -0.005, 0, 0, 0.012, 0.043],
+            )
+            slope = np.interp(z, [0.882, 0.89, 0.93, 1.291], [0.94, 0.83, 0.44, 0.415])
+            for dy, d in section:
+                # The lip stops just inside the door cut at the shoulder.
+                # Retreat behind the weatherstrip along the raked pillar.
+                if dy < 0:
+                    dy *= np.interp(z, [0.912, 0.933], [1, 0])
+                points.append(api["side_point"](s, y + dy, z, d + tuck))
+                normals.append(Vector((s, 0, slope)).normalized())
+        n = len(section)
+        faces = [(i, i + 1, i + n + 1, i + n) for i in range(len(points) - n) if i % n != n - 1]
+        fold = mesh("Quarter fold", points, faces if s > 0 else [q[::-1] for q in faces], paint)
+        fold.data.materials.append(rubber)
+        for f in fold.data.polygons:
+            f.material_index = int(f.index % (n - 1) < 2)
+            f.use_smooth = not f.material_index
+        fold.data.normals_split_custom_set_from_vertices(normals)
         api["side_panel"](
             "Sail trim",
             s,
             [
                 (1.014, 0.8905),
                 (1.084, 0.8905),
-                (1.093, 0.894),
-                (1.098, 0.904),
-                (1.096, 0.919),
-                (1.089, 0.935),
-                (0.842, 1.262),
+                *rail[1:],
                 (0.755, 1.262),
             ],
             0.010,

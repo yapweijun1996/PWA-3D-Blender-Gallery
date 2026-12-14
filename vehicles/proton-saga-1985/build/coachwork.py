@@ -598,12 +598,83 @@ def side_panel(name, sign, outline, outside, inside, mat):
     return mesh(name, vertices, faces if sign > 0 else [f[::-1] for f in faces], mat)
 
 
+def door_frame(name, sign, inner, rear):
+    """Loft a pressed, painted surround from the glass channel to the door cut."""
+    # Matching stations keep the upper division in line with the lower shut line.
+    if rear:
+        outer = [
+            (0.159, 0.877),
+            (0.231, 1.237),
+            (0.237, 1.267),
+            (0.241, 1.284),
+            (0.251, 1.289),
+            (0.719, 1.289),
+            (0.766, 1.286),
+            (0.799, 1.278),
+            (0.821, 1.259),
+            (1.071, 0.950),
+            (1.081, 0.931),
+            (1.084, 0.912),
+            (1.084, 0.900),
+            (1.083, 0.889),
+            (1.082, 0.877),
+        ]
+    else:
+        outer = [
+            (-0.697, 0.877),
+            (-0.663, 0.924),
+            (-0.277, 1.248),
+            (-0.248, 1.269),
+            (-0.214, 1.281),
+            (-0.145, 1.289),
+            (0.213, 1.289),
+            (0.226, 1.286),
+            (0.232, 1.277),
+            (0.224, 1.237),
+            (0.152, 0.877),
+        ]
+    # Form a rounded shoulder and a recessed dark edge. The inner flange
+    # overlaps the rubber on its back, leaving the painted face unbroken.
+    section = [
+        (0, 0.007),
+        (0, -0.002),
+        (0.07, -0.004),
+        (0.20, -0.005),
+        (0.78, -0.005),
+        (0.93, -0.004),
+        (1, -0.001),
+        (1, 0.007),
+    ]
+    n = len(section)
+    points = []
+    for (y, z), (u, v) in zip(inner, outer, strict=True):
+        for t, d in section:
+            points.append(side_point(sign, y + t * (u - y), z + t * (v - z), d))
+    faces = []
+    for i in range(len(inner) - 1):
+        for j in range(n):
+            a = i * n + j
+            b = i * n + (j + 1) % n
+            faces.append((a, b, b + n, a + n))
+    faces.extend([tuple(reversed(range(n))), tuple(range(len(points) - n, len(points)))])
+    frame = mesh(name + " frame", points, faces if sign < 0 else [f[::-1] for f in faces], red)
+    frame.data.materials.append(rubber)
+    for f in frame.data.polygons:
+        if f.index < len(faces) - 2:
+            f.material_index = int(f.index % n >= 6)
+            f.use_smooth = 1 <= f.index % n <= 5
+    return frame
+
+
 def glazing():
-    # Use one thin, flat reveal on the same surface as each pane.
-    for obj in list(objects):
-        if not obj.name.endswith("seal"):
-            continue
-        name = obj.name
+    # Only the six donor surrounds use six vertices per station. Lamp
+    # seals are separate folded strips and must keep their original mesh.
+    windows = ["Windshield rubber seal", "Rear window rubber seal"]
+    windows.extend(
+        f"{side} {row} door window seal" for side in ("Left", "Right") for row in ("front", "rear")
+    )
+    for name in windows:
+        obj = objects[name]
         side = "door" in name
         rim = np.array([v.co[:] for v in obj.data.vertices]).reshape(-1, 6, 3).mean(axis=1)
         objects.remove(obj, do_unlink=True)
@@ -612,11 +683,11 @@ def glazing():
             sign = 1 if "Left" in name else -1
             if rear:
                 outline = [
-                    (0.241, 0.879),
-                    (0.313, 1.238),
-                    (0.322, 1.257),
-                    (0.335, 1.266),
-                    (0.352, 1.269),
+                    (0.190, 0.879),
+                    (0.262, 1.238),
+                    (0.268, 1.257),
+                    (0.277, 1.266),
+                    (0.289, 1.269),
                     (0.713, 1.269),
                     (0.761, 1.265),
                     (0.784, 1.257),
@@ -645,14 +716,18 @@ def glazing():
                     (-0.208, 1.257),
                     (-0.144, 1.268),
                     (0.174, 1.269),
-                    (0.193, 1.265),
-                    (0.203, 1.254),
-                    (0.206, 1.238),
-                    (0.132, 0.879),
+                    (0.189, 1.265),
+                    (0.195, 1.254),
+                    (0.196, 1.238),
+                    (0.124, 0.879),
                 ]
+            door_frame(name, sign, outline, rear)
             rim = np.array([side_point(sign, y, z) for y, z in outline])
         else:
-            rim = (np.roll(rim, 1, 0) + rim * 6 + np.roll(rim, -1, 0)) / 8
+            # Cut the coarse donor corners into short, tangent segments.
+            for _ in range(2):
+                step = (np.roll(rim, -1, 0) - rim) * 0.18
+                rim = np.stack((rim + step, np.roll(rim, -1, 0) - step), axis=1).reshape(-1, 3)
             rim = rim.mean(0) + (rim - rim.mean(0)) * 1.019
         center = rim.mean(axis=0)
         normal = np.cross(rim[1] - center, rim[2] - center)
@@ -661,25 +736,40 @@ def glazing():
         # Offset parallel to both neighbouring edges, preserving the width
         # around acute corners. The reveal has depth and shares its inner
         # contour with the pane, even when viewed through an open door.
-        inner, back = [], []
+        inner, points, faces = [], [], []
+        # The fixed seals return into the body aperture. The door seals
+        # sit in their shallow pressed channels, proud of the recessed glass.
+        width, depth, lip = (0.013, 0.008, 0.003) if side else (0.015, 0.023, 0.004)
+        profile = [
+            (-lip, -depth),
+            (-lip, 0.0005),
+            (0, 0.003),
+            (0.003, 0.004),
+            (width - 0.003, 0.003),
+            (width, 0),
+            (width, -depth),
+        ]
+        if not side:
+            # Recessed inner flap hides the old bright edge of the aperture.
+            profile[-1:] = [(width + 0.008, -0.002), (width + 0.008, -depth)]
+        count = len(profile)
+        n = len(rim)
         for i, pt in enumerate(rim):
-            a, b = pt - rim[i - 1], rim[(i + 1) % len(rim)] - pt
+            a, b = pt - rim[i - 1], rim[(i + 1) % n] - pt
             a /= np.linalg.norm(a)
             b /= np.linalg.norm(b)
             normal = np.cross(pt - center, a + b)
             normal /= np.linalg.norm(normal)
-            inward = np.cross(normal, a + b)
-            width = 0.017 if side else 0.014
-            inner.append(pt + inward * width / (1 + a @ b))
-            back.append(pt - normal * (0.008 if side else 0.005))
-        n = len(rim)
-        points = [*rim, *inner, *back, *(np.array(back) + inner - rim)]
-        faces = []
-        for u, v in [(0, 1), (1, 3), (3, 2), (2, 0)]:
-            for i in range(n):
-                j = (i + 1) % n
-                faces.append((u * n + i, u * n + j, v * n + j, v * n + i))
-        mesh(name, points, faces, rubber)
+            inward = np.cross(normal, a + b) / (1 + a @ b)
+            inner.append(pt + inward * width)
+            for j, (offset, height) in enumerate(profile):
+                points.append(pt + inward * offset + normal * height)
+                k = i * count + j
+                m = i * count + (j + 1) % count
+                faces.append((k, (k + count) % (n * count), (m + count) % (n * count), m))
+        seal = mesh(name, points, faces, rubber)
+        for f in seal.data.polygons:
+            f.use_smooth = 1 <= f.index % count <= 4
         pane = mesh(
             name.replace("rubber seal", "glass").replace("seal", "glass"),
             [*inner, center],

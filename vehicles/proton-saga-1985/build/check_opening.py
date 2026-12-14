@@ -80,6 +80,10 @@ for prefix in (
         side, row = prefix.split()[:2]
         key = row.title() + side
         assert seal.parent == scene.objects[key + "Hinge"], key
+        frame = scene.objects[prefix + " seal frame"]
+        assert frame.parent == seal.parent, (key, "window frame hinge")
+        for neighbor in (seal, scene.objects[key]):
+            assert tree([frame]).overlap(tree([neighbor])), (key, "loose frame", neighbor.name)
         scraper = scene.objects["Window scraper " + key]
         assert scraper.parent == seal.parent, key
         for neighbor in [seal, scene.objects[key]]:
@@ -92,6 +96,32 @@ for prefix in (
         if row == "rear":
             bar = scene.objects["Quarter light " + side]
             assert bar.parent == seal.parent and tree([bar]).overlap(tree([seal])), key
+# Follow the centre shut line from the door shoulder to the roof.
+# At every height the two edges must be painted, with a recessed
+# stationary post between the moving leaves.
+deps = bpy.context.evaluated_depsgraph_get()
+for sign, side in ((1, "Left"), (-1, "Right")):
+    for z in np.linspace(0.902, 1.237, 336):
+        mid = 0.1555 + 0.2 * (z - 0.877)
+        for offset, part in [(-0.012, "front"), (0.012, "rear"), (0, None)]:
+            hit, _, _, index, obj, _ = scene.ray_cast(deps, (sign, mid + offset, z), (-sign, 0, 0))
+            assert hit, (side, z, "open centre post")
+            if part is None:
+                assert obj.name.startswith("B pillar trim"), (side, z, obj.name)
+            else:
+                assert obj.name == side + " " + part + " door window seal frame", (side, z, obj.name)
+                assert (
+                    obj.data.materials[obj.data.polygons[index].material_index].name
+                    == "Refinished bonnet enamel"
+                )
+    for part, start, end in [("Front", -0.56, 0.147), ("Rear", 0.163, 1.030)]:
+        for y in np.linspace(start, end, 400):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (sign, y, 0.885), (-sign, 0, 0))
+            assert hit and obj.name == "Window scraper " + part + side, (
+                side,
+                y,
+                obj.name if hit else "gap",
+            )
 print("Passed closed perimeter, glazing registration and belt contact checks.")
 
 # The pivot must carry the case without entering the visible face of the
@@ -173,9 +203,27 @@ for blade in blades:
         hit, pt, _, _ = blade.ray_cast(origin, (0, 0, -1))
         assert hit and glass_hit and 0.008 < pt.z - glass_pt.z < 0.011, (blade.name, x)
 
-# The viewer routes lights by lens name and material. Verify that the
-# exposed face at each sample belongs to the right circuit.
-deps = bpy.context.evaluated_depsgraph_get()
+# A lower corner gasket once went through the window builder. Check the
+# lower edge and side return as well as the centre of each fluted lens.
+assert "Corner lens glass" not in scene.objects
+for side in (-1, 1):
+    for z in np.linspace(0.554, 0.571, 18):
+        for x in np.linspace(0.681, 0.732, 52):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (side * x, -2.2, z), (0, 1, 0))
+            assert hit and obj.name.startswith("Fluted corner lens"), (
+                side,
+                x,
+                z,
+                obj.name if hit else "gap",
+            )
+        for y in np.linspace(-1.925, -1.883, 43):
+            hit, _, _, _, obj, _ = scene.ray_cast(deps, (side, y, z), (-side, 0, 0))
+            assert hit and obj.name.startswith("Fluted corner lens"), (
+                side,
+                y,
+                z,
+                obj.name if hit else "gap",
+            )
 
 
 # A visually plausible fit from above can still leave daylight between a
