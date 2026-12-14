@@ -8,6 +8,149 @@ import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 
+def wheel_openings(api, shell):
+    """Form the wheelhouse returns and press the outer skin into each wing."""
+    mesh, paint, rubber = api["mesh"], api["red"], api["rubber"]
+    objects = bpy.data.objects
+
+    def clamp(x):
+        return min(1, max(0, x))
+
+    def width(z):
+        # Draw the lower corners in toward the sill while keeping the
+        # shoulder nearly vertical above the side mouldings.
+        return np.interp(
+            z, [0.225, 0.31, 0.42, 0.54, 0.66, 0.78], [0.726, 0.761, 0.787, 0.804, 0.803, 0.797]
+        )
+
+    for axle, _, y0 in api["sport"].AXLES:
+        front = axle == "front"
+        ry, rz = (0.355, 0.339) if front else (0.343, 0.322)
+        # Retract the rough rim of the scan inside the continuous pressed
+        # edge. Keep the cut line of the adjacent moving door untouched.
+        liners = ["tripo_part_1"] if front else ["tripo_part_1", "tripo_part_20", "tripo_part_21"]
+        for data in [shell, *(objects[k].data for k in liners)]:
+            for v in data.vertices:
+                x, y, z = v.co
+                if abs(x) < 0.48 or abs(y - y0) > 0.48 or z > 0.76 or z < 0.165:
+                    continue
+                dy, dz = y - y0, max(0, z - 0.289)
+                r = math.hypot(dy / ry, dz / rz)
+                if front and data != shell and r < 0.92 and abs(x) < 0.645:
+                    # Leave the swept inner shoulder of the steered tyre clear.
+                    blend = clamp((0.92 - r) / 0.24)
+                    v.co.x = math.copysign(abs(x) - blend * max(0, abs(x) - 0.495) * 0.90, x)
+                if not 0.72 < r < 1.45:
+                    continue
+                # Only the painted outer skin and rough liner ends need
+                # reshaping. Leave the inner floor and axle mounts intact.
+                amount = clamp((abs(x) - 0.48) / 0.09)
+                if data == shell and not front and dy < 0 and z > 0.32:
+                    amount *= clamp((0.413 - math.hypot(dy, dz)) / 0.029)
+                shift = max(0, 1.055 - r) * 0.84 * amount
+                v.co.y += shift * dy / r
+                v.co.z += shift * dz / r
+                if data != shell and abs(x) > 0.68:
+                    limit = width(v.co.z) - 0.036
+                    v.co.x = math.copysign(
+                        abs(x) - clamp((1.39 - r) / 0.21) * max(0, abs(x) - limit) * 0.98, x
+                    )
+                if data == shell and not front and dy > 0.18 and abs(x) > 0.765:
+                    # The old rubbing strip continues around the quarter under
+                    # the paint. Fair its tapered end into the new pressing.
+                    t = clamp((dy - 0.18) / 0.06) * clamp((0.48 - dy) / 0.08)
+                    t *= clamp((0.069 - abs(z - 0.548)) / 0.028)
+                    x = math.copysign(abs(x) - t * max(0, abs(x) - width(z)) * 0.96, x)
+                    v.co.x = x
+                if data == shell and abs(x) > 0.693:
+                    limit = width(v.co.z) - 0.009
+                    blend = amount * clamp((1.275 - r) / 0.119)
+                    v.co.x = math.copysign(abs(x) + blend * min(0, limit - abs(x)), x)
+            data.update()
+
+        # Rows run from the dark inner wheelhouse across the hem to the
+        # painted shoulder. The last row feathers below the existing wing.
+        section = [
+            (-0.164, 0.014),
+            (-0.031, 0.002),
+            (-0.010, 0.000),
+            (0.007, 0.000),
+            (0.010, 0.001),
+            (0.012, 0.004),
+            (0.0125, 0.009),
+            (0.011, 0.016),
+            (0.006, 0.026),
+            (0.002, 0.037),
+            (0.001, 0.049),
+            (0.000, 0.057),
+            (-0.022, 0.068),
+        ]
+        n = len(section)
+        for s, side in [(1, "L"), (-1, "R")]:
+            points, faces = [], []
+            for i, a in enumerate(np.linspace(0, math.pi, 81)):
+                for j, (dx, d) in enumerate(section):
+                    y = y0 - (ry + d) * math.cos(a)
+                    z = 0.289 + (rz + d) * math.sin(a)
+                    # Tuck the rear return into the quarter panel at the mudflap.
+                    tuck = clamp((0.404 - z) / 0.107) if not front and y > y0 else 0
+                    z += 0.036 * tuck
+                    if front and y < y0:
+                        # The bumper end wraps over the lower front lip.
+                        tuck = clamp((0.435 - z) / 0.115)
+                        y -= 0.015 * tuck
+                    points.append((s * (width(z) + dx - 0.029 * tuck), y, z))
+                    if i and j:
+                        k = i * n + j
+                        face = (k - n - 1, k - n, k, k - 1)
+                        faces.append(face[::-1] if s > 0 else face)
+            arch = mesh(axle.title() + " arch " + side, points, faces, paint)
+            arch.data.materials.append(rubber)
+            for f in arch.data.polygons:
+                f.material_index = int(f.index % (n - 1) < 3)
+                f.use_smooth = True
+            for e in arch.data.edges:
+                a, b = e.vertices
+                e.use_edge_sharp = a % n == b % n and a % n in (3, 11)
+
+            if not front:
+                # Enclose the wheel well between the seat bolster and the
+                # inner tyre wall. Follow the existing lip out to its seam.
+                tub = []
+                for i, a in enumerate(np.linspace(0, math.pi, 81)):
+                    for x, r in ((0.567, 0.300), (0.582, 0.308), (0.608, 0.314)):
+                        tub.append((s * x, y0 - r * math.cos(a), 0.289 + r * math.sin(a)))
+                    tub.append(points[i * n])
+                quads = [(i, i + 4, i + 5, i + 1) for i in range(len(tub) - 4) if i % 4 != 3]
+                quads.append(tuple(reversed(range(0, len(tub), 4))))
+                liner = mesh(
+                    "Rear wheel tub " + side, tub, quads if s > 0 else [q[::-1] for q in quads], rubber
+                )
+                for f in list(liner.data.polygons)[:-1]:
+                    f.use_smooth = True
+
+    # The sill is a separate folded strip below the doors, with a narrow
+    # step at the top and a rolled-under return at the pinch weld.
+    for s in (-1, 1):
+        section = [
+            (0.682, 0.322),
+            (0.751, 0.322),
+            (0.763, 0.318),
+            (0.766, 0.309),
+            (0.765, 0.302),
+            (0.758, 0.295),
+            (0.744, 0.245),
+            (0.737, 0.232),
+            (0.720, 0.225),
+            (0.671, 0.225),
+        ]
+        pts = [(s * x, y, z) for y in (-0.964, 0.713) for x, z in section]
+        n = len(section)
+        faces = [(j, j + 1, j + 1 + n, j + n) for j in range(n - 1)]
+        faces.extend([tuple(reversed(range(n))), tuple(range(n, 2 * n))])
+        mesh("Outer sill", pts, faces if s > 0 else [f[::-1] for f in faces], paint)
+
+
 def split_shell(body, regions):
     """Clip the donor against convex panel boundaries, preserving UVs and split normals."""
     src = body.data
@@ -327,7 +470,7 @@ def build(api):
             )
             or (-1.30 < y < -0.753 and 0.650 < z < 0.90 and abs(x) > 0.70)
             or (-0.984 < y < -0.75 and 0.457 < z < 0.611 and abs(x) > 0.78)
-            or (1.35 < y < 1.842 and 0.468 < z < 0.615 and abs(x) > 0.75)
+            or (1.22 < y < 1.842 and 0.458 < z < 0.630 and abs(x) > 0.72)
             or (1.40 < y < 1.9 and 0.664 < z < 0.824 and abs(x) > 0.74)
             or (y < -0.92 and z > 0.69)
             or (
@@ -372,6 +515,7 @@ def build(api):
     bmesh.ops.delete(bm, geom=folded, context="FACES")
     bm.to_mesh(shell)
     bm.free()
+    wheel_openings(api, shell)
     normals = [n.vector[:] for n in shell.corner_normals]
     for i, loop in enumerate(shell.loops):
         v = shell.vertices[loop.vertex_index]
@@ -419,6 +563,30 @@ def build(api):
             weight = min(1, (1.31 - y) / 0.09, (z - 0.70) / 0.04, (0.975 - z) / 0.035)
             target = Vector((math.copysign(1, x), 0, slope)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        # The old painted side strips left a crease in the donor normals.
+        # Match the pressed surface above each arch and taper the normal
+        # field out before the door cuts and the shoulder break.
+        if abs(x) > 0.715 and 0.33 < z < 0.873:
+            for axle, _, y0 in api["sport"].AXLES:
+                front = axle == "front"
+                if abs(y - y0) > 0.595:
+                    continue
+                crown = 0.721 + 0.166 * (y + 1.92) if front else 0.842
+                height = crown - z
+                weight = min(
+                    1,
+                    (0.595 - abs(y - y0)) / 0.105,
+                    (height + 0.007) / 0.052,
+                    (abs(x) - 0.715) / 0.059,
+                    (z - 0.33) / 0.084,
+                )
+                if weight <= 0:
+                    continue
+                slope = np.interp(height, [0, 0.026, 0.058, 0.11, 0.19], [1.15, 0.48, 0.19, 0.09, 0.04])
+                slope -= np.interp(z, [0.33, 0.42, 0.49, 0.55], [0.38, 0.24, 0.144, 0])
+                rake = -0.17 * max(0, slope) + 0.085 * (y - y0) if front else 0.052 * (y - y0)
+                target = Vector((math.copysign(1, x), rake, slope)).normalized()
+                normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
     shell.normals_split_custom_set(normals)
     bpy.context.view_layer.update()
     # Follow the actual curvature of the left quarter instead of floating a
@@ -1126,7 +1294,7 @@ def contact_shadow(api):
     mat.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0
     y, x = np.mgrid[-2.13:2.13:256j, -0.89:0.89:128j]
     alpha = 0.43 * np.exp(-((x / 0.674) ** 4 + (y / 1.74) ** 6))
-    for axle, track in [(-1.355, 0.695), (1.025, 0.67)]:
+    for _, track, axle in api["sport"].AXLES:
         alpha += 0.65 * np.exp(-(((abs(x) - track) / 0.104) ** 2) - ((y - axle) / 0.235) ** 2)
     alpha *= np.clip((0.89 - abs(x)) / 0.116, 0, 1) * np.clip((2.13 - abs(y)) / 0.24, 0, 1)
     pixels = np.ones((256, 128, 4), dtype=np.float32)

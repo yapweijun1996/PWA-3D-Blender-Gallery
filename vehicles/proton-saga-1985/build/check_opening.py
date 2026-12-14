@@ -233,6 +233,55 @@ for side in (-1, 1):
             assert obj.data.materials[obj.data.polygons[index].material_index].name == material
 print("Passed painted surface, wiper profile and rear lens checks.")
 
+
+# Match the silhouette on both sides of each axle. Cast from outside the
+# car at the same height on the leading and trailing halves of the opening.
+for key, (x, y, z) in wheels.items():
+    axle, side = key.split()
+    sign = 1 if x > 0 else -1
+    arch = scene.objects[axle.title() + " arch " + side[0].upper()]
+    radii = []
+    for angle in range(40, 141, 10):
+        a = radians(angle)
+        for mm in range(292, 430):
+            origin = (sign, y - mm * 0.001 * np.cos(a), z + mm * 0.001 * np.sin(a))
+            hits = [o.ray_cast(origin, (-sign, 0, 0)) for o in (arch, shell)]
+            if any(h[0] and h[1].x * sign > 0.730 for h in hits):
+                radii.append(mm)
+                break
+    assert len(radii) == 11 and radii == radii[::-1], (axle, side, radii)
+    assert min(radii) > 289 and radii[5] == min(radii)
+    print(arch.name, "radii in mm", radii)
+    # Check the painted band all the way around the crown. At the lower
+    # ends it intentionally joins the bumper and the mudflap hardware.
+    for angle in range(30, 161):
+        a = radians(angle)
+        for offset in (0.002, 0.006, 0.012, 0.022, 0.030, 0.038, 0.048, 0.054):
+            ry, rz = (0.355, 0.339) if axle == "front" else (0.343, 0.322)
+            origin = (sign, y - (ry + offset) * np.cos(a), z + (rz + offset) * np.sin(a))
+            hit, _, _, index, obj, _ = scene.ray_cast(deps, origin, (-sign, 0, 0))
+            assert hit and obj == arch, (arch.name, angle, offset, obj.name if hit else "gap")
+            mat = obj.data.materials[obj.data.polygons[index].material_index]
+            assert mat.name == "Refinished bonnet enamel", mat.name
+    if axle == "rear":
+        # The camera must see the closed wheelhouse, never the seat fabric.
+        tub = scene.objects["Rear wheel tub " + side[0].upper()]
+        for angle in range(15, 166):
+            a = radians(angle)
+            origin = (sign, y - 0.296 * np.cos(a), z + 0.296 * np.sin(a))
+            hit, point, _, _ = tub.ray_cast(origin, (-sign, 0, 0))
+            assert hit and 0.565 < point.x * sign < 0.569, (side, angle)
+        # This transition used to expose a triangle of the scan's dark trim.
+        for yy in np.linspace(1.337, 1.365, 29):
+            for zz in np.linspace(0.576, 0.59, 15):
+                hit, _, _, index, obj, _ = scene.ray_cast(deps, (sign, yy, zz), (-sign, 0, 0))
+                assert hit and obj in (shell, arch), (side, yy, zz)
+                assert (
+                    obj.data.materials[obj.data.polygons[index].material_index].name
+                    == "Refinished bonnet enamel"
+                )
+print("Passed paired wheel opening radii, 4192 outer lip and 870 quarter trim probes.")
+
 fixed = tree([o for o in meshes if o.parent not in hinges])
 poses = {h: [] for h in hinges}
 # Check midpoint poses between the original 30 fps samples as well.

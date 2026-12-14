@@ -5,8 +5,14 @@ from math import cos, sin, tau
 
 import bpy
 
+AXLES = (("front", 0.695, -1.318), ("rear", 0.670, 1.062))
+
 
 def fit_wheels(material):
+    # Move the donor front axle components with the new wheel pivots.
+    for index in (18, 24, 26, 28):
+        bpy.data.objects[f"tripo_part_{index}"].location.y += AXLES[0][2] - (-1.35507)
+
     rubber = material("Graphite sidewall", (0.012, 0.014, 0.017), 0.71)
     tread = material("Tread blocks", (0.021, 0.024, 0.027), 0.79)
     alloy = material("Satin silver", (0.49, 0.54, 0.61), 0.28, 0.72)
@@ -125,7 +131,7 @@ def fit_wheels(material):
         for f, idx, rounded in zip(data.polygons, indices, smooth):
             f.material_index = idx
             f.use_smooth = rounded
-        for axle, x, y in [("front", 0.695, -1.35507), ("rear", 0.67, 1.02493)]:
+        for axle, x, y in AXLES:
             obj = bpy.data.objects.new(f"Sport wheel {axle} {side}", data)
             bpy.context.collection.objects.link(obj)
             obj.location = (s * x, y, 0.289)
