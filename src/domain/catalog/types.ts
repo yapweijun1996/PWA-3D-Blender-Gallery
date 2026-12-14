@@ -71,6 +71,8 @@ export interface ModelRecord {
   flatMap?: string | null;
   /** The previewable GLB, or null when the model has no verified artifact. */
   asset: ModelAsset | null;
+  /** Optional smaller, independently verified preview for touch or narrow displays. */
+  mobileAsset?: ModelAsset;
   /** Review status. `sample` entries are demo data only and must never look like real assets. */
   status: StatusId;
   /** Collections this record belongs to; empty when none. */

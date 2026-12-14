@@ -48,7 +48,10 @@ export interface ViewerStage {
 }
 
 export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
-  const asset = m.asset;
+  // Select once per stage so rotation or a resize never restarts an active session.
+  const asset = m.mobileAsset && window.matchMedia('(pointer: coarse), (max-width: 700px)').matches
+    ? m.mobileAsset
+    : m.asset;
   const host = h('div', { class: 'viewer-host' });
   const poster = h('span', { class: 'viewer-poster' }, t('card.noThumb'));
   if (m.thumbnail) {
@@ -132,6 +135,14 @@ export function createViewerStage(m: ModelRecord, base: string): ViewerStage {
       all.textContent = t(vehicle.panels.every(vehicle.isOpen) ? 'vehicle.closeAll' : 'vehicle.openAll');
     };
     parts.append(...buttons, all);
+    const toggleWheels = vehicle.toggleWheels;
+    if (toggleWheels) {
+      const spin = button(t('vehicle.spin'), () => {
+        spin.setAttribute('aria-pressed', String(toggleWheels()));
+      });
+      spin.setAttribute('aria-pressed', 'false');
+      parts.append(spin);
+    }
     if (vehicle.cabin) {
       const view = button(t('vehicle.inside'), () => {
         inside = !inside;

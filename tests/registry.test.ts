@@ -24,10 +24,12 @@ describe('shipped registry', () => {
     const r = validateRegistry(json);
     if (!r.ok) throw new Error(r.errors.join('; '));
     for (const m of r.registry.models) {
-      if (!m.asset) continue;
-      const file = readFileSync(`public/${m.asset.path}`);
-      expect(file.byteLength).toBe(m.asset.bytes);
-      expect(createHash('sha256').update(file).digest('hex')).toBe(m.asset.sha256);
+      for (const asset of [m.asset, m.mobileAsset]) {
+        if (!asset) continue;
+        const file = readFileSync(`public/${asset.path}`);
+        expect(file.byteLength).toBe(asset.bytes);
+        expect(createHash('sha256').update(file).digest('hex')).toBe(asset.sha256);
+      }
     }
   }, 60_000); // hashes every shipped GLB: grows with the catalog
 });
@@ -44,6 +46,11 @@ describe('validateRegistry', () => {
     expect(ok({ animated: 'yes' })).toBe(false);
     expect(ok({ animated: true })).toBe(false); // needs an asset
     expect(ok({ animated: true, rigged: false, asset })).toBe(true);
+    expect(ok({ asset, mobileAsset: asset })).toBe(true);
+    expect(ok({ asset: null, mobileAsset: asset })).toBe(false);
+    for (const bad of [{ path: '../model.glb' }, { bytes: -1 }, { sha256: 'bad' }]) {
+      expect(ok({ asset, mobileAsset: { ...asset, ...bad } })).toBe(false);
+    }
     expect(ok({ status: 'bogus' })).toBe(false);
     expect(ok({ status: 'draft', asset: null })).toBe(false);
     expect(ok({ status: 'draft', asset })).toBe(true);

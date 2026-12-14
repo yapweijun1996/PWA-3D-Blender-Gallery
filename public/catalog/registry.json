@@ -25109,6 +25109,49 @@
       "collections": [],
       "animated": true,
       "rigged": true
+    },
+    {
+      "id": "MDL-0820",
+      "title": "1985 Proton Saga | Showroom Red",
+      "description": "Explore the first-generation Malaysian saloon in metallic red. Open all six panels, spin the wheels and inspect the right-hand-drive cockpit. Small screens and touch devices load a lighter preview.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "saga",
+        "malaysia",
+        "1985",
+        "red",
+        "rhd",
+        "animated",
+        "showroom"
+      ],
+      "publishedAt": "2026-12-14",
+      "license": null,
+      "author": null,
+      "source": "Unofficial Blender reconstruction from the four project views. Interior and mechanical details are approximate.",
+      "version": "1",
+      "thumbnail": "thumbnails/proton-saga-1985-showroom.jpg",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false,
+      "asset": {
+        "path": "models/proton-saga-1985-showroom.glb",
+        "bytes": 4288072,
+        "sha256": "089abb355d3de9a34e67e1b93b012381489304a24c32395ff48336cd1d586079"
+      },
+      "mobileAsset": {
+        "path": "models/proton-saga-1985-showroom-mobile.glb",
+        "bytes": 1329808,
+        "sha256": "f81c9a1a5fd59122a3c22b480b0d02cc814b76e93b46056c13fad335dac4410a"
+      },
+      "status": "qa-pending",
+      "bytes": 4288072,
+      "triangles": 151826
     }
   ]
 }

@@ -34,6 +34,7 @@ export interface VehicleControls {
   isOpen(panel: Panel): boolean;
   setOpen(panel: Panel, value: boolean): void;
   cabin?: (inside: boolean) => void;
+  toggleWheels?: () => boolean;
 }
 
 export interface MotionControls {

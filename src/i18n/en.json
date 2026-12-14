@@ -142,6 +142,7 @@
   "vehicle.openAll": "Open all",
   "vehicle.closeAll": "Close all",
   "vehicle.inside": "View cabin",
+  "vehicle.spin": "Spin wheels",
   "vehicle.outside": "View exterior",
   "viewer.joystick": "Drag the joystick to walk. Push to the edge to run. Release to stop.",
   "viewer.movement": "Click the 3D view to move with WASD. Hold Shift to run. Press 0 to reset. Move the pointer to guide his gaze.",

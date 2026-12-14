@@ -160,7 +160,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
       offset.add(focus);
     }
     controls.update();
-    const swinging = motion?.step(reduced.matches || drive?.active ? Infinity : seconds);
+    const swinging = motion?.step(seconds, reduced.matches || drive?.active);
     const moving = drive?.step(seconds) || swinging || player?.playing;
     const startingDrive = drive?.active && !scene.fog;
     const view = road?.render(camera.aspect);
@@ -278,10 +278,15 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
           road = driveScene(root, scene, drive, cabin);
           if (import.meta.env.DEV) installTestHooks(drive);
         }
+        const toggleWheels = controlsForModel.toggleWheels;
         vehicle = {
           drive,
           panels: motion.panels,
           isOpen: motion.isOpen,
+          toggleWheels: !drive && toggleWheels ? () => {
+            requestRender();
+            return toggleWheels();
+          } : undefined,
           setOpen(panel, value) {
             controlsForModel.setOpen(panel, value);
             requestRender();

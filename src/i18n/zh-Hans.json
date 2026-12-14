@@ -142,6 +142,7 @@
   "vehicle.openAll": "全部打开",
   "vehicle.closeAll": "全部关闭",
   "vehicle.inside": "查看内饰",
+  "vehicle.spin": "转动车轮",
   "vehicle.outside": "查看外观",
   "viewer.joystick": "拖动摇杆行走，推到边缘奔跑，松手停止。",
   "viewer.movement": "点击 3D 画面后，用 WASD 移动，按住 Shift 奔跑，按 0 复位。移动鼠标引导视线。",

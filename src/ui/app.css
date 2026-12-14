@@ -191,6 +191,7 @@ h1:has(+ .detail .vehicle-controls:not([hidden])) { text-wrap: balance; }
   .viewer:has(.vehicle-controls:not([hidden])) .viewer-surface { max-height: min(580px, 60vh); width: 100%; }
 }
 .vehicle-controls .btn, .vehicle-controls .btn[aria-pressed="true"] { min-height: 44px; height: auto; padding: var(--sp-2); white-space: normal; line-height: 1.25; }
+.vehicle-controls .btn-primary:last-child:nth-child(odd) { grid-column: span 2; }
 @media (max-width: 650px) {
   .vehicle-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

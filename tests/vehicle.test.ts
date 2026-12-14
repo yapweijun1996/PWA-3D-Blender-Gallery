@@ -18,6 +18,25 @@ describe('interactive panels', () => {
     const root = new Group();
     expect(vehicleMotion(root, [])).toBeUndefined();
     expect(vehicleMotion(root, [clip('Walk', 'x')])).toBeUndefined();
+    expect(vehicleMotion(root, [clip('OpenBoot', 'x')])?.toggleWheels).toBeUndefined();
+  });
+
+  it('spins only on request, independently of instant and animated door changes', () => {
+    const root = new Group();
+    const motion = vehicleMotion(root, [clip('OpenFrontLeft', 'x'), clip('Wheel_spin', 'y')])!;
+    expect(motion.step(0.2)).toBe(false);
+    expect(motion.toggleWheels?.()).toBe(true);
+    motion.setOpen('FrontLeft', true);
+    expect(motion.step(0.25, true)).toBe(true);
+    expect(root.position.toArray()).toEqual([1, 0.25, 0]);
+    motion.setOpen('FrontLeft', false);
+    motion.step(0.5);
+    expect(root.position.toArray()).toEqual([0.5, 0.75, 0]);
+    expect(motion.toggleWheels?.()).toBe(false);
+    expect(motion.step(0.5)).toBe(false);
+    expect(root.position.toArray()).toEqual([0, 0.75, 0]);
+    motion.dispose();
+    expect(root.position.toArray()).toEqual([0, 0, 0]);
   });
 
   it('reverses mid-swing, moves independently and restores the original pose on disposal', () => {
