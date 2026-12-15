@@ -16,6 +16,7 @@ import {
   SpriteMaterial,
   Vector3,
 } from 'three';
+import { showroomFinish } from './showroom-finish';
 import { driveMirrors } from './drive-mirrors';
 import { circuit, paintTexture } from './circuit';
 import { Drive, TYRE_RADIUS, WHEELBASE, type Light } from './drive';
@@ -237,6 +238,7 @@ function lamps(root: Group) {
 export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: PerspectiveCamera) {
   const updateLights = lamps(root);
   const mirrors = driveMirrors(root, scene);
+  const finish = showroomFinish(root);
   const wheels = root.children.filter((o) => o.name.startsWith('Sport_wheel_'));
   const column = new Group();
   column.position.set(-0.334, 0.826, 0.287);
@@ -303,6 +305,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
         });
       }
       shadow.visible = drive.active;
+      finish.show(!drive.active);
       updateLights(drive);
       if (!drive.active) {
         if (course?.group.parent) {
@@ -347,6 +350,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
     },
     dispose() {
       mirrors.dispose();
+      finish.dispose();
       if (!course) return;
       course.group.removeFromParent();
       course.sky.dispose();

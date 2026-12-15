@@ -60,12 +60,12 @@ def material(name, rgb, roughness, metal=0.0, coat=0.0, alpha=1.0):
 red = bpy.data.materials["Refinished bonnet enamel"]
 # Keep the pigmented base broad under a tighter clear highlight.
 enamel = red.node_tree.nodes.get("Principled BSDF").inputs
-enamel["Base Color"].default_value = (0.337, 0.0036, 0.0065, 1)
-enamel["Metallic"].default_value = 0.04
-enamel["Roughness"].default_value = 0.42
-enamel["Specular IOR Level"].default_value = 0.17
-enamel["Coat Roughness"].default_value = 0.355
-enamel["Coat Weight"].default_value = 0.20
+enamel["Base Color"].default_value = (0.320, 0.0032, 0.0048, 1)
+enamel["Metallic"].default_value = 0.0
+enamel["Roughness"].default_value = 0.36
+enamel["Specular IOR Level"].default_value = 0.13
+enamel["Coat Roughness"].default_value = 0.275
+enamel["Coat Weight"].default_value = 0.32
 rubber = material("Black impact moulding", (0.006, 0.007, 0.009), 0.49)
 black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
 chrome = material("Bright metal", (0.48, 0.505, 0.54), 0.165, 0.96)
@@ -73,15 +73,15 @@ pearlescent = material("Silver enamel", (0.76, 0.78, 0.74), 0.31, 0.25)
 blue = material("Cobalt blue enamel", (0.004, 0.018, 0.105), 0.33)
 blue.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.18
 gold = material("Saga crest enamel", (0.84, 0.465, 0.028), 0.29, 0.42)
-# Both panes use a dielectric tint. Limit the windscreen reflection to
-# keep the gauges visible in the high front view and from the driver seat.
-tint = (0.006, 0.025, 0.030)
-glass = material("Smoky blue glazing", tint, 0.17, alpha=0.39)
-side_glass = material("Side glazing", (0.044, 0.079, 0.094), 0.21, alpha=0.39)
-side_glass.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.29
-windshield = material("Laminated windscreen", tint, 0.25, alpha=0.36)
-glass.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.28
-windshield.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.115
+# A shared neutral green edge tint keeps the side and rear panes
+# consistent. The laminated screen needs less glare over the gauges.
+tint = (0.006, 0.016, 0.018)
+glass = material("Smoky blue glazing", tint, 0.105, alpha=0.45)
+side_glass = material("Side glazing", tint, 0.095, alpha=0.44)
+windshield = material("Laminated windscreen", tint, 0.135, alpha=0.34)
+for pane, level in ((side_glass, 0.43), (glass, 0.40), (windshield, 0.26)):
+    pane.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = level
+prism = material("Corner prism", (0.44, 0.47, 0.49), 0.22, 0.38, 0.25)
 white = material("Clear corner reflector", (0.26, 0.29, 0.32), 0.41, 0.33, 0.18)
 stop = material("Ruby lens", (0.35, 0.002, 0.004), 0.24, 0.25, 0.54)
 amber = material("Tangerine lens", (0.69, 0.122, 0.003), 0.27, 0.22, 0.42)
@@ -140,26 +140,24 @@ def label(name, text, x, y, z, height, mat, rear=False):
     return obj
 
 
-def emblem():
+def emblem(rake):
     # Match the faceted lower shield and curved upper lozenge of the early badge.
-    def rake(x, z):
-        return -2.023 + 0.31 * (z - 0.55)
 
     outline = [(0, 0.693), (-0.043, 0.65), (0, 0.548), (0.043, 0.65)]
     panel(
         "Shield plinth",
         [(x * 0.91, 0.63 + (z - 0.63) * 0.91) for x, z in outline],
-        rake,
-        0.026,
+        lambda x, z: rake(x, z) - 0.020,
+        0.006,
         rubber,
         0.001,
     )
-    panel("Shield rim", outline, lambda x, z: rake(x, z) - 0.014, 0.006, chrome, 0.001)
+    panel("Shield rim", outline, lambda x, z: rake(x, z) - 0.024, 0.003, chrome, 0.0006)
     for s in [-1, 1]:
         verts = [
-            (0, -2.045, 0.551),
-            (s * 0.041, rake(0, 0.65) - 0.0175, 0.65),
-            (0, rake(0, 0.69) - 0.025, 0.69),
+            (0, rake(0, 0.551) - 0.0265, 0.551),
+            (s * 0.041, rake(0, 0.65) - 0.0258, 0.65),
+            (0, rake(0, 0.69) - 0.028, 0.69),
         ]
         mesh("Shield facet", verts, [(0, 1, 2) if s > 0 else (2, 1, 0)], chrome)
     # Each of the four sides bows slightly outwards from its chord.
@@ -170,7 +168,7 @@ def emblem():
         for t in np.linspace(0, 1, 12, endpoint=False):
             bulge = 0.46 * t * (1 - t)
             surround.append((x * (1 - t + bulge) + u * (t + bulge), z * (1 - t + bulge) + v * (t + bulge)))
-    for radius, depth, mat in [(0.036, 0.026, chrome), (0.034, 0.028, blue)]:
+    for radius, depth, mat in [(0.036, 0.028, chrome), (0.034, 0.0295, blue)]:
         panel(
             "Crest inlay",
             [(x * radius, 0.65 + z * radius) for x, z in surround],
@@ -188,13 +186,13 @@ def emblem():
     moon.extend(
         (0.023 * t, 0.654 - 0.021 * math.sqrt(1 - (0.966 * t) ** 2)) for t in np.linspace(0.98, -0.98, 49)
     )
-    panel("Crescent", moon, lambda x, z: rake(x, z) - 0.030, 0.0015, gold)
+    panel("Crescent", moon, lambda x, z: rake(x, z) - 0.031, 0.0015, gold)
     star = [
         (r * math.sin(i * math.pi / 14), 0.657 + r * math.cos(i * math.pi / 14))
         for i in range(28)
         for r in [0.017 if i % 2 == 0 else 0.010]
     ]
-    panel("Star", star, lambda x, z: rake(x, z) - 0.030, 0.0015, gold)
+    panel("Star", star, lambda x, z: rake(x, z) - 0.031, 0.0015, gold)
 
 
 def impact_strip(sign, z, height, extent, bow):
@@ -268,12 +266,14 @@ def nose():
 
     # Build a single pressed surround with four actual openings. Shared
     # edges between bars are internal and must not form bevel seams.
-    grille_red = material("Radiator enamel", (0.337, 0.004, 0.007), 0.40, 0.035, 0.10)
-    rows = [0.541, 0.555, 0.578, 0.588, 0.611, 0.697]
+    # Stop the flare at the top slot so the outer bevel keeps its land.
+    def slot(z):
+        return 0.007 + 0.57 * (z - 0.55), 0.352 + 0.16 * (min(z, 0.612) - 0.55)
+
+    rows = [0.541, 0.554, 0.580, 0.586, 0.612, 0.697]
     points, faces = [], []
     for z in rows:
-        a = 0.010 + 0.45 * (z - 0.55)
-        b = 0.354 + 0.10 * (z - 0.55)
+        a, b = slot(z)
         c = 0.385 - 0.065 * (z - 0.541)
         for x in (-c, -b, -a, a, b, c):
             points.append((x, rake(x, z) - 0.019, z))
@@ -283,7 +283,7 @@ def nose():
                 continue
             a = j * 6 + i
             faces.append((a, a + 1, a + 7, a + 6))
-    grille = mesh("Painted radiator surround", points, faces, grille_red)
+    grille = mesh("Painted radiator surround", points, faces, red)
     body = grille.modifiers.new("Recess depth", "SOLIDIFY")
     body.thickness = 0.022
     edge = grille.modifiers.new("Pressed edges", "BEVEL")
@@ -305,24 +305,22 @@ def nose():
                 rubber,
                 0.001,
             )
-        for z in (0.558, 0.591):
-            lo = 0.010 + 0.45 * (z - 0.55)
-            hi = 0.354 + 0.10 * (z - 0.55)
-            box(
-                "Intake lower lip",
-                s * (lo + hi) / 2,
-                rake(0, z) - 0.009,
-                z,
-                hi - lo,
-                0.015,
-                0.006,
-                rubber,
-                0.001,
-            )
-    emblem()
+        # The dark return behind each slot ends on the same diagonal
+        # as the painted bridge under the crest.
+        for z in (0.554, 0.586):
+            for name, bottom, top, depth in [
+                ("Intake lower lip", z - 0.001, z + 0.004, 0.012),
+                ("Intake upper lip", z + 0.022, z + 0.027, 0.009),
+            ]:
+                lo, hi = slot(bottom)
+                left, right = slot(top)
+                frame = [(s * lo, bottom), (s * hi, bottom), (s * right, top), (s * left, top)]
+                panel(name, frame, lambda x, h: rake(x, h) - 0.008, depth, rubber, 0.0007)
+    emblem(rake)
     front_fascia()
     for s in (-1, 1):
-        box("Side repeater", s * 0.811, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
+        box("Repeater seal", s * 0.810, -1.749, 0.516, 0.007, 0.127, 0.032, rubber, 0.003)
+        box("Side repeater", s * 0.814, -1.749, 0.516, 0.006, 0.118, 0.024, amber, 0.002)
         front_corner(s)
 
 
@@ -497,6 +495,33 @@ def display_plate():
     label("Display year", "1985", 0, -2.150, 0.351, 0.051, pearlescent)
 
 
+def headlamp_optics():
+    # Moulded lens with a fine perimeter, wide lower prisms and two
+    # banks of vertical flutes under the brow. Both lamps share the UVs.
+    v, u = (np.indices((256, 512)) + 0.5) / np.array([256, 512])[:, None, None]
+    edge = np.minimum(np.minimum(u, 1 - u) * 2, np.minimum(v, 1 - v))
+    band = np.where(v < 0.36, 27, np.where(v < 0.78, 38, 54))
+    phase = math.tau * u * np.where(edge < 0.075, 64, band)
+    ribs = np.minimum(abs(v - 0.36), abs(v - 0.78))
+    lip = np.maximum(0, 1 - np.minimum(abs(edge - 0.075), ribs) / 0.012)
+    slope = 0.29 * np.sin(phase) + 0.038 * np.sin(3 * phase)
+    pitch = lip * 0.24 + np.where(edge < 0.075, 0.21, 0.05) * np.sin(32 * math.tau * v)
+    pixels = np.ones((256, 512, 4), dtype=np.float32)
+    pixels[:, :, 0] = 0.5 + 0.5 * slope
+    pixels[:, :, 1] = 0.5 + 0.5 * pitch
+    pixels[:, :, 2] = 0.5 + 0.5 * np.sqrt(1 - slope**2 - pitch**2)
+    normal = bpy.data.images.new("Pressed lens normal", 512, 256, alpha=False)
+    normal.colorspace_settings.name = "Non-Color"
+    normal.pixels.foreach_set(pixels.ravel())
+    normal.pack()
+    nodes = bpy.data.materials["Fluted clear headlamp lens"].node_tree.nodes
+    for node in nodes:
+        if node.type == "TEX_IMAGE" and node.image.name.startswith("Fluted headlamp lens normal"):
+            node.image = normal
+            return
+    raise ValueError("Missing optical normal map")
+
+
 def front_corner(sign):
     # The lamp meets a narrow dark reveal below the bonnet, continuing
     # around the clear corner. The outer face sweeps back into the wing.
@@ -543,10 +568,7 @@ def front_corner(sign):
     for x, y in [
         (0.757, -1.951),
         (0.763, -1.945),
-        (0.765, -1.936),
-        (0.765, -1.914),
-        (0.765, -1.888),
-        (0.765, -1.870),
+        *((0.765 - 0.0016 * (i % 2), y) for i, y in enumerate(np.linspace(-1.936, -1.870, 27))),
         (0.755, -1.868),
     ]:
         a = len(points)
@@ -554,7 +576,12 @@ def front_corner(sign):
             points.append((sign * (x - 0.14 * (z - 0.551)), y + 0.235 * (z - 0.551), z))
             if j:
                 faces.append((a + j - 5, a + j - 1, a + j, a + j - 4))
-    mesh("Fluted corner lens", points, faces if sign > 0 else [f[::-1] for f in faces], white)
+    lens = mesh("Fluted corner lens", points, faces if sign > 0 else [f[::-1] for f in faces], prism)
+    # Let the bright facets terminate at a continuous silver return.
+    lens.data.materials.append(chrome)
+    for face in lens.data.polygons:
+        if face.index % 3 != 1:
+            face.material_index = 1
     # Fold the backing around the top and bottom of the lens return.
     for row, z in [(0, 0.542), (3, 0.697)]:
         rim, quads = [], []
@@ -1112,7 +1139,7 @@ def trim():
             f.material_index = 1
         elif y < -1.795 and abs(x) > 0.649 and 0.527 < z < 0.708:
             f.material_index = 2
-    mirror = material("Silvered mirror glass", (0.64, 0.735, 0.765), 0.085, 0.84, 0.32)
+    mirror = material("Silvered mirror glass", (0.77, 0.84, 0.88), 0.047, 0.96, 0.16)
     for sign, side in [(1, "L"), (-1, "R")]:
         objects.remove(objects["Door mirror " + side], do_unlink=True)
         door_mirror(sign, side, mirror)
@@ -1151,11 +1178,11 @@ def door_mirror(sign, side, mirror):
     # scale and setback from the edge of the glass.
     outline = []
     for i, (sx, sz) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
-        r = 0.014 if sx > 0 else 0.009
+        r = 0.012 if sx > 0 else 0.008
         for a in np.linspace(i * math.pi / 2, (i + 1) * math.pi / 2, 7):
             u = sx * (0.091 - r) + r * math.cos(a)
-            h = sz * (0.053 - r) + r * math.sin(a)
-            outline.append((u + 0.056 * h, h * (1 - 0.72 * u) + 0.031 * u))
+            h = sz * (0.050 - r) + r * math.sin(a)
+            outline.append((u + 0.056 * h, h * (1 - 0.84 * u) + 0.044 * u))
     n = len(outline)
 
     def shell(name, rings, mat, front=False, back=False):
@@ -1180,8 +1207,8 @@ def door_mirror(sign, side, mirror):
             # A single convex normal field across the cap and the rings
             # prevents the central polygon from reflecting as a flat disc.
             obj.data.normals_split_custom_set_from_vertices([
-                Vector((-sign * (0.32 - 1.9 * (sign * v.co.x - 0.834)), 1,
-                        2.6 * (v.co.z - 0.934))).normalized() for v in obj.data.vertices
+                Vector((-sign * (0.32 - 1.32 * (sign * v.co.x - 0.834)), 1,
+                        1.72 * (v.co.z - 0.934))).normalized() for v in obj.data.vertices
             ])
         if front:
             # A shallow compound crown avoids diagonal reflections from
@@ -1220,14 +1247,14 @@ def door_mirror(sign, side, mirror):
             (0.969, -0.006),
             (0.974, -0.003),
             (0.954, 0),
-            (0.881, 0),
-            (0.857, -0.003),
-            (0.857, -0.011),
+            (0.901, 0),
+            (0.882, -0.003),
+            (0.882, -0.011),
             (0.825, -0.013),
         ],
         rubber,
     )
-    shell("pane", [(0.858, -0.009), (0.82, -0.008), (0.62, -0.006), (0.31, -0.004)], mirror, back=True)
+    shell("pane", [(0.884, -0.009), (0.86, -0.007), (0.72, -0.006), (0.46, -0.0045), (0.19, -0.004)], mirror, back=True)
 
 
 def tail():
@@ -1518,7 +1545,7 @@ def combine_dashboard():
 
 
 def optimize():
-    # Keep the v3 albedo and optical maps. Matte cabin trim needs no metal maps.
+    # Keep the v3 albedo. Matte cabin trim needs no metal maps.
     for m in bpy.data.materials:
         if not m.name.startswith(("Material_tripo", "Sedan Atlas")):
             continue
@@ -1550,6 +1577,7 @@ def optimize():
 
 
 nose()
+headlamp_optics()
 bonnet()
 glazing()
 scuttle()

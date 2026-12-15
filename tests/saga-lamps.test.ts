@@ -116,3 +116,33 @@ it('renders only visible mirror views and restores the renderer and showroom gla
   expect(panes.every(p => p.material === silver)).toBe(true);
   road.dispose();
 });
+
+it('keeps showroom window reflections off the road and restores them on exit', () => {
+  const car = new Group();
+  const materials = ['Refinished bonnet enamel', 'Laminated windscreen', 'Side glazing',
+    'Smoky blue glazing', 'Silvered mirror glass', 'Interior silvered glass', 'Black impact moulding']
+    .map(name => {
+      const material = new MeshStandardMaterial({ name });
+      car.add(new Mesh(new PlaneGeometry(), material));
+      return material;
+    });
+  const trim = materials.pop()!;
+  const drive = new Drive(() => {});
+  const road = driveScene(car, new Scene(), drive, new PerspectiveCamera());
+  road.render(1);
+  const windows = materials[0].envMap!;
+  expect(windows).toBeInstanceOf(Texture);
+  expect(materials.every(m => m.envMap === windows)).toBe(true);
+  expect(trim.envMap).toBeNull();
+  const dispose = vi.fn();
+  windows.addEventListener('dispose', dispose);
+  drive.active = true;
+  road.render(1);
+  expect(materials.every(m => !m.envMap && m.envMapIntensity === 1)).toBe(true);
+  drive.active = false;
+  road.render(1);
+  expect(materials.every(m => m.envMap === windows)).toBe(true);
+  road.dispose();
+  expect(dispose).toHaveBeenCalledOnce();
+  expect(materials.every(m => !m.envMap)).toBe(true);
+});

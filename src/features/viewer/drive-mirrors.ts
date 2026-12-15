@@ -27,7 +27,8 @@ export function driveMirrors(root: Group, scene: Scene) {
       coords[2 * i + 1] = (point.y - box.min.y) / size.y;
     }
     glass.geometry.setAttribute('uv', new Float32BufferAttribute(coords, 2));
-    const target = new WebGLRenderTarget(side ? 240 : 512, side ? 144 : 132);
+    // Match the wider glass and keep the rear view legible during a glance.
+    const target = new WebGLRenderTarget(side ? 320 : 576, side ? 180 : 148);
     const screen = new MeshBasicMaterial({ map: target.texture, fog: false });
     const camera = new PerspectiveCamera(side ? 32 : 17, target.width / target.height, 0.06, 310);
     // Toe the wing mirrors out, keeping a sliver of the flank in view.
