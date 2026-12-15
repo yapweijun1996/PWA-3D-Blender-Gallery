@@ -5,6 +5,7 @@ import {
   Color,
   Fog,
   Group,
+  MathUtils,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -84,10 +85,21 @@ function lamps(root: Group) {
       ['reverse', 0.35, 0.73, -2.12, 0.32, 0xffffff],
     ] as const) {
       const sprite = new Sprite(
-        new SpriteMaterial({ map: glow, color, blending: AdditiveBlending, depthWrite: false }),
+        new SpriteMaterial({
+          map: glow, color, blending: AdditiveBlending, depthWrite: false, depthTest: false,
+        }),
       );
       sprite.position.set(x * s, y, z);
       sprite.scale.set(size, size * 0.82, 1);
+      // A flare belongs to the lens image. Depth testing its flat quad
+      // cuts through the bumper. Fade it out as the lamp turns away.
+      const eye = new Vector3();
+      sprite.renderOrder = 1;
+      sprite.onBeforeRender = (_renderer, _scene, camera) => {
+        root.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld));
+        const facing = Math.sign(z) * eye.sub(sprite.position).normalize().z;
+        sprite.material.opacity = 0.8 * MathUtils.smoothstep(facing, 0.08, 0.65);
+      };
       root.add(sprite);
       effects.push({ key, object: sprite });
     }

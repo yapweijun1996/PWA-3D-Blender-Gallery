@@ -1,6 +1,10 @@
-# 1985 Proton Saga · MDL-0815 · v24
+# 1985 Proton Saga · MDL-0815 · v25
 
-See the [current wiper comparison, motion checks and rebuild notes](v24/README.md).
+See the [exterior review, reference comparison and technical checks](v25/README.md).
+
+## Archived v24 review
+
+See the [wiper comparison, motion checks and rebuild notes](v24/README.md).
 
 ## Archived v23 review
 

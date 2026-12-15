@@ -119,7 +119,7 @@ def wheel_openings(api, shell):
                 rows = []
                 for y in np.linspace(1.085, 1.32, 25):
                     rows.append([(s * x, y, z) for x, z in [
-                        (0.761, 0.603), (0.785, 0.668), (0.787, 0.714), (0.771, 0.758)
+                        (0.761, 0.624), (0.785, 0.668), (0.787, 0.714), (0.771, 0.758)
                     ]])
                 pressing(mesh, "Arch return " + side, rows, paint, s < 0)
                 # Enclose the wheel well between the seat bolster and the
@@ -808,6 +808,8 @@ def build(api):
     folded = []
     for face in bm.faces:
         x, y, z = face.calc_center_median()
+        if 0.642 < abs(x) < 0.705 and -0.70 < y < -0.59 and 0.933 < z < 0.99 and face.normal.x * x < 0.16:
+            folded.append(face)
         if 1.091 < y < 1.165 and 0.872 < z < 0.912 and abs(x) > 0.693 and face.normal.x * x < 0:
             folded.append(face)
     bmesh.ops.delete(bm, geom=folded, context="FACES")
@@ -823,6 +825,16 @@ def build(api):
     across, fore, height = zip(*header)
     for vertex in shell.vertices:
         x, y, z = vertex.co
+        # The folded scuttle rises through the outer skirt of the lower
+        # glass corners. Roll the shoulder down before the pane begins.
+        if 0.55 < abs(x) < 0.70 and -0.83 < y < -0.63 and 0.89 < z < 1.02:
+            weight = min(1, (abs(x) - 0.55) / 0.052, (0.70 - abs(x)) / 0.039,
+                         (y + 0.83) / 0.05, (-0.63 - y) / 0.10, (z - 0.89) / 0.018)
+            vertex.co.z -= weight * (0.0055 + 0.009 * np.clip((-y - 0.733) / 0.023, 0, 1))
+        if 0.69 < abs(x) < 0.75 and -0.80 < y < -0.717 and 0.89 < z < 0.93:
+            # Stop the shoulder at the crease below the angled shut line.
+            weight = min(1, (abs(x) - 0.69) / 0.027, (y + 0.80) / 0.035, (-0.717 - y) / 0.026)
+            vertex.co.z -= weight * max(0, z - 0.893)
         if -0.88 < y < -0.22 and 0.89 < z < 1.325:
             hit, point, _, _ = screen.ray_cast((x, y, 1.5), (0, 0, -1))
             if hit and point.z - 0.009 < z < point.z + 0.03:
@@ -856,6 +868,12 @@ def build(api):
             face.material_index = len(shell.materials) - 1
         if -0.72 < y < -0.22 and 0.90 < z < 1.246 and 0.435 < abs(x) and depth > 0.065:
             face.material_index = len(shell.materials) - 1
+        # Outward faces under the lower windscreen turn belong to the
+        # painted A post, even when a triangle spans the inner fold.
+        if -0.73 < y < -0.64 and 0.926 < z < 1.01 and abs(x) > 0.625 and face.normal.z > 0.42:
+            face.material_index = len(shell.materials) - 2
+        if -0.34 < y < -0.26 and 1.204 < z < 1.27 and abs(x) > 0.498 and face.normal.z > 0.20:
+            face.material_index = len(shell.materials) - 2
         if -0.285 < y < 1.02 and 1.233 < z < 1.302 and abs(x) > 0.398 and face.normal.z > 0.31:
             face.material_index = len(shell.materials) - 2
         if -0.255 < y < -0.18 and z > 1.279:
@@ -863,6 +881,16 @@ def build(api):
         if -0.21 < y < 0.73 and 1.23 < z < 1.268 and abs(x) < 0.551:
             face.material_index = len(shell.materials) - 1
     wheel_openings(api, shell)
+    # Both halves of the scanned quarter meet the new rolled lip. Keep
+    # their cut boundaries on one surface after forming the wheel well.
+    for v in shell.vertices:
+        x, y, z = v.co
+        if 0.76 < y < 1.02 and 0.56 < z < 0.74 and abs(x) > 0.77:
+            weight = min(1, (y - 0.76) / 0.05, (1.02 - y) / 0.08,
+                         (z - 0.56) / 0.045, (0.74 - z) / 0.06)
+            target = 0.799 - 0.042 * (z - 0.64)
+            v.co.x += weight * (math.copysign(target, x) - x)
+    shell.update()
     fit_shoulders(shell)
 
     def crown_normal(x, y):
@@ -1198,7 +1226,7 @@ def build(api):
     # seam around the A post. Two independent sweeps cross at the bend.
     front_seam = [
         (0.573, -0.296, 1.224), (0.570, -0.282, 1.237),
-        (0.565, -0.258, 1.257), (0.562, -0.237, 1.270),
+        (0.565, -0.258, 1.257), (0.5625, -0.237, 1.2695),
     ]
 
     def join_front_seam(rows, sign, start, column):
@@ -1575,10 +1603,50 @@ def build(api):
         points = [
             (s * (x - d), y, z)
             for z, x in profile
-            for d, y in [(0.001, -0.757), (0.001, -0.753), (0.060, -0.753)]
+            for d, y in [(0.001, -0.757), (0.001, -0.753), (0.060 if z < 0.875 else 0.040, -0.753 if z < 0.875 else -0.760)]
         ]
         faces = [(i, i + 1, i + 4, i + 3) for i in range(len(points) - 3) if i % 3 != 2]
-        mesh("Front shut line", points, faces if s > 0 else [f[::-1] for f in faces], rubber)
+        shut = mesh("Front shut line", points, faces if s > 0 else [f[::-1] for f in faces], rubber)
+        shut.data.materials.append(paint)
+        for face in shut.data.polygons:
+            face.material_index = face.index % 2
+        # Return the wing into the A post. The dark hem follows the outer
+        # edge up from the vertical door cut to the mirror mounting pad.
+        rows = []
+        for y, x, z in [
+            (-0.757, 0.734, 0.894), (-0.755, 0.733, 0.897),
+            (-0.753, 0.731, 0.899),
+            (-0.750, 0.730, 0.903), (-0.746, 0.728, 0.905),
+            (-0.736, 0.727, 0.907), (-0.716, 0.725, 0.910),
+            (-0.691, 0.722, 0.914), (-0.672, 0.721, 0.920),
+            (-0.657, 0.719, 0.925), (-0.645, 0.716, 0.931), (-0.642, 0.714, 0.934),
+        ]:
+            rows.append([(s * (x - d), y, max(0.8906, z - drop)) for d, drop in [
+                (0.061, -0.001), (0.024, -0.001), (0.008, 0.001),
+                (0.0048, 0.0025), (0.003, 0.006), (0.0035, 0.008),
+                (0.006, 0.013), (0.048, 0.026), (0.072, 0.029),
+            ]])
+        rows = api["round_stations"](rows, [row[3] for row in rows])
+        foot = pressing(mesh, "Wing post fold", rows, paint, s > 0)
+        foot.data.materials.append(channel)
+        for face in foot.data.polygons:
+            face.material_index = int(face.index % 8 == 3)
+        # Close the underside of the post with a rolled flange just
+        # above the door top. Turn down only forward of the hinge cut.
+        rows = []
+        for y, x, z in [
+            (-0.759, 0.725, 0.878), (-0.756, 0.725, 0.889),
+            (-0.752, 0.725, 0.891), (-0.737, 0.729, 0.891),
+            (-0.704, 0.731, 0.891), (-0.668, 0.728, 0.891),
+            (-0.646, 0.727, 0.891), (-0.626, 0.721, 0.891),
+            (-0.596, 0.718, 0.891), (-0.580, 0.714, 0.893),
+        ]:
+            rows.append([(s * (x - inset), y, z + rise) for inset, rise in [
+                (0.064, 0), (0.009, 0), (0.004, 0.0006),
+                (0.002, 0.002), (0.003, 0.004), (0.011, 0.007),
+            ]])
+        rows = api["round_stations"](rows, [row[3] for row in rows])
+        pressing(mesh, "Pillar flange", rows, paint, s < 0)
         # Roll the outer wing back to the donor above the wheel. The
         # vertical return inside the gap must not double as exterior paint.
         lip = []
@@ -1586,7 +1654,7 @@ def build(api):
             if z < 0.78:
                 continue
             for t in np.linspace(0, 1, 9):
-                depth = (0.049 + max(0, z - 0.818) * 0.46) * t * t
+                depth = (0.049 + max(0, z - 0.818) * 0.46) * t ** (4 if z < 0.87 else 2)
                 lip.append((s * (x + 0.0006 - depth), -0.756 - 0.074 * t, z))
         quads = [(a, a + 9, a + 10, a + 1) for a in range(len(lip) - 9) if a % 9 != 8]
         wing = mesh("Wing shoulder", lip, quads if s > 0 else [q[::-1] for q in quads], paint)
@@ -1606,7 +1674,7 @@ def build(api):
         # Close the narrow ledge under the fixed A pillar above the shut line.
         cap = lip[-9:] + [(s * 0.628, -0.830, 0.888), (s * 0.647, -0.756, 0.890)]
         mesh("Wing top return", cap, [tuple(range(len(cap)))[::-s]], paint)
-        box("Front jamb", s * 0.668, -0.783, 0.583, 0.105, 0.037, 0.507, paint, 0.006)
+        box("Front jamb", s * 0.668, -0.777, 0.607, 0.105, 0.027, 0.555, paint, 0.006)
         box("Rocker step", s * 0.668, -0.031, 0.293, 0.126, 1.391, 0.044, vinyl, 0.007)
         # Seat the inner weatherstrip along the return all the way to the C pillar.
         rail = [
@@ -1636,26 +1704,31 @@ def build(api):
                 (-0.044, 0.064),
                 (-0.050, 0.072),
             ]:
+                # A wider painted return at the shoe prevents an oblique
+                # sight line through to the back of the windscreen seal.
+                if dy < -0.03 and 0.913 < z < 1.020:
+                    inset -= 0.019
                 points.append(api["side_point"](s, y + dy, z, inset))
         faces = [(i, i + 6, i + 7, i + 1) for i in range(len(points) - 6) if i % 6 != 5]
         pillar = mesh("Front pillar return", points, faces if s > 0 else [q[::-1] for q in faces], paint)
         pillar.data.materials.append(rubber)
         for f in pillar.data.polygons:
-            f.material_index = int(f.index % 5 < 2 or f.index % 5 == 4)
+            f.material_index = int(f.index % 5 < 2 or (f.index % 5 == 4 and f.center.z > 1.01))
             f.use_smooth = not f.material_index
         # Roll the fixed jamb into the cant rail. Its outer face follows
         # the moving frame, with a continuous recessed land behind the gap.
         rows = []
-        for z in [0.891, 0.894, 0.901, 0.914, 0.932, 0.948, 0.959, 0.964, 0.976,
+        for z in [0.891, 0.894, 0.901, 0.914, 0.925, 0.932, 0.948, 0.959, 0.964, 0.976,
                   0.989, 1.005, 1.044, 1.1, 1.16, 1.19, 1.201, 1.21, 1.22, 1.232, 1.244, 1.255, 1.263, 1.270]:
             y = -0.663 + (z - 0.924) * 0.386 / 0.324
             turn = np.clip((z - 1.179) / 0.037, 0, 1)
             gap = 0.0084
+            seal_edge = 0.0055 + 0.0055 * np.clip((z - 0.914) / 0.018, 0, 1)
             rows.append([api["side_point"](s, y + dy, z - turn * min(0.024, d * 2.0),
                                            gap + d + turn * min(d, 0.012))
                          for dy, d in [
                 (0.049, 0.034), (0.033, 0.004), (0.024, 0.0004),
-                (0.011, 0), (0.005, 0.0005), (0.001, 0.003),
+                (seal_edge, 0), (0.005, 0.0005), (0.001, 0.003),
                 (-0.004, 0.008), (-0.009, 0.016), (-0.012, 0.027),
             ]])
         # At the bend the outer edge continues to follow the moving
@@ -1670,12 +1743,14 @@ def build(api):
         jamb = pressing(mesh, "Front pillar rebate", rows, paint, s < 0)
         jamb.data.materials.append(channel)
         for face in jamb.data.polygons:
-            face.material_index = int(face.index % 8 < 3 and face.center.z > 0.919)
+            # Carry the seal around the foot until it meets the wing cut.
+            face.material_index = int(face.index % 8 < 3 and face.center.z > 0.914)
         # A painted gusset continues the fixed pillar to the scuttle.
         # A single black pad remains on the moving door under the mirror.
         rows = []
         for z, start, end in [
-            (0.8905, -0.728, -0.581), (0.896, -0.728, -0.566),
+            (0.8905, -0.728, -0.604), (0.893, -0.728, -0.587),
+            (0.896, -0.728, -0.579), (0.900, -0.726, -0.571),
             (0.906, -0.722, -0.566), (0.924, -0.686, -0.566),
             (0.945, -0.659, -0.566), (0.958, -0.635, -0.568),
             (0.972, -0.614, -0.562), (0.990, -0.587, -0.565),
@@ -1723,6 +1798,18 @@ def build(api):
                 (0.636, 0, 1), (0.647, 0.006, 1), (0.649, 0.033, 0.65),
             ]])
         pressing(mesh, "Dash end lining", rows, vinyl, s > 0)
+        # Wrap the exposed end of the instrument panel back under the
+        # fixed post, leaving clearance for the window crank and door card.
+        rows = []
+        for z, end in [(0.69, -0.655), (0.74, -0.589), (0.78, -0.496),
+                       (0.81, -0.439), (0.84, -0.428), (0.863, -0.446),
+                       (0.876, -0.483), (0.89, -0.556), (0.895, -0.602)]:
+            rows.append([(s * x, y, z) for x, y in [
+                (0.611, -0.749), (0.636, -0.731), (0.638, end - 0.029),
+                (0.636, end - 0.008), (0.628, end), (0.589, end - 0.002),
+            ]])
+        rows = api["round_stations"](rows, [row[3] for row in rows])
+        pressing(mesh, "Dash end return", rows, vinyl, s > 0)
         # The fixed quarter face starts across a narrow reveal from the rear
         # frame. Roll it into the pillar instead of showing the trim end-on.
         rail = [
@@ -1812,9 +1899,13 @@ def build(api):
 
 def fair_front_joints():
     """Match the visible crown across the meeting edges of the separate stampings."""
+    stampings = (
+        "FrontLeft", "FrontRight", "Shell", "Wing shoulder", "Wing top return",
+        "Wing post fold", "Pillar flange", "Scuttle return", "Front pillar return",
+        "Front pillar rebate", "Mirror plinth lining", "Pillar foot",
+    )
     for part in bpy.context.scene.objects:
-        if part.type != "MESH" or not part.name.startswith(("FrontLeft", "FrontRight", "Shell", "Wing shoulder", "Wing top return", "Scuttle return",
-                                     "Front pillar return", "Front pillar rebate", "Mirror plinth lining", "Pillar foot")):
+        if part.type != "MESH" or not part.name.startswith(stampings):
             continue
         data = part.data
         normals = [n.vector[:] for n in data.corner_normals]
@@ -1836,6 +1927,11 @@ def fair_front_joints():
             lateral = roll + (1.54 - roll) * climb
             target = Vector((math.copysign(lateral, x), -0.17 - 0.22 * climb, 1)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        if part.name.startswith("Wing post fold"):
+            for face in data.polygons:
+                if face.normal.z < -0.5:
+                    for i in face.loop_indices:
+                        normals[i] = (-Vector(normals[i]))[:]
         if part.name == "Shell":
             # Keep the folded underside of the scuttle facing down.
             # The viewer reverses normals on the back of a two-sided face.
@@ -1942,7 +2038,7 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
         rows = []
         for z, edge, end in [
             (0.857, 0.633, 1.323), (0.930, 0.611, 1.334),
-            (0.991, 0.580, 1.359), (1.013, 0.574, 1.338), (1.031, 0.564, 1.318),
+            (0.991, 0.580, 1.349), (1.013, 0.574, 1.338), (1.031, 0.564, 1.318),
             (1.079, 0.559, 1.258), (1.142, 0.532, 1.191),
             (1.203, 0.501, 1.129), (1.237, 0.478, 1.093),
             (1.251, 0.457, 1.071), (1.260, 0.428, 1.046),

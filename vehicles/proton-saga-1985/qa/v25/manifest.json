@@ -1,0 +1,692 @@
+{
+  "model": "MDL-0815",
+  "version": 25,
+  "baseCommit": "5650eda3c558bcd8bc12120bbc04d93075b5b052",
+  "baselineCommit": "523c272",
+  "donor": {
+    "commit": "b2a21a6",
+    "sha": "0f0bcbf9f47d53b9e97b882e383d1339dface8e0e6160e2f9f7f3da3b3f59cfe"
+  },
+  "sourceSha256": {
+    "src/features/viewer/drive-scene.ts": "1fc8aa077a1b80152fd35cd8df66d308bda1f216aba06eae55af057434d5c74c",
+    "src/features/viewer/three-engine.ts": "e760d6a91d70b4afd76b53a3e878bca5f780681b476a9442e46b90f7ad87c8d0",
+    "tests/saga-lamps.test.ts": "41af5d1e200b5cf196949ea2de6d282b22e7102e9271883f4895a7cd7f9142db",
+    "vehicles/proton-saga-1985/build/opening.py": "9f6d160b6c60bc9bf120a9eff443a719d9a20e0a62aedbec1745147149dd133d",
+    "vehicles/proton-saga-1985/build/coachwork.py": "7b03d563d4658a8d38b9b02c7c85ca1b18e18a68f6747c597d4d31e696d47a45",
+    "vehicles/proton-saga-1985/build/sport.py": "c8ccc61efa6c8c9fa38a3edd5ccb34aeed9eb0db90dddad2fea1ad52ad46074f",
+    "vehicles/proton-saga-1985/build/check_opening.py": "16d95c4ceda7c89a234efe6ef861e57ead50ea2d7fb1a9590d582eca9a1b01da"
+  },
+  "blender": "5.1.2",
+  "reviewBuilds": {
+    "one": "7096b874a7c6553e433637fceca5ceb0e20ba20d9b8b3a6a1c5ea03651886c7d",
+    "two": "6669b42be85641dee3503268f67b1d191e087821b3d7b9a1e53cd5510dc45ec6",
+    "three": "5a5bba7938dec61574229bc8ba93ee539c9398176fa7f3524620cf9396469786",
+    "four": "6a1255df0a7550026e1d32c50c42833bdd705f9a5bd892abc2ffa30b1b7f13ae",
+    "five": "3aaddc8d7f0687551049b6d5f239aa1a5aaaca9574f30f04d7dd9b620cfe021e",
+    "six": "325eddbe8d888642ba33f9dc2b3e3a3c4d8f73b8a41300db955b4b710a6d42f0",
+    "seven": "6cec8d13fb99e08fe1155c0c67a9b59750424c122000716e7cec7ce4df44020f",
+    "eight": "dbf8dc60b3b5c3cb1dada3ec20ebf3988de3f8b2e8355f52b6f2fd4fb4170a70",
+    "nine": "89232027de5cf3c9d996a0a19a1423d30267095180df7a811ea4dec9955a73e0",
+    "ten": "192c43f9a932a9fee0a98fa225246a003cb03bb4f9bdd936e627d0c7b9899a9a",
+    "eleven": "da6f02193e53d10bd20f9518e79e2aac1bae7a55b691280639be7efeb36c55a6",
+    "twelve": "a7a33e2c493601509f90843c46d60fae7ce657addae8e993ae0bd369513dfa08"
+  },
+  "photoScreenshots": [
+    {
+      "url": "https://engear.tv/wp-content/uploads/2022/07/Proton-Saga-1985-01.jpg",
+      "sha": "10eeba15325ad0778d049611baeb97c573d68aa8edea4d9e6b26472a3a37b38d"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:%2785_Proton_Saga_in_Kuala_Lumpur.jpg",
+      "sha": "626ea9c780fc8fb71396a88429f16bd1e51e5661a599868d91b9c5164cfe6686"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_generation_Proton_Saga,_Kuala_Lumpur.jpg",
+      "sha": "c7472b368a1192b4ac624588e902983982557503e1dcef4d1f0258b2a01a5cfe"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1989_Proton_Saga_(Magma)_1.3S_4-door_saloon_(19203962874).jpg",
+      "sha": "788d7ac7caabcb4ef1a093a4497c6b6c5b873e75817655a27e61f28d1000b3ed"
+    }
+  ],
+  "capture": {
+    "viewer": "v25 WebKit 27.2",
+    "baseline": "523c272 WebKit 27.2",
+    "viewport": [
+      1440,
+      900
+    ],
+    "deviceScale": 1,
+    "renderer": "Gallery WebGL, Three r187, default tone mapping, studio intensity 0.7, hemisphere 1.6, directional 2.2 at [3,5,4]",
+    "backdrop": "#242d38",
+    "matchedViews": 340,
+    "defaultScreenshots": 1,
+    "controls": {
+      "desktop": "Chromium 160.0.8195.19, SwiftShader, 1440x900",
+      "mobile": "WebKit 27.2, touch emulation, 844x390",
+      "sha256": {
+        "desktopOpen": "1b5942c4a705a6504e5f50a3856c21a5bcdbd1f4c17cfe5c05c80b1b844900d3",
+        "mobileOpen": "e122644f6100e4fbafb79426ade9521b0dc309f0b39627e36915d7d77bd4d372",
+        "desktopWelcome": "aea86addf8282ee86b35f380483f7bc7ce3ac0d5a4e69c2fe1ae74768050345d",
+        "mobileWelcome": "a88fec862498c3d5a536f39a2e07d58fd8734019959e62daf8b4ca22d6850740",
+        "desktopWet": "276ddfe9a98c21040c7d3e36ff06ba92e3929646efee60b7d5cae0d2b3df84fe",
+        "mobileWet": "06317da38d0ab289255670baf13a0a0484852bd816c7ce8d42cabbbec3b1fec3",
+        "desktopSide": "f946df1c3c53fc59e0b2eabd9ddf299d68bd136d1e5d637bbf61c57e1bc29881",
+        "mobileSide": "e2b3dfdb0520a3b57c088a7cae01f81505a2247f109e8fb27c2ff535dc16dffc"
+      }
+    }
+  },
+  "baseline": "6f503971315f146d20053c000c53f234122e0c5538c93986badc9fd3287f6c72",
+  "hash": "a7a33e2c493601509f90843c46d60fae7ce657addae8e993ae0bd369513dfa08",
+  "views": {
+    "wingTip": {
+      "v": [
+        -0.965,
+        1.454,
+        1.288,
+        -0.72,
+        0.873,
+        0.765,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "6abca00403c73af19cd77dd24467b394fdc001b80c5bffc6ede1d559e58ced56",
+      "before": "d6f0d9c6b37fdb16158bc83ebf3692956c3b4331b71def6a8646a1961128040b"
+    },
+    "browOpp": {
+      "v": [
+        0.65,
+        1.904,
+        1.549,
+        0.575,
+        1.025,
+        0.646,
+        23
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "63cb984639f6867490a7c3da2d831c6f004302c9c442e4639d4e83d226b1aee3",
+      "before": "d041cb7a9f55b3c95e7507ffae09f34b2454ccd7ba7f5e3d48654cb6429b0d6a"
+    },
+    "frontOpen": {
+      "v": [
+        -1.27,
+        1.4,
+        1.68,
+        -0.602,
+        0.88,
+        0.706,
+        27
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0.8,
+      "side": null,
+      "lights": [],
+      "sha": "b3283d193fa0edaeead782730e26cf5dd577b6e13bba61dba5a91c9afdb1c68a",
+      "before": "017753be6c4425c53bc5a17f951954b00c1b21f9ec9091c081ea399d98f2d286"
+    },
+    "cardFront": {
+      "v": [
+        1,
+        1.153,
+        -0.114,
+        1.23,
+        0.661,
+        0.602,
+        55
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0.8,
+      "side": "Left",
+      "lights": [],
+      "sha": "846dc1d6ea46c4e55955e771590271027f0bb9ca473d85c022720caf86c1d46e",
+      "before": "aef9a8629de55c0aa46dbd022b86c8b2c27b53f6eb6d811a40c62dd1eb218e4f"
+    },
+    "mirrorCloseOpp": {
+      "v": [
+        -1.15,
+        1.02,
+        -0.25,
+        -0.853,
+        0.928,
+        0.625,
+        16
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "72a0d1c310302a5866611613290937a827bc37701afccc00a156feb3bb28ae94",
+      "before": "d305495e8943fdf636995bed4046c67fb4c4219d19ff0aca8dc905706625cb29"
+    },
+    "aBaseOpp": {
+      "v": [
+        1.01,
+        1.16,
+        1.495,
+        0.605,
+        0.943,
+        0.715,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "3123c0df697524b370bb748ba828084b31454bd96e17e4256a53d944ae2feb04",
+      "before": "22af3a36f348d467a9483fe45e9c6199856cb5e4446f645fc7dcc80e518c4cbb"
+    },
+    "cPostR": {
+      "v": [
+        -1.14,
+        1.53,
+        -1.87,
+        -0.565,
+        1.076,
+        -1.322,
+        28
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "ffa8655a89a70a4a00b6f70fdd54022636e018642be7e1a4cf78bcfaa70d9cec",
+      "before": "b415c6c59956ef1066951d83af1ee17169d3012179a9cdeb75af50c43b834ebd"
+    },
+    "joint": {
+      "v": [
+        0.652,
+        1.96,
+        -0.013,
+        0.575,
+        1.27,
+        0.25,
+        9
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "9c67fab998b4c057e10d1093e9a58464a3da653af6eb96d6ad1e1fbfb46b7205",
+      "before": "55ed20d84d29407562e97942f2a3ceb7084af72fbd145b4ff56c1625272ccacb"
+    },
+    "jointOpp": {
+      "v": [
+        -0.652,
+        1.96,
+        -0.013,
+        -0.575,
+        1.27,
+        0.25,
+        9
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "b20f73b29a3fc3f826a2bd039b43ce9fefb85a8d9113ca394a9d3b0e876906f1",
+      "before": "80b13d1e10c65d0c2eb2696ea33a13f40ac1b9ecc3b55c3439f256da5cad6af0"
+    },
+    "mirror-1": {
+      "v": [
+        -1.55,
+        1.06,
+        -0.03,
+        -0.77,
+        0.91,
+        0.65,
+        23
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "5cde07f297e5880874b6f2ad8f892f37f9bcf91e93f4e325a0bd1c24d3b553ae",
+      "before": "3166f51bc2eeb389457e8e8a4a079fd7f3d46f322d953d873c9f8539578313fc"
+    },
+    "rearCut": {
+      "v": [
+        1.33,
+        0.87,
+        -1.38,
+        0.79,
+        0.696,
+        -0.97,
+        32
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "f048186e9dac4856ef139a32cb6847302f54a36d355130bc79502f379bfb24d4",
+      "before": "e8ba790c4a71f165cfc5c18c7ecb5a554189aabb5c44c12468ad8b403624aadd"
+    },
+    "rearL": {
+      "v": [
+        3,
+        0.405,
+        -1.065,
+        0,
+        0.39,
+        -1.065,
+        21
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "fd96637083af57ef7388dc0600553834a90818f3dd00ea56d698941e8b5abbee",
+      "before": "ed3aab6e99532cfde4ffb063ff397a6d92a4c46677ff0ead517599a2a52e1953"
+    },
+    "rearR": {
+      "v": [
+        -3,
+        0.405,
+        -1.065,
+        0,
+        0.39,
+        -1.065,
+        21
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "5cc2d6dc8e8db8966223e46eb77bdc965d370a87cc484539c3b5b993c76eeaa5",
+      "before": "955bdad9fc3e828d271effcda5fb9bd13ea6a86346eaf5509042dd751f95f00a"
+    },
+    "litBumper": {
+      "v": [
+        -1.78,
+        0.1,
+        4.95,
+        0,
+        0.565,
+        1.8,
+        21
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [
+        "head"
+      ],
+      "sha": "fc21314ba8a69855ab19ca26cc88a419fb2c58da055b6f13e3490fd0d104588e"
+    },
+    "fogLights": {
+      "v": [
+        3.7,
+        1.38,
+        5.8,
+        0,
+        0.63,
+        0.16,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [
+        "fog",
+        "head"
+      ],
+      "sha": "83850dda3c42e186a70b8333d39125091c6b9481a859fdabc1a2410282921ac6"
+    },
+    "rearLights": {
+      "v": [
+        -4,
+        1.64,
+        -5.8,
+        0,
+        0.63,
+        -0.14,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [
+        "stop",
+        "hazard"
+      ],
+      "sha": "71c37f8e6408a1c2db9bbf70aea6d59e05c0847840cf63c67cea6d9ca60bf474"
+    },
+    "signalLeft": {
+      "v": [
+        0,
+        0.651,
+        3.8,
+        0,
+        0.606,
+        2,
+        32
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [
+        "left"
+      ],
+      "sha": "0cb3a388f9245da1a90a7dcf6a49565843db6552a83335b8beb96a1838160af4",
+      "before": "e2d6b04ea87c135cf1b5e5eada85d5770bd4985e613600cd85be35d36ef90b1f"
+    },
+    "default": {
+      "sha": "c88fb4c96e09f8fd88619dbdf0b822c400908b0a90a57f43e652bcb9cd8a9f95"
+    },
+    "hero": {
+      "v": [
+        3.7,
+        1.38,
+        5.8,
+        0,
+        0.63,
+        0.16,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "dc81fa5cd0b7c8a667908bf24dbe78de3daa18139e6c5d893d6ac0e4347808e6"
+    },
+    "back": {
+      "v": [
+        -4,
+        1.64,
+        -5.8,
+        0,
+        0.63,
+        -0.14,
+        22
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "d2f8afe8139f98f0da0b0c5b842beed18546c34fd5d2c08fe98a19fe09f90446"
+    },
+    "spin6": {
+      "v": [
+        5.8,
+        1.49,
+        3.5514757175273243e-16,
+        0,
+        0.665,
+        0,
+        30
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "7337468fd5147b1ab0c0b4dafa1afd62fb29cda83111e09783afb1651a4c1dbf"
+    },
+    "spin18": {
+      "v": [
+        -5.8,
+        1.49,
+        -1.0654427152581972e-15,
+        0,
+        0.665,
+        0,
+        30
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "36f40287851b727ff432ef070ae87fad92bef9f7a54ee2cdcceefe8a51f92faf"
+    },
+    "spin12": {
+      "v": [
+        7.102951435054649e-16,
+        1.49,
+        -5.8,
+        0,
+        0.665,
+        0,
+        30
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [],
+      "sha": "f8b9973558a27d6212a8907d2c8728ea0010ef876774a5f6ba4eb7e6846dd9c8"
+    },
+    "open": {
+      "v": [
+        4.8,
+        3.45,
+        5.93,
+        0,
+        0.78,
+        0,
+        25
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0.8,
+      "side": null,
+      "lights": [],
+      "sha": "d4e4fa327c8af3550e0facfc141f32d4204269579dd75bdbfde9096399f94e38"
+    },
+    "rearOpen": {
+      "v": [
+        1.7,
+        1.62,
+        -2.85,
+        0.42,
+        0.942,
+        -1.789,
+        39
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0.8,
+      "side": null,
+      "lights": [],
+      "sha": "e484a0285dd9b1be4574208025b82f98bb9cbccb8afbed0255ef8a5e29123a95"
+    },
+    "litNose": {
+      "v": [
+        0,
+        0.651,
+        3.8,
+        0,
+        0.606,
+        2,
+        32
+      ],
+      "w": 1000,
+      "h": 580,
+      "pose": 0,
+      "side": null,
+      "lights": [
+        "head"
+      ],
+      "sha": "76f6fafbd4fd08ba28b79772437336c8829de8bef52a30de53c60f1cb0aea66f"
+    }
+  },
+  "files": {
+    "posts": {
+      "sha": "85d01d76a85ed5472964f0f4b24c285688afcc8df551798c4fb18729c6af317a",
+      "tiles": [
+        [
+          "wingTip",
+          475,
+          236,
+          450,
+          260
+        ],
+        [
+          "browOpp",
+          659,
+          407,
+          450,
+          260
+        ],
+        [
+          "frontOpen",
+          385,
+          290,
+          450,
+          260
+        ],
+        [
+          "cardFront",
+          775,
+          196,
+          450,
+          260
+        ],
+        [
+          "mirrorCloseOpp",
+          480,
+          404,
+          450,
+          260
+        ]
+      ]
+    },
+    "glass": {
+      "sha": "95e3a793d1f48807a410aca311e01d502af6fb82c88a7f5f2bb1d300ed97248f",
+      "tiles": [
+        [
+          "aBaseOpp",
+          485,
+          340,
+          420,
+          240
+        ],
+        [
+          "cPostR",
+          489,
+          380,
+          420,
+          240
+        ],
+        [
+          "joint",
+          665,
+          120,
+          420,
+          240
+        ],
+        [
+          "jointOpp",
+          464,
+          320,
+          420,
+          240
+        ],
+        [
+          "mirror-1",
+          416,
+          215,
+          420,
+          240
+        ]
+      ]
+    },
+    "arches": {
+      "sha": "b69276462dd4ac80a8c6233a756296c4e38ea7932d2627469f8b179381fe3e1d",
+      "tiles": [
+        [
+          "rearCut",
+          390,
+          323,
+          460,
+          268
+        ],
+        [
+          "rearL",
+          515,
+          147,
+          460,
+          268
+        ],
+        [
+          "rearR",
+          485,
+          147,
+          460,
+          268
+        ]
+      ]
+    },
+    "lighting": {
+      "sha": "51d9a44ce65e581e607b57a4eb1702d603eafeac29d78e34b7ba42625208c689",
+      "tiles": [
+        [
+          "litBumper"
+        ],
+        [
+          "fogLights"
+        ],
+        [
+          "rearLights"
+        ],
+        [
+          "signalLeft"
+        ]
+      ]
+    },
+    "whole": {
+      "sha": "46aadd12ace2583e484d7ad9060e0c248059f31e45629a837fe530b9500a3069",
+      "tiles": [
+        "default",
+        "hero",
+        "back",
+        "spin6",
+        "spin18",
+        "spin12",
+        "open",
+        "rearOpen",
+        "litBumper",
+        "rearLights",
+        "fogLights",
+        "litNose"
+      ]
+    },
+    "controls": {
+      "sha": "5862b78847cea31c700a7db42c08fa1e6b51ae7f4cbe62e11753acedb375c1d6",
+      "tiles": [
+        "desktopOpen",
+        "mobileOpen",
+        "desktopWelcome",
+        "mobileWelcome",
+        "desktopWet",
+        "mobileWet",
+        "desktopSide",
+        "mobileSide"
+      ]
+    }
+  }
+}
