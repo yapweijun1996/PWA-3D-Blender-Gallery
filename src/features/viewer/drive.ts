@@ -5,6 +5,8 @@ export const TRACK_RADIUS = 35;
 export const STRAIGHT = 52;
 export const HALF_WIDTH = 8;
 export const WHEELBASE = 2.38;
+// The GLB origin is 1.062 m ahead of the non-steering axle.
+const REAR_OFFSET = 1.062;
 export const TYRE_RADIUS = 0.289;
 export const LIGHTS = ['head', 'fog', 'left', 'hazard', 'right', 'stop', 'welcome'] as const;
 export type Light = (typeof LIGHTS)[number];
@@ -15,7 +17,7 @@ export function roadOffset(x: number, z: number) {
   return Math.hypot(x - TRACK_RADIUS, Math.max(0, Math.abs(z) - STRAIGHT)) - TRACK_RADIUS;
 }
 
-const pose = () => ({ x: 0, z: 0, yaw: 0, steer: 0, speed: 0, roll: 0 });
+const pose = () => ({ x: 0, z: 0, yaw: 0, steer: 0, speed: 0, roll: 0, rpm: 850 });
 const approach = (v: number, goal: number, step: number) => v + Math.min(step, Math.max(-step, goal - v));
 
 export class Drive {
@@ -76,6 +78,14 @@ export class Drive {
     this.wake();
   }
 
+  // Approximate five ratios for the instrument display. Road speed remains
+  // continuous while the engine falls back into the next ratio.
+  private engineSpeed() {
+    const speed = Math.abs(this.car.speed);
+    const ratio = this.car.speed < 0 ? 13 : speed < 7 ? 14 : speed < 12 ? 9 : speed < 17 ? 6 : speed < 22 ? 4.6 : 3.6;
+    return Math.max(850, (speed * ratio * 30) / (Math.PI * TYRE_RADIUS));
+  }
+
   step(dt: number) {
     const washing = this.wipers?.washing;
     const wiping = this.wipers?.step(dt, this.car.speed) ?? false;
@@ -91,27 +101,39 @@ export class Drive {
     while (dt > 0) {
       const t = Math.min(1 / 90, dt);
       dt -= t;
-      const limit = 0.36 / (1 + 0.007 * car.speed ** 2);
-      car.steer = approach(car.steer, direction * limit, t * 1.25);
-      car.speed = approach(
-        car.speed,
-        this.braking ? 0 : target,
-        t * (this.braking ? 11 : !target ? 2.1 : target * car.speed < 0 ? 8 : 5),
-      );
+      const wet = this.wipers?.rain;
+      const speed = Math.abs(car.speed);
+      const limit = 0.36 / (1 + 0.007 * speed ** 2);
+      car.steer = approach(car.steer, direction * limit, t * (direction ? 1.25 : 1.5));
+      // Tyres share their available grip between cornering and braking.
+      // The road wheels retain their commanded angle when the car runs wide.
+      const grip = wet ? 5.7 : 9.1;
+      const demand = this.braking ? grip : !target ? 1.45 + 0.003 * speed ** 2
+        : target * car.speed < 0 ? 7.5 : 5 / (1 + 0.004 * Math.max(0, speed - 5) ** 2);
+      const accel = Math.min(grip, demand);
+      car.speed = approach(car.speed, this.braking ? 0 : target, t * accel);
+      const lateral = Math.sqrt(grip ** 2 - (0.9 * accel) ** 2);
+      const curvature = Math.min(Math.abs(Math.tan(car.steer)) / WHEELBASE,
+        lateral / Math.max(1, car.speed ** 2)) * Math.sign(car.steer);
       const distance = car.speed * t;
-      const turn = (distance * Math.tan(car.steer)) / WHEELBASE;
-      const x = car.x + Math.sin(car.yaw + turn / 2) * distance;
-      const z = car.z + Math.cos(car.yaw + turn / 2) * distance;
+      const turn = distance * curvature;
+      // Integrate the rear axle, then carry the model origin around it.
+      const x = car.x + Math.sin(car.yaw + turn / 2) * distance
+        + REAR_OFFSET * (Math.sin(car.yaw + turn) - Math.sin(car.yaw));
+      const z = car.z + Math.cos(car.yaw + turn / 2) * distance
+        + REAR_OFFSET * (Math.cos(car.yaw + turn) - Math.cos(car.yaw));
       if (Math.abs(roadOffset(x, z)) > HALF_WIDTH + 1.6) {
         car.speed = 0;
+        car.rpm = 850;
         break;
       }
+      car.rpm = approach(car.rpm, this.engineSpeed(), t * 6500);
       car.x = x;
       car.z = z;
       car.yaw += turn;
       car.roll = (car.roll + distance / TYRE_RADIUS) % (2 * Math.PI);
     }
     if (this.kmh !== prev || gear !== Math.sign(car.speed)) this.onChange?.();
-    return !!(wiping || this.signal || car.speed || car.steer || this.held.size);
+    return !!(wiping || this.signal || car.speed || car.rpm !== 850 || car.steer || this.held.size);
   }
 }

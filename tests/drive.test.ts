@@ -86,3 +86,41 @@ describe('Saga test drive', () => {
     expect([...d.lights]).toEqual(['head', 'fog']);
   });
 });
+
+it('runs wide under combined braking and steering, with less grip in rain', () => {
+  const run = (rain: boolean, brake: boolean) => {
+    const road = new Drive(() => {}, {
+      rain, enabled: false, fast: false, sweep: 0, washing: false, spraying: false,
+      step: () => false, wash() {}, toggle() {},
+    });
+    road.active = true;
+    road.car.speed = 16;
+    road.held.add('steerLeft');
+    if (brake) road.held.add('brake');
+    road.step(0.6);
+    return road.car;
+  };
+  const coast = run(false, false);
+  const dry = run(false, true);
+  const wet = run(true, true);
+  expect(wet.yaw).toBeGreaterThan(0);
+  expect(wet.yaw).toBeLessThan(dry.yaw);
+  expect(dry.yaw).toBeLessThan(coast.yaw);
+  expect(wet.z).toBeGreaterThan(dry.z);
+  expect(wet.speed).toBeGreaterThan(dry.speed);
+});
+
+it('drops revs on upshift and returns to idle on reset', () => {
+  const d = new Drive(() => {});
+  d.active = true;
+  const idle = d.car.rpm;
+  d.held.add('gas');
+  d.step(1.4);
+  const before = { ...d.car };
+  d.step(0.2);
+  expect(before.rpm).toBeGreaterThan(idle);
+  expect(d.car.speed).toBeGreaterThan(before.speed);
+  expect(d.car.rpm).toBeLessThan(before.rpm);
+  d.reset();
+  expect(d.car.rpm).toBe(idle);
+});

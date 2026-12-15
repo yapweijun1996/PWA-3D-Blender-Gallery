@@ -322,17 +322,6 @@ def nose():
     emblem()
     front_fascia()
     for s in (-1, 1):
-        box(
-            "Wing moulding",
-            s * 0.804,
-            -0.859,
-            0.545,
-            0.032,
-            0.193,
-            0.046,
-            rubber,
-            0.004,
-        )
         box("Side repeater", s * 0.811, -1.749, 0.516, 0.008, 0.122, 0.027, amber, 0.003)
         front_corner(s)
 
@@ -1518,6 +1507,25 @@ def combine_lamp_parts():
             bpy.ops.object.join()
 
 
+def combine_dashboard():
+    # Batch fixed details after text conversion. Leave the two pointer pivots,
+    # lamps and steering column separate for runtime animation.
+    prefixes = ("Gauge tick", "Gauge print", "Gauge ring", "Dial face", "Needle cap",
+                "Auxiliary needle", "Control ", "Radio ", "Vent ", "Cassette ", "Heater print",
+                "Slider ", "Temperature scale", "Column stalk", "Column grip", "Stalk collar")
+    group = [o for o in objects if o.name.startswith(prefixes)]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in group:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objects["Dial face"]
+    bpy.ops.object.join()
+    dash = bpy.context.view_layer.objects.active
+    dash.name = "Dashboard details"
+    # Converted labels bring unused UVs into the untextured, bevelled dial faces.
+    while dash.data.uv_layers:
+        dash.data.uv_layers.remove(dash.data.uv_layers[0])
+
+
 def optimize():
     # Keep the v3 albedo and optical maps. Matte cabin trim needs no metal maps.
     for m in bpy.data.materials:
@@ -1569,6 +1577,7 @@ bpy.ops.object.select_all(action="SELECT")
 bpy.context.view_layer.objects.active = objects["Shell"]
 bpy.ops.object.convert(target="MESH")
 combine_lamp_parts()
+combine_dashboard()
 # Set the backs of the raised letters into the actual curved boot surface.
 deck = objects["Deck"]
 for name in ("Manufacturer", "Model"):

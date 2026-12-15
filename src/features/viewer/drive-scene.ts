@@ -17,15 +17,32 @@ import {
   Vector3,
 } from 'three';
 import { circuit, paintTexture } from './circuit';
-import { Drive, WHEELBASE, type Light } from './drive';
+import { Drive, TYRE_RADIUS, WHEELBASE, type Light } from './drive';
 
 type Circuit = Light | 'reverse';
 
 function lamps(root: Group) {
-  const emitters: Array<{ key: Circuit; material: MeshStandardMaterial }> = [];
+  const emitters: Array<{ key: Circuit; material: MeshStandardMaterial; dash?: boolean }> = [];
+  const print = new Set<MeshStandardMaterial>();
+  const speed = root.getObjectByName('Speed_needle');
+  const tach = root.getObjectByName('Tach_needle');
   root.traverse((m) => {
     if (!(m instanceof Mesh) || !(m.material instanceof MeshStandardMaterial)) return;
     const mat = m.material.name;
+    if (['Warm instrument print', 'Needle', 'Redline'].includes(mat)) {
+      m.material.emissive.copy(m.material.color);
+      if (mat === 'Warm instrument print') m.material.emissive.setHex(0xffaf48);
+      print.add(m.material);
+      return;
+    }
+    if (m.name.startsWith('Tell_')) {
+      const key = m.name.slice(5) as Light;
+      const material = m.material.clone();
+      material.emissive.setHex(key === 'head' ? 0x398fff : key === 'fog' ? 0xffa62e : 0x28f068);
+      m.material = material;
+      emitters.push({ key, material, dash: true });
+      return;
+    }
     let key: Circuit;
     const crest = mat === 'Saga crest enamel';
     if (crest || /headlamp_and_indicator_lens/.test(m.name) || mat.startsWith('Lamp bulb glass')) key = 'head';
@@ -58,6 +75,20 @@ function lamps(root: Group) {
     g.addColorStop(1, '#ffffff00');
     c.fillStyle = g;
     c.fillRect(0, 0, 128, 128);
+  });
+  // A tapered footprint on the road, broad and dim at the far end.
+  const beam = paintTexture(256, (c) => {
+    for (let y = 0; y < 256; y++) {
+      const t = y / 256;
+      const radius = 25 + 102 * t;
+      const g = c.createLinearGradient(128 - radius, 0, 128 + radius, 0);
+      g.addColorStop(0, '#ffffff00');
+      g.addColorStop(0.5, '#fff');
+      g.addColorStop(1, '#ffffff00');
+      c.globalAlpha = Math.min(1, t * 12) * (1 - t) ** 1.5;
+      c.fillStyle = g;
+      c.fillRect(0, y, 256, 1);
+    }
   });
   const logo = paintTexture(256, (c) => {
     c.drawImage(glow.image, 0, 0, 256, 256);
@@ -104,9 +135,12 @@ function lamps(root: Group) {
       effects.push({ key, object: sprite });
     }
     for (const [key, x, z, width, length, color] of [
-      ['head', 0.72, 4.5, 3.3, 7, 0xffefc4],
-      ['fog', 0.56, 2.95, 2.3, 2.4, 0xffbb4d],
+      ['head', 0.83, 8.1, 5.8, 12.2, 0xffefc4],
+      ['fog', 0.95, 4.1, 4.8, 4.2, 0xffbb4d],
       ['stop', 0.54, -2.38, 1.3, 1.3, 0xf8351c],
+      ['reverse', 0.38, -3.1, 1.85, 2.6, 0xfff9de],
+      [turn, 0.84, 2.36, 0.96, 1.3, 0xff7800],
+      [turn, 0.81, -2.35, 0.97, 1.2, 0xff7800],
       ['welcome', 1.43, 0.1, 1.04, 1.04, 0xffedbb],
       ['welcome', 1.4, -0.86, 0.84, 0.84, 0xffedbb],
     ] as const) {
@@ -114,7 +148,7 @@ function lamps(root: Group) {
       const plane = new Mesh(
         new PlaneGeometry(width, length),
         new MeshBasicMaterial({
-          map: welcome ? logo : glow,
+          map: welcome ? logo : key === 'head' || key === 'fog' ? beam : glow,
           color,
           transparent: true,
           opacity: welcome ? 0.95 : 0.52,
@@ -138,7 +172,17 @@ function lamps(root: Group) {
         return drive.flash < 0.45 && (drive.lights.has(key) || drive.lights.has('hazard'));
       return drive.lights.has(key);
     };
-    for (const { key, material } of emitters) {
+    // Both dial faces cover 240 degrees. Local +Z rotation appears
+    // clockwise from the driver seat, looking towards the windscreen.
+    const sweep = Math.PI * 4 / 3;
+    if (speed) speed.rotation.z = sweep * Math.min(1, Math.abs(drive.car.speed) / 50);
+    if (tach) tach.rotation.z = drive.active ? sweep * Math.min(1, drive.car.rpm / 8000) : 0;
+    for (const material of print) material.emissiveIntensity = lit('head') ? 1.45 : 0;
+    for (const { key, material, dash } of emitters) {
+      if (dash) {
+        material.emissiveIntensity = lit(key) ? 2 : 0;
+        continue;
+      }
       material.emissiveIntensity = lit(key)
         ? key === 'head'
           ? 3
@@ -199,7 +243,9 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
         const steering = wheel.name.includes('_front_')
           ? Math.atan2(WHEELBASE * Math.tan(car.steer), WHEELBASE - wheel.position.x * Math.tan(car.steer))
           : 0;
-        wheel.rotation.set(car.roll, steering, 0, 'YXZ');
+        // The outside tyre covers a longer path than the inside tyre.
+        const roll = car.roll - wheel.position.x * car.yaw / TYRE_RADIUS;
+        wheel.rotation.set(roll, steering, 0, 'YXZ');
       }
       column.quaternion.setFromAxisAngle(axis, car.steer * 7);
       shadow.visible = drive.active;

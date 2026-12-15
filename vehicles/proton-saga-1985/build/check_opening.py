@@ -423,7 +423,18 @@ for side in (-1, 1):
         for z in (0.566, 0.600):
             assert not grille.ray_cast((side * x, -2.2, z), (0, 1, 0))[0], (side, x, z, "blocked slot")
         assert grille.ray_cast((side * x, -2.2, 0.583), (0, 1, 0))[0], (side, x, "missing bar")
-print("Passed mirror joints, boot hardware, crest and grille checks.")
+# View the key barrel from both sides of the closed car. A raised door
+# strip must leave visible paint between the lock and the rubber.
+for sign in (-1, 1):
+    for z, prefix in [(0.701, "Door protection"), (0.716, "Front"), (0.720, "Door lock"),
+                      (0.730, "Key slot"), (0.740, "Door lock"), (0.744, "Front")]:
+        hit, _, _, _, obj, _ = scene.ray_cast(deps, (sign, 0.060, z), (-sign, 0, 0))
+        assert hit and obj.name.startswith(prefix), (sign, z, prefix, obj.name if hit else "gap")
+    for y, prefix in [(-0.851, "Wing moulding"), (-0.54, "Door protection"),
+                      (0.50, "Door protection"), (1.19, "Quarter moulding"), (1.71, "Quarter moulding")]:
+        hit, _, _, _, obj, _ = scene.ray_cast(deps, (sign, y, 0.701), (-sign, 0, 0))
+        assert hit and obj.name.startswith(prefix), (sign, y, prefix, obj.name if hit else "gap")
+print("Passed mirror joints, boot hardware, crest, grille and door lock checks.")
 
 # Probe both painted shoulders where folded donor faces were removed.
 shell = scene.objects["Shell"]

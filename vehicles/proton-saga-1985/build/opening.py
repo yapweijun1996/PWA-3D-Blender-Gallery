@@ -92,6 +92,10 @@ def wheel_openings(api, shell):
                 for j, (dx, d) in enumerate(section):
                     y = y0 - (ry + d) * math.cos(a)
                     z = 0.289 + (rz + d) * math.sin(a)
+                    # Flatten the crown over the tyre. Fade into the existing
+                    # shoulder before the seam of the moving rear door.
+                    crown = math.exp(-((y - y0) / 0.156) ** 2)
+                    z -= (0.018 if front else 0.014) * crown * clamp(1 - d / 0.049)
                     # Tuck the rear return into the quarter panel at the mudflap.
                     tuck = clamp((0.404 - z) / 0.107) if not front and y > y0 else 0
                     z += 0.036 * tuck
@@ -1081,8 +1085,8 @@ def build(api):
     ring = []
     for i in range(48):
         a = i * math.tau / 48
-        for radius in (0.080, 0.0835):
-            y, z = 1.344 + radius * math.cos(a), 0.728 + radius * math.sin(a)
+        for radius in (0.066, 0.0695):
+            y, z = 1.344 + radius * math.cos(a), 0.796 + radius * math.sin(a)
             hit, point, _, _ = panels["Shell"].ray_cast((1, y, z), (-1, 0, 0))
             assert hit and point.x > 0.72
             ring.append((point.x + 0.0014, y, z))
@@ -1238,7 +1242,42 @@ def build(api):
     channel = material("Recessed door weatherstrip", (0.003, 0.004, 0.005), 0.86)
     channel.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value = 0.045
     soft = material("Upholstery inserts", (0.142, 0.15, 0.16), 0.92)
+    def rubbing_strip(s, name, start, end, width, parent=None):
+        # Each end follows the door cut independently at every height.
+        # The lower bright edge is recessed into the dark extrusion.
+        section = [(0.683, -0.012), (0.683, 0.006), (0.685, 0.010),
+                   (0.688, 0.010), (0.690, 0.011), (0.710, 0.011),
+                   (0.714, 0.007), (0.714, -0.012)]
+        n = len(section)
+        points = []
+        faces = []
+        for i in range(9):
+            for j, (z, depth) in enumerate(section):
+                y = start(z) + (end(z) - start(z)) * i / 8
+                points.append((s * (width(y) + depth), y, z))
+                if i:
+                    a = (i - 1) * n + j
+                    b = (i - 1) * n + (j + 1) % n
+                    faces.append((a, a + n, b + n, b)[::s])
+        faces.extend([tuple(range(n))[::s], tuple(range(8 * n, 9 * n))[::-s]])
+        part = mesh(name, points, faces, rubber)
+        part.data.materials.append(alloy)
+        for f in part.data.polygons:
+            f.material_index = int(f.index < 8 * n and f.index % n == 2)
+        if parent:
+            attach(part, parent)
+
     for s, side in [(1, "Left"), (-1, "Right")]:
+        rubbing_strip(s, "Wing moulding", lambda z: -0.951, lambda z: -0.760,
+                      lambda y: 0.801 + (y + 0.76) * 0.054)
+        rubbing_strip(s, "Quarter moulding", lambda z: trailing_edge(z) + 0.006, lambda z: 1.787,
+                      lambda y: np.interp(y, [0.93, 1.14, 1.35, 1.787], [0.801, 0.802, 0.797, 0.784]))
+        # Raised 1.5 S plaque on the forward wing, following its taper.
+        plaque = box("Wing badge", s * 0.796, -0.851, 0.752, 0.013, 0.137, 0.049, black, 0.002)
+        tilt(plaque, "Z", -s * 0.065)
+        script = api["label"]("Wing lettering", "1.5 S", s * 0.804, -0.851, 0.752, 0.045, alloy)
+        script.rotation_euler.z = s * (math.pi / 2 - 0.065)
+        script.data.shear = 0.16
         # Door seal, glass, handle and mirror travel with their respective leaf.
         for rear in [False, True]:
             key = ("Rear" if rear else "Front") + side
@@ -1320,23 +1359,8 @@ def build(api):
                 a, b = e.vertices
                 if a % 2 == 0 and b % 2 == 0 and abs(a - b) == 4:
                     e.use_edge_sharp = True
-            strip = [
-                (y0 + 0.007, 0.522),
-                (0.688 if rear else 0.149, 0.522),
-                (0.727 if rear else 0.149, 0.568),
-                (y0 + 0.007, 0.568),
-            ]
-            points = [(s * x, y, z) for x in (0.797, 0.823) for y, z in strip]
-            faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-            grouped(
-                leaf,
-                mesh,
-                "Door protection",
-                points,
-                faces if s > 0 else [f[::-1] for f in faces],
-                rubber,
-                0.004,
-            )
+            rubbing_strip(s, "Door protection", lambda z: y0 + 0.008,
+                          lambda z: trailing_edge(z) - 0.010 if rear else 0.148, lambda y: 0.801, leaf)
             # Cap the painted belt at the base of each pane and continue
             # it across the foot of the pillar, stopping at the shut line.
             start, end = (0.161, 1.040) if rear else (-0.591, 0.150)
@@ -1409,12 +1433,13 @@ def build(api):
             grouped(leaf, box, "Handle lower edge", s * 0.805, y, 0.749, 0.006, 0.144, 0.005, paint, 0.001)
             grouped(leaf, box, "Handle recess", s * 0.805, y, 0.761, 0.005, 0.134, 0.019, rubber, 0.0018)
             if not rear:
-                for radius, x, mat in [(0.016, 0.800, rubber), (0.013, 0.804, api["chrome"])]:
+                lock_z = 0.730
+                for radius, x, mat in [(0.011, 0.800, rubber), (0.009, 0.804, api["chrome"])]:
                     bpy.ops.mesh.primitive_cylinder_add(
                         vertices=24,
                         radius=radius,
                         depth=0.006,
-                        location=(s * x, y + 0.051, 0.708),
+                        location=(s * x, y + 0.051, lock_z),
                         rotation=(0, math.pi / 2, 0),
                     )
                     lock = bpy.context.object
@@ -1422,7 +1447,7 @@ def build(api):
                     lock.data.uv_layers.remove(lock.data.uv_layers.active)
                     lock.data.materials.append(mat)
                     attach(lock, leaf)
-                grouped(leaf, box, "Key slot", s * 0.807, y + 0.051, 0.708, 0.002, 0.0025, 0.015, black)
+                grouped(leaf, box, "Key slot", s * 0.807, y + 0.051, lock_z, 0.002, 0.002, 0.011, black)
             if not rear:
                 for obj in list(objects):
                     if (
@@ -2013,6 +2038,100 @@ def roof_trim(api, tube, vinyl, front_seam, join_front_seam, crown_normal, roof_
         part.data.bevel_resolution = 2
 
 
+def instruments(api, tube, warm, orange, alloy):
+    box, panel, black, rubber = (api[k] for k in ("box", "panel", "black", "rubber"))
+    label = api["label"]
+    dial = api["material"]("Midnight dial", (0.009, 0.014, 0.022), 0.78)
+    warning = api["material"]("Redline", (0.78, 0.038, 0.015), 0.53)
+    box("Gauge cluster", -0.317, -0.426, 0.856, 0.41, 0.024, 0.131, black, 0.008)
+
+    def circle(x, z, r):
+        return [(x + r * math.cos(a), z + r * math.sin(a)) for a in np.arange(64) * math.tau / 64]
+
+    def dial_print(text, x, z, size):
+        obj = label("Gauge print", text, x, -0.409, z, size, warm, True)
+        obj.data.extrude = 0.00035
+
+    for speed, x in [(True, -0.239), (False, -0.408)]:
+        z = 0.854
+        panel("Dial face", circle(x, z, 0.058), -0.413, 0.003, dial)
+        tube("Gauge ring", [(u, -0.411, v) for u, v in circle(x, z, 0.058)], 0.0016, alloy, closed=True)
+        divisions = 9 if speed else 8
+        # The gallery drives the two pointers from this zero over a 240 degree sweep.
+        for i in range(4 * divisions + 1):
+            a = math.radians(-30 + 60 * i / divisions)
+            c, s = math.cos(a), math.sin(a)
+            major = i % 4 == 0
+            length = 0.008 if major else 0.004
+            r = 0.054 - length / 2
+            ink = warning if not speed and i >= 26 else warm
+            tick = box("Gauge tick", x + r * c, -0.410, z + r * s,
+                       0.0019 if major else 0.001, 0.001, length, ink)
+            tilt(tick, "Y", math.pi / 2 - a)
+            if major:
+                dial_print(str((i // 4) * (20 if speed else 1)), x + 0.038 * c, z + 0.038 * s, 0.010)
+        dial_print("km/h" if speed else "x1000 r/min", x, z + 0.016, 0.0075)
+        if speed:
+            box("Odometer recess", x, -0.410, z - 0.016, 0.049, 0.001, 0.011, black)
+            dial_print("0 1 9 8 5", x, z - 0.016, 0.009)
+        # Model the pointer in pivot space, preserving the origin through glTF export.
+        pointer = panel("Speed needle" if speed else "Tach needle",
+                        [(-0.010, -0.002), (0.048, -0.0006), (0.048, 0.0006), (-0.010, 0.002)],
+                        0, 0.002, orange)
+        pointer.data.transform(Matrix.Rotation(math.pi / 6, 4, "Y"))
+        pointer.location = (x, -0.405, z)
+        panel("Needle cap", circle(x, z, 0.006), -0.403, 0.004, rubber, 0.001)
+    for x, high, low in [(-0.488, "H", "C"), (-0.158, "F", "E")]:
+        for dz, value in [(0.031, high), (-0.031, low)]:
+            dial_print(value, x, 0.852 + dz, 0.010)
+        for i in range(5):
+            box("Gauge tick", x - 0.005, -0.412, 0.832 + i * 0.010, 0.007, 0.002, 0.0014, warm)
+        tube("Auxiliary needle", [(x + 0.009, -0.407, 0.852), (x - 0.008, -0.407, 0.861)], 0.0015, orange)
+    for side, sign in [("left", 1), ("right", -1)]:
+        arrow = [(0.008, 0), (0.001, 0.006), (0.001, 0.0025), (-0.007, 0.0025),
+                 (-0.007, -0.0025), (0.001, -0.0025), (0.001, -0.006)]
+        panel("Tell " + side, [(-0.3235 + sign * (0.018 + u), 0.898 + v) for u, v in arrow],
+              -0.410, 0.002, rubber)
+    for key, z, glyph in [("head", 0.879, "LIGHT"), ("fog", 0.866, "FOG")]:
+        label("Tell " + key, glyph, -0.324, -0.409, z,
+              0.008, rubber, True)
+
+
+def centre_stack(api, tube, warm, orange, vinyl, alloy):
+    box, black, rubber = (api[k] for k in ("box", "black", "rubber"))
+    label = api["label"]
+    blue = api["material"]("Cool air band", (0.025, 0.32, 0.48), 0.44)
+    for x in [-0.551, -0.055, 0.055, 0.541]:
+        w = 0.078 if abs(x) > 0.5 else 0.104
+        box("Vent surround", x, -0.446, 0.805, w + 0.009, 0.019, 0.081, alloy, 0.005)
+        box("Air outlet", x, -0.442, 0.805, w, 0.023, 0.074, black, 0.005)
+        for i in range(5):
+            box("Vent blade", x, -0.427, 0.779 + 0.013 * i, w - 0.009, 0.007, 0.0025, vinyl)
+        for s in (-1, 1):
+            box("Vent fin", x + s * w * 0.19, -0.430, 0.805, 0.002, 0.005, 0.061, vinyl)
+        box("Vent tab", x, -0.421, 0.805, 0.021, 0.006, 0.005, alloy, 0.001)
+    box("Centre controls", 0, -0.448, 0.647, 0.22, 0.065, 0.168, rubber, 0.006)
+    box("Radio fascia", 0, -0.412, 0.609, 0.197, 0.012, 0.074, black, 0.004)
+    box("Radio slot", 0, -0.404, 0.631, 0.11, 0.006, 0.016, vinyl, 0.002)
+    label("Radio scale", "88   92   96   100   104   108", 0, -0.399, 0.631, 0.009, warm, True)
+    box("Radio index", 0.017, -0.396, 0.631, 0.0016, 0.002, 0.014, orange)
+    box("Cassette bezel", 0, -0.405, 0.611, 0.108, 0.008, 0.014, alloy, 0.002)
+    box("Cassette slot", 0, -0.400, 0.611, 0.102, 0.003, 0.010, black)
+    for i in range(6):
+        box("Radio preset", -0.05 + 0.020 * i, -0.402, 0.588, 0.016, 0.013, 0.010, vinyl, 0.002)
+    for x, z, r in [(0.078, 0.612, 0.014), (-0.078, 0.612, 0.014), (-0.074, 0.689, 0.021), (-0.016, 0.689, 0.021)]:
+        circle = [(x + r * math.cos(a), z + r * math.sin(a)) for a in np.arange(28) * math.tau / 28]
+        tube("Control bezel", [(u, -0.401, v) for u, v in circle], 0.002, alloy, closed=True)
+        api["panel"]("Control knob", circle, -0.402, 0.024, vinyl, 0.002)
+        tube("Control marker", [(x, -0.389, z), (x - 0.42*r, -0.389, z + 0.74*r)], 0.0011, warm)
+    for i, ink in enumerate([blue, orange]):
+        box("Temperature scale", 0.063 - i * 0.036, -0.413, 0.701, 0.036, 0.004, 0.005, ink)
+    box("Slider track", 0.045, -0.412, 0.683, 0.074, 0.007, 0.009, black)
+    box("Slider lever", 0.059, -0.402, 0.683, 0.013, 0.019, 0.014, alloy, 0.002)
+    label("Heater print", "TEMP", 0.044, -0.411, 0.715, 0.009, warm, True)
+    label("Heater print", "FAN", -0.074, -0.411, 0.719, 0.008, warm, True)
+
+
 def cabin(api, tube, vinyl, cloth, soft, alloy):
     box, black, rubber, material = [api[k] for k in ("box", "black", "rubber", "material")]
     objects = bpy.data.objects
@@ -2142,66 +2261,8 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     hood = api["mesh"]("Instrument hood", points, faces, rubber)
     for face in hood.data.polygons:
         face.use_smooth = face.index < (len(rows) - 1) * (width - 1)
-    box("Gauge cluster", -0.317, -0.426, 0.856, 0.41, 0.024, 0.131, black, 0.008)
-    for x in [-0.408, -0.239]:
-        for i in range(4):
-            angle = 0.14 + i * 0.94
-            api["label"](
-                "Gauge numerals",
-                str(i * 40),
-                x + 0.038 * math.cos(angle),
-                -0.409,
-                0.849 + 0.036 * math.sin(angle),
-                0.011,
-                warm,
-                True,
-            )
-        tube(
-            "Gauge ring",
-            [
-                (x + 0.057 * math.cos(a), -0.41, 0.849 + 0.057 * math.sin(a))
-                for a in np.linspace(0, math.tau, 32, endpoint=False)
-            ],
-            0.002,
-            alloy,
-            closed=True,
-        )
-        for i in range(15):
-            a = -0.58 + 4.3 * i / 14
-            tick = box(
-                "Dial marking",
-                x + 0.05 * math.cos(a),
-                -0.411,
-                0.849 + 0.05 * math.sin(a),
-                0.003,
-                0.003,
-                0.01,
-                warm,
-            )
-            tilt(tick, "Y", math.pi / 2 - a)
-        tube("Gauge pointer", [(x, -0.406, 0.849), (x + 0.039, -0.406, 0.832)], 0.0025, orange)
-    for x in [-0.551, -0.055, 0.055, 0.541]:
-        w = 0.078 if abs(x) > 0.56 else 0.104
-        box("Air outlet", x, -0.442, 0.805, w, 0.023, 0.074, black, 0.005)
-        for i in range(4):
-            box("Vent blade", x, -0.427, 0.779 + 0.016 * i, w - 0.007, 0.006, 0.004, alloy)
-    box("Centre controls", 0, -0.448, 0.647, 0.22, 0.065, 0.16, black, 0.006)
-    for z in [0.63, 0.677, 0.712]:
-        box("Radio slot", 0, -0.412, z, 0.15, 0.008, 0.007, alloy)
-    for i in range(6):
-        box("Radio preset", -0.075 + 0.03 * i, -0.409, 0.599, 0.022, 0.012, 0.014, vinyl)
-    for x in [-0.07, 0.07]:
-        tube(
-            "Heater bezel",
-            [
-                (x + 0.021 * math.cos(a), -0.402, 0.685 + 0.021 * math.sin(a))
-                for a in np.linspace(0, math.tau, 21, endpoint=False)
-            ],
-            0.005,
-            vinyl,
-            closed=True,
-        )
-        tube("Heater marker", [(x, -0.397, 0.685), (x - 0.01, -0.397, 0.697)], 0.002, orange)
+    instruments(api, tube, warm, orange, alloy)
+    centre_stack(api, tube, warm, orange, vinyl, alloy)
     box("Clock housing", 0, -0.565, 0.893, 0.137, 0.08, 0.043, rubber, 0.007)
     api["label"]("Digital clock", "12:00", 0, -0.522, 0.892, 0.026, warm, True)
     for x in [-0.105, -0.033, 0.039]:
@@ -2221,18 +2282,44 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
         rubber,
         closed=True,
     )
+    # The rim, flat spokes and horn pad share the inclined steering shaft.
     for s in [-1, 1]:
-        tube(
-            "Steering spoke",
-            [wheel(0.136 * s, -0.102), wheel(0.061 * s, -0.066), wheel(0.035 * s, 0.03)],
-            0.03,
-            vinyl,
-        )
-        tube("Column stalk", [(-0.33, -0.36, 0.794), (-0.33 + s * 0.177, -0.35, 0.825)], 0.009, rubber)
-    pad = box("Horn pad", -0.334, -0.277, 0.827, 0.109, 0.067, 0.126, vinyl, 0.012)
-    tilt(pad, "X", 0.372)
-    box("Steering crest", -0.334, -0.237, 0.819, 0.026, 0.009, 0.031, gold, 0.003)
-    api["label"]("Horn logo", "PROTON", -0.334, -0.224, 0.793, 0.012, warm, True)
+        spoke = [(0.029, 0.016), (0.058, -0.033), (0.082, -0.063),
+                 (0.159, -0.061), (0.135, -0.110), (0.076, -0.110),
+                 (0.055, -0.101), (0.026, -0.066)]
+        api["panel"]("Steering spoke", [(-0.334 + s * x, 0.826 + z) for x, z in spoke],
+                     lambda x, z: -0.287 - 0.39 * (z - 0.826), 0.036, vinyl, 0.006)
+        tube("Column stalk", [(-0.33, -0.36, 0.794), (-0.33 + s * 0.177, -0.35, 0.825)], 0.007, rubber)
+        tube("Column grip", [(-0.33 + s * 0.133, -0.35, 0.817), (-0.33 + s * 0.181, -0.35, 0.826)], 0.012, black)
+        for k in (0.14, 0.165):
+            tube("Stalk collar", [(-0.33 + s * k, -0.35, 0.82), (-0.33 + s * (k + 0.002), -0.35, 0.82)],
+                 0.0125, alloy)
+    def centre(name, x, z, lift, width, depth, height, mat, bevel):
+        part = box(name, -0.334 + x, -0.287 - 0.39 * z + lift, 0.826 + z, width, depth, height, mat, bevel)
+        tilt(part, "X", 0.372)
+        return part
+
+    centre("Horn pad", 0, -0.017, 0.007, 0.096, 0.062, 0.127, rubber, 0.012)
+    centre("Horn pad face", 0, -0.017, 0.040, 0.085, 0.012, 0.112, vinyl, 0.006)
+    centre("Horn pad inset", 0, -0.019, 0.047, 0.041, 0.003, 0.056, rubber, 0.0006)
+    api["panel"]("Steering crest", [(-0.334 + x, 0.821 + z) for x, z in
+                 [(0, 0.015), (-0.014, 0.002), (0, -0.021), (0.014, 0.002)]],
+                 lambda x, z: -0.236 - 0.39 * (z - 0.826), 0.003, gold, 0.0007)
+    api["panel"]("Steering crest enamel",
+                 [(-0.334 + 0.009 * math.cos(a), 0.823 + 0.009 * math.sin(a))
+                  for a in np.arange(36) * math.tau / 36],
+                 lambda u, v: -0.234 - 0.39 * (v - 0.826), 0.001, rubber)
+    for name, outline in [
+        ("crescent", [(r * math.cos(a), dy + r * math.sin(a))
+                      for r, dy, start, end in [(0.008, 0, math.pi, math.tau), (0.0068, 0.002, math.tau, math.pi)]
+                      for a in np.linspace(start, end, 25)]),
+        ("star", [(r * math.sin(a), 0.002 + r * math.cos(a)) for i in range(28)
+                  for r, a in [(0.0023 if i % 2 else 0.0048, i * math.pi / 14)]]),
+    ]:
+        api["panel"]("Steering crest " + name, [(-0.334 + x, 0.823 + z) for x, z in outline],
+                     lambda u, v: -0.233 - 0.39 * (v - 0.826), 0.0007, gold)
+    logo = api["label"]("Horn logo", "PROTON", -0.334, -0.222, 0.788, 0.009, warm, True)
+    logo.rotation_euler.x -= 0.372
     box("Shift console", 0, -0.166, 0.443, 0.168, 0.488, 0.115, vinyl, 0.011)
     for k in range(4):
         box(
