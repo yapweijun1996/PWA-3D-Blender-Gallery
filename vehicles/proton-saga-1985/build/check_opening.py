@@ -58,6 +58,16 @@ def vertex_keys(obj):
     return [tuple(round(c, 6) for c in v.co) for v in obj.data.vertices]
 
 
+# Both materials must share a closed surface after glTF splits the insert.
+pads = [o for o in meshes if o.name.startswith(("Front cushion", "Front backrest", "Rear cushion", "Rear backrest"))]
+assert len(pads) == 6
+for pad in pads:
+    keys = vertex_keys(pad)
+    edges = Counter(tuple(sorted((keys[a], keys[b]))) for f in pad.data.polygons for a, b in f.edge_keys)
+    assert set(edges.values()) == {2} and len(pad.data.materials) == 2, pad.name
+print("Passed six closed upholstered panels.")
+
+
 for prefix in (
     "Windshield",
     "Rear window",
@@ -630,6 +640,35 @@ for sign in (-1, 1):
     assert hit and "indicator lens" in obj.name, (sign, obj.name)
     hit, _, _, _, obj, _ = scene.ray_cast(deps, np.array(p) + direction * 0.002, direction)
     assert hit and obj.name.startswith("Headlamp backing"), (sign, obj.name)
+# Look through the cut from above. A closed bonnet must expose a narrow
+# fixed channel between two painted edges, with no sightline to the engine.
+def check_gap(x, y, dx, dy, channel):
+    for offset, expected in [(-1, "Bonnet"), (0, channel), (1, "Shell")]:
+        eye = (x + dx * offset, y + dy * offset, 1.2)
+        hit, point, _, _, part, _ = scene.ray_cast(deps, eye, (0, 0, -1))
+        assert hit and part.name.startswith(expected), (eye, expected, part.name if hit else None)
+
+
+for side in (-1, 1):
+    for y in np.linspace(-1.885, -0.964, 160):
+        check_gap(side * 0.611, y, side * 0.0035, 0, "Wing channel")
+for x in np.linspace(-0.6, 0.6, 201):
+    check_gap(x, -0.949, 0, 0.0035, "Scuttle channel")
+print("Passed 521 bonnet channel cross-sections.")
+
+# A gap can pass the top-down test but kink in a grazing view. Check
+# both shoulders every millimetre as they approach the scuttle.
+for side in (-1, 1):
+    for x, expected in [(0.608, "Bonnet"), (0.614, "Shell")]:
+        heights = []
+        for mm in range(952, 979):
+            eye = (side * x, -mm / 1000, 1.2)
+            hit, point, _, _, part, _ = scene.ray_cast(deps, eye, (0, 0, -1))
+            assert hit and part.name == expected, (eye, expected, part.name if hit else None)
+            heights.append(point.z)
+        assert max(abs(np.diff(heights))) < 0.0002, (side, x, "kink at scuttle")
+print("Passed all four scuttle edge profiles.")
+
 # A missing section of the shut line exposes the radiator or the bonnet gutter.
 for x in np.linspace(-0.612, 0.612, 613):
     hit, _, _, _, obj, _ = scene.ray_cast(deps, (x, -2.1, 0.7116), (0, 1, 0))

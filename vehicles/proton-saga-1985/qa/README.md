@@ -1,4 +1,8 @@
-# 1985 Proton Saga · MDL-0815 · v30
+# 1985 Proton Saga · MDL-0815 · v31
+
+See the [v31 panel gaps, seating and instrument checks](v31/README.md).
+
+## Archived v30 review
 
 See the [v30 fascia, paint, glass and mirror comparisons](v30/README.md).
 

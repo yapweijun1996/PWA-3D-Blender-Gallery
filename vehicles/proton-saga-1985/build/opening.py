@@ -305,6 +305,32 @@ def pressing(mesh, name, rows, material, reverse=False):
     return part
 
 
+def bonnet_channels(mesh, skin, rubber):
+    """Return the fixed wings and scuttle below the moving bonnet."""
+    def crown(x, y):
+        hit, pos, _, _ = skin.ray_cast((x, y, 1.1), (0, 0, -1))
+        assert hit, (x, y)
+        return pos.z
+
+    for side in (-1, 1):
+        rows = []
+        for y in np.linspace(-1.891, -0.949, 145):
+            z = crown(side * 0.608, min(-0.951, max(y, -1.888)))
+            if y < -1.888:
+                z += 1.1 * (y + 1.888)
+            rows.append([(side * x, y, z - depth) for x, depth in [
+                (0.605, 0.012), (0.608, 0.004), (0.613, 0.004), (0.621, 0.015)
+            ]])
+        pressing(mesh, "Wing channel", rows, rubber, side > 0)
+    rows = []
+    for x in np.linspace(-0.615, 0.615, 161):
+        z = crown(max(-0.608, min(x, 0.608)), -0.951)
+        rows.append([(x, y, z - depth) for y, depth in [
+            (-0.954, 0.011), (-0.951, 0.0045), (-0.947, 0.0045), (-0.942, 0.012)
+        ]])
+    pressing(mesh, "Scuttle channel", rows, rubber)
+
+
 def rear_valance(mesh, paint):
     """Sweep the bumper and its turned lower edge around both rear corners."""
     # Profile stations give height, half width and distance to the back face.
@@ -464,6 +490,7 @@ def rear_pressings(mesh, paint, rubber):
         for i, loop in enumerate(shoulder.loops):
             x, y, z = shoulder.vertices[loop.vertex_index].co
             weight = min(1, max(0, (1.967 - y) / 0.052))
+            weight = weight * weight * (3 - 2 * weight)
             normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
         shoulder.normals_split_custom_set(normals)
         channel = []
@@ -689,6 +716,13 @@ def build(api):
                 weight = min(1, (z - 0.693) / 0.017, (0.749 - z) / 0.032,
                              (0.721 - abs(x)) / 0.106, max(0, (edge + 0.046 - y) / 0.022))
                 v.co.y += weight * (edge + (z - 0.7115) * 0.87 - y)
+            # Both halves of the cut inherit a small dent just ahead of
+            # the scuttle. Fair the shared crown before setting the gap.
+            if 0.575 < abs(x) < 0.653 and -1.024 < y < -0.9 and z > 0.849:
+                weight = min(1, (abs(x) - 0.575) / 0.025, (0.653 - abs(x)) / 0.027,
+                             (y + 1.024) / 0.045, (-0.9 - y) / 0.037)
+                crown = 0.8786 + 0.049 * (y + 0.96) - 0.102 * (abs(x) - 0.613)
+                v.co.z += weight**2 * (3 - 2 * weight) * (crown - z)
 
     rows = []
     for x in np.linspace(-0.613, 0.613, 125):
@@ -1046,15 +1080,16 @@ def build(api):
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
         # Match the apron over its full overlap with the lower screen
         # corners. Otherwise the C-post highlight ends at a triangle edge.
-        if 1.28 < y < 1.945 and 0.74 < z < 1.05 and abs(x) > 0.539:
+        if 1.19 < y < 1.945 and 0.74 < z < 1.10 and abs(x) > 0.539:
             weight = min(
                 1,
-                (y - 1.28) / 0.066,
+                (y - 1.19) / 0.155,
                 (z - 0.74) / 0.071,
-                (1.05 - z) / 0.058,
+                (1.10 - z) / 0.108,
                 (1.945 - y) / 0.045,
                 (abs(x) - 0.539) / 0.049,
             )
+            weight = weight * weight * (3 - 2 * weight)
             normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
         # Match the cross-car crown and the front and rear rolled edges
         # with one continuous field across the scanned triangle splits.
@@ -1111,6 +1146,9 @@ def build(api):
     # Connect the folded lips to the actual crown instead of leaving a thin floating skin.
     skin = panels["Bonnet"]
     for v in skin.data.vertices:
+        x, y, _ = v.co
+        v.co.x -= math.copysign(0.0042 * max(0, (abs(x) - 0.55) / 0.063), x)
+        v.co.y -= 0.0036 * max(0, (y + 0.99) / 0.043)
         v.co.z += 0.0015
     # Blend the old washer dimples into the bonnet crown.
     for v in skin.data.vertices:
@@ -1129,6 +1167,7 @@ def build(api):
         grouped(
             hood, mesh, "Bonnet lip", points, [(i, i + 1, i + 3, i + 2) for i in range(0, 30, 2)], paint
         )
+    bonnet_channels(mesh, skin, rubber)
     attach(skin, hood)
     for m in panels["Bonnet"].data.materials:
         m.use_backface_culling = False
@@ -2096,7 +2135,7 @@ def instruments(api, tube, warm, orange, alloy):
                 tilt(tick, "Y", math.pi / 2 - a)
         dial_print("km/h" if speed else "x1000 r/min", x, z + 0.016, 0.0075)
         if speed:
-            box("Odometer recess", x, -0.410, z - 0.016, 0.049, 0.001, 0.011, black)
+            box("Odometer recess", x, -0.410, z - 0.016, 0.052, 0.001, 0.014, black, 0.0004)
             digits = label("Odometer digits", "01985.0", x, -0.409, z - 0.016, 0.009, warm, True)
             digits.data.extrude = 0.00035
         # Model the pointer in pivot space, preserving the origin through glTF export.
@@ -2105,12 +2144,25 @@ def instruments(api, tube, warm, orange, alloy):
                         0, 0.002, orange)
         pointer.data.transform(Matrix.Rotation(math.pi / 6, 4, "Y"))
         pointer.location = (x, -0.405, z)
+        tube("Gauge ring", [(u, -0.404, v) for u, v in circle(x, z, 0.007)], 0.0009, alloy, closed=True)
         panel("Needle cap", circle(x, z, 0.006), -0.403, 0.004, rubber, 0.001)
     for x, high, low in [(-0.488, "H", "C"), (-0.158, "F", "E")]:
+        # The two short pointers sweep 1.92 radians around an offset hub.
+        pivot = x + 0.009
         for dz, value in [(0.031, high), (-0.031, low)]:
-            dial_print(value, x, 0.852 + dz, 0.010)
-        for i in range(5):
-            box("Gauge tick", x - 0.005, -0.412, 0.832 + i * 0.010, 0.007, 0.002, 0.0014, warm)
+            dial_print(value, x - 0.003, 0.852 + dz, 0.010)
+        arc = [(pivot - 0.025 * math.cos(a), -0.412, 0.852 + 0.025 * math.sin(a))
+               for a in np.linspace(-1, 1, 25)]
+        tube("Gauge ring", arc, 0.0007, alloy)
+        for i in range(9):
+            a = (i / 8 - 0.5) * 1.92
+            length = 0.005 if i % 2 == 0 else 0.0025
+            r = 0.024 - length / 2
+            danger = i < 2 if high == "F" else i > 6
+            tick = box("Gauge tick", pivot - r * math.cos(a), -0.410, 0.852 + r * math.sin(a),
+                       length, 0.001, 0.0016, warning if danger else warm)
+            tilt(tick, "Y", a)
+        panel("Needle cap", circle(pivot, 0.852, 0.0038), -0.405, 0.003, rubber)
         name = "Fuel needle" if high == "F" else "Temperature needle"
         pointer = tube(name, [(0, 0, 0), (-0.019, 0, 0)], 0.0015, orange)
         pointer.location = (x + 0.009, -0.407, 0.852)
@@ -2265,6 +2317,113 @@ def console_details(api, tube, warm, vinyl, alloy):
     tube("Console brake tip", [(0, -0.077, 0.551), (0, -0.087, 0.556)], 0.007, alloy)
 
 
+def seating(api, cloth, soft, alloy):
+    """Loft each squab and back as one piece, including the folded edges."""
+    box, rubber = api["box"], api["rubber"]
+
+    def pad(cx, rear, upright):
+        # Work in the plane of the cloth. The same profile wraps over the
+        # shoulders of the backrest and around the front of the cushion.
+        half = 0.56 if rear else 0.232 if upright else 0.239
+        depth = 0.158 if rear or not upright else 0.138
+        if upright:
+            start, end = (0.49, 1.015) if rear else (0.527, 1.008)
+        else:
+            start, end = (0.431, 0.855) if rear else (-0.217, 0.195)
+
+        def point(x, t, height):
+            if upright:
+                y = (0.832 if rear else 0.119) + 0.216 * (t - 0.765)
+                return (cx + x, y - height, t)
+            return (cx + x, t, (0.557 if rear else 0.575) + height)
+
+        def bell(distance, width):
+            return math.exp(-(distance / width)**2)
+
+        def relief(x, t):
+            u = abs(abs(x) - 0.31) if rear else abs(x)
+            v = (t - start) / (end - start)
+            inset = min(1, max(0, (0.15 - u) / 0.014))
+            # Upholstery is pulled into the seam on both sides of each rib.
+            rib = math.sin(math.pi * (v * 5 - 0.15))**2
+            pleat = 0.008 * rib**0.5 - 0.004 * (1 - rib)**5
+            bolster = (0.014 if rear else 0.037 if upright else 0.029) * bell(u - 0.193, 0.041)
+            seam = 0.009 * bell(u - 0.147, 0.006)
+            crown = 0.014 * bell(v - (0.33 if upright else 0.19), 0.26)
+            fade = min(1, v * 6, (1 - v) * 6)
+            return fade * (crown + bolster - seam + inset * pleat)
+
+        xs = {0}
+        for center in ([0.31, -0.31] if rear else [0]):
+            for sign in (-1, 1):
+                for u in [0, 0.065, 0.121, 0.136, 0.143, 0.147, 0.151, 0.158, 0.17, 0.187, 0.2, 0.214]:
+                    xs.add(round(center + sign * u, 5))
+        radius = 0.035
+        xs = {x for x in xs if abs(x) < half - radius}
+        for sign in (-1, 1):
+            for a in np.linspace(0, math.pi / 2, 6):
+                xs.add(sign * (half - radius + radius * math.sin(a)))
+        xs = sorted(xs)
+        points, faces, inserts = [], [], []
+        for i, x in enumerate(xs):
+            u = max(0, abs(x) - half + radius)
+            roll = radius - math.sqrt(max(0, radius**2 - u**2))
+            lo, hi = start + roll * 0.7, end - roll * 0.7
+            r = radius - roll * 0.55
+            profile = []
+            for a in np.linspace(0, math.pi / 2, 6):
+                profile.append((lo + r * (1 - math.sin(a)), -depth + r * (1 - math.cos(a))))
+            for a in np.linspace(0, math.pi / 2, 6):
+                profile.append((lo + r * (1 - math.cos(a)), -r * (1 - math.sin(a))))
+            for t in np.linspace(lo + r, hi - r, 55)[1:-1]:
+                profile.append((t, 0))
+            for a in np.linspace(0, math.pi / 2, 6):
+                profile.append((hi - r * (1 - math.sin(a)), -r * (1 - math.cos(a))))
+            for a in np.linspace(0, math.pi / 2, 6):
+                profile.append((hi - r * (1 - math.cos(a)), -depth + r * (1 - math.sin(a))))
+            n = len(profile)
+            for j, (t, h) in enumerate(profile):
+                lift = relief(x, t) * min(1, (half - abs(x)) / 0.024) if h > -r else 0
+                height = h + (lift - roll) * (1 + h / depth) - h / depth * roll
+                points.append(point(x, t, height))
+                if i:
+                    a = (i - 1) * n + j
+                    b = (i - 1) * n + (j + 1) % n
+                    mid = abs((xs[i - 1] + x) / 2)
+                    if (abs(mid - 0.31) if rear else mid) < 0.147 and 8 <= j < n - 9:
+                        inserts.append(len(faces))
+                    faces.append((a, a + n, b + n, b))
+        # Close the cheek with a fan so the curved welt is not triangulated
+        # across the concave surface of the pleated panel.
+        for sign, offset in [(-1, 0), (1, len(points) - n)]:
+            center = len(points)
+            points.append(point(sign * half, (start + end) / 2, -depth / 2))
+            for j in range(n):
+                f = (center, offset + j, offset + (j + 1) % n)
+                faces.append(f if sign < 0 else f[::-1])
+        name = ("Rear" if rear else "Front") + (" backrest" if upright else " cushion")
+        data = api["mesh"](name, points, faces, cloth).data
+        data.shade_smooth()
+        data.materials.append(soft)
+        for idx in inserts:
+            data.polygons[idx].material_index = 1
+
+    for upright in [False, True]:
+        pad(0, True, upright)
+    for s in [-1, 1]:
+        x = s * 0.346
+        for upright in [False, True]:
+            pad(x, False, upright)
+        head = box("Head restraint", x, 0.273, 1.085, 0.267, 0.124, 0.142, cloth, 0.048)
+        head.modifiers[0].segments = 6
+        tilt(head, "X", -0.12)
+        for k in [-1, 1]:
+            box("Head restraint stay", x + k * 0.076, 0.254, 1.012, 0.013, 0.013, 0.075, alloy, 0.005)
+            box("Seat runner", x + k * 0.154, -0.009, 0.411, 0.034, 0.449, 0.05, rubber, 0.006)
+        box("Lap buckle", s * 0.093, 0.056, 0.549, 0.042, 0.049, 0.071, rubber, 0.006)
+        box("Release button", s * 0.093, 0.056, 0.585, 0.031, 0.037, 0.009, api["red"], 0.003)
+
+
 def cabin(api, tube, vinyl, cloth, soft, alloy):
     box, black, rubber, material = [api[k] for k in ("box", "black", "rubber", "material")]
     objects = bpy.data.objects
@@ -2315,51 +2474,7 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
             (1.022, 1.256), (1.045, 1.274),
         ]])
     pressing(api["mesh"], "Roof lining", rows, vinyl, True)
-    box("Rear cushion", 0, 0.645, 0.475, 1.126, 0.435, 0.164, cloth, 0.045)
-    rear = box("Seat back", 0, 0.923, 0.727, 1.13, 0.174, 0.59, cloth, 0.052)
-    tilt(rear, "X", -0.22)
-    for s in [-1, 1]:
-        x = s * 0.346
-        for y, z, w, d, h, mat in [
-            (0, 0.495, 0.482, 0.435, 0.156, cloth),
-            (0.016, 0.57, 0.308, 0.385, 0.036, soft),
-            (0.218, 0.765, 0.469, 0.122, 0.5, cloth),
-            (0.15, 0.769, 0.294, 0.065, 0.427, soft),
-            (0.283, 1.055, 0.274, 0.128, 0.15, cloth),
-        ]:
-            part = box("Fabric cushion", x, y, z, w, d, h, mat, min(h * 0.36, d * 0.34, 0.045))
-            if 0.65 < z < 1:
-                tilt(part, "X", -0.213)
-        for k in [-1, 1]:
-            box("Head restraint stay", x + k * 0.076, 0.268, 0.989, 0.014, 0.014, 0.101, alloy)
-            tube(
-                "Seat piping",
-                [
-                    (x + 0.156 * k, -0.17, 0.566),
-                    (x + 0.156 * k, 0.134, 0.57),
-                    (x + 0.156 * k, 0.081, 0.59),
-                    (x + 0.156 * k, 0.164, 0.942),
-                ],
-                0.006,
-                vinyl,
-            )
-        box("Lap buckle", s * 0.093, 0.056, 0.549, 0.042, 0.049, 0.071, rubber, 0.006)
-        box("Release button", s * 0.093, 0.056, 0.585, 0.031, 0.037, 0.009, api["red"])
-        for i in range(4):
-            box("Seat pleat", x, -0.119 + 0.071 * i, 0.588, 0.28, 0.003, 0.002, cloth)
-            seam = box("Seat seam", x, 0.087 + i * 0.019, 0.63 + i * 0.087, 0.276, 0.006, 0.005, cloth)
-            tilt(seam, "X", -0.21)
-            tube(
-                "Rear stitch",
-                [
-                    (x - 0.15 + i * 0.091, 0.442, 0.49),
-                    (x - 0.15 + i * 0.091, 0.49, 0.557),
-                    (x - 0.15 + i * 0.091, 0.784, 0.56),
-                    (x - 0.15 + i * 0.091, 0.889, 0.948),
-                ],
-                0.004,
-                vinyl,
-            )
+    seating(api, cloth, soft, alloy)
     # End the wider carpet under the bench, ahead of the rear wheel tubs.
     box("Carpet", 0, 0.028, 0.371, 1.199, 1.424, 0.033, rubber, 0.009)
     for side in (-1, 1):
@@ -2474,7 +2589,11 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     for mat, tint in [(cloth, (0.106, 0.117, 0.131)), (soft, (0.168, 0.176, 0.19))]:
         swatch = bpy.data.images.new(mat.name, 128, 128, alpha=False)
         pixels = np.ones((128, 128, 4), dtype=np.float32)
-        pixels[:, :, :3] = np.power(yarn[:, :, None] * tint, 1 / 2.2)
+        weave = yarn.copy()
+        if mat == soft:
+            weave += 0.062 * np.cos((xx + yy) * math.pi / 4)
+            weave -= 0.125 * (xx % 16 < 2)
+        pixels[:, :, :3] = np.power(weave[:, :, None] * tint, 1 / 2.2)
         swatch.pixels.foreach_set(pixels.ravel())
         swatch.pack()
         tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
@@ -2488,6 +2607,8 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
             uv = data.uv_layers.new()
             for f in data.polygons:
                 axes = [k for k in (0, 1, 2) if k != np.argmax(np.abs(f.normal[:]))]
+                if f.material_index == 1 and soft.name in data.materials:
+                    axes = (0, 2 if "backrest" in obj.name else 1)
                 for li in f.loop_indices:
                     pt = data.vertices[data.loops[li].vertex_index].co
                     uv.data[li].uv = (pt[axes[0]] * 6, pt[axes[1]] * 6)

@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { Group, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, Sprite, Texture, type WebGLRenderer } from 'three';
+import { CanvasTexture, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, Sprite, Texture, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { expect, it, vi } from 'vitest';
 import { Drive } from '../src/features/viewer/drive';
+import { paintTexture } from '../src/features/viewer/circuit';
 import { driveScene } from '../src/features/viewer/drive-scene';
 
 vi.mock('../src/features/viewer/circuit', () => ({
-  paintTexture: () => new Texture(),
+  paintTexture: vi.fn(() => new Texture()),
   circuit: () => ({ group: new Group(), sky: new Texture(), nightSky: new Texture(), lighting: vi.fn() }),
 }));
 
@@ -34,6 +35,38 @@ it('keeps Saga flares in front of the bumper and hides the far end as the car tu
       expect(lamp.material.opacity > 0).toBe(facing);
     }
   }
+});
+
+it('advances the contrasting odometer drum every 100 metres and relights it at night', () => {
+  const car = new Group();
+  const digits = new Group();
+  digits.name = 'Odometer_digits';
+  car.add(digits);
+  const ctx = {
+    canvas: {}, fillStyle: '', fillRect: vi.fn(), fillText: vi.fn(),
+    createLinearGradient: () => ({ addColorStop: vi.fn() }),
+  };
+  const map = new CanvasTexture({ getContext: () => ctx } as unknown as HTMLCanvasElement);
+  vi.mocked(paintTexture).mockReturnValueOnce(map);
+  const drive = new Drive(() => {});
+  const road = driveScene(car, new Scene(), drive, new PerspectiveCamera());
+  const reading = () => ctx.fillText.mock.calls.slice(-6).map(([digit]) => digit).join('');
+  road.render(1);
+  expect(digits.visible).toBe(false);
+  expect(reading()).toBe('019850');
+  drive.car.metres = 99.9;
+  road.render(1);
+  expect(ctx.fillText).toHaveBeenCalledTimes(6);
+  drive.car.metres = 100;
+  road.render(1);
+  expect(reading()).toBe('019851');
+  drive.toggle('head');
+  road.render(1);
+  expect(ctx.fillText).toHaveBeenCalledTimes(18);
+  expect(reading()).toBe('019851');
+  drive.car.metres = 1000;
+  road.render(1);
+  expect(reading()).toBe('019860');
 });
 
 it('drives the exported needles and dashboard lights independently of the horn and trim', async () => {

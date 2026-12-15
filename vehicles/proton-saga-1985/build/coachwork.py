@@ -629,19 +629,23 @@ def bonnet():
     for side in (-1, 1):
         # Pressed bonnet creases fade out just above the grille.
         points, faces = [], []
-        for i, t in enumerate(np.linspace(0, 1, 38)):
+        cross = [-0.018, -0.013, -0.008, -0.003, 0, 0.003, 0.008, 0.013, 0.018]
+        n = len(cross)
+        for i, t in enumerate(np.linspace(0, 1, 81)):
             x = side * (0.366 + 0.077 * t)
             y = -1.899 + 0.936 * t
-            rise = 0.0055 * min(1, t * 13, (1 - t) * 10)
-            for dx, dz in [(-0.014, -0.002), (-0.002, rise), (0.002, rise), (0.017, -0.002)]:
+            fade = min(1, t * 7, (1 - t) * 8)
+            rise = 0.005 * fade**2 * (3 - 2 * fade)
+            for dx in cross:
                 hit, pos, _, _ = body.ray_cast((x + dx, y, 1.12), (0, 0, -1))
                 assert hit and pos.z > 0.67
-                points.append((x + dx, y, pos.z + dz + 0.0018))
+                dz = rise * (1 - (dx / 0.018)**2)**2 - 0.001 * (dx / 0.018)**6
+                points.append((x + dx, y, pos.z + dz + 0.0015))
             if i:
-                for k in range(3):
-                    a = (i - 1) * 4 + k
-                    faces.append((a, a + 1, a + 5, a + 4))
-        mesh("Bonnet swage", points, faces, red)
+                for k in range(n - 1):
+                    a = (i - 1) * n + k
+                    faces.append((a, a + 1, a + n + 1, a + n))
+        mesh("Bonnet swage", points, faces, red).data.shade_smooth()
         x = side * 0.317
         hit, pos, _, _ = body.ray_cast((x, -1.052, 1.12), (0, 0, -1))
         assert hit

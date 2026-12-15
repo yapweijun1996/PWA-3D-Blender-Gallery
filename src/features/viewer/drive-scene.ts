@@ -37,18 +37,30 @@ function odometer(root: Group) {
   ctx.canvas.height = 64;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = 'bold 50px monospace';
+  ctx.font = 'bold 52px monospace';
+  const shade = ctx.createLinearGradient(0, 0, 0, 64);
+  shade.addColorStop(0, '#000a');
+  shade.addColorStop(0.36, '#0000');
+  shade.addColorStop(0.68, '#0000');
+  shade.addColorStop(1, '#000a');
   let last = '';
   return (metres: number, lit: boolean) => {
-    const value = (1985 + Math.floor(metres / 100) / 10).toFixed(1).padStart(7, '0');
-    if (last === value + lit) return;
-    last = value + lit;
-    ctx.fillStyle = '#121417';
+    // Five kilometre drums and a contrasting drum for tenths, starting at 01985.0.
+    const drums = String(19850 + Math.floor(metres / 100)).padStart(6, '0').slice(-6);
+    if (last === drums + lit) return;
+    last = drums + lit;
+    const ink = lit ? '#ffd182' : '#eee6d3';
+    ctx.fillStyle = '#08090a';
     ctx.fillRect(0, 0, 256, 64);
-    ctx.fillStyle = lit ? '#ffd182' : '#eee6d3';
-    ctx.fillText(value.slice(0, 6), 110, 34);
-    ctx.fillStyle = '#ff874a';
-    ctx.fillText(value[6], 222, 34);
+    for (let i = 0; i < drums.length; i++) {
+      const x = 23 + i * 42;
+      ctx.fillStyle = i === 5 ? ink : '#242628';
+      ctx.fillRect(x - 19, 0, 38, 64);
+      ctx.fillStyle = i === 5 ? '#201b14' : ink;
+      ctx.fillText(drums[i], x, 35);
+    }
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, 256, 64);
     map.needsUpdate = true;
   };
 }

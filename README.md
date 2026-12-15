@@ -29,6 +29,8 @@ For MDL-0815, tap the speed readout or press **T** during a test drive to show t
 
 On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. In the driver view, drag the scene to look at either side mirror or the gauges. Release to look ahead. The three mirrors show live rear-facing camera views. Fuel, coolant and distance respond to simulated travel. Reset or exit starts a fresh session at 01985.0 km.
 
+See the [v31 bonnet, upholstery and instrument comparisons](vehicles/proton-saga-1985/qa/v31/README.md). The driving odometer starts at 01985.0 km. The contrasting rightmost drum advances every 100 metres.
+
 See [v30 exterior and mirror comparisons](vehicles/proton-saga-1985/qa/v30/README.md) for the updated grille, optics and finish. The showroom projects reflections of studio windows onto the paint, glazing and bright trim. The cabin cameras show the rear scene during a drive.
 
 The circuit, weather, sound, live mirrors, gauge updates, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.
