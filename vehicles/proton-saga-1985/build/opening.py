@@ -94,10 +94,10 @@ def wheel_openings(api, shell):
                     z = 0.289 + (rz + d) * math.sin(a)
                     # A shallow crown and a near-vertical return meet the
                     # original wing along a continuously rounded shoulder.
-                    lip = clamp(1 - d / 0.049)
-                    cap = (0.305 if front else 0.299) - 0.29 * (y - y0) ** 2
+                    lip = clamp(1 - (d / 0.057) ** 2)
+                    cap = (0.305 if front else 0.299) - 0.095 * (y - y0) ** 2
                     excess = rz * math.sin(a) - cap
-                    z -= lip * 0.5 * (excess + math.hypot(excess, 0.011))
+                    z -= lip * 0.5 * (excess + math.hypot(excess, 0.008))
                     y += (0.029 if front else 0.026) * math.cos(a) ** 7 * lip
                     # Tuck the rear return into the quarter panel at the mudflap.
                     tuck = clamp((0.404 - z) / 0.107) if not front and y > y0 else 0
@@ -510,7 +510,7 @@ def rear_pressings(mesh, paint, rubber):
     normals = [n.vector[:] for n in apron.corner_normals]
     for i, loop in enumerate(apron.loops):
         x, y, _ = apron.vertices[loop.vertex_index].co
-        weight = min(1, max(0, (abs(x) - 0.53) / 0.089))
+        weight = min(1, max(0, (abs(x) - 0.53) / 0.058))
         normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
     apron.normals_split_custom_set(normals)
 
@@ -1044,14 +1044,16 @@ def build(api):
             rear = np.clip((y + z - 2.235) / 0.125, 0, 1) * (1 - roll)
             target = Vector((math.copysign(1 - 0.8 * rear, x), rear * 0.84, slope + 0.41 * rear)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
-        if 1.28 < y < 1.945 and 0.74 < z < 1.05 and abs(x) > 0.574:
+        # Match the apron over its full overlap with the lower screen
+        # corners. Otherwise the C-post highlight ends at a triangle edge.
+        if 1.28 < y < 1.945 and 0.74 < z < 1.05 and abs(x) > 0.539:
             weight = min(
                 1,
                 (y - 1.28) / 0.066,
                 (z - 0.74) / 0.071,
                 (1.05 - z) / 0.058,
                 (1.945 - y) / 0.045,
-                (abs(x) - 0.574) / 0.044,
+                (abs(x) - 0.539) / 0.049,
             )
             normals[i] = Vector(normals[i]).lerp(wing_normal(x, y), weight).normalized()[:]
         # Match the cross-car crown and the front and rear rolled edges
@@ -1302,8 +1304,8 @@ def build(api):
                 objects.remove(panels[key], do_unlink=True)
             points = []
             for z, x in profile:
-                end = trailing_edge(z) - 0.005 if rear else 0.152
-                for y in (y0 + 0.004, end):
+                end = trailing_edge(z) - 0.005 if rear else 0.15275
+                for y in (y0 + (0.00325 if rear else 0.004), end):
                     points.extend([(s * x, y, z), (s * (x - 0.046), y - (0.016 if y == end else 0), z)])
             # A recessed return follows the whole rear cut and the narrow shut
             # line between the two doors, including the shoulder above the arch.
@@ -1318,7 +1320,7 @@ def build(api):
                         ]
                     )
                 else:
-                    jamb.extend([(s * (x - 0.009), y, z) for y in (0.151, 0.154, 0.158)])
+                    jamb.extend([(s * (x - 0.009), y, z) for y in (0.1523, 0.1555, 0.158)])
             quads = [
                 (i + j, i + j + 1, i + j + 4, i + j + 3)
                 for i in range(0, len(jamb) - 3, 3)
@@ -1375,7 +1377,7 @@ def build(api):
                           lambda z: trailing_edge(z) - 0.010 if rear else 0.148, lambda y: 0.801, leaf)
             # Cap the painted belt at the base of each pane and continue
             # it across the foot of the pillar, stopping at the shut line.
-            start, end = (0.161, 1.040) if rear else (-0.591, 0.150)
+            start, end = (0.159, 1.040) if rear else (-0.591, 0.152)
             # Rounded outer edge on the waist strip, with a thin wiping
             # lip at the glass and a buried flange in the door top.
             section = [
@@ -1423,9 +1425,9 @@ def build(api):
                     f.material_index = 1
                 f.use_smooth = f.index < len(quads) - 2 and 1 <= f.index % n <= 7
             # Rounded cap between the glass scraper and the cabin.
-            section = [(0.731, 0.886), (0.726, 0.889), (0.721, 0.890), (0.694, 0.890),
+            section = [(0.733, 0.886), (0.726, 0.889), (0.721, 0.890), (0.694, 0.890),
                        (0.687, 0.888), (0.681, 0.884), (0.678, 0.875), (0.677, 0.846)]
-            stops = (0.163, 1.019) if rear else (-0.592, 0.133)
+            stops = (0.161, 1.019) if rear else (-0.592, 0.133)
             rows = [[(s * x, y, z) for x, z in section] for y in stops]
             attach(pressing(mesh, "Inner sill " + key, rows, vinyl, s < 0), leaf)
             window = side + (" rear" if rear else " front") + " door window "
@@ -1634,7 +1636,7 @@ def build(api):
             0.018,
             vinyl,
         )
-        box("B pillar post", s * 0.652, 0.143, 0.616, 0.068, 0.016, 0.572, rubber, 0.006)
+        box("B pillar post", s * 0.650, 0.143, 0.616, 0.068, 0.016, 0.572, rubber, 0.006)
         box("B pillar lower trim", s * 0.626, 0.143, 0.618, 0.030, 0.068, 0.563, vinyl, 0.010)
         # Recess the front shut line so the pressed edge has a dark return.
         points = [
@@ -2235,7 +2237,7 @@ def console_details(api, tube, warm, vinyl, alloy):
     for k in range(5):
         w = 0.118 - k * 0.016
         box("Shift gaiter", 0, -0.256, 0.512 + k * 0.010, w, w, 0.013, black, 0.004)
-    tube("Gear lever", [(0, -0.256, 0.545), (0, -0.222, 0.659)], 0.010, rubber)
+    tube("Gear lever", [(0, -0.256, 0.527), (0, -0.222, 0.659)], 0.010, rubber)
     box("Shift knob", 0, -0.219, 0.664, 0.055, 0.055, 0.056, rubber, 0.016)
     # Print the shift gate on a horizontal insert, facing the seats.
     disc = [(0.020 * math.cos(a), 0.020 * math.sin(a)) for a in np.arange(40) * math.tau / 40]
@@ -2249,6 +2251,15 @@ def console_details(api, tube, warm, vinyl, alloy):
             text.rotation_euler = (0, 0, math.pi)
             text.data.extrude = 0.00012
     tube("Console gate", [(-0.010, -0.219, 0.6936), (0.010, -0.219, 0.6936)], 0.00055, warm)
+    # Keep the lettering, insert and stick rigid about one socket.
+    # The five rubber pleats are separate so the viewer can flex them.
+    selector = bpy.data.objects.new("Gear selector", None)
+    bpy.context.collection.objects.link(selector)
+    selector.location = (0, -0.256, 0.510)
+    for part in bpy.context.scene.objects:
+        if part.name.startswith(("Gear lever", "Shift knob", "Console shift insert", "Console gate", "Console gear")):
+            part.parent = selector
+            part.location -= selector.location
     box("Console brake recess", 0, -0.027, 0.500, 0.056, 0.181, 0.007, black, 0.003)
     tube("Parking brake", [(0, 0.077, 0.467), (0, -0.077, 0.551)], 0.016, rubber)
     tube("Console brake tip", [(0, -0.077, 0.551), (0, -0.087, 0.556)], 0.007, alloy)

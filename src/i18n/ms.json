@@ -139,6 +139,8 @@
   "drive.exit": "Keluar",
   "drive.side": "Sisi",
   "drive.chase": "Ikut kereta",
+  "drive.selector": "Paparan tuil gear",
+  "drive.auto": "Auto",
   "drive.hint": "WASD / ↑↓←→ · R undur · C kamera",
   "vehicle.parts": "Panel kenderaan",
   "vehicle.FrontLeft": "Kiri depan",

@@ -139,6 +139,8 @@
   "drive.exit": "退出",
   "drive.side": "侧视",
   "drive.chase": "跟车",
+  "drive.selector": "挡杆视角",
+  "drive.auto": "自动",
   "drive.hint": "WASD / ↑↓←→ 驾驶 · R 倒车 · C 切换视角",
   "vehicle.parts": "车辆开合",
   "vehicle.FrontLeft": "左前门",

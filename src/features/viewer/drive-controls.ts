@@ -45,7 +45,22 @@ export function driveControls(
   const modal = h('dialog', { class: 'drive-modal', 'aria-label': t('drive.start') });
   const speed = h('strong', {}, '0');
   const gear = h('span', { class: 'drive-gear' }, 'N');
-  const dial = h('div', { class: 'drive-dial' }, gear, speed, h('span', {}, 'km/h'));
+  function toggleSelector() {
+    centreView();
+    drive.inspectShift = !drive.inspectShift;
+    drive.change();
+  }
+  const dial = h('button', {
+    type: 'button', class: 'drive-dial', title: t('drive.selector') + ' (T)',
+    'aria-keyshortcuts': 'T', onclick: toggleSelector,
+  }, h('span', { class: 'sr-only' }, t('drive.selector')), gear, speed, h('span', {}, 'km/h'));
+  const ratios = Array.from({ length: 6 }, (_, i) => {
+    const item = button(i ? String(i) : t('drive.auto'), () => drive.selectGear(i));
+    item.setAttribute('aria-keyshortcuts', String(i));
+    return item;
+  });
+  const selector = h('div', { class: 'drive-switches drive-selector', role: 'group',
+    'aria-label': t('drive.selector') }, ...ratios);
   const view = button(t('vehicle.inside'), cycle);
   const reset = button(t('drive.reset'), () => {
     held.clear();
@@ -194,7 +209,7 @@ export function driveControls(
     (action.startsWith('steer') ? move : pedals).append(key);
   }
   const hint = h('span', { class: 'drive-hint' }, t('drive.hint'));
-  modal.append(bar, switches, h('div', { class: 'drive-bottom' }, move, hint, pedals));
+  modal.append(bar, switches, selector, h('div', { class: 'drive-bottom' }, move, hint, pedals));
   modal.oncancel = (e) => {
     e.preventDefault();
     leave();
@@ -212,6 +227,8 @@ export function driveControls(
       }
       if (k === 'KeyL') drive.toggleNight();
       if (k === 'KeyM') toggleAudio();
+      if (/^(Digit|Numpad)[0-5]$/.test(k)) drive.selectGear(Number(k.slice(-1)));
+      if (k === 'KeyT') toggleSelector();
       if (k === 'KeyC') cycle();
       if (k === 'KeyF' && document.fullscreenEnabled) {
         const action = document.fullscreenElement
@@ -230,7 +247,7 @@ export function driveControls(
     drive.glance = drive.pitch = 0;
   }
   modal.onpointerdown = (event) => {
-    if (drive.camera !== 'cabin' || !(event.target instanceof HTMLCanvasElement) || event.button !== 0) return;
+    if (drive.inspectShift || drive.camera !== 'cabin' || !(event.target instanceof HTMLCanvasElement) || event.button !== 0) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     modal.setPointerCapture(event.pointerId);
   };
@@ -247,6 +264,7 @@ export function driveControls(
     drive.change();
   };
   function cycle() {
+    drive.inspectShift = false;
     centreView();
     drive.camera = drive.camera === 'chase' ? 'cabin' : drive.camera === 'cabin' ? 'side' : 'chase';
     drive.change();
@@ -288,8 +306,12 @@ export function driveControls(
     }
     for (const [light, b] of lightButtons) b.setAttribute('aria-pressed', String(drive.lights.has(light)));
     for (const [key, b] of buttons) b.setAttribute('aria-pressed', String(drive.held.has(key)));
+    switches.hidden = drive.inspectShift;
+    selector.hidden = !drive.inspectShift;
+    dial.setAttribute('aria-pressed', String(drive.inspectShift));
+    ratios.forEach((item, i) => item.setAttribute('aria-pressed', String(drive.manualGear === i)));
     speed.textContent = String(drive.kmh);
-    gear.textContent = drive.car.speed < 0 ? 'R' : drive.car.speed > 0 ? 'D' : 'N';
+    gear.textContent = drive.manualGear ? String(drive.manualGear) : drive.gear < 0 ? 'R' : drive.gear ? 'D' : 'N';
     view.textContent = t(
       drive.camera === 'chase' ? 'vehicle.inside' : drive.camera === 'cabin' ? 'drive.side' : 'drive.chase',
     );

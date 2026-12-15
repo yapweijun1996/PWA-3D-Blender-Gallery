@@ -257,6 +257,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
     hooks.render_game_to_text = () => JSON.stringify({
       mode: state.active ? state.camera : 'showroom', axes: '+Z forward at start, +X left, metres',
       night: state.night, gear: state.gear, glance: state.glance,
+      inspectingGear: state.inspectShift, lever: state.lever, manual: !!state.manualGear,
       ...state.car, kmh: state.kmh, lights: [...state.lights], braking: state.braking,
       rain: state.wipers?.rain, fast: state.wipers?.fast, washing: state.wipers?.washing,
       spraying: state.wipers?.spraying, wipers: state.wipers?.enabled, sweep: state.wipers?.sweep,

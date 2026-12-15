@@ -168,3 +168,61 @@ it('restores the headlight setting after night driving and honours manual change
   drive.toggleNight();
   expect(drive.lights.has('head')).toBe(false);
 });
+
+describe('Saga H-pattern selector', () => {
+  it('wakes at rest, selects each gate and stops rendering once seated', () => {
+    const d = start();
+    for (const [gear, lane, stroke] of [[1, 1, 1], [2, 1, -1], [3, 0, 1], [4, 0, -1], [5, -1, 1], [0, 0, 0]]) {
+      d.selectGear(gear);
+      expect(d.step(0)).toBe(true);
+      for (let i = 0; i < 60; i++) {
+        const prev = { ...d.lever };
+        d.step(1 / 120);
+        if (d.lever.lane !== prev.lane) expect([prev.stroke, d.lever.stroke]).toEqual([0, 0]);
+      }
+      expect(d.lever).toEqual({ lane, stroke });
+      expect(d.step(0)).toBe(false);
+      expect(d.kmh).toBe(0);
+    }
+  });
+
+  it('can interrupt a shift, engages reverse and resets the gear view', () => {
+    const d = start();
+    d.inspectShift = true;
+    d.selectGear(1);
+    d.step(0.18);
+    d.selectGear(5);
+    d.step(0.6);
+    expect(d.lever).toEqual({ lane: -1, stroke: 1 });
+    d.held.add('reverse');
+    d.step(0.5);
+    expect(d.manualGear).toBe(0);
+    expect(d.gear).toBe(-1);
+    expect(d.lever).toEqual({ lane: -1, stroke: -1 });
+    d.selectGear(2);
+    expect(d.manualGear).toBe(0);
+    d.reset();
+    expect(d.inspectShift).toBe(false);
+    expect(d.lever).toEqual({ lane: 0, stroke: 0 });
+  });
+
+  it('holds the chosen ratio under load, rejects over-revving and resumes automatic shifts', () => {
+    const d = start();
+    d.selectGear(1);
+    d.held.add('gas');
+    d.step(3.5);
+    expect(d.gear).toBe(1);
+    expect(d.car.rpm).toBeCloseTo(6500);
+    d.selectGear(0);
+    d.step(0.7);
+    expect(d.gear).toBe(3);
+    expect(d.lever).toEqual({ lane: 0, stroke: 1 });
+    d.selectGear(1);
+    expect(d.manualGear).toBe(0);
+    d.selectGear(4);
+    d.selectGear(6);
+    expect(d.gear).toBe(4);
+    d.step(0.6);
+    expect(d.car.rpm).toBeLessThan(4000);
+  });
+});

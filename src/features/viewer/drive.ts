@@ -17,6 +17,7 @@ export function roadOffset(x: number, z: number) {
   return Math.hypot(x - TRACK_RADIUS, Math.max(0, Math.abs(z) - STRAIGHT)) - TRACK_RADIUS;
 }
 
+const REDLINE = 6500;
 const RATIOS = [13, 0, 14, 9, 6, 4.6, 3.6];
 const pose = () => ({ x: 0, z: 0, yaw: 0, steer: 0, speed: 0, roll: 0, rpm: 850, metres: 0, fuel: 0.82, coolant: 0.04 });
 const approach = (v: number, goal: number, step: number) => v + Math.min(step, Math.max(-step, goal - v));
@@ -24,6 +25,10 @@ const approach = (v: number, goal: number, step: number) => v + Math.min(step, M
 export class Drive {
   car = pose();
   active = false;
+  inspectShift = false;
+  manualGear = 0;
+  // Gate coordinates in the driver's view. Positive values are left and forward.
+  readonly lever = { lane: 0, stroke: 0 };
   camera: DriveCamera = 'chase';
   lights = new Set<Light>();
   held = new Set<Pedal>();
@@ -84,6 +89,8 @@ export class Drive {
   reset() {
     this.glance = this.pitch = 0;
     this.car = pose();
+    this.inspectShift = false;
+    this.manualGear = this.lever.lane = this.lever.stroke = 0;
     this.onEngine?.();
     this.camera = 'chase';
     this.held.clear();
@@ -96,17 +103,35 @@ export class Drive {
     this.wake();
   }
 
-  // Approximate five ratios for the instrument display. Road speed remains
-  // continuous while the engine falls back into the next ratio.
   get gear() {
     const speed = this.car.speed;
-    return speed < 0 ? -1 : speed === 0 ? 0 : speed < 7 ? 1 : speed < 12 ? 2 : speed < 17 ? 3 : speed < 22 ? 4 : 5;
+    if (speed < 0) return -1;
+    return this.manualGear || (speed === 0 ? 0 : speed < 7 ? 1 : speed < 12 ? 2 : speed < 17 ? 3 : speed < 22 ? 4 : 5);
   }
 
-  private engineSpeed() {
-    const speed = Math.abs(this.car.speed);
-    const ratio = RATIOS[this.gear + 1];
-    return Math.max(850, (speed * ratio * 30) / (Math.PI * TYRE_RADIUS));
+  selectGear(gear: number) {
+    if (!Number.isInteger(gear) || gear < 0 || gear > 5) return;
+    if (gear && (this.car.speed < 0 || this.engineSpeed(gear) > REDLINE)) return;
+    this.manualGear = gear;
+    this.onEngine?.();
+    this.change();
+  }
+
+  private engineSpeed(gear = this.gear) {
+    return Math.max(850, Math.abs(this.car.speed) * RATIOS[gear + 1] * 30 / (Math.PI * TYRE_RADIUS));
+  }
+
+  private shift(dt: number) {
+    const gear = this.gear;
+    const lane = gear === -1 || gear === 5 ? -1 : gear === 1 || gear === 2 ? 1 : 0;
+    const stroke = gear === 0 ? 0 : gear % 2 === 1 ? 1 : -1;
+    const stick = this.lever;
+    // A diagonal shortcut would pass through the gate wall. Even an interrupted
+    // change must reach the neutral crossbar before changing lanes.
+    if (stick.lane === lane) stick.stroke = approach(stick.stroke, stroke, 8 * dt);
+    else if (stick.stroke) stick.stroke = approach(stick.stroke, 0, 8 * dt);
+    else stick.lane = approach(stick.lane, lane, 9 * dt);
+    return stick.stroke !== stroke || stick.lane !== lane;
   }
 
   step(dt: number) {
@@ -116,10 +141,14 @@ export class Drive {
     if (this.signal) this.flash = (this.flash + dt) % 0.9;
     if (!this.active) return wiping || this.signal;
     const prev = this.kmh;
-    const gear = Math.sign(this.car.speed);
+    const gear = this.gear;
+    let shifting = false;
     const car = this.car;
     const direction = Number(this.held.has('steerLeft')) - Number(this.held.has('steerRight'));
-    const target = this.held.has('gas') ? 25 : this.held.has('reverse') ? -6 : 0;
+    if (this.held.has('reverse')) this.manualGear = 0;
+    if (dt === 0) shifting = this.shift(0);
+    const top = this.manualGear ? Math.min(25, REDLINE * Math.PI * TYRE_RADIUS / (30 * RATIOS[this.manualGear + 1])) : 25;
+    const target = this.held.has('gas') ? top : this.held.has('reverse') ? -6 : 0;
     // Small substeps keep the steering arc and the track boundary stable on slow devices.
     while (dt > 0) {
       const t = Math.min(1 / 90, dt);
@@ -133,7 +162,8 @@ export class Drive {
       const grip = wet ? 5.7 : 9.1;
       const demand = this.braking ? grip : !target ? 1.45 + 0.003 * speed ** 2
         : target * car.speed < 0 ? 7.5 : 5 / (1 + 0.004 * Math.max(0, speed - 5) ** 2);
-      const accel = Math.min(grip, demand);
+      const torque = this.manualGear && target > 0 && !this.braking ? 1 / (1 + 0.32 * (this.manualGear - 1)) : 1;
+      const accel = Math.min(grip, demand * torque);
       car.speed = approach(car.speed, this.braking ? 0 : target, t * accel);
       const lateral = Math.sqrt(grip ** 2 - (0.9 * accel) ** 2);
       const curvature = Math.min(Math.abs(Math.tan(car.steer)) / WHEELBASE,
@@ -148,8 +178,10 @@ export class Drive {
       if (Math.abs(roadOffset(x, z)) > HALF_WIDTH + 1.6) {
         car.speed = 0;
         car.rpm = 850;
+        shifting = this.shift(t + dt);
         break;
       }
+      shifting = this.shift(t);
       car.rpm = approach(car.rpm, this.engineSpeed(), t * 6500);
       // Compress the gauge timescales for a short circuit session. Only
       // accepted travel counts, including reversing away from a barrier.
@@ -163,7 +195,7 @@ export class Drive {
       car.roll = (car.roll + distance / TYRE_RADIUS) % (2 * Math.PI);
     }
     this.onEngine?.();
-    if (this.kmh !== prev || gear !== Math.sign(car.speed)) this.onChange?.();
-    return !!(wiping || this.signal || car.speed || car.rpm !== 850 || car.steer || this.held.size);
+    if (this.kmh !== prev || gear !== this.gear) this.onChange?.();
+    return !!(shifting || wiping || this.signal || car.speed || car.rpm !== 850 || car.steer || this.held.size);
   }
 }

@@ -155,7 +155,12 @@ for xx in (-0.070, 0.070):
         assert hit and obj.name == "Shift console", (xx, yy, obj.name if hit else "gap")
         assert abs(point.z - 0.5005) < 0.0002, point
 hit, point, _, _, obj, _ = scene.ray_cast(deps, (0.005, -0.225, 0.75), (0, 0, -1))
-assert hit and obj.name.startswith("Dashboard details") and abs(point.z - 0.6935) < 0.0002, point
+selector = scene.objects["Gear selector"]
+assert hit and obj.name == "Console shift insert" and obj.parent == selector
+assert abs(point.z - 0.6935) < 0.0002, point
+assert all(scene.objects[name].parent == selector for name in ("Gear lever", "Shift knob"))
+assert len([o for o in selector.children if o.name.startswith("Console gear")]) == 6
+assert len([o for o in selector.children if o.name.startswith("Console gate")]) == 4
 
 # Each pressed crease has the same depth on both moving leaves.
 for sign in (-1, 1):

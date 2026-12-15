@@ -20,9 +20,15 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 }
 .drive-bar { top: max(16px, env(safe-area-inset-top)); }
 .drive-dial {
+  border: 1px solid rgb(255 255 255 / .32); color: inherit; pointer-events: auto; cursor: pointer;
   font-size: 13px; background: var(--glass); padding: 8px 16px; border-radius: 14px;
   margin-right: auto; font-variant-numeric: tabular-nums; height: 60px;
 }
+.drive-dial[aria-pressed=true] { border-color: #70f7df; }
+.drive-gear::after { content: ''; display: inline-block; margin: 0 0 3px 4px; border: 4px solid transparent; border-bottom: 0; border-top-color: currentColor; }
+.drive-dial[aria-pressed=true] .drive-gear::after { transform: rotate(180deg); }
+.drive-modal .drive-switches[hidden] { display: none; }
+.drive-modal .drive-selector > .btn { min-width: 44px; padding: 0 6px; font-size: 16px; }
 .drive-dial strong { font-size: 32px; line-height: 1; }
 .drive-gear { color: #70f7df; font-size: 18px; font-weight: 750; }
 .drive-switches { top: calc(max(16px, env(safe-area-inset-top)) + 72px); }
@@ -35,7 +41,7 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 }
 .drive-modal .btn:hover { background: #27405a; }
 .drive-modal .btn[aria-pressed=true], .drive-modal .btn:active { color: #0b2630; background: #76f4da; }
-.drive-switches > .btn:nth-child(n+3) { font-size: 23px; }
+.drive-switches:not(.drive-selector) > .btn:nth-child(n+3) { font-size: 23px; }
 .drive-modal .drive-bottom .btn { height: 72px; min-width: 80px; font-size: 16px; }
 .drive-modal .drive-move .btn { font-size: 22px; }
 .drive-modal .btn.drive-gas { background: #006e60; }
@@ -85,10 +91,10 @@ body:has(.drive-modal[open]) { overflow: hidden; }
   .drive-switches .drive-weather .btn { overflow-wrap: anywhere; }
 }
 @media (max-width: 370px) {
-  .drive-switches .drive-weather:lang(ms) {
+  .drive-switches .drive-weather {
     gap: 2px; grid-template-columns: 44px 1fr 1fr repeat(3, 44px);
   }
-  .drive-switches .drive-weather:lang(ms) .btn { padding-inline: 0; }
+  .drive-switches .drive-weather .btn { padding-inline: 0; }
 }
 @media (min-width: 641px) and (max-width: 720px) and (max-height: 650px) {
   .drive-switches .drive-weather { margin-left: 0; }
@@ -101,4 +107,16 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 }
 @media (max-width: 760px) and (orientation: landscape) {
   .drive-modal .drive-bottom .btn { min-width: max(48px, 9vw); padding-inline: 1px; }
+}
+
+/* Leave the gear pattern visible in the short landscape close-up. */
+@media (orientation: landscape) and (max-width: 800px) {
+  .drive-selector:not([hidden]) { display: grid; grid-template-columns: repeat(3, 46px); }
+}
+
+@media (min-width: 568px) and (max-width: 640px) and (max-height: 420px) {
+  .drive-modal .drive-switches { gap: 3px; }
+  .drive-switches .drive-weather { flex-basis: auto; gap: 3px; }
+  .drive-modal .drive-switches .btn { padding-inline: 0; font-size: 11px; }
+  .drive-switches > .btn:nth-child(-n+2) { max-width: 62px; }
 }

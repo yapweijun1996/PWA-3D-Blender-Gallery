@@ -653,8 +653,8 @@ def door_frame(name, sign, inner, rear):
     # Matching stations keep the upper division in line with the lower shut line.
     if rear:
         outer = [
-            (0.159, 0.877),
-            (0.231, 1.237),
+            (0.15825, 0.877),
+            (0.23025, 1.237),
             (0.237, 1.267),
             (0.241, 1.284),
             (0.251, 1.289),
@@ -680,8 +680,8 @@ def door_frame(name, sign, inner, rear):
             (0.213, 1.289),
             (0.226, 1.286),
             (0.232, 1.277),
-            (0.224, 1.237),
-            (0.152, 0.877),
+            (0.22475, 1.237),
+            (0.15275, 0.877),
         ]
     # Form a rounded shoulder and a recessed dark edge. The inner flange
     # overlaps the rubber on its back, leaving the painted face unbroken.
@@ -811,25 +811,16 @@ def glazing():
         rows, faces = [], []
         # The fixed seals return into the body aperture. The door seals
         # sit in their shallow pressed channels, proud of the recessed glass.
-        width, depth, lip = (0.013, 0.008, 0.003) if side else (0.015, 0.023, 0.004)
+        # One rolled bead per pane. Preserve the front glass seat for
+        # wiper contact and the buried flange that closes the door frame.
+        width = 0.010 if side else 0.009 if name.startswith("Windshield") else 0.0115
+        depth, lip = (0.008, 0.003) if side else (0.023, 0.004)
+        rise = 0.0019 if side else 0.0024
         profile = [
-            (-lip, -depth),
-            (-lip, 0.0005),
-            (0, 0.0028),
-            (0.0015, 0.0033),
-            (0.003, 0.0031),
-            (0.004, 0.0019),
-            (0.005, 0.0026),
-            (width - 0.003, 0.0028),
-            (width, 0),
+            (-lip, -depth), (-lip, 0.0003), (-lip + 0.001, rise * 0.56),
+            (-0.001, rise * 0.88), (0.002, rise), (width * 0.59, rise * 0.95),
+            (width - 0.002, rise * 0.75), (width - 0.0006, rise * 0.4), (width, 0),
         ]
-        if name.startswith("Windshield"):
-            # One continuous crown, without a groove through its centre.
-            profile = [
-                (-lip, -depth), (-lip, 0.0003), (-0.003, 0.0016),
-                (-0.001, 0.0025), (0.002, 0.0028), (0.005, 0.0027),
-                (0.007, 0.0022), (0.0084, 0.0013), (0.009, 0),
-            ]
         seat = len(profile) - 1
         if side:
             profile.append((width, -depth))
@@ -871,7 +862,7 @@ def glazing():
         # bend after subdivision can turn the inner rubber lip inside out.
         if side:
             rows = round_stations(rows, rim[:, 1:])
-        elif name.startswith("Windshield"):
+        else:
             # Round the bend of the entire section so the pane shares
             # the finished seat even at the two tight lower corners.
             rows = np.asarray(rows)
@@ -1513,7 +1504,7 @@ def combine_dashboard():
     prefixes = ("Gauge tick", "Gauge print", "Gauge ring", "Dial face", "Needle cap",
                 "Control ", "Radio ", "Vent ", "Cassette ", "Heater print",
                 "Console ", "Fascia ", "Slider ", "Temperature scale", "Column stalk", "Column grip", "Stalk collar")
-    group = [o for o in objects if o.name.startswith(prefixes)]
+    group = [o for o in objects if o.name.startswith(prefixes) and not o.parent]
     bpy.ops.object.select_all(action="DESELECT")
     for o in group:
         o.select_set(True)

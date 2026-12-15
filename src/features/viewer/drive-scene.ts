@@ -245,6 +245,12 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   for (const m of [...root.children]) {
     if (/^(Steering_(rim|spoke|crest)|Horn_(pad|logo))/.test(m.name)) column.attach(m);
   }
+  const selector = root.getObjectByName('Gear_selector');
+  const folds = root.children.filter(o => o.name.startsWith('Shift_gaiter')).sort((a, b) => a.name.localeCompare(b.name));
+  const consoleView = new PerspectiveCamera(41, 1, 0.01, 350);
+  consoleView.position.set(-0.035, 0.985, 0.047);
+  consoleView.lookAt(0, 0.592, 0.233);
+  root.add(consoleView);
   const camera = new PerspectiveCamera(49, 1, 0.04, 350);
   const driver = cabin.clone();
   driver.position.set(-0.303, 1.14, -0.083);
@@ -288,6 +294,14 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
         wheel.rotation.set(roll, steering, 0, 'YXZ');
       }
       column.quaternion.setFromAxisAngle(axis, car.steer * 7);
+      if (selector) {
+        const { lane, stroke } = drive.lever;
+        selector.rotation.set(0.22 * stroke, 0, -0.19 * lane, 'ZXY');
+        // The base is clamped. Each higher pleat follows more of the shaft.
+        folds.forEach((fold, i) => {
+          fold.position.set(0.0019 * i * lane, 0, 0.0022 * i * stroke);
+        });
+      }
       shadow.visible = drive.active;
       updateLights(drive);
       if (!drive.active) {
@@ -304,6 +318,12 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
       const wet = drive.wipers?.rain;
       scene.background = drive.night ? course.nightSky : wet ? overcast : course.sky;
       scene.fog = drive.night ? (wet ? wetNightFog : nightFog) : wet ? rainFog : fog;
+      if (selector && drive.inspectShift) {
+        consoleView.aspect = aspect;
+        consoleView.fov = Math.max(41, 2 * Math.atan(0.31 / aspect) * 180 / Math.PI);
+        consoleView.updateProjectionMatrix();
+        return consoleView;
+      }
       const view = drive.camera === 'cabin' ? driver : camera;
       if (view !== driver) {
         const side = drive.camera === 'side';

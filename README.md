@@ -25,6 +25,8 @@ Select **View in 3D** to use the controls in the showroom or choose **Test drive
 | Night drive | L | Switch between day and night. Entering night turns on the headlights. H still works independently. |
 | Engine sound | M | Enable synthesized engine and shift sounds. Sound starts off and stops on focus loss or exit. |
 
+For MDL-0815, tap the speed readout or press **T** during a test drive to show the gear lever. Tap a ratio or press **1–5** to hold it, then tap the readout again or press **T** to return to the road. **Auto** or **0** restores automatic shifting. Reverse and reset also clear a manual selection. The H-pattern stick and boot follow the selected gear, including automatic shifts. The simulation uses automatic clutch engagement and declines downshifts above 6,500 rpm. See the [v29 comparisons and control checks](vehicles/proton-saga-1985/qa/v29/README.md).
+
 On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. In the driver view, drag the scene to look at either side mirror or the gauges. Release to look ahead. The three mirrors show live rear-facing camera views. Fuel, coolant and distance respond to simulated travel. Reset or exit starts a fresh session at 01985.0 km.
 
 The circuit, weather, sound, live mirrors, gauge updates, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.

@@ -139,6 +139,8 @@
   "drive.exit": "Exit",
   "drive.side": "Side view",
   "drive.chase": "Chase view",
+  "drive.selector": "Gear lever view",
+  "drive.auto": "Auto",
   "drive.hint": "WASD / ↑↓←→ · R reverse · C camera",
   "vehicle.parts": "Opening panels",
   "vehicle.FrontLeft": "Front left",
