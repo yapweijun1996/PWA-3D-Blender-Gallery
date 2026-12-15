@@ -16,12 +16,46 @@ import {
   SpriteMaterial,
   Vector3,
 } from 'three';
+import { driveMirrors } from './drive-mirrors';
 import { circuit, paintTexture } from './circuit';
 import { Drive, TYRE_RADIUS, WHEELBASE, type Light } from './drive';
 
 type Circuit = Light | 'reverse';
 
+function odometer(root: Group) {
+  const digits = root.getObjectByName('Odometer_digits');
+  if (!digits) return;
+  const map = paintTexture(256, () => {});
+  const ctx = map.image?.getContext('2d');
+  if (!ctx) return;
+  digits.visible = false;
+  const display = new Mesh(new PlaneGeometry(0.048, 0.010), new MeshBasicMaterial({ map }));
+  display.rotation.y = Math.PI;
+  display.position.copy(digits.position);
+  root.add(display);
+  ctx.canvas.height = 64;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 50px monospace';
+  let last = '';
+  return (metres: number, lit: boolean) => {
+    const value = (1985 + Math.floor(metres / 100) / 10).toFixed(1).padStart(7, '0');
+    if (last === value + lit) return;
+    last = value + lit;
+    ctx.fillStyle = '#121417';
+    ctx.fillRect(0, 0, 256, 64);
+    ctx.fillStyle = lit ? '#ffd182' : '#eee6d3';
+    ctx.fillText(value.slice(0, 6), 110, 34);
+    ctx.fillStyle = '#ff874a';
+    ctx.fillText(value[6], 222, 34);
+    map.needsUpdate = true;
+  };
+}
+
 function lamps(root: Group) {
+  const counter = odometer(root);
+  const fuel = root.getObjectByName('Fuel_needle');
+  const coolant = root.getObjectByName('Temperature_needle');
   const emitters: Array<{ key: Circuit; material: MeshStandardMaterial; dash?: boolean }> = [];
   const print = new Set<MeshStandardMaterial>();
   const speed = root.getObjectByName('Speed_needle');
@@ -174,6 +208,9 @@ function lamps(root: Group) {
     };
     // Both dial faces cover 240 degrees. Local +Z rotation appears
     // clockwise from the driver seat, looking towards the windscreen.
+    counter?.(drive.car.metres, lit('head'));
+    if (fuel) fuel.rotation.z = (0.5 - drive.car.fuel) * 1.92;
+    if (coolant) coolant.rotation.z = (0.5 - drive.car.coolant) * 1.92;
     const sweep = Math.PI * 4 / 3;
     if (speed) speed.rotation.z = sweep * Math.min(1, Math.abs(drive.car.speed) / 50);
     if (tach) tach.rotation.z = drive.active ? sweep * Math.min(1, drive.car.rpm / 8000) : 0;
@@ -199,6 +236,7 @@ function lamps(root: Group) {
 
 export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: PerspectiveCamera) {
   const updateLights = lamps(root);
+  const mirrors = driveMirrors(root, scene);
   const wheels = root.children.filter((o) => o.name.startsWith('Sport_wheel_'));
   const column = new Group();
   column.position.set(-0.334, 0.826, 0.287);
@@ -209,8 +247,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   }
   const camera = new PerspectiveCamera(49, 1, 0.04, 350);
   const driver = cabin.clone();
-  driver.position.set(-0.303, 1.14, -0.03);
-  driver.rotation.set(-0.105, Math.PI, 0, 'YXZ');
+  driver.position.set(-0.303, 1.14, -0.083);
   driver.fov = 78;
   root.add(driver);
   const shade = paintTexture(128, (c) => {
@@ -233,9 +270,12 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   const fog = new Fog(0xd4e6eb, 50, 224);
   const overcast = new Color(0x8299ab);
   const rainFog = new Fog(0xa9bac8, 16, 90);
+  const nightFog = new Fog(0x18243f, 15, 138);
+  const wetNightFog = new Fog(0x142035, 10, 78);
   const studio = new Color(0x202937);
   return {
-    render(aspect: number) {
+    reflect: mirrors.render,
+    render(aspect: number, height = 900) {
       const car = drive.car;
       root.position.set(car.x, 0, car.z);
       root.rotation.y = car.yaw;
@@ -260,8 +300,10 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
       }
       if (!course) course = circuit();
       if (!course.group.parent) scene.add(course.group);
-      scene.background = drive.wipers?.rain ? overcast : course.sky;
-      scene.fog = drive.wipers?.rain ? rainFog : fog;
+      course.lighting(drive.night);
+      const wet = drive.wipers?.rain;
+      scene.background = drive.night ? course.nightSky : wet ? overcast : course.sky;
+      scene.fog = drive.night ? (wet ? wetNightFog : nightFog) : wet ? rainFog : fog;
       const view = drive.camera === 'cabin' ? driver : camera;
       if (view !== driver) {
         const side = drive.camera === 'side';
@@ -276,14 +318,19 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
           .add(root.position);
         camera.lookAt(target);
       }
+      // Leave room above the rear-view mirror for the controls on short displays.
+      const pitch = MathUtils.lerp(0.034, -0.105, MathUtils.smoothstep(height, 415, 620));
+      driver.rotation.set(pitch + drive.pitch, Math.PI + drive.glance, 0, 'YXZ');
       view.aspect = aspect;
       view.updateProjectionMatrix();
       return view;
     },
     dispose() {
+      mirrors.dispose();
       if (!course) return;
       course.group.removeFromParent();
       course.sky.dispose();
+      course.nightSky.dispose();
       for (const m of course.group.children)
         if (m instanceof Mesh) {
           m.geometry.dispose();

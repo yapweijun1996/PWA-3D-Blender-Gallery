@@ -124,3 +124,47 @@ it('drops revs on upshift and returns to idle on reset', () => {
   d.reset();
   expect(d.car.rpm).toBe(idle);
 });
+
+it('measures accepted travel in both directions and resets the session instruments', () => {
+  const drive = start();
+  const initial = { ...drive.car };
+  drive.held.add('reverse');
+  drive.step(8);
+  const back = drive.car.z;
+  expect(drive.car.metres).toBeCloseTo(-back);
+  drive.held.clear();
+  drive.held.add('brake');
+  drive.step(1);
+  const turn = drive.car.z;
+  drive.held.clear();
+  drive.held.add('gas');
+  drive.step(8);
+  expect(drive.car.metres).toBeCloseTo(drive.car.z - 2 * turn);
+  expect(drive.car.metres).toBeGreaterThan(100);
+  expect(drive.car.fuel).toBeLessThan(initial.fuel);
+  expect(drive.car.coolant).toBeGreaterThan(initial.coolant);
+  expect(drive.car.speed).toBe(0);
+  drive.held.clear();
+  const stopped = drive.car.metres;
+  drive.step(2);
+  expect(drive.car.metres).toBe(stopped);
+  drive.reset();
+  expect(drive.car).toEqual(initial);
+  expect(drive.step(1)).toBe(false);
+});
+
+it('restores the headlight setting after night driving and honours manual changes', () => {
+  const drive = start();
+  drive.toggleNight();
+  expect(drive.lights.has('head')).toBe(true);
+  drive.toggleNight();
+  expect(drive.lights.has('head')).toBe(false);
+  drive.toggle('head');
+  drive.toggleNight();
+  drive.toggleNight();
+  expect(drive.lights.has('head')).toBe(true);
+  drive.toggleNight();
+  drive.toggle('head');
+  drive.toggleNight();
+  expect(drive.lights.has('head')).toBe(false);
+});

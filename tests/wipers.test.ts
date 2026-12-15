@@ -65,7 +65,7 @@ describe('Saga wipers', () => {
   it('clears the driver\'s forward sight lines in the wet-glass projection', async () => {
     const car = await saga();
     expect.hasAssertions();
-    const eye = new Vector3(-.303, 1.14, -.03); // Cabin camera in drive-scene
+    const eye = new Vector3(-.303, 1.14, -.083); // Cabin camera in drive-scene
     const rig = bindWipers(car, (_root, pane, normal, [driver]) => {
       const points = [];
       for (const yaw of [-8, -4, 0, 4, 8]) {

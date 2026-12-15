@@ -17,7 +17,8 @@ export function roadOffset(x: number, z: number) {
   return Math.hypot(x - TRACK_RADIUS, Math.max(0, Math.abs(z) - STRAIGHT)) - TRACK_RADIUS;
 }
 
-const pose = () => ({ x: 0, z: 0, yaw: 0, steer: 0, speed: 0, roll: 0, rpm: 850 });
+const RATIOS = [13, 0, 14, 9, 6, 4.6, 3.6];
+const pose = () => ({ x: 0, z: 0, yaw: 0, steer: 0, speed: 0, roll: 0, rpm: 850, metres: 0, fuel: 0.82, coolant: 0.04 });
 const approach = (v: number, goal: number, step: number) => v + Math.min(step, Math.max(-step, goal - v));
 
 export class Drive {
@@ -26,6 +27,11 @@ export class Drive {
   camera: DriveCamera = 'chase';
   lights = new Set<Light>();
   held = new Set<Pedal>();
+  glance = 0;
+  pitch = 0;
+  night = false;
+  private autoHead = false;
+  onEngine?: () => void;
   flash = 0;
   onChange?: () => void;
 
@@ -54,7 +60,17 @@ export class Drive {
     return Math.round(Math.abs(this.car.speed) * 3.6);
   }
 
+  toggleNight() {
+    this.night = !this.night;
+    if (this.night) {
+      this.autoHead = !this.lights.has('head');
+      this.lights.add('head');
+    } else if (this.autoHead) this.lights.delete('head');
+    this.change();
+  }
+
   toggle(light: Light) {
+    if (light === 'head') this.autoHead = false;
     const on = !this.lights.has(light);
     if (light === 'left' || light === 'right' || light === 'hazard') {
       for (const key of ['left', 'right', 'hazard'] as const) this.lights.delete(key);
@@ -66,7 +82,9 @@ export class Drive {
   }
 
   reset() {
+    this.glance = this.pitch = 0;
     this.car = pose();
+    this.onEngine?.();
     this.camera = 'chase';
     this.held.clear();
     this.lights.delete('stop');
@@ -80,9 +98,14 @@ export class Drive {
 
   // Approximate five ratios for the instrument display. Road speed remains
   // continuous while the engine falls back into the next ratio.
+  get gear() {
+    const speed = this.car.speed;
+    return speed < 0 ? -1 : speed === 0 ? 0 : speed < 7 ? 1 : speed < 12 ? 2 : speed < 17 ? 3 : speed < 22 ? 4 : 5;
+  }
+
   private engineSpeed() {
     const speed = Math.abs(this.car.speed);
-    const ratio = this.car.speed < 0 ? 13 : speed < 7 ? 14 : speed < 12 ? 9 : speed < 17 ? 6 : speed < 22 ? 4.6 : 3.6;
+    const ratio = RATIOS[this.gear + 1];
     return Math.max(850, (speed * ratio * 30) / (Math.PI * TYRE_RADIUS));
   }
 
@@ -128,11 +151,18 @@ export class Drive {
         break;
       }
       car.rpm = approach(car.rpm, this.engineSpeed(), t * 6500);
+      // Compress the gauge timescales for a short circuit session. Only
+      // accepted travel counts, including reversing away from a barrier.
+      car.metres += Math.abs(distance);
+      car.fuel = Math.max(0, car.fuel - Math.abs(distance) * (target ? 0.00032 : 0.00012));
+      const operating = 0.47 + 0.1 * car.rpm / 4000;
+      if (distance) car.coolant = approach(car.coolant, operating, t * (0.017 + car.rpm / 95000));
       car.x = x;
       car.z = z;
       car.yaw += turn;
       car.roll = (car.roll + distance / TYRE_RADIUS) % (2 * Math.PI);
     }
+    this.onEngine?.();
     if (this.kmh !== prev || gear !== Math.sign(car.speed)) this.onChange?.();
     return !!(wiping || this.signal || car.speed || car.rpm !== 850 || car.steer || this.held.size);
   }

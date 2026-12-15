@@ -1,4 +1,5 @@
 import {
+  AdditiveBlending,
   BoxGeometry,
   CanvasTexture,
   Color,
@@ -191,5 +192,65 @@ export function circuit() {
   board.rotation.y = Math.PI;
   group.add(board);
   for (const side of [-1, 1]) slab(0x204355, 9 * side, 3.4, 29.7, 0.46, 6.8, 0.56);
-  return { group, sky };
+  const nightSky = paintTexture(512, (c) => {
+    const gradient = c.createLinearGradient(0, 0, 0, 512);
+    gradient.addColorStop(0, '#04091c');
+    gradient.addColorStop(0.36, '#152d58');
+    gradient.addColorStop(0.56, '#724860');
+    gradient.addColorStop(1, '#10192d');
+    c.fillStyle = gradient;
+    c.fillRect(0, 0, 512, 512);
+    c.fillStyle = '#c7deff88';
+    for (let i = 1; i <= 112; i++) {
+      const hash = Math.imul(i ^ 0x732d, 0x45d9f3b);
+      const star = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b);
+      c.fillRect(star & 511, (star >>> 12) % 220, 1, 1);
+    }
+  });
+  const halo = paintTexture(128, (c) => {
+    const glow = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    glow.addColorStop(0, '#fff7d8');
+    glow.addColorStop(0.35, '#ffc88d88');
+    glow.addColorStop(1, '#ffc88d00');
+    c.fillStyle = glow;
+    c.fillRect(0, 0, 128, 128);
+  });
+  // Batch the sodium lamps and their pools of light into two draw calls.
+  const bulbs = new InstancedMesh(new BoxGeometry(0.84, 0.14, 0.38),
+    new MeshBasicMaterial({ color: 0xffe5a5 }), 40);
+  const pools = new InstancedMesh(new PlaneGeometry(20, 19), new MeshBasicMaterial({
+    map: halo, transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0.18,
+  }), bulbs.count);
+  let index = 0;
+  function lamp(x: number, z: number, a: number) {
+    const dx = Math.cos(a), dz = Math.sin(a);
+    slab(0x718299, x, 3.5, z, 0.15, 7, 0.15);
+    slab(0x718299, x - dx * 1.6, 7, z - dz * 1.6, 3.36, 0.18, 0.17, -a);
+    dummy.scale.setScalar(1);
+    dummy.position.set(x - dx * 3, 6.84, z - dz * 3);
+    dummy.rotation.set(0, -a, 0);
+    dummy.updateMatrix();
+    bulbs.setMatrixAt(index, dummy.matrix);
+    dummy.position.set(x - dx * 6.5, -0.008, z - dz * 6.5);
+    dummy.rotation.set(-Math.PI / 2, 0, 0);
+    dummy.updateMatrix();
+    pools.setMatrixAt(index++, dummy.matrix);
+  }
+  for (const end of [-1, 1]) {
+    const radius = r + w + 3;
+    for (let i = 0; i < 6; i++) lamp(r + end * radius, s * (2 * i - 5) / 6, end > 0 ? 0 : Math.PI);
+    for (let i = 0; i < 8; i++) {
+      const a = end * Math.PI * (i + 0.5) / 8;
+      lamp(r + radius * Math.cos(a), end * s + radius * Math.sin(a), a);
+    }
+  }
+  pools.count = bulbs.count = index;
+  group.add(bulbs, pools);
+  return {
+    group, sky, nightSky,
+    lighting(night: boolean) {
+      road.material.color.setHex(night ? 0x6076a3 : 0xffffff);
+      pools.visible = bulbs.visible = night;
+    },
+  };
 }

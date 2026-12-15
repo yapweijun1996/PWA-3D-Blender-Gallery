@@ -42,7 +42,7 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 .drive-modal .btn.drive-brake { background: #b32639; }
 .drive-modal .drive-bottom .btn[aria-pressed=true] { background: #76f4da; color: #07232c; transform: translateY(2px); }
 @media (max-width: 920px), (pointer: coarse) { .drive-hint { display: none; } }
-@media (max-width: 600px), (max-height: 480px) {
+@media (max-width: 600px), (max-height: 650px) and (orientation: landscape) {
   .drive-bar, .drive-switches, .drive-bottom { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
   .drive-bar, .drive-switches, .drive-move, .drive-pedals { gap: 5px; }
   .drive-bar { top: max(8px, env(safe-area-inset-top)); }
@@ -54,7 +54,7 @@ body:has(.drive-modal[open]) { overflow: hidden; }
   .drive-modal .drive-move .btn { font-size: 18px; }
   .drive-bottom { bottom: max(12px, env(safe-area-inset-bottom)); }
 }
-@media (max-width: 960px) and (min-height: 481px), (max-width: 640px) {
+@media (max-width: 960px) and (min-height: 651px), (max-width: 640px) {
   .drive-switches .drive-weather { flex-basis: 100%; margin-left: 0; }
 }
 @media (max-width: 600px) {
@@ -71,7 +71,34 @@ body:has(.drive-modal[open]) { overflow: hidden; }
 .drive-indicator span { font-size: 12px; }
 .drive-switches .drive-indicator { color: #ffcb71; }
 .drive-switches .btn.drive-indicator[aria-pressed=true] { background: #ffcb71; color: #102435; }
-@media (max-width: 680px), (max-height: 480px) {
+@media (max-width: 680px), (max-height: 650px) and (orientation: landscape) {
   .drive-indicator span { display: none; }
   .drive-switches .drive-indicator::after { content: ''; width: 5px; height: 11px; background: currentColor; border-radius: 2px; }
+}
+.drive-weather svg {
+  display: block; width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.drive-modal .drive-weather :is(.drive-sound, .drive-night).btn { padding: 0; flex-shrink: 0; }
+@media (max-width: 400px) {
+  .drive-switches .drive-weather { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 44px 44px; }
+  .drive-switches .drive-weather .btn { overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .drive-switches .drive-weather:lang(ms) {
+    gap: 2px; grid-template-columns: 44px 1fr 1fr repeat(3, 44px);
+  }
+  .drive-switches .drive-weather:lang(ms) .btn { padding-inline: 0; }
+}
+@media (min-width: 641px) and (max-width: 720px) and (max-height: 650px) {
+  .drive-switches .drive-weather { margin-left: 0; }
+  .drive-modal .drive-switches { gap: 3px; }
+  .drive-modal .drive-switches .btn { padding-inline: 0; }
+}
+
+@media (max-height: 650px) and (orientation: landscape) {
+  .drive-switches .drive-weather { margin-left: auto; justify-content: flex-end; }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .drive-modal .drive-bottom .btn { min-width: max(48px, 9vw); padding-inline: 1px; }
 }

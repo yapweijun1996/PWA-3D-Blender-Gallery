@@ -64,7 +64,8 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
   pmrem.dispose();
   scene.environment = envTexture;
   scene.environmentIntensity = ENV_INTENSITY;
-  scene.add(new HemisphereLight(0xffffff, 0x666677, 1.6));
+  const fill = new HemisphereLight(0xffffff, 0x666677, 1.6);
+  scene.add(fill);
   const sun = new DirectionalLight(0xffffff, 2.2);
   sun.position.set(3, 5, 4);
   const studio = new Group();
@@ -165,16 +166,21 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
     const swinging = motion?.step(seconds, reduced.matches || drive?.active);
     const moving = drive?.step(seconds) || swinging || player?.playing;
     const startingDrive = drive?.active && !scene.fog;
-    const view = road?.render(camera.aspect);
+    const view = road?.render(camera.aspect, canvas.clientHeight);
     if (drive) {
-      sun.intensity = drive.wipers?.rain ? .95 : drive.active ? 1.7 : 2.2;
-      scene.environmentIntensity = drive.active ? 0.055 : ENV_INTENSITY;
+      const night = drive.active && drive.night;
+      fill.intensity = night ? 0.32 : 1.6;
+      sun.color.setHex(night ? 0xa5c7ff : 0xffffff);
+      sun.intensity = night ? 0.54 : drive.wipers?.rain ? .95 : drive.active ? 1.7 : 2.2;
+      scene.environmentIntensity = night ? 0.018 : drive.active ? 0.055 : ENV_INTENSITY;
       if (startingDrive) requestRender();
     }
     lastFrame = moving ? now : 0;
     if (moving) requestRender();
     gaze?.pose(seconds);
-    renderer.render(scene, view ?? (inside && cabin ? cabin : camera));
+    const eye = view ?? (inside && cabin ? cabin : camera);
+    road?.reflect(renderer, eye, drive?.active ? drive.camera === 'cabin' : inside);
+    renderer.render(scene, eye);
     gaze?.restore();
   }
   function requestRender() {
@@ -250,6 +256,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
   function installTestHooks(state: Drive) {
     hooks.render_game_to_text = () => JSON.stringify({
       mode: state.active ? state.camera : 'showroom', axes: '+Z forward at start, +X left, metres',
+      night: state.night, gear: state.gear, glance: state.glance,
       ...state.car, kmh: state.kmh, lights: [...state.lights], braking: state.braking,
       rain: state.wipers?.rain, fast: state.wipers?.fast, washing: state.wipers?.washing,
       spraying: state.wipers?.spraying, wipers: state.wipers?.enabled, sweep: state.wipers?.sweep,

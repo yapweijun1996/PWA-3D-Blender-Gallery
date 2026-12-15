@@ -22,8 +22,12 @@ Select **View in 3D** to use the controls in the showroom or choose **Test drive
 | Wipers | V | Start continuous wiping or finish the current sweep and park. |
 | Slow / Fast | B | Toggle the selected speed between 1.5 and 0.85 seconds per cycle. |
 | Wash | J | Spray from both bonnet jets and run two full cycles. Continuous wiping stays on if previously enabled. |
+| Night drive | L | Switch between day and night. Entering night turns on the headlights. H still works independently. |
+| Engine sound | M | Enable synthesized engine and shift sounds. Sound starts off and stops on focus loss or exit. |
 
-On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. The circuit, weather, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.
+On the circuit, use the on-screen controls, WASD or the arrow keys. Down or Space brakes, R reverses, Q/E signal, X toggles hazards, H toggles headlights and G toggles fog lights. C cycles through chase, driver and side views. Esc leaves the test drive. In the driver view, drag the scene to look at either side mirror or the gauges. Release to look ahead. The three mirrors show live rear-facing camera views. Fuel, coolant and distance respond to simulated travel. Reset or exit starts a fresh session at 01985.0 km.
+
+The circuit, weather, sound, live mirrors, gauge updates, wiper motion, light controls and steering are gallery features. The downloaded GLB contains the car, six opening clips and the inspection camera.
 
 [1985 Proton Saga | Showroom Red](https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/#/model/MDL-0820) (`MDL-0820`) is a separate interactive saloon. Choose **View in 3D** to orbit, open the doors, bonnet and boot, spin the wheels or switch to the right-hand cabin. Its optional `mobileAsset` loads on a coarse pointer or at widths up to 700 CSS pixels. Both previews use byte and SHA-256 validation. The details and download policy refer to the primary file. Licensing is unreviewed.
 

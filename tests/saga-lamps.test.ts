@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, Sprite, Texture, type WebGLRenderer } from 'three';
+import { Group, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, Sprite, Texture, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { expect, it, vi } from 'vitest';
 import { Drive } from '../src/features/viewer/drive';
@@ -7,7 +7,7 @@ import { driveScene } from '../src/features/viewer/drive-scene';
 
 vi.mock('../src/features/viewer/circuit', () => ({
   paintTexture: () => new Texture(),
-  circuit: () => ({ group: new Group(), sky: new Texture() }),
+  circuit: () => ({ group: new Group(), sky: new Texture(), nightSky: new Texture(), lighting: vi.fn() }),
 }));
 
 it('keeps Saga flares in front of the bumper and hides the far end as the car turns', () => {
@@ -62,6 +62,15 @@ it('drives the exported needles and dashboard lights independently of the horn a
     drive.step(0.5);
     road.render(1);
     expect(lamp('left')).toBe(0);
+    const fuel = car.getObjectByName('Fuel_needle')!;
+    const temperature = car.getObjectByName('Temperature_needle')!;
+    expect(fuel.rotation.z).toBeLessThan(0);
+    expect(temperature.rotation.z).toBeGreaterThan(0);
+    drive.car.fuel = 0.25;
+    drive.car.coolant = 0.5;
+    road.render(1);
+    expect(fuel.rotation.z).toBeGreaterThan(0);
+    expect(temperature.rotation.z).toBeCloseTo(0);
     drive.toggle('hazard');
     drive.toggle('fog');
     drive.active = true;
@@ -78,4 +87,32 @@ it('drives the exported needles and dashboard lights independently of the horn a
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+it('renders only visible mirror views and restores the renderer and showroom glass', () => {
+  const scene = new Scene();
+  const root = new Group();
+  const cabin = new PerspectiveCamera(60, 1, 0.1, 100);
+  scene.add(root);
+  root.add(cabin);
+  const silver = new MeshStandardMaterial();
+  const panes = ['Rearview_glass', 'Mirror_pane_L', 'Mirror_pane_R'].map((name, i) => {
+    const pane = new Mesh(new PlaneGeometry(0.2, 0.08), silver);
+    pane.name = name;
+    pane.position.set(i * 2, 0, -1);
+    root.add(pane);
+    return pane;
+  });
+  const road = driveScene(root, scene, new Drive(() => {}), cabin);
+  const previous = {};
+  const render = vi.fn(() => expect(panes.every(p => !p.visible)).toBe(true));
+  const setRenderTarget = vi.fn();
+  const renderer = { render, setRenderTarget, getRenderTarget: () => previous } as unknown as WebGLRenderer;
+  road.reflect(renderer, cabin, true);
+  expect(render).toHaveBeenCalledTimes(1);
+  expect(setRenderTarget).toHaveBeenLastCalledWith(previous);
+  expect(panes.every(p => p.visible && p.material !== silver)).toBe(true);
+  road.reflect(renderer, cabin, false);
+  expect(panes.every(p => p.material === silver)).toBe(true);
+  road.dispose();
 });

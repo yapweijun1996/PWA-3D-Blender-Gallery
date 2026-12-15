@@ -113,6 +113,8 @@
   "viewer.cancel": "Cancel",
   "viewer.retry": "Retry",
   "drive.start": "Test drive",
+  "drive.night": "Night drive",
+  "drive.sound": "Engine sound",
   "drive.rain": "Rain",
   "drive.slow": "Slow",
   "drive.fastWipers": "Fast wipers",

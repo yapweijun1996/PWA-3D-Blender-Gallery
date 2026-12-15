@@ -113,6 +113,8 @@
   "viewer.cancel": "取消",
   "viewer.retry": "重试",
   "drive.start": "试驾",
+  "drive.night": "夜间驾驶",
+  "drive.sound": "引擎音效",
   "drive.rain": "下雨",
   "drive.slow": "低速",
   "drive.fastWipers": "高速雨刷",

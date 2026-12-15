@@ -94,8 +94,10 @@ def wheel_openings(api, shell):
                     z = 0.289 + (rz + d) * math.sin(a)
                     # Flatten the crown over the tyre. Fade into the existing
                     # shoulder before the seam of the moving rear door.
-                    crown = math.exp(-((y - y0) / 0.156) ** 2)
-                    z -= (0.018 if front else 0.014) * crown * clamp(1 - d / 0.049)
+                    lip = clamp(1 - d / 0.049)
+                    crown = math.exp(-((y - y0) / 0.134) ** 2)
+                    z -= (0.025 if front else 0.018) * crown * lip
+                    y += 0.019 * math.cos(a) * max(0, math.cos(2 * a)) * lip
                     # Tuck the rear return into the quarter panel at the mudflap.
                     tuck = clamp((0.404 - z) / 0.107) if not front and y > y0 else 0
                     z += 0.036 * tuck
@@ -2073,7 +2075,8 @@ def instruments(api, tube, warm, orange, alloy):
         dial_print("km/h" if speed else "x1000 r/min", x, z + 0.016, 0.0075)
         if speed:
             box("Odometer recess", x, -0.410, z - 0.016, 0.049, 0.001, 0.011, black)
-            dial_print("0 1 9 8 5", x, z - 0.016, 0.009)
+            digits = label("Odometer digits", "01985.0", x, -0.409, z - 0.016, 0.009, warm, True)
+            digits.data.extrude = 0.00035
         # Model the pointer in pivot space, preserving the origin through glTF export.
         pointer = panel("Speed needle" if speed else "Tach needle",
                         [(-0.010, -0.002), (0.048, -0.0006), (0.048, 0.0006), (-0.010, 0.002)],
@@ -2086,7 +2089,9 @@ def instruments(api, tube, warm, orange, alloy):
             dial_print(value, x, 0.852 + dz, 0.010)
         for i in range(5):
             box("Gauge tick", x - 0.005, -0.412, 0.832 + i * 0.010, 0.007, 0.002, 0.0014, warm)
-        tube("Auxiliary needle", [(x + 0.009, -0.407, 0.852), (x - 0.008, -0.407, 0.861)], 0.0015, orange)
+        name = "Fuel needle" if high == "F" else "Temperature needle"
+        pointer = tube(name, [(0, 0, 0), (-0.019, 0, 0)], 0.0015, orange)
+        pointer.location = (x + 0.009, -0.407, 0.852)
     for side, sign in [("left", 1), ("right", -1)]:
         arrow = [(0.008, 0), (0.001, 0.006), (0.001, 0.0025), (-0.007, 0.0025),
                  (-0.007, -0.0025), (0.001, -0.0025), (0.001, -0.006)]

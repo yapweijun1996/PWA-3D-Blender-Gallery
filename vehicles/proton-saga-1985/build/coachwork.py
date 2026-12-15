@@ -205,7 +205,7 @@ def impact_strip(sign, z, height, extent, bow):
     edge = 0.810 if front else 0.820
     x0 = edge - radius
     y0 = extent - bow
-    end = 1.680 if front else 1.418
+    end = 1.680 if front else 1.502
     stations = []
     for x in np.linspace(0, x0, 13):
         stations.append((x, extent - bow * (x / x0) ** 2, 0, 1))
@@ -1252,11 +1252,11 @@ def tail():
             panel("Plate screw", circle, 2.094, 0.003, chrome, 0.0006)
     label("Rear display", "SAGA  1985", 0, 2.093, 0.729, 0.080, pearlescent, True)
     for name, text, x in [("Manufacturer", "PROTON", 0.468), ("Model", "SAGA", -0.502)]:
-        badge = label(name, text, x, 2.05, 0.866, 0.046, chrome, True)
+        badge = label(name, text, x, 2.05, 0.866, 0.040, chrome, True)
         badge.data.bevel_depth = 0.00045
         badge.data.bevel_resolution = 1
         badge.data.offset = 0.0006
-        badge.data.shear = 0.23
+        badge.data.shear = 0.15
         badge.data.extrude = 0.0025
     lock = [
         (0.014 * math.cos(a), 0.864 + 0.014 * math.sin(a))
@@ -1508,10 +1508,10 @@ def combine_lamp_parts():
 
 
 def combine_dashboard():
-    # Batch fixed details after text conversion. Leave the two pointer pivots,
+    # Batch fixed details after text conversion. Leave all four pointer pivots,
     # lamps and steering column separate for runtime animation.
     prefixes = ("Gauge tick", "Gauge print", "Gauge ring", "Dial face", "Needle cap",
-                "Auxiliary needle", "Control ", "Radio ", "Vent ", "Cassette ", "Heater print",
+                "Control ", "Radio ", "Vent ", "Cassette ", "Heater print",
                 "Slider ", "Temperature scale", "Column stalk", "Column grip", "Stalk collar")
     group = [o for o in objects if o.name.startswith(prefixes)]
     bpy.ops.object.select_all(action="DESELECT")
