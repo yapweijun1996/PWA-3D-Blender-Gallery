@@ -1512,7 +1512,7 @@ def combine_dashboard():
     # lamps and steering column separate for runtime animation.
     prefixes = ("Gauge tick", "Gauge print", "Gauge ring", "Dial face", "Needle cap",
                 "Control ", "Radio ", "Vent ", "Cassette ", "Heater print",
-                "Slider ", "Temperature scale", "Column stalk", "Column grip", "Stalk collar")
+                "Console ", "Fascia ", "Slider ", "Temperature scale", "Column stalk", "Column grip", "Stalk collar")
     group = [o for o in objects if o.name.startswith(prefixes)]
     bpy.ops.object.select_all(action="DESELECT")
     for o in group:

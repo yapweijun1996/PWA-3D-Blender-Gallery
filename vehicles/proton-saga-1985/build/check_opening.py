@@ -145,10 +145,29 @@ for joint in [o for o in meshes if o.name.startswith("Wiper coupler")]:
         assert len(contacts) == 1, (joint.name, prefix)
 print("Passed door lining, seal, latch, screen clearance and wiper joint checks.")
 
+deps = bpy.context.evaluated_depsgraph_get()
+
+# The original scan used to poke through both sides of the shift gaiter.
+# Probe the exposed horizontal ledges and the new insert on the knob.
+for xx in (-0.070, 0.070):
+    for yy in (-0.319, -0.194, -0.15):
+        hit, point, _, _, obj, _ = scene.ray_cast(deps, (xx, yy, 0.735), (0, 0, -1))
+        assert hit and obj.name == "Shift console", (xx, yy, obj.name if hit else "gap")
+        assert abs(point.z - 0.5005) < 0.0002, point
+hit, point, _, _, obj, _ = scene.ray_cast(deps, (0.005, -0.225, 0.75), (0, 0, -1))
+assert hit and obj.name.startswith("Dashboard details") and abs(point.z - 0.6935) < 0.0002, point
+
+# Each pressed crease has the same depth on both moving leaves.
+for sign in (-1, 1):
+    for yy in (-0.54, -0.18, 0.09, 0.195, 0.43, 0.73):
+        for z, width in [(0.640, 0.804), (0.657, 0.798)]:
+            hit, point, _, _, obj, _ = scene.ray_cast(deps, (sign, yy, z), (-sign, 0, 0))
+            assert hit and abs(sign * point.x - width) < 0.0002, (sign, yy, z, point)
+print("Passed console, gear insert and pressed door crease checks.")
+
 # Follow the centre shut line from the door shoulder to the roof.
 # At every height the two edges must be painted, with a recessed
 # stationary post between the moving leaves.
-deps = bpy.context.evaluated_depsgraph_get()
 for sign, side in ((1, "Left"), (-1, "Right")):
     for z in np.linspace(0.902, 1.237, 336):
         mid = 0.1555 + 0.2 * (z - 0.877)

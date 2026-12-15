@@ -1,4 +1,8 @@
-# 1985 Proton Saga · MDL-0815 · v27
+# 1985 Proton Saga · MDL-0815 · v28
+
+See the [v28 exterior and cabin comparisons](v28/README.md).
+
+## Archived v27 review
 
 See the [v27 body, mirror, instrument and night drive checks](v27/README.md).
 
