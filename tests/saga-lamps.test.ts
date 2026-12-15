@@ -91,6 +91,20 @@ it('drives the exported needles and dashboard lights independently of the horn a
     expect(lamp('right')).toBe(0);
     expect(lamp('head')).toBeGreaterThan(0);
     expect(lamp('fog')).toBe(0);
+    const repeaters: number[] = [];
+    const optics: string[] = [];
+    car.traverse((part) => {
+      if (!(part instanceof Mesh) || !(part.material instanceof MeshStandardMaterial)) return;
+      const mat = part.material;
+      if (mat.name === 'Plain Tangerine lens') repeaters.push(mat.emissiveIntensity);
+      if (mat.name === 'Fluted clear headlamp lens' || mat.name === 'Ruby lens') {
+        expect(mat.emissiveMap).toBeTruthy();
+        optics.push(mat.name);
+      }
+    });
+    expect(repeaters.filter(v => v > 0)).toHaveLength(2);
+    expect(repeaters.filter(v => v === 0)).toHaveLength(2);
+    expect(optics.sort()).toEqual(['Fluted clear headlamp lens', 'Fluted clear headlamp lens', 'Ruby lens', 'Ruby lens']);
     expect(tach.rotation.z).toBe(0);
     drive.step(0.5);
     road.render(1);
@@ -116,7 +130,19 @@ it('drives the exported needles and dashboard lights independently of the horn a
     expect(speed.rotation.z).toBeCloseTo(Math.PI / 3);
     expect(tach.rotation.z).toBeCloseTo(2 * Math.PI / 3);
     expect(speed.position.x).toBeCloseTo(-0.239, 3);
-    expect(car.getObjectByName('Steering_crest')!.parent).toBe(car.getObjectByName('Steering_rim')!.parent);
+    const column = car.getObjectByName('Steering_rim')!.parent!;
+    for (const name of ['Steering_crest', 'Steering_spoke_rib', 'Horn_pad_face', 'Horn_logo']) {
+      expect(car.getObjectByName(name)!.parent).toBe(column);
+    }
+    const rest = column.quaternion.clone();
+    drive.car.steer = 0.25;
+    drive.car.roll = 0.8;
+    road.render(1);
+    expect(column.quaternion.angleTo(rest)).toBeCloseTo(1.75);
+    const front = car.getObjectByName('Sport_wheel_front_left')!;
+    expect(front.rotation.y).toBeGreaterThan(0.25);
+    expect(car.getObjectByName('Sport_wheel_rear_left')!.rotation.y).toBe(0);
+    expect(front.rotation.x).toBeCloseTo(0.8);
   } finally {
     vi.unstubAllGlobals();
   }

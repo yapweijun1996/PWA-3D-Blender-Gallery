@@ -1,4 +1,8 @@
-# 1985 Proton Saga · MDL-0815 · v31
+# 1985 Proton Saga · MDL-0815 · v32
+
+See the [v32 exterior, cabin, lighting, wheels and 360° review](v32/README.md).
+
+## Archived v31 review
 
 See the [v31 panel gaps, seating and instrument checks](v31/README.md).
 

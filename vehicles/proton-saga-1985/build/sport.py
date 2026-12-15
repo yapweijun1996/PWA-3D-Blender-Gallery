@@ -45,87 +45,97 @@ def fit_wheels(material):
                     face([a[j - 1], a[j], b[j], b[j - 1]], mat, rounded)
 
         # All dimensions are in metres. Keep the original rolling radius and track.
-        lathe(
-            [
-                (-0.085, 0.189),
-                (-0.100, 0.208),
-                (-0.101, 0.248),
-                (-0.095, 0.275),
-                (-0.084, 0.283),
-                (0.084, 0.283),
-                (0.095, 0.275),
-                (0.101, 0.248),
-                (0.1, 0.212),
-                (0.088, 0.19),
-            ],
-            0,
-            60,
-        )
-        for x, r in [(0.1, 0.217), (0.101, 0.25), (0.098, 0.266)]:
-            lathe([(x - 0.001, r + 0.002), (x + 0.0018, r), (x - 0.001, r - 0.002)], 1)
+        # Round each shoulder into the sidewall and turn the bead back
+        # behind the alloy lip without changing the contact radius.
+        shoulder = [(0.085, 0.189), (0.095, 0.201), (0.100, 0.214),
+                    (0.101, 0.231), (0.100, 0.250), (0.098, 0.263),
+                    (0.094, 0.273), (0.087, 0.280), (0.079, 0.282)]
+        lathe([(-x, r) for x, r in shoulder] + list(reversed(shoulder)), 0, 80)
+        for x, r in [(0.100, 0.218), (0.100, 0.248), (0.098, 0.261)]:
+            lathe([(x - 0.001, r + 0.002), (x + 0.0013, r), (x - 0.001, r - 0.002)], 1, 80)
         for i in range(40):
             angle = tau * i / 40
-            for row in (-2, -1, 1, 2):
-                # Separate shoulder blocks and inner chevrons leave three open rain grooves.
-                lo, hi = (0.044, 0.089) if abs(row) == 2 else (0.004, 0.037)
-                sign = 1 if row > 0 else -1
-                corners = [
-                    (sign * x, angle + a + 0.93 * x)
-                    for x, a in [(lo, 0), (lo, 0.129), (hi, 0.129), (hi, 0)]
-                ]
-                if sign < 0:
-                    corners.reverse()
-                layers = [[point(x, r, a) for x, a in corners] for r in (0.28, 0.289)]
-                base, top = layers
-                face(top, 1)
-                for j in range(4):
-                    face([base[j - 1], base[j], top[j], top[j - 1]], 1)
+            for sign in (-1, 1):
+                # The inner and outer blocks are staggered. The outer row
+                # curls down the shoulder, leaving three open rain grooves.
+                for profile, offset in [
+                    ([(0.004, 0.289), (0.026, 0.289), (0.038, 0.288)], 0),
+                    ([(0.045, 0.288), (0.076, 0.287), (0.087, 0.284), (0.094, 0.276)], 0.037),
+                ]:
+                    rows = []
+                    for x, radius in profile:
+                        start = angle + offset + 1.18 * x
+                        rows.append([point(sign * x, r, start + a) for r, a in [
+                            (radius - 0.009, -0.006), (radius, 0),
+                            (radius, 0.127), (radius - 0.009, 0.133)
+                        ]])
+                    if sign < 0:
+                        rows.reverse()
+                    for a, b in itertools.pairwise(rows):
+                        for j in range(3):
+                            face([a[j], a[j + 1], b[j + 1], b[j]], 1)
+                    face(rows[0][::-1], 1)
+                    face(rows[-1], 1)
+        # Fine raised mould marks follow the sidewall between the bead rings.
+        for i in range(80):
+            a = tau * i / 80
+            rings = [[point(x - drop, r, a + v) for x, r, v in [
+                (0.1006, 0.251, 0), (0.0995, 0.258, 0.018),
+                (0.0995, 0.258, 0.028), (0.1006, 0.251, 0.010)
+            ]] for drop in (0.002, 0)]
+            base, crest = rings
+            face(crest, 1)
+            for j in range(4):
+                face([base[j - 1], base[j], crest[j], crest[j - 1]], 1)
         lathe([(-0.088, 0.192), (0.08, 0.192), (0.086, 0.181), (-0.088, 0.181)], 3)
         lathe(
-            [(0.073, 0.191), (0.092, 0.2), (0.099, 0.199), (0.1, 0.188), (0.092, 0.184), (0.078, 0.181)], 5
+            [(0.073, 0.191), (0.092, 0.2), (0.098, 0.199), (0.100, 0.197),
+             (0.100, 0.194), (0.098, 0.192), (0.093, 0.190), (0.092, 0.184), (0.078, 0.181)], 5, 80
         )
+        lathe([(0.096, 0.191), (0.097, 0.188), (0.096, 0.186), (0.091, 0.184)], 3, 80)
         lathe([(-0.04, 0.181), (0.025, 0.178), (0.025, 0.005)], 3)
         lathe([(0.025, 0.151), (0.03, 0.146), (0.03, 0.088)], 6, 36)
+        for radius in (0.104, 0.131, 0.143):
+            lathe([(0.0295, radius + 0.001), (0.0304, radius), (0.0295, radius - 0.001)], 3, 64)
         lathe([(0.021, 0.067), (0.08, 0.069), (0.088, 0.062), (0.088, 0.001)], 3, 32)
         lathe([(0.087, 0.034), (0.097, 0.032), (0.097, 0.025)], 5, 28)
         lathe([(0.095, 0.026), (0.099, 0.024), (0.099, 0.001)], 4, 24)
+        lathe([(0.098, 0.020), (0.0997, 0.019), (0.0997, 0.017), (0.098, 0.016)], 5, 36)
         for i in range(6):
             angle = tau * i / 6
             rings = []
+            # Two machined shoulders flank a satin recess. The spoke
+            # narrows at the waist and flares into the turned outer lip.
             for x, r, width in [
-                (0.089, 0.05, 0.024),
-                (0.082, 0.109, 0.016),
-                (0.094, 0.171, 0.021),
-                (0.087, 0.189, 0.032),
+                (0.084, 0.053, 0.020), (0.092, 0.070, 0.022),
+                (0.085, 0.102, 0.017), (0.086, 0.137, 0.016),
+                (0.094, 0.172, 0.022), (0.089, 0.189, 0.030),
             ]:
-                rings.append(
-                    [
-                        point(x + d, r, angle, l)
-                        for d, l in [
-                            (0, -width + 0.005),
-                            (0, width - 0.005),
-                            (-0.006, width),
-                            (-0.031, width),
-                            (-0.031, -width),
-                            (-0.006, -width),
-                        ]
-                    ]
-                )
+                section = [
+                    (0, -width + 0.004), (0, -0.48 * width), (-0.003, -0.32 * width),
+                    (-0.003, 0.32 * width), (0, 0.48 * width), (0, width - 0.004),
+                    (-0.005, width), (-0.027, width), (-0.027, -width), (-0.005, -width)
+                ]
+                rings.append([point(x + d, r, angle, l) for d, l in section])
             for a, b in itertools.pairwise(rings):
-                for j in range(6):
-                    face([a[j - 1], b[j - 1], b[j], a[j]], 2 if j in (0, 1, 2) else 3)
+                for j, mat in enumerate((2, 5, 2, 3, 2, 5, 2, 3, 3, 3)):
+                    face([a[j - 1], b[j - 1], b[j], a[j]], mat)
+            face(rings[0], 3)
+            face(rings[-1][::-1], 3)
         for i in range(4):
             angle = tau * (i + 0.5) / 4
             rings = [
                 [
-                    point(x, 0.045 + 0.007 * cos(tau * j / 6), angle, 0.007 * sin(tau * j / 6))
+                    point(x, 0.045 + radius * cos(tau * j / 6), angle, radius * sin(tau * j / 6))
                     for j in range(6)
                 ]
-                for x in (0.087, 0.095)
+                for x, radius in [(0.087, 0.011), (0.090, 0.010), (0.091, 0.008),
+                                  (0.096, 0.008), (0.097, 0.006)]
             ]
-            for j in range(6):
-                face([rings[0][j - 1], rings[0][j], rings[1][j], rings[1][j - 1]], 5)
-            face(rings[1], 5)
+            for k, (a, b) in enumerate(itertools.pairwise(rings)):
+                for j in range(6):
+                    face([a[j - 1], a[j], b[j], b[j - 1]], 3 if k == 0 else 5)
+            face(rings[-1], 2)
         data = bpy.data.meshes.new("Sport wheel " + side)
         data.from_pydata(vertices, [], faces)
         for mat in (rubber, tread, alloy, barrel, red, polished, disc):

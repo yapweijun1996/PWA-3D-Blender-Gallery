@@ -64,7 +64,7 @@ enamel["Base Color"].default_value = (0.320, 0.0032, 0.0048, 1)
 enamel["Metallic"].default_value = 0.0
 enamel["Roughness"].default_value = 0.36
 enamel["Specular IOR Level"].default_value = 0.13
-enamel["Coat Roughness"].default_value = 0.275
+enamel["Coat Roughness"].default_value = 0.30
 enamel["Coat Weight"].default_value = 0.32
 rubber = material("Black impact moulding", (0.006, 0.007, 0.009), 0.49)
 black = material("Recess shadow", (0.002, 0.003, 0.005), 0.85)
@@ -495,6 +495,83 @@ def display_plate():
     label("Display year", "1985", 0, -2.150, 0.351, 0.051, pearlescent)
 
 
+def lens_texture(mat, name, socket, values):
+    """Pack optical patterns into the GLB so they follow the lamp in orbit."""
+    h, w = values.shape[:2]
+    pixels = np.ones((h, w, 4), dtype=np.float32)
+    pixels[:, :, :3] = np.clip(values, 0, 1)**(1 / 2.2)
+    image = bpy.data.images.new(name, w, h, alpha=False)
+    image.pixels.foreach_set(pixels.ravel())
+    image.pack()
+    graph = mat.node_tree
+    tex = graph.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    shader = graph.nodes.get("Principled BSDF")
+    graph.links.new(tex.outputs["Color"], shader.inputs[socket])
+    if socket == "Emission Color":
+        # Keep the map in glTF. The Gallery controls intensity per circuit.
+        shader.inputs["Emission Strength"].default_value = 0.001
+
+
+def moulded_lenses():
+    # The auxiliary lights and mudflap lettering originally share the
+    # rear lens colours. Keep those parts on their plain finishes.
+    plain = {}
+    for obj in objects:
+        if obj.type == "MESH" and not obj.name.startswith("Rear lens"):
+            for slot in obj.material_slots:
+                mat = slot.material
+                if mat in (amber, white):
+                    if mat not in plain:
+                        plain[mat] = mat.copy()
+                        plain[mat].name = "Plain " + mat.name
+                    slot.material = plain[mat]
+    # The horizontal ridges are geometry. Cross-cut facets scatter light
+    # from the reflector and remain visible when the brake circuit is on.
+    v, u = (np.indices((128, 256)) + 0.5) / np.array([128, 256])[:, None, None]
+    for mat, count in [(prism, 39), (stop, 32), (amber, 36), (white, 9)]:
+        a = math.tau * count * u
+        b = math.tau * 18 * v
+        border = np.minimum(np.minimum(u, 1 - u) * 2, np.minimum(v, 1 - v))
+        facets = 0.12 * np.sin(a) + 0.09 * np.cos(b) + 0.09 * np.sin(a + b)
+        rim = np.clip(border / 0.055, 0, 1)
+        if mat == prism:
+            pitch = np.where(v < 0.22, a * 0.72, a)
+            shade = (0.75 + 0.17 * np.cos(pitch) + 0.025 * np.sin(b)) * (0.70 + 0.30 * rim)
+        else:
+            shade = (0.83 + facets) * (0.55 + 0.45 * rim)
+        tint = mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value[:3]
+        lens_texture(mat, mat.name + " facets", "Base Color", shade[:, :, None] * tint)
+        if mat == stop:
+            beam = np.exp(-6 * ((u - 0.48)**2 + (v - 0.5)**2))
+            glow = (0.38 + 0.58 * beam + facets * 0.55) * (0.55 + 0.45 * rim)
+            lens_texture(mat, "Stop lamp diffusion", "Emission Color", glow[:, :, None])
+
+    for obj in objects:
+        if obj.type != "MESH" or not obj.name.startswith(("Rear lens", "Fluted corner lens")):
+            continue
+        data = obj.data
+        if obj.name.startswith("Rear lens"):
+            # Triangulate concave caps before glTF calculates UV tangents.
+            bm = bmesh.new()
+            bm.from_mesh(data)
+            bmesh.ops.triangulate(bm, faces=[face for face in bm.faces if len(face.verts) > 4])
+            bm.to_mesh(data)
+            bm.free()
+        uv = data.uv_layers.new()
+        xyz = np.array([v.co[:] for v in data.vertices])
+        # Unfold the corner along its return, preserving pitch around the bend.
+        across = abs(xyz[:, 0])
+        if obj.active_material == prism:
+            across = across + xyz[:, 1]
+        elif obj.name.startswith("Rear lens indicator"):
+            across = across - xyz[:, 1]
+        coords = np.column_stack((across, xyz[:, 2]))
+        coords = (coords - coords.min(axis=0)) / np.maximum(np.ptp(coords, axis=0), 0.001)
+        for loop in data.loops:
+            uv.data[loop.index].uv = coords[loop.vertex_index]
+
+
 def headlamp_optics():
     # Moulded lens with a fine perimeter, wide lower prisms and two
     # banks of vertical flutes under the brow. Both lamps share the UVs.
@@ -504,7 +581,12 @@ def headlamp_optics():
     phase = math.tau * u * np.where(edge < 0.075, 64, band)
     ribs = np.minimum(abs(v - 0.36), abs(v - 0.78))
     lip = np.maximum(0, 1 - np.minimum(abs(edge - 0.075), ribs) / 0.012)
-    slope = 0.29 * np.sin(phase) + 0.038 * np.sin(3 * phase)
+    # Keep the bulb hot while letting the perimeter and flutes read at night.
+    focus = np.exp(-12 * ((u - 0.5)**2 + 0.72 * (v - 0.5)**2))
+    glow = (0.10 + 0.88 * focus**1.6 + 0.075 * np.cos(phase)) * np.clip(edge / 0.095, 0.18, 1)
+    lens_texture(bpy.data.materials["Fluted clear headlamp lens"], "Dipped beam diffusion",
+                 "Emission Color", glow[:, :, None])
+    slope = 0.36 * np.sin(phase) + 0.048 * np.sin(3 * phase)
     pitch = lip * 0.24 + np.where(edge < 0.075, 0.21, 0.05) * np.sin(32 * math.tau * v)
     pixels = np.ones((256, 512, 4), dtype=np.float32)
     pixels[:, :, 0] = 0.5 + 0.5 * slope
@@ -1530,6 +1612,13 @@ def combine_lamp_parts():
 
 
 def combine_dashboard():
+    # Keep the horn ribs with the moving pad in one draw call.
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objects:
+        if obj.name.startswith(("Horn pad grip", "Horn pad edge", "Horn pad face")):
+            obj.select_set(True)
+    bpy.context.view_layer.objects.active = objects["Horn pad face"]
+    bpy.ops.object.join()
     # Batch fixed details after text conversion. Leave all four pointer pivots,
     # lamps and steering column separate for runtime animation.
     prefixes = ("Gauge tick", "Gauge print", "Gauge ring", "Dial face", "Needle cap",
@@ -1601,6 +1690,7 @@ bpy.context.view_layer.objects.active = objects["Shell"]
 bpy.ops.object.convert(target="MESH")
 combine_lamp_parts()
 combine_dashboard()
+moulded_lenses()
 # Set the backs of the raised letters into the actual curved boot surface.
 deck = objects["Deck"]
 for name in ("Manufacturer", "Model"):

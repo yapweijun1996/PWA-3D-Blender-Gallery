@@ -25016,17 +25016,17 @@
         "detailed"
       ],
       "publishedAt": "2026-12-07",
-      "bytes": 10568632,
+      "bytes": 11646260,
       "license": "CC-BY-4.0",
       "author": "Yap Wei Jun (original work)",
       "source": "Tripo-generated sedan refined locally with custom Blender geometry, glazing, cabin and wheels.",
-      "version": "31",
-      "triangles": 287484,
+      "version": "32",
+      "triangles": 325236,
       "thumbnail": "thumbnails/proton-saga-1985-coachwork.jpg",
       "asset": {
         "path": "models/proton-saga-1985-coachwork.glb",
-        "bytes": 10568632,
-        "sha256": "5bc857c55bb56447b80051f810e49c736b647576d40c783b06eaa9f18e9265ee"
+        "bytes": 11646260,
+        "sha256": "45d0dfac02c92755937707431472e330bef22a3d5c533ebc59ce58b5da73b1d2"
       },
       "status": "verified",
       "collections": [

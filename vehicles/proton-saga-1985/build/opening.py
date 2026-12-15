@@ -941,8 +941,14 @@ def build(api):
     shell.update()
     fit_shoulders(shell)
 
+    def smooth_step(t):
+        u = max(0, min(1, t))
+        return u * u * (3 - 2 * u)
+
     def crown_normal(x, y):
-        lateral = np.interp(abs(x), [0, 0.37, 0.46, 0.5, 0.53, 0.56], [0, 0.12, 0.19, 0.32, 0.64, 1.65])
+        # A shallow transverse arch rolls progressively into the drip rail.
+        u = min(1.03, abs(x) / 0.56)
+        lateral = 0.155 * u + 0.134 * u**5 + 1.31 * u**17
         rake = np.interp(y, [-0.28, -0.235, -0.2, -0.08, 0.75, 0.98, 1.025, 1.062],
                          [-0.95, -0.46, -0.19, -0.08, 0.06, 0.15, 0.32, 0.83])
         return Vector((math.copysign(lateral, x), rake, 1)).normalized()
@@ -1064,20 +1070,17 @@ def build(api):
             slope = np.interp(z, [0.89, 0.914, 0.946, 1.04], [2.3, 1.45, 0.78, 0.51])
             target = Vector((math.copysign(1, x), -0.33, slope)).normalized()
             normals[i] = Vector(normals[i]).lerp(target, falloff).normalized()[:]
-        # Follow the rake of the screen on the inboard side of the C post
-        # and roll into the pressed shoulder on its outer face.
-        if 0.885 < y < 1.43 and 0.795 < z < 1.316 and abs(x) > 0.45:
-            roll = np.clip((abs(x) - (0.64 - 0.45 * (z - 1))) / 0.085, 0, 1)
-            slope = np.interp(
-                z, [0.80, 0.84, 0.90, 0.96, 1.05, 1.23, 1.29], [0.25, 0.38, 0.62, 0.69, 0.51, 0.43, 0.68]
-            )
-            ramp = max(0, min(1, (y + z - 2.165) / 0.113))
-            reach = max(ramp, (y - 1.135) / 0.065)
-            reach = max(reach, min((y - 0.885) / 0.106, (z - 1.050) / 0.107))
-            weight = min(1, (1.316 - z) / 0.069, (z - 0.795) / 0.062, reach)
-            rear = np.clip((y + z - 2.235) / 0.125, 0, 1) * (1 - roll)
-            target = Vector((math.copysign(1 - 0.8 * rear, x), rear * 0.84, slope + 0.41 * rear)).normalized()
-            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+        # Measure progress towards the backlight along its rake. Lateral
+        # scan noise otherwise bends the reflected strip at each triangle.
+        if 0.795 < y < 1.43 and 0.795 < z < 1.335 and abs(x) > 0.45:
+            station = y + 1.06 * (z - 1)
+            wrap = smooth_step((station - 1.085) / 0.326)
+            slope = np.interp(z, [0.795, 0.89, 0.963, 1.08, 1.22, 1.305],
+                              [0.24, 0.55, 0.64, 0.49, 0.46, 0.68])
+            target = Vector((math.copysign(1 - 0.71 * wrap, x), 0.70 * wrap, slope + 0.39 * wrap))
+            reach = max((station - 1.017) / 0.138, (y - 1.09) / 0.103, (z - 1.034) / 0.097)
+            weight = smooth_step(min((y - 0.795) / 0.121, (z - 0.795) / 0.088, reach))
+            normals[i] = Vector(normals[i]).lerp(target.normalized(), weight).normalized()[:]
         # Match the apron over its full overlap with the lower screen
         # corners. Otherwise the C-post highlight ends at a triangle edge.
         if 1.19 < y < 1.945 and 0.74 < z < 1.10 and abs(x) > 0.539:
@@ -1097,7 +1100,7 @@ def build(api):
             weight = min(1, (z - 1.235) / 0.038, (0.585 - abs(x)) / 0.044,
                          (y + 0.32) / 0.041, (1.12 - y) / 0.065)
             target = crown_normal(x, y)
-            normals[i] = Vector(normals[i]).lerp(target, weight).normalized()[:]
+            normals[i] = Vector(normals[i]).lerp(target, smooth_step(weight)).normalized()[:]
         if -0.64 < y < -0.30 and 0.975 < z < 1.218 and abs(x) > 0.5:
             weight = min(1, (z - 0.975) / 0.054, (1.218 - z) / 0.057, (y + 0.64) / 0.07, (-0.3 - y) / 0.07)
             target = Vector((math.copysign(1, x), -0.27, 0.64)).normalized()
@@ -2185,10 +2188,14 @@ def centre_stack(api, tube, warm, orange, vinyl, alloy):
         box("Vent surround", x, -0.446, 0.805, w + 0.009, 0.019, 0.081, alloy, 0.005)
         box("Air outlet", x, -0.442, 0.805, w, 0.023, 0.074, black, 0.005)
         for i in range(5):
-            box("Vent blade", x, -0.427, 0.779 + 0.013 * i, w - 0.009, 0.007, 0.0025, vinyl)
+            blade = box("Vent blade", x, -0.427, 0.779 + 0.013 * i, w - 0.009,
+                        0.010, 0.0024, vinyl, 0.0007)
+            tilt(blade, "X", -0.24)
         for s in (-1, 1):
             box("Vent fin", x + s * w * 0.19, -0.430, 0.805, 0.002, 0.005, 0.061, vinyl)
-        box("Vent tab", x, -0.421, 0.805, 0.021, 0.006, 0.005, alloy, 0.001)
+        box("Vent tab", x, -0.421, 0.805, 0.023, 0.009, 0.009, rubber, 0.002)
+        for k in range(-2, 3):
+            box("Vent grip", x + 0.0037 * k, -0.416, 0.805, 0.0013, 0.0016, 0.006, alloy, 0.0004)
         tab = x + (w / 2 - 0.008) * (1 if x > 0 else -1)
         box("Vent track", tab, -0.423, 0.805, 0.009, 0.009, 0.067, rubber, 0.001)
         box("Vent roller", tab, -0.418, 0.811, 0.007, 0.005, 0.026, alloy, 0.001)
@@ -2315,6 +2322,33 @@ def console_details(api, tube, warm, vinyl, alloy):
     box("Console brake recess", 0, -0.027, 0.500, 0.056, 0.181, 0.007, black, 0.003)
     tube("Parking brake", [(0, 0.077, 0.467), (0, -0.077, 0.551)], 0.016, rubber)
     tube("Console brake tip", [(0, -0.077, 0.551), (0, -0.087, 0.556)], 0.007, alloy)
+
+
+def steering_grip(mesh, rubber):
+    """Mould the grip about the viewer's inclined steering axis."""
+    center = Vector((-0.334, -0.287, 0.826))
+    up = Vector((0, -0.39, 1)).normalized()
+    axis = Vector((0, 1, 0.39)).normalized()
+    points, faces = [], []
+    segments, section = 128, 16
+    for i in range(segments):
+        a = math.tau * i / segments
+        radial = Vector((math.cos(a), 0, 0)) + up * math.sin(a)
+        thumb = math.exp(-((math.sin(a) - 0.29) / 0.16)**2)
+        for j in range(section):
+            b = math.tau * j / section
+            inside = max(0, -math.cos(b))
+            # The inside swells above each spoke. A shallow parting line
+            # runs along the inside of the moulded rubber.
+            r = 0.015 + inside * (0.004 * thumb + 0.001 * math.cos(32 * a))
+            if j == section // 2:
+                r -= 0.0014
+            points.append(center + (0.174 + r * math.cos(b)) * radial + 0.017 * math.sin(b) * axis)
+            row, following = i * section, (i + 1) % segments * section
+            k = (j + 1) % section
+            faces.append((row + j, row + k, following + k, following + j))
+    rim = mesh("Steering rim", points, faces, rubber)
+    rim.data.shade_smooth()
 
 
 def seating(api, cloth, soft, alloy):
@@ -2485,6 +2519,10 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     # Stop below the rounded dashboard corners at the base of the screen.
     box("Firewall lining", 0, -0.75, 0.594, 1.247, 0.07, 0.532, black, 0.014)
     box("Padded dashboard", 0, -0.623, 0.805, 1.181, 0.348, 0.148, vinyl, 0.031)
+    for sign in (-1, 1):
+        for i in range(28):
+            x = sign * (0.136 + 0.014 * i)
+            box("Fascia demister", x, -0.746, 0.879, 0.008, 0.026, 0.0014, black, 0.0005)
     box("Lower fascia", 0, -0.597, 0.685, 1.132, 0.268, 0.171, rubber, 0.021)
     box("Glove compartment", 0.341, -0.452, 0.681, 0.416, 0.034, 0.127, vinyl, 0.01)
     fascia_details(api, vinyl, alloy)
@@ -2518,6 +2556,9 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     instruments(api, tube, warm, orange, alloy)
     centre_stack(api, tube, warm, orange, vinyl, alloy)
     box("Clock housing", 0, -0.565, 0.893, 0.137, 0.08, 0.043, rubber, 0.007)
+    box("Fascia clock aperture", 0, -0.525, 0.893, 0.103, 0.004, 0.031, black, 0.0015)
+    for s in (-1, 1):
+        box("Fascia clock button", s * 0.058, -0.524, 0.893, 0.006, 0.006, 0.011, vinyl, 0.002)
     api["label"]("Digital clock", "12:00", 0, -0.522, 0.892, 0.026, warm, True)
     for x in [-0.105, -0.033, 0.039]:
         tube("Fascia pedal arm", [(x - 0.294, -0.668, 0.637), (x - 0.294, -0.612, 0.451)], 0.008, black)
@@ -2526,19 +2567,7 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
             box("Fascia pedal rib", x - 0.294, -0.599, 0.426 + i * 0.010, 0.039, 0.004, 0.004, black, 0.001)
     tube("Steering shaft", [(-0.334, -0.445, 0.745), (-0.334, -0.29, 0.822)], 0.048, black)
 
-    def wheel(x, z):
-        return (-0.334 + x, -0.287 - 0.39 * z, 0.826 + z)
-
-    tube(
-        "Steering rim",
-        [
-            wheel(0.174 * math.cos(a), 0.163 * math.sin(a))
-            for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)
-        ],
-        0.016,
-        rubber,
-        closed=True,
-    )
+    steering_grip(api["mesh"], rubber)
     # The rim, flat spokes and horn pad share the inclined steering shaft.
     for s in [-1, 1]:
         spoke = [(0.029, 0.016), (0.058, -0.033), (0.082, -0.063),
@@ -2546,6 +2575,11 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
                  (0.055, -0.101), (0.026, -0.066)]
         api["panel"]("Steering spoke", [(-0.334 + s * x, 0.826 + z) for x, z in spoke],
                      lambda x, z: -0.287 - 0.39 * (z - 0.826), 0.036, vinyl, 0.006)
+        # A shallow rib and end return follow each spoke into the grip.
+        moulding = [(0.07, -0.073), (0.15, -0.071), (0.14, -0.091),
+                    (0.084, -0.091), (0.076, -0.087)]
+        api["panel"]("Steering spoke rib", [(-0.334 + s * x, 0.826 + z) for x, z in moulding],
+                     lambda x, z: -0.269 - 0.39 * (z - 0.826), 0.004, rubber, 0.0017)
         tube("Column stalk", [(-0.33, -0.36, 0.794), (-0.33 + s * 0.177, -0.35, 0.825)], 0.007, rubber)
         tube("Column grip", [(-0.33 + s * 0.133, -0.35, 0.817), (-0.33 + s * 0.181, -0.35, 0.826)], 0.012, black)
         for k in (0.14, 0.165):
@@ -2554,10 +2588,16 @@ def cabin(api, tube, vinyl, cloth, soft, alloy):
     def centre(name, x, z, lift, width, depth, height, mat, bevel):
         part = box(name, -0.334 + x, -0.287 - 0.39 * z + lift, 0.826 + z, width, depth, height, mat, bevel)
         tilt(part, "X", 0.372)
+        part.modifiers[0].segments = 4 if bevel >= 0.004 else 1
         return part
 
     centre("Horn pad", 0, -0.017, 0.007, 0.096, 0.062, 0.127, rubber, 0.012)
-    centre("Horn pad face", 0, -0.017, 0.040, 0.085, 0.012, 0.112, vinyl, 0.006)
+    centre("Horn pad edge", 0, -0.017, 0.035, 0.090, 0.009, 0.118, black, 0.004)
+    centre("Horn pad face", 0, -0.017, 0.040, 0.085, 0.012, 0.112, vinyl, 0.005)
+    for side in (-1, 1):
+        for i in range(6):
+            centre("Horn pad grip", side * 0.030, -0.036 + 0.007 * i,
+                   0.046, 0.012, 0.002, 0.002, rubber, 0.0006)
     centre("Horn pad inset", 0, -0.019, 0.047, 0.041, 0.003, 0.056, rubber, 0.0006)
     api["panel"]("Steering crest", [(-0.334 + x, 0.821 + z) for x, z in
                  [(0, 0.015), (-0.014, 0.002), (0, -0.021), (0.014, 0.002)]],

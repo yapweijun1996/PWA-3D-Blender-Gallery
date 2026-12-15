@@ -96,7 +96,7 @@ function lamps(root: Group) {
     else if (m.name.startsWith('Fog_lamp')) key = 'fog';
     else if (mat === 'Ruby lens') key = 'stop';
     else if (mat === 'Clear corner reflector' && m.name.startsWith('Rear_lens')) key = 'reverse';
-    else if (mat === 'Tangerine lens' || /^(Left|Right) indicator/.test(mat)) {
+    else if (mat === 'Tangerine lens' || mat === 'Plain Tangerine lens' || /^(Left|Right) indicator/.test(mat)) {
       key = new Box3().setFromObject(m).getCenter(new Vector3()).x > 0 ? 'left' : 'right';
     } else return;
     // glTF shares materials between several lenses. Split the electrical circuits.
@@ -176,7 +176,9 @@ function lamps(root: Group) {
       sprite.onBeforeRender = (_renderer, _scene, camera) => {
         root.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld));
         const facing = Math.sign(z) * eye.sub(sprite.position).normalize().z;
-        sprite.material.opacity = 0.8 * MathUtils.smoothstep(facing, 0.08, 0.65);
+        // Leave the moulded lens visible around the bright bulb.
+        const strength = key === 'head' ? 0.39 : key === 'stop' ? 0.59 : 0.8;
+        sprite.material.opacity = strength * MathUtils.smoothstep(facing, 0.08, 0.65);
       };
       root.add(sprite);
       effects.push({ key, object: sprite });
