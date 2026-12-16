@@ -25152,6 +25152,44 @@
       "status": "qa-pending",
       "bytes": 4288072,
       "triangles": 151826
+    },
+    {
+      "id": "MDL-0821",
+      "title": "2023 Proton Saga MC2 | Ruby Red",
+      "description": "Right-hand-drive Malaysian sedan in Ruby Red. Choose from 14 animation clips to open the doors, bonnet or boot, move the wheels or inspect the lights.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "sedan",
+        "proton",
+        "saga",
+        "malaysia",
+        "2023",
+        "mc2",
+        "ruby",
+        "rhd",
+        "animated"
+      ],
+      "publishedAt": "2026-12-17",
+      "bytes": 4998140,
+      "license": null,
+      "author": null,
+      "source": "Unofficial reconstruction refined from the project owner's red sedan GLB. Interior and mechanical details are approximate.",
+      "version": "22",
+      "triangles": 280655,
+      "thumbnail": "thumbnails/proton-saga-2023-compact-plus.jpg",
+      "asset": {
+        "path": "models/proton-saga-2023-compact-plus.glb",
+        "bytes": 4998140,
+        "sha256": "2f56bf43d660d347e3ccf2bf8cc4d4d1e345fb2fda40b6ed02122553307aafb7"
+      },
+      "status": "qa-pending",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
     }
   ]
 }
