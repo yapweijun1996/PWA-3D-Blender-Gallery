@@ -19,7 +19,10 @@ import {
 import { showroomFinish } from './showroom-finish';
 import { driveMirrors } from './drive-mirrors';
 import { circuit, paintTexture } from './circuit';
-import { Drive, TYRE_RADIUS, WHEELBASE, type Light } from './drive';
+import { Drive, type Light } from './drive';
+import { myviDisplay, myviLights, type myviRig, myviUprights } from './myvi-setup';
+import { installMyviDials } from './myvi-dials';
+import { installWingMirrors } from './wing-mirrors';
 
 type Circuit = Light | 'reverse';
 
@@ -249,17 +252,32 @@ function lamps(root: Group) {
   };
 }
 
-export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: PerspectiveCamera) {
-  const updateLights = lamps(root);
-  const mirrors = driveMirrors(root, scene);
+export function driveScene(
+  root: Group, scene: Scene, drive: Drive, cabin: PerspectiveCamera, myvi?: ReturnType<typeof myviRig>,
+) {
+  const updateLights = myvi ? myviLights(root) : lamps(root);
+  const updateDisplay = myvi ? myviDisplay(root) : undefined;
+  const updateDials = myvi ? installMyviDials(root) : undefined;
+  const mirrors = myvi ? undefined : driveMirrors(root, scene);
+  const liveWingMirrors = myvi ? installWingMirrors(root) : undefined;
   const finish = showroomFinish(root);
-  const wheels = root.children.filter((o) => o.name.startsWith('Sport_wheel_'));
+  const wheels = myvi?.wheels ?? root.children.filter((o) => o.name.startsWith('Sport_wheel_'));
+  const uprights = myvi ? myviUprights(root, wheels) : undefined;
   const column = new Group();
-  column.position.set(-0.334, 0.826, 0.287);
+  if (myvi) column.position.set(-0.348, 0.854, 0.371);
+  else column.position.set(-0.334, 0.826, 0.287);
   const axis = new Vector3(0, 0.39, -1).normalize();
   root.add(column);
-  for (const m of [...root.children]) {
-    if (/^(Steering_(rim|spoke|crest)|Horn_(pad|logo))/.test(m.name)) column.attach(m);
+  if (myvi) {
+    const pieces: Mesh[] = [];
+    root.traverse((item) => {
+      if (item instanceof Mesh && item.userData.vehiclePart === 'steering') pieces.push(item);
+    });
+    for (const piece of pieces) column.attach(piece);
+  } else {
+    for (const item of [...root.children]) {
+      if (/^(Steering_(rim|spoke|crest)|Horn_(pad|logo))/.test(item.name)) column.attach(item);
+    }
   }
   const selector = root.getObjectByName('Gear_selector');
   const folds = root.children.filter(o => o.name.startsWith('Shift_gaiter')).sort((a, b) => a.name.localeCompare(b.name));
@@ -269,7 +287,10 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   root.add(consoleView);
   const camera = new PerspectiveCamera(49, 1, 0.04, 350);
   const driver = cabin.clone();
-  driver.position.set(-0.303, 1.14, -0.083);
+  if (myvi) {
+    driver.position.set(-0.314, 1.147, -0.085);
+    driver.far = 350;
+  } else driver.position.set(-0.303, 1.14, -0.083);
   driver.fov = 78;
   root.add(driver);
   const shade = paintTexture(128, (c) => {
@@ -284,7 +305,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
     new PlaneGeometry(3.6, 6.6),
     new MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false }),
   );
-  shadow.position.set(0.26, -0.004, 0.15);
+  shadow.position.set(myvi ? 0 : 0.26, -0.004, myvi ? 0 : 0.15);
   shadow.rotation.x = -Math.PI / 2;
   root.add(shadow);
   const target = new Vector3();
@@ -296,18 +317,26 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
   const wetNightFog = new Fog(0x142035, 10, 78);
   const studio = new Color(0x202937);
   return {
-    reflect: mirrors.render,
+    reflect(renderer: Parameters<ReturnType<typeof driveMirrors>['render']>[0], eye: PerspectiveCamera, inside: boolean) {
+      mirrors?.render(renderer, eye, inside);
+      liveWingMirrors?.(inside || drive.active);
+    },
     render(aspect: number, height = 900) {
       const car = drive.car;
       root.position.set(car.x, 0, car.z);
       root.rotation.y = car.yaw;
       for (const wheel of wheels) {
-        const steering = wheel.name.includes('_front_')
-          ? Math.atan2(WHEELBASE * Math.tan(car.steer), WHEELBASE - wheel.position.x * Math.tan(car.steer))
+        // The inspection mixer owns Myvi axles while the car is parked.
+        if (myvi && !drive.active && !course?.group.parent) continue;
+        const front = myvi ? wheel.name.startsWith('Front') : wheel.name.includes('_front_');
+        const steering = front
+          ? Math.atan2(drive.wheelbase * Math.tan(car.steer), drive.wheelbase - wheel.position.x * Math.tan(car.steer))
           : 0;
         // The outside tyre covers a longer path than the inside tyre.
-        const roll = car.roll - wheel.position.x * car.yaw / TYRE_RADIUS;
+        const roll = car.roll - wheel.position.x * car.yaw / drive.tyreRadius;
         wheel.rotation.set(roll, steering, 0, 'YXZ');
+        const upright = uprights?.get(wheel.name);
+        if (upright) upright.rotation.y = steering;
       }
       column.quaternion.setFromAxisAngle(axis, car.steer * 7);
       if (selector) {
@@ -321,6 +350,8 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
       shadow.visible = drive.active;
       finish.show(!drive.active);
       updateLights(drive);
+      updateDials?.(drive);
+      updateDisplay?.(drive);
       if (!drive.active) {
         if (course?.group.parent) {
           course.group.removeFromParent();
@@ -329,7 +360,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
         scene.background = drive.wipers?.rain || drive.lights.size ? studio : null;
         return;
       }
-      if (!course) course = circuit();
+      if (!course) course = circuit(myvi ? 'MYVI   /   2017' : undefined);
       if (!course.group.parent) scene.add(course.group);
       course.lighting(drive.night);
       const wet = drive.wipers?.rain;
@@ -363,7 +394,7 @@ export function driveScene(root: Group, scene: Scene, drive: Drive, cabin: Persp
       return view;
     },
     dispose() {
-      mirrors.dispose();
+      mirrors?.dispose();
       finish.dispose();
       if (!course) return;
       course.group.removeFromParent();

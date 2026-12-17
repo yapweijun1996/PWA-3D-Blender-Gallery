@@ -114,3 +114,36 @@ describe('fetchVerifiedAsset', () => {
     await expect(fetchVerifiedAsset('/x', { path: 'models/x.glb', bytes: bad.length, sha256: createHash('sha256').update(bad).digest('hex') })).rejects.toMatchObject({ code: 'invalid' });
   });
 });
+
+describe('Meshopt gallery assets', () => {
+  const asset = readFileSync('public/models/perodua-myvi-2017-v27.glb');
+  const required = ['EXT_meshopt_compression'];
+  const view = (count: number, offset = 0) => ({
+    byteLength: count * 8,
+    extensions: { EXT_meshopt_compression: {
+      buffer: 0, byteOffset: offset, byteLength: 1, byteStride: 8, count, mode: 'ATTRIBUTES',
+    } },
+  });
+  function fixture(views: object[]) {
+    const json = makeGlb({ ...ok, extensionsRequired: required, bufferViews: views });
+    const buffer = new Uint8Array(json.byteLength + 12);
+    buffer.set(new Uint8Array(json));
+    const dv = new DataView(buffer.buffer);
+    dv.setUint32(8, buffer.byteLength, true);
+    dv.setUint32(json.byteLength, 4, true);
+    dv.setUint32(json.byteLength + 4, 0x004e4942, true);
+    return buffer.buffer;
+  }
+  it('accepts the published V27 asset within its transfer budget', () => {
+    expect(asset.byteLength).toBeLessThan(8_000_000);
+    expect(validateGlb(toAB(asset))).toEqual({ ok: true });
+  });
+  it('bounds total expanded bytes across views', () => {
+    expect(validateGlb(fixture([view(2_000_000), view(2_000_000)]))).toMatchObject({ reason: 'over-limit' });
+  });
+  it('rejects invalid counts, mismatched strides and ranges outside the embedded binary', () => {
+    for (const v of [view(-1), view(2, 5), { ...view(3), byteLength: 4 }]) {
+      expect(validateGlb(fixture([v]))).toMatchObject({ reason: 'bad-json' });
+    }
+  });
+});

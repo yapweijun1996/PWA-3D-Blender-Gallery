@@ -1,7 +1,7 @@
 /**
  * Structural validation of a GLB before it is handed to any decoder.
  * Pure function: only looks at bytes. Rejects anything that could pull in external resources
- * or needs decoders we do not ship (Draco, meshopt, Basis).
+ * or needs decoders we do not ship (Draco, Basis).
  */
 export type GlbRejection =
   | 'too-small'
@@ -16,12 +16,13 @@ export type GlbRejection =
 
 export type GlbCheck = { ok: true } | { ok: false; reason: GlbRejection; detail?: string };
 
-/** Extensions GLTFLoader handles with no extra decoder. Anything else in extensionsRequired is refused. */
+/** Extensions supported by the gallery's local loader. Anything else in extensionsRequired is refused. */
 export const ALLOWED_REQUIRED_EXTENSIONS: ReadonlySet<string> = new Set([
   'KHR_materials_unlit',
   'KHR_texture_transform',
   'KHR_materials_emissive_strength',
   'KHR_mesh_quantization',
+  'EXT_meshopt_compression',
   // WebP textures are decoded by the browser itself (no extra decoder code), supported natively by GLTFLoader.
   'EXT_texture_webp',
 ]);
@@ -47,9 +48,17 @@ export interface GlbFacts {
 }
 
 /** Call only on bytes that already passed validateGlb. */
-export function inspectGlb(bytes: ArrayBuffer): GlbFacts {
+function header(bytes: ArrayBuffer): Record<string, unknown> {
   const jsonLen = new DataView(bytes).getUint32(12, true);
-  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 20, jsonLen))) as Record<string, unknown>;
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes, 20, jsonLen)));
+}
+
+export function requiresMeshopt(bytes: ArrayBuffer): boolean {
+  return arr(header(bytes).extensionsRequired).includes('EXT_meshopt_compression');
+}
+
+export function inspectGlb(bytes: ArrayBuffer): GlbFacts {
+  const json = header(bytes);
   return { animated: arr(json.animations).length > 0, rigged: arr(json.skins).length > 0 };
 }
 
@@ -64,7 +73,7 @@ export function validateGlb(bytes: ArrayBuffer): GlbCheck {
 
   let json: Record<string, unknown>;
   try {
-    const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes, 20, jsonLen)));
+    const parsed: unknown = header(bytes);
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return { ok: false, reason: 'bad-json' };
     json = parsed as Record<string, unknown>;
   } catch {
@@ -84,6 +93,30 @@ export function validateGlb(bytes: ArrayBuffer): GlbCheck {
 
   if (arr(json.nodes).length > GLB_LIMITS.maxNodes || arr(json.meshes).length > GLB_LIMITS.maxMeshes || arr(json.accessors).length > GLB_LIMITS.maxAccessors || arr(json.images).length > GLB_LIMITS.maxImages) {
     return { ok: false, reason: 'over-limit' };
+  }
+  // The encoded file size does not bound the memory allocated by the decoder.
+  // Support only self-contained, unfiltered index sequences and vertex streams.
+  if (arr(json.extensionsRequired).includes('EXT_meshopt_compression')) {
+    let decodedBytes = 0;
+    const binBytes = bytes.byteLength - 28 - jsonLen;
+    for (const item of arr(json.bufferViews)) {
+      const view = item as { byteLength?: number; extensions?: Record<string, unknown> };
+      const ext = view?.extensions?.EXT_meshopt_compression;
+      if (view?.extensions?.KHR_meshopt_compression) return { ok: false, reason: 'unsupported-extension' };
+      if (!ext) continue;
+      const { count, byteStride, byteOffset = 0, byteLength, buffer, mode, filter } = ext as Record<string, unknown>;
+      const validStride = mode === 'INDICES' ? byteStride === 2 : mode === 'ATTRIBUTES' && (byteStride === 4 || byteStride === 8 || byteStride === 12);
+      if (!validStride || filter !== undefined || buffer !== 0 ||
+          typeof count !== 'number' || !Number.isSafeInteger(count) || count <= 0 ||
+          typeof byteStride !== 'number' || count * byteStride !== view.byteLength ||
+          typeof byteOffset !== 'number' || !Number.isSafeInteger(byteOffset) || byteOffset < 0 ||
+          typeof byteLength !== 'number' || !Number.isSafeInteger(byteLength) || byteLength <= 0 ||
+          byteOffset + byteLength > binBytes) {
+        return { ok: false, reason: 'bad-json', detail: 'meshopt view' };
+      }
+      decodedBytes += view.byteLength;
+      if (decodedBytes > 25 * 1024 * 1024) return { ok: false, reason: 'over-limit', detail: 'meshopt bytes' };
+    }
   }
   let elements = 0;
   for (const a of arr(json.accessors)) {

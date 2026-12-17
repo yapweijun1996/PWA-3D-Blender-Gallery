@@ -5,7 +5,9 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { parseGalleryGlb } from './parse-glb';
+import { myviRig } from './myvi-setup';
+import { disposeMirrorTarget } from './wing-mirrors';
 import { createWeather } from './weather';
 import { bindWipers } from './wipers';
 import { Drive } from './drive';
@@ -33,6 +35,7 @@ function disposeObject(root: Group): void {
   root.traverse((obj) => {
     const mesh = obj as Mesh;
     mesh.geometry?.dispose();
+    disposeMirrorTarget(mesh);
     if (mesh instanceof SkinnedMesh) mesh.skeleton.dispose();
     const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
     for (const m of mats as Material[]) {
@@ -269,7 +272,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
     get vehicle() { return vehicle; },
     get motion() { return playback; },
     async decode(buffer) {
-      const gltf = await new GLTFLoader().parseAsync(buffer, '');
+      const gltf = await parseGalleryGlb(buffer);
       const root = gltf.scene;
       root.animations = gltf.animations.filter(clip => Number.isFinite(clip.duration) && clip.duration > 0);
       const box = new Box3().setFromObject(root);
@@ -285,9 +288,12 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
         motion = controlsForModel;
         const view = root.getObjectByName('Cabin');
         if (view instanceof PerspectiveCamera) cabin = view;
-        if (cabin && root.getObjectByName('Sport_wheel_front_left')) {
-          drive = new Drive(requestRender, bindWipers(root, createWeather));
-          road = driveScene(root, scene, drive, cabin);
+        const myvi = myviRig(root);
+        if (cabin && (myvi || root.getObjectByName('Sport_wheel_front_left'))) {
+          drive = new Drive(
+            requestRender, myvi ? undefined : bindWipers(root, createWeather), myvi?.wheelbase, myvi?.tyreRadius,
+          );
+          road = driveScene(root, scene, drive, cabin, myvi);
           if (import.meta.env.DEV) installTestHooks(drive);
         }
         const toggleWheels = controlsForModel.toggleWheels;
@@ -295,7 +301,7 @@ export function createThreeEngine({ host, onContextLost, onMotionChange }: Three
           drive,
           panels: motion.panels,
           isOpen: motion.isOpen,
-          toggleWheels: !drive && toggleWheels ? () => {
+          toggleWheels: (!drive || myvi) && toggleWheels ? () => {
             requestRender();
             return toggleWheels();
           } : undefined,

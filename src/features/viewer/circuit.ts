@@ -26,7 +26,7 @@ export function paintTexture(size: number, draw: (ctx: CanvasRenderingContext2D)
 }
 
 /** The road drawing and the physics share a capsule centreline. Canvas down is world +Z. */
-export function circuit() {
+export function circuit(title = 'SAGA   /   1985') {
   const group = new Group();
   const r = TRACK_RADIUS,
     s = STRAIGHT,
@@ -181,7 +181,7 @@ export function circuit() {
     c.fillStyle = '#ffffff';
     c.font = 'italic 900 54px sans-serif';
     c.textAlign = 'center';
-    c.fillText('SAGA   /   1985', 256, 99);
+    c.fillText(title, 256, 99);
     c.fillStyle = '#ef5746';
     c.fillRect(0, 137, 512, 16);
   });

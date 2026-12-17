@@ -25190,6 +25190,44 @@
       ],
       "animated": true,
       "rigged": false
+    },
+    {
+      "id": "MDL-0845",
+      "title": "2017 Perodua Myvi | V27",
+      "description": "A continuous painted liftgate beneath the tail lamps with softer reflections across the red bonnet. Open the panels, switch the lights or drive from the right-hand cockpit.",
+      "category": "vehicles",
+      "format": "GLB",
+      "tags": [
+        "car",
+        "hatchback",
+        "perodua",
+        "myvi",
+        "malaysia",
+        "red",
+        "2017",
+        "animated",
+        "advance",
+        "rhd"
+      ],
+      "publishedAt": "2026-12-17",
+      "bytes": 7760072,
+      "license": null,
+      "author": null,
+      "source": "Unofficial reconstruction adapted from a Tripo Studio model. The project owner confirmed public distribution in this gallery. Vehicle dimensions, trim and paint are approximate.",
+      "version": "27",
+      "triangles": 897677,
+      "thumbnail": "thumbnails/perodua-myvi-2017-v27.jpg",
+      "asset": {
+        "path": "models/perodua-myvi-2017-v27.glb",
+        "bytes": 7760072,
+        "sha256": "cc0fdc5bfb2b1b782f1767e93ac0b02f8c9beae20c831c76d833fa4806e68006"
+      },
+      "status": "qa-pending",
+      "collections": [
+        "malaysia"
+      ],
+      "animated": true,
+      "rigged": false
     }
   ]
 }

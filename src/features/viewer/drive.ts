@@ -40,7 +40,12 @@ export class Drive {
   flash = 0;
   onChange?: () => void;
 
-  constructor(private wake: () => void, readonly wipers?: ReturnType<typeof bindWipers>) {}
+  constructor(
+    private wake: () => void,
+    readonly wipers?: ReturnType<typeof bindWipers>,
+    readonly wheelbase = WHEELBASE,
+    readonly tyreRadius = TYRE_RADIUS,
+  ) {}
 
   toggleWipers() {
     if (!this.wipers) return;
@@ -118,7 +123,7 @@ export class Drive {
   }
 
   private engineSpeed(gear = this.gear) {
-    return Math.max(850, Math.abs(this.car.speed) * RATIOS[gear + 1] * 30 / (Math.PI * TYRE_RADIUS));
+    return Math.max(850, Math.abs(this.car.speed) * RATIOS[gear + 1] * 30 / (Math.PI * this.tyreRadius));
   }
 
   private shift(dt: number) {
@@ -147,7 +152,7 @@ export class Drive {
     const direction = Number(this.held.has('steerLeft')) - Number(this.held.has('steerRight'));
     if (this.held.has('reverse')) this.manualGear = 0;
     if (dt === 0) shifting = this.shift(0);
-    const top = this.manualGear ? Math.min(25, REDLINE * Math.PI * TYRE_RADIUS / (30 * RATIOS[this.manualGear + 1])) : 25;
+    const top = this.manualGear ? Math.min(25, REDLINE * Math.PI * this.tyreRadius / (30 * RATIOS[this.manualGear + 1])) : 25;
     const target = this.held.has('gas') ? top : this.held.has('reverse') ? -6 : 0;
     // Small substeps keep the steering arc and the track boundary stable on slow devices.
     while (dt > 0) {
@@ -166,7 +171,7 @@ export class Drive {
       const accel = Math.min(grip, demand * torque);
       car.speed = approach(car.speed, this.braking ? 0 : target, t * accel);
       const lateral = Math.sqrt(grip ** 2 - (0.9 * accel) ** 2);
-      const curvature = Math.min(Math.abs(Math.tan(car.steer)) / WHEELBASE,
+      const curvature = Math.min(Math.abs(Math.tan(car.steer)) / this.wheelbase,
         lateral / Math.max(1, car.speed ** 2)) * Math.sign(car.steer);
       const distance = car.speed * t;
       const turn = distance * curvature;
@@ -192,7 +197,7 @@ export class Drive {
       car.x = x;
       car.z = z;
       car.yaw += turn;
-      car.roll = (car.roll + distance / TYRE_RADIUS) % (2 * Math.PI);
+      car.roll = (car.roll + distance / this.tyreRadius) % (2 * Math.PI);
     }
     this.onEngine?.();
     if (this.kmh !== prev || gear !== this.gear) this.onChange?.();

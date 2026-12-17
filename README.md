@@ -12,6 +12,8 @@ installable PWA with offline shell and a user-triggered update flow.
 
 3D viewer: opt-in ("View in 3D"), three.js loaded as a lazy chunk, GLB verified (size, SHA-256 from `registry.json`, container checks) before decoding, one renderer at a time, disposed on leave/cancel, suspended off-screen, one bounded WebGL context-restore attempt. A model gets a viewer only if its registry entry has an `asset` (`path`, `bytes`, `sha256`); `MDL-S0009` is a generated orientation test (`node scripts/make-sample-glb.mjs`).
 
+[2017 Perodua Myvi V27](https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/#/model/MDL-0845) (`MDL-0845`) pairs softer bonnet reflections with a continuous painted surface beneath the tail lamps. The 7.76 MB GLB uses Meshopt, with working opening panels, lights and a right-hand-drive cabin. It is an unofficial reconstruction adapted from a Tripo Studio model.
+
 [1985 Proton Saga](https://yapweijun1996.github.io/PWA-3D-Blender-Gallery/#/model/MDL-0815) (`MDL-0815`) includes independent controls for four doors, the bonnet and the boot, plus a cabin view. The viewer discovers clips named `OpenFrontLeft`, `OpenFrontRight`, `OpenRearLeft`, `OpenRearRight`, `OpenBonnet` and `OpenBoot` and an optional perspective camera named `Cabin`. Each clip must drive its own hinge, starting closed. Reduced motion jumps to the requested pose. See [rebuild instructions and visual checks](vehicles/proton-saga-1985/qa/README.md).
 
 Select **View in 3D** to use the controls in the showroom or choose **Test drive**. Weather settings carry across both views. Keyboard shortcuts apply on the circuit.
